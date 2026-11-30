@@ -1,0 +1,27 @@
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-11-30 18:33): an ASSUMED SCENARIO, not a measurement
+Self-test of the method (a fin with a known answer): worst deviation 0.2 %
+Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
+Copper share of the board area: F.Cu 80 %, In1.Cu 93 %, In2.Cu 92 %, B.Cu 76 %
+Heat put in: 1.45 W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in this.
+All figures are kelvin ABOVE THE AIR INSIDE THE HOUSING, whose own rise over the room is not calculated here.
+
+INFO      board: mean 26.8 K, highest 32.2 K at (45.8, 19.8)
+INFO      U1     0.50 W:  32.2 K under it   (ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V)
+INFO      U2     0.30 W:  28.6 K under it   (ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits)
+INFO      U7     0.15 W:  30.0 K under it   (IP101G data sheet p.7, about 150 mW (design-spec section 11))
+INFO      U5     0.12 W:  27.3 K under it   (design-spec section 3: 2.15 W typical through the 3.3 V converter, 90 % ASSUMED; a little over half in the chip)
+INFO      L101   0.10 W:  27.3 K under it   (as U5: the rest, in the inductor)
+INFO      U8     0.10 W:  27.4 K under it   (backlight boost: 0.85 W of LEDs at an ASSUMED 80 %, 0.21 W lost, about half in the chip)
+INFO      L401   0.06 W:  26.7 K under it   (as U8: inductor)
+INFO      D401   0.05 W:  26.6 K under it   (as U8: diode)
+INFO      U4     0.04 W:  29.9 K under it   (core converter: ASSUMED 0.4 W of core power at 90 %)
+INFO      R409   0.03 W:  27.0 K under it   (backlight sense resistor: 0.2 V at 0.14 A)
+INFO      Y1     no heat of its own:  29.8 K under it
+INFO      Y2     no heat of its own:  28.9 K under it
+INFO      U3     no heat of its own:  27.9 K under it
+INFO      J2     no heat of its own:  26.5 K under it
+INFO      U6     no heat of its own:  25.9 K under it
+INFO      U9     no heat of its own:  27.0 K under it
+INFO      BZ701  no heat of its own:  25.0 K under it
+
+Not covered: the air inside and the housing, the panel above the board, the parts' own junction-to-board rise, anything that changes with time. Measure on the prototype.

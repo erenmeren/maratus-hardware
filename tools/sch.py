@@ -62,9 +62,7 @@ LINKS = [(n, "p4-core", a, s, b) for s, rows in {
     "display": [("DSI_CLK_P", O, I), ("DSI_CLK_N", O, I), ("DSI_D0_P", B, B), ("DSI_D0_N", B, B),
                 ("DSI_D1_P", O, I), ("DSI_D1_N", O, I), ("LCD_RST_N", O, I), ("LCD_BL_PWM", O, I),
                 ("TP_RST_N", O, I), ("TP_INT", I, O), ("I2C0_SDA", B, B), ("I2C0_SCL", B, B)],
-    "misc": [("USBC_DP", B, B), ("USBC_DN", B, B), ("BUZZER_PWM", O, I), ("SERVICE_BTN_N", I, O),
-             ("CSI_CLK_P", I, O), ("CSI_CLK_N", I, O), ("CSI_D0_P", I, O), ("CSI_D0_N", I, O),
-             ("CSI_D1_P", I, O), ("CSI_D1_N", I, O)],
+    "misc": [("USBC_DP", B, B), ("USBC_DN", B, B), ("BUZZER_PWM", O, I), ("SERVICE_BTN_N", I, O)],
     "expansion": [("ACC_ID_ADC", I, O), ("ACC_IO1", B, B), ("ACC_IO2", B, B), ("ACC_INT_N", B, B),
                   ("ACC_USB_DP", B, B), ("ACC_USB_DN", B, B)],
 }.items() for n, a, b in rows] + [

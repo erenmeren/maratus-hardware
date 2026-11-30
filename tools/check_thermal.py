@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Where the Core board gets warm: a steady-state heat map of the board. An ASSUMED SCENARIO, not a measurement.
+
+The board is a thin plate: heat spreads sideways through its copper (every layer's copper as saved in the file,
+plus the laminate), and every square millimetre gives heat to the air inside the housing through both faces. The
+parts of POWER put their watts in over their own outline. Printed: how much warmer than the inside air the board is
+under each of those parts and under the parts of WATCH, and the board's mean.
+
+What this is good for: which spots are the warm ones, how far the heat of a converter reaches, whether the crystal
+sits in it. What it cannot tell: any absolute temperature. The inside air's own rise over the room is not in it
+(the panel's backlight, 0.85 W right above the board, heats that air), the watts of the P4 and the C5 module are
+guesses, and the film coefficient H is a textbook value for still air. A thermal camera on the first prototype
+decides.
+
+Run from the repo root:  python3 tools/check_thermal.py [board.kicad_pcb] [--report FILE] [--png FILE]
+                         out/tools/cadenv/bin/python tools/check_thermal.py --selftest
+Two stages like tools/check_power.py: python3 (pcbnew) reads the board, out/tools/cadenv/bin/python solves.
+"""
+import argparse
+import json
+import math
+import pathlib
+import subprocess
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import check_power  # noqa: E402
+
+ROOT, OUT, SOLVER, LAYERS = check_power.ROOT, check_power.OUT, check_power.SOLVER, check_power.LAYERS
+K_CU, K_FR4 = 390.0, 0.3    # W/(m K): copper; FR-4 in the plane (typical figures, not the fabricator's)
+BOARD_T = 1.16              # mm, finished (JLC04121H-3313)
+H = 5.0                     # W/(m2 K) from each face to the air inside: ASSUMED, still air in a closed housing
+STEP = 0.25                 # mm
+
+SPEC = "design-spec section 3"
+# part -> (watts, where the figure comes from). ASSUMED marks a guess.
+POWER = {
+    "U1": (0.50, "ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V"),
+    "U2": (0.30, "ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits"),
+    "U7": (0.15, "IP101G data sheet p.7, about 150 mW (design-spec section 11)"),
+    "U5": (0.12, f"{SPEC}: 2.15 W typical through the 3.3 V converter, 90 % ASSUMED; a little over half in the chip"),
+    "L101": (0.10, "as U5: the rest, in the inductor"),
+    "U8": (0.10, "backlight boost: 0.85 W of LEDs at an ASSUMED 80 %, 0.21 W lost, about half in the chip"),
+    "L401": (0.06, "as U8: inductor"),
+    "D401": (0.05, "as U8: diode"),
+    "U4": (0.04, "core converter: ASSUMED 0.4 W of core power at 90 %"),
+    "R409": (0.03, "backlight sense resistor: 0.2 V at 0.14 A"),
+}
+WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, panel connector, 5 V parts, buzzer
+
+
+def extract(board_path):
+    import pcbnew
+    b = pcbnew.LoadBoard(str(board_path))
+    MM = pcbnew.ToMM
+    names = {str(n).split("/")[-1] for n in b.GetNetsByName().keys() if str(n)}
+    nets = check_power.extract(board_path, names)
+    box = b.GetBoardEdgesBoundingBox()
+    parts = {}
+    for fp in b.GetFootprints():
+        c = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd).BBox()
+        if c.GetWidth() > 0:
+            parts[fp.GetReference()] = (MM(c.GetLeft()), MM(c.GetTop()), MM(c.GetRight()), MM(c.GetBottom()))
+    return {"nets": nets, "parts": parts, "outline": (MM(box.GetLeft()), MM(box.GetTop()), MM(box.GetRight()), MM(box.GetBottom()))}
+
+
+def solve(cond, power, h=STEP):
+    """cond: sheet conductance per cell, W/K (0 = no board there). power: W per cell. Returns the rise in K per cell."""
+    import numpy as np
+    import scipy.sparse as sp
+    from scipy.sparse.linalg import spsolve
+    ny, nx = cond.shape
+    on = cond > 0
+    idx = np.full((ny, nx), -1, np.int64)
+    idx[on] = np.arange(int(on.sum()))
+    rows, cols, vals = [], [], []
+    for a, b, ca, cb in ((idx[:, :-1], idx[:, 1:], cond[:, :-1], cond[:, 1:]), (idx[:-1, :], idx[1:, :], cond[:-1, :], cond[1:, :])):
+        m = (a >= 0) & (b >= 0)
+        g = 2 * ca[m] * cb[m] / (ca[m] + cb[m])      # two half cells in series
+        rows += [a[m], b[m], a[m], b[m]]
+        cols += [b[m], a[m], a[m], b[m]]
+        vals += [-g, -g, g, g]
+    n = int(on.sum())
+    loss = 2 * H * (h * 1e-3) ** 2                   # both faces of one cell, W/K
+    rows.append(np.arange(n)), cols.append(np.arange(n)), vals.append(np.full(n, loss))
+    A = sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n, n)).tocsc()
+    t = np.zeros((ny, nx))
+    t[on] = spsolve(A, power[on])
+    return t
+
+
+def selftest():
+    """A strip heated at one end is a fin: T(x) = P cosh(m (L - x)) / (m G w sinh(m L)), m = sqrt(2 H / G)."""
+    import numpy as np
+    G, L, w, P, h = 0.03, 60.0, 5.0, 0.2, STEP       # W/K per square, mm, mm, W
+    nx, ny = int(L / h), int(w / h)
+    cond, power = np.full((ny, nx), G), np.zeros((ny, nx))
+    power[:, 0] = P / ny
+    t = solve(cond, power)
+    m = math.sqrt(2 * H / G) * 1e-3                  # per mm
+    worst = 0.0
+    for x in (5.0, 20.0, 50.0):
+        want = P * math.cosh(m * (L - x)) / (m * G * w * math.sinh(m * L))
+        got = float(t[:, int(x / h)].mean())
+        worst = max(worst, abs(got / want - 1))
+        print(f"fin, {x:4.0f} mm from the heated end: {got:6.2f} K, formula {want:6.2f} K, {100 * (got / want - 1):+.1f} %")
+    balance = 2 * H * (h * 1e-3) ** 2 * float(t.sum()) / P
+    print(f"check_thermal.py self-test: worst deviation {100 * worst:.1f} %, heat given off / heat put in = {balance:.3f}")
+    return max(worst, abs(balance - 1))
+
+
+def run(geom, report, png):
+    import numpy as np
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = geom["outline"]
+    h, SS = STEP, 4
+    nx, ny = math.ceil((x1 - x0) / h), math.ceil((y1 - y0) / h)
+    px = lambda q: ((q[0] - x0) / h * SS, (q[1] - y0) / h * SS)
+
+    def cover(shapes, union=False):
+        img = Image.new("L", (nx * SS, ny * SS), 0)
+        d = ImageDraw.Draw(img)
+        for poly in shapes:
+            d.polygon([px(q) for q in poly[0]], fill=1)
+            for hole in poly[1:]:
+                d.polygon([px(q) for q in hole], fill=0)
+        return np.asarray(img, dtype=np.float32).reshape(ny, SS, nx, SS).mean(axis=(1, 3))
+
+    def track(xa, ya, xb, yb, w):
+        ang = math.atan2(yb - ya, xb - xa)
+        ox, oy = -math.sin(ang) * w / 2, math.cos(ang) * w / 2
+        return [[(xa + ox, ya + oy), (xb + ox, yb + oy), (xb - ox, yb - oy), (xa - ox, ya - oy)]]
+
+    board = cover([[[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]]]) > 0.5     # the tab and the corners are not cut out
+    cond = np.zeros((ny, nx))
+    share = {}
+    for layer, (thick, _) in LAYERS.items():
+        c = np.zeros((ny, nx), np.float32)
+        for net in geom["nets"].values():
+            fills = net["zones"].get(layer, [])
+            if fills:                                   # one fractured outline per fill: even-odd, drawn on its own
+                for poly in fills:
+                    c = np.maximum(c, cover([poly]))
+            small = [track(*t[1:]) for t in net["tracks"] if t[0] == layer]
+            small += [poly for p in net["pads"] for poly in p["polys"].get(layer, [])]
+            if small:
+                c = np.maximum(c, np.minimum(1, cover(small)))
+        share[layer] = float(c[board].mean())
+        cond += K_CU * thick * 1e-3 * c
+    cond += K_FR4 * BOARD_T * 1e-3
+    cond[~board] = 0
+    power = np.zeros((ny, nx))
+    cells = lambda box: (slice(max(0, int((box[1] - y0) / h)), min(ny, math.ceil((box[3] - y0) / h))),
+                         slice(max(0, int((box[0] - x0) / h)), min(nx, math.ceil((box[2] - x0) / h))))
+    missing = [r for r in POWER if r not in geom["parts"]]
+    for ref, (watts, _) in POWER.items():
+        if ref in geom["parts"]:
+            s = cells(geom["parts"][ref])
+            power[s] += watts / power[s].size
+    t = solve(cond, power)
+    out = []
+    say = lambda s="": (print(s), out.append(s))
+    total = sum(w for r, (w, _) in POWER.items() if r not in missing)
+    say(f"Heat map of {geom['board']} (file date {geom['date']}): an ASSUMED SCENARIO, not a measurement")
+    say(f"Self-test of the method (a fin with a known answer): worst deviation {geom['selftest']:.1f} %")
+    say(f"Board as a plate, {STEP} mm grid; each face gives {H:g} W/(m2 K) to the air inside (ASSUMED); copper {K_CU:g}, laminate {K_FR4:g} W/(m K)")
+    say("Copper share of the board area: " + ", ".join(f"{l} {100 * v:.0f} %" for l, v in share.items()))
+    say(f"Heat put in: {total:.2f} W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in this.")
+    say("All figures are kelvin ABOVE THE AIR INSIDE THE HOUSING, whose own rise over the room is not calculated here.")
+    say()
+    say(f"INFO      board: mean {t[board].mean():.1f} K, highest {t.max():.1f} K at ({x0 + (np.unravel_index(t.argmax(), t.shape)[1] + 0.5) * h:.1f}, "
+        f"{y0 + (np.unravel_index(t.argmax(), t.shape)[0] + 0.5) * h:.1f})")
+    for ref, (watts, why) in POWER.items():
+        if ref in missing:
+            say(f"INFO      {ref}: not on this board")
+            continue
+        say(f"INFO      {ref:6s} {watts:.2f} W: {t[cells(geom['parts'][ref])].max():5.1f} K under it   ({why})")
+    for ref in WATCH:
+        if ref in geom["parts"]:
+            s = t[cells(geom["parts"][ref])]
+            say(f"INFO      {ref:6s} no heat of its own: {s.max():5.1f} K under it")
+    say()
+    say("Not covered: the air inside and the housing, the panel above the board, the parts' own junction-to-board rise, "
+        "anything that changes with time. Measure on the prototype.")
+    if report:
+        pathlib.Path(report).write_text("\n".join(out) + "\n")
+    if png:
+        v = np.clip(t / max(t.max(), 1e-9), 0, 1)
+        rgb = np.stack([255 * v, 255 * (1 - np.abs(2 * v - 1)), 255 * (1 - v)], axis=-1).astype(np.uint8)
+        rgb[~board] = 255
+        Image.fromarray(rgb).resize((nx * 3, ny * 3), Image.NEAREST).save(png)
+        print(f"picture: {png} (blue = the air's temperature, red = {t.max():.1f} K above it)")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("board", nargs="?", default=str(ROOT / "hardware" / "core" / "maratus-core.kicad_pcb"))
+    ap.add_argument("--report")
+    ap.add_argument("--png")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--solve", metavar="GEOM", help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    if args.selftest:
+        return 0 if selftest() < 0.03 else 1
+    if args.solve:
+        geom = json.loads(pathlib.Path(args.solve).read_text())
+        geom["selftest"] = 100 * selftest()
+        print()
+        run(geom, args.report, args.png)
+        return 0
+    import datetime
+    board = pathlib.Path(args.board).resolve()
+    OUT.mkdir(parents=True, exist_ok=True)
+    geom = extract(board)
+    geom.update(board=str(board.relative_to(ROOT) if board.is_relative_to(ROOT) else board.name), date=datetime.datetime.fromtimestamp(board.stat().st_mtime).strftime("%Y-%m-%d %H:%M"))
+    (OUT / "thermal-geom.json").write_text(json.dumps(geom))
+    cmd = [str(SOLVER), __file__, "--solve", str(OUT / "thermal-geom.json")]
+    cmd += ["--report", args.report] if args.report else []
+    cmd += ["--png", args.png] if args.png else []
+    return subprocess.run(cmd).returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,18 @@
+Impedance cross-check, 2D static field calculation of the cross-section (not a measurement)
+Stack-up JLCPCB JLC04121H-3313: track on F.Cu or B.Cu, 0.035 mm copper, 0.0994 mm prepreg (dielectric constant 4.1) to the plane
+method      strip 1 x height, no thickness, no mask:  72.41 ohm, formula  73.26 ohm, -1.2 %
+method      strip 1.5 x height, no thickness, no mask:  58.79 ohm, formula  59.39 ohm, -1.0 %
+method      strip 2 x height, no thickness, no mask:  49.77 ohm, formula  50.25 ohm, -1.0 %
+method      worst deviation from the formula: 1.2 %
+
+INFO      50 ohm single (SDIO), 0.1509 mm, bare, no mask: 53.5 ohm, +7.0 %
+PASS      50 ohm single (SDIO), 0.1509 mm, mask 0.02 mm, 3.8 (assumed): 50.6 ohm, +1.1 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+PASS      50 ohm single (SDIO), 0.1509 mm, mask and ground copper at 0.3 mm: 50.2 ohm, +0.4 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+INFO      90 ohm pair (USB), 0.1356 mm, gap 0.1501 mm, bare, no mask: 98.5 ohm, +9.4 %
+PASS      90 ohm pair (USB), 0.1356 mm, gap 0.1501 mm, mask 0.02 mm, 3.8 (assumed): 91.0 ohm, +1.1 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+PASS      90 ohm pair (USB), 0.1356 mm, gap 0.1501 mm, mask and ground copper at 0.3 mm: 90.8 ohm, +0.9 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+INFO      100 ohm pair (MIPI, Ethernet), 0.1041 mm, gap 0.1501 mm, bare, no mask: 110.4 ohm, +10.4 %
+PASS      100 ohm pair (MIPI, Ethernet), 0.1041 mm, gap 0.1501 mm, mask 0.02 mm, 3.8 (assumed): 101.0 ohm, +1.0 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+PASS      100 ohm pair (MIPI, Ethernet), 0.1041 mm, gap 0.1501 mm, mask and ground copper at 0.3 mm: 100.8 ohm, +0.8 % (limit +/-10 %, source Espressif's target, the fabricator's tolerance)
+
+Summary: 0 FAIL. Not covered: vias, bends, pads, connectors, loss, copper and laminate tolerance, the real solder mask.

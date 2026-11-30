@@ -19,7 +19,6 @@ J1,USB-C receptacle (USB 2.0),GCT,USB4105-GF-A,16-pin SMT,1,Candidate,"Service p
 LCD1,LCD panel with touch,Newhaven Display,NHD-4.0-480480AF-MSXP-CTP,"4.0 inch, 77.86 x 81.84 x 4.15 mm",1,Candidate,"480 x 480 IPS, ST7701SN, 2-lane MIPI DSI, FT5426G touch. Datasheet in docs/reference."
 J2,LCD FFC connector,Hirose,FH12-24S-0.5SH(55),"24-pin, 0.5 mm, bottom contact",1,Candidate,"KiCad has its footprint. Hirose datasheet not in docs/reference."
 J4,Touch FFC connector,TE Connectivity,84953-6,"6-pin, 1.0 mm, top contact",1,Candidate,"KiCad has its footprint. te.com says it is not currently available: confirm stock."
-J3,Camera FFC footprint (DNP),TE Connectivity,1-84952-5,"15-pin, 1.0 mm",0,Reserved,Footprint only. Not populated in V1.
 Y1,P4 crystal,any,40 MHz +/-10 ppm,3225,1,Candidate,Load capacitors tuned on the prototype.
 Y2,PHY crystal,any,25 MHz,3225,1,Candidate,Per IP101GRI datasheet crystal specification.
 L1-L2,Buck inductors,any,per TLV62569 datasheet,-,2,Candidate,

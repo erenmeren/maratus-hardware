@@ -1,4 +1,4 @@
-"""misc: buzzer, service switch, USB-C data, camera footprint (DNP).
+"""misc: buzzer, service switch, USB-C data. (The unfitted camera connector J3 was taken off on 2026-11-30.)
 
 Sources: docs/design-spec.md sections 4 and 9; SCH_ESP32-P4X_FUNCTION_EV_BOARD_V1.7_20260203.pdf p.3
 (CSI connector J9 pin order). Datasheets in docs/reference/ (PDF page indexes): usblc6-2.pdf,
@@ -38,16 +38,3 @@ def build(s):
                "SPST-NO, no ground terminal, 1.59 N, 10 uA at 1 V minimum load. Until then B3U-1000P on the back")
     s.R("10k", "3V3", "SERVICE_BTN_N", src="design-spec 9")
     s.C("100nF", "SERVICE_BTN_N", src="assumption: debounce")
-
-    s.group("Camera connector (DNP) - 15 pins at 1.0 mm, pin order of Espressif EV board J9")
-    s.part("J3", "Connector_Generic_MountingPin:Conn_01x15_MountingPin", "TE 1-84952-5 (DNP)", {
-        "1": "GND", "2": "CSI_D0_N", "3": "CSI_D0_P", "4": "GND", "5": "CSI_D1_N", "6": "CSI_D1_P", "7": "GND",
-        "8": "CSI_CLK_N", "9": "CSI_CLK_P", "10": "GND", "11": NC, "12": NC, "13": NC, "14": NC, "15": "CAM_3V3",
-        "MP": "GND",
-    }, "Connector_FFC-FPC:TE_1-84952-5_1x15-1MP_P1.0mm_Horizontal", dnp=True,
-        src="P4X EV board schematic p.3 J9: 1 GND, 2 DN0, 3 DP0, 4 GND, 5 DN1, 6 DP1, 7 GND, 8 CLK_N, 9 CLK_P, "
-            "10 GND, 11 CAM_IO0, 12 CAM_IO1, 13 SCL, 14 SDA, 15 3V3. EV BOM J9: 15 position, 1 mm. Waveshare "
-            "schematic p.1 J1 has the same order. Candidate connector, bottom contact, its datasheet is not in "
-            "docs/reference")
-    s.R("0R", "3V3", "CAM_3V3", dnp=True, src="keeps the unused connector unpowered")
-    s.C("10uF 10V", "CAM_3V3", fp=C0805, dnp=True, src="P4X EV board schematic p.3 C46")

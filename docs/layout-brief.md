@@ -4,6 +4,16 @@
 not manufacturing-ready. This brief asks a layout engineer to lay out the critical nets by hand
 and to review the rest. Nothing in it is tested on hardware.
 
+Note of 2026-11-30. Since this brief was written the critical nets have been placed and drawn by
+script (`tools/critical.py`, `tools/crit/`) on the stack-up JLCPCB JLC04121H-3313 (4 layers, 1.2 mm;
+`docs/reference/jlcpcb_impedance_JLC04121H-3313.png`), and the unfitted camera connector J3 with its
+CSI lines has been taken off the board. The "Draft" columns of the tables below describe the
+autorouted board of 2026-11-16, not today's. Today's figures are in `reports/layout.rpt`
+(`python3 tools/check_layout.py`: 127 PASS, 0 FAIL, 2 EXCEPTION), `reports/power.rpt`,
+`reports/impedance.rpt`, `reports/thermal.rpt` and `reports/drc.rpt` (6 known violations, 0
+unconnected pads). What is asked of a layout engineer now is a review of that work, not the
+drawing of it. It is still a draft: not reviewed, nothing built, nothing measured.
+
 ## What is asked
 
 1. Choose the stack-up with the fabricator and set the track geometry for the impedances below.

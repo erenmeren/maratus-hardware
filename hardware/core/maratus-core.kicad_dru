@@ -2,3 +2,6 @@
 (rule "USB-C shell pads sit at the board edge by design"
   (condition "A.Reference == 'J1'")
   (constraint edge_clearance (min 0.1mm)))
+(rule "pours stay off the impedance-controlled tracks"
+  (condition "A.Type == 'Zone' && B.Type == 'Track' && (B.NetClass == 'MIPI_100R' || B.NetClass == 'ETH_100R' || B.NetClass == 'USB_90R' || B.NetClass == 'SDIO_50R')")
+  (constraint clearance (min 0.3mm)))

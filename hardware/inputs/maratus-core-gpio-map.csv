@@ -40,12 +40,12 @@ P4 pin,P4 pin name,Net,Group,Notes
 39,DSI_DATAP0,DSI_D0_P,display,
 40,DSI_DATAN0,DSI_D0_N,display,
 41,VDD_MIPI_DPHY,VDD_MIPI,power,Fed from VDDO_3 (LDO channel 3 set to 2.5 V in firmware). 10 nF + 0.1 uF + 1 uF.
-42,CSI_DATAN0,CSI_D0_N,reserved,To DNP camera FPC footprint. Not populated in V1.
-43,CSI_DATAP0,CSI_D0_P,reserved,
-44,CSI_CLKP,CSI_CLK_P,reserved,
-45,CSI_CLKN,CSI_CLK_N,reserved,
-46,CSI_DATAN1,CSI_D1_N,reserved,
-47,CSI_DATAP1,CSI_D1_P,reserved,
+42,CSI_DATAN0,NC,reserved,"Open. The camera connector was taken off the board on 2026-11-30 (owner): a camera comes over USB on the rear contacts."
+43,CSI_DATAP0,NC,reserved,Open.
+44,CSI_CLKP,NC,reserved,Open.
+45,CSI_CLKN,NC,reserved,Open.
+46,CSI_DATAN1,NC,reserved,Open.
+47,CSI_DATAP1,NC,reserved,Open.
 48,CSI_REXT,CSI_REXT,reserved,"4.02k to GND, DNP in V1."
 49,USB-DM,ACC_USB_DN,expansion,"High-speed OTG PHY, host role. To rear pads through ESD array (<= 1 pF)."
 50,USB-DP,ACC_USB_DP,expansion,1M pull-down footprint kept (optional on v3.x).
