@@ -36,25 +36,29 @@ def build(s):
     s.C("1uF 25V", "VIN", fp=C0603)
     s.flag("VIN")
 
-    s.group("Power mux U6 - XCOMP mode: IN1 has priority while IN1 > 0.86 x IN2, fast switchover")
+    s.group("Power mux U6 - XREF mode: IN1 (rear) has priority down to 4.0 V and takes over again above 4.6 V, fast switchover")
     s.part("U6", "maratus:TPS2121RUX", "TPS2121RUXR", {
         "IN1": "VIN", "IN2": "VBUS", "OUT": "5V_SYS", "GND": "GND", "PR1": "MUX_PR1", "CP2": "MUX_CP2",
         "OV1": "MUX_OV1", "OV2": "MUX_OV2", "ILM": "MUX_ILM", "SS": "MUX_SS", "ST": "PWR_SRC_ST",
     }, "Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm",
-        src="tps2121.pdf p.4-5 pins, p.18 Table 9-3 modes, p.25-26 XCOMP example (Figure 10-9)")
-    # PR1 = VIN x 4.99/(4.99+8.06) = 0.382 VIN; CP2 = VBUS x 4.99/(4.99+10.2) = 0.329 VBUS.
-    # CP2 >= VREF enables fast switchover; IN1 is used while PR1 > CP2, i.e. VIN > 0.86 x VBUS (4.30 V at 5.0 V).
-    s.R("8.06k 1%", "VIN", "MUX_PR1", src="tps2121.pdf p.26 eq. 12-13, values recalculated for 5 V / 5 V")
+        src="tps2121.pdf p.4-5 pins, p.18 Table 9-3 modes, p.27-28 XREF example with hysteresis (Figure 10-12)")
+    # PR1 = VIN x 4.99/(4.99+8.06) = 0.382 VIN against a fixed CP2 = 3V3 x 4.99/(4.99+5.1) = 1.64 V (the two
+    # resistors at the end of this sheet). CP2 >= VREF enables fast switchover; IN1 is used while PR1 > CP2.
+    # Until 2026-11-30 CP2 was 0.329 x VBUS through R109 (XCOMP, IN1 while VIN > 0.86 x VBUS): with both inputs live
+    # the mux then handed the load back and forth (tools/check_transient.py T7, design-spec section 11 item 16).
+    s.R("8.06k 1%", "VIN", "MUX_PR1", src="tps2121.pdf p.26 eq. 13: the divider on PR1")
     s.R("4.99k 1%", "MUX_PR1", "GND")
-    s.R("10.2k 1%", "VBUS", "MUX_CP2", src="tps2121.pdf p.26 eq. 12 (same divider as the TI example)")
+    # not fitted since 2026-11-30: its pad on VBUS is a joint of the VBUS sense line (tools/crit/long.py), so it stays
+    s.R("10.2k 1%", "VBUS", "MUX_CP2", dnp=True, src="the XCOMP divider until 2026-11-30, not fitted")
     s.R("4.99k 1%", "MUX_CP2", "GND")
     # OVLO = VREF x (22.1+4.99)/4.99 = 5.43 x VREF: 5.48 / 5.75 / 5.97 V for VREF 1.01 / 1.06 / 1.10 V
     s.R("22.1k 1%", "VIN", "MUX_OV1", src="tps2121.pdf p.23 eq. 6, p.8 VREF 1.01/1.06/1.10 V")
     s.R("4.99k 1%", "MUX_OV1", "GND")
     s.R("22.1k 1%", "VBUS", "MUX_OV2")
     s.R("4.99k 1%", "MUX_OV2", "GND")
-    # ILM = 65.2 / R^0.861 (R in kOhm) = 2.20 A typ at 51.1k
-    s.R("51.1k 1%", "MUX_ILM", "GND", src="tps2121.pdf p.13 eq. 2")
+    # ILM = 65.2 / R^0.861 (R in kOhm) = 2.50 A typ at 44.2k, 2.0 A at least and 3.0 A at most (p.8). The budget
+    # is 1.85 A with the accessory switch at its highest limit; 51.1k (1.7 A at least) was under it until 2026-11-30
+    s.R("44.2k 1%", "MUX_ILM", "GND", src="tps2121.pdf p.13 eq. 2, p.8 the 44.2k row; tools/check_transient.py T5")
     s.C("1uF", "MUX_SS", src="tps2121.pdf p.13 Table 9-1: 88 V/s at 5 V; p.25 Figure 10-9 uses 1 uF")
     s.R("10k", "3V3", "PWR_SRC_ST", src="tps2121.pdf p.6: ST pull-up 6-20k. High = IN1 (rear pads) or off, low = USB-C")
     s.C("22uF 10V", "5V_SYS", fp=C0805)
@@ -103,3 +107,13 @@ def build(s):
     # push-pull output: the 1k lets a test jig or the RC on P4_EN pull the line without fighting the supervisor
     s.R("1k", "SUP_RESET_N", "P4_EN", src="assumption")
     s.C("100nF", "3V3")
+
+    # At the end of the sheet so that the parts above keep their numbers.
+    s.group("Power mux U6 - reference and hysteresis (2026-11-30)")
+    # With Rh from ST (10k to 3V3: high on IN1, low on IN2) to PR1, g = 1/8.06k + 1/4.99k:
+    #   leaves IN1 below  VIN = 8.06k x (CP2 x (g + 1/49.2k) - 3V3/49.2k) = 4.02 V
+    #   returns above     VIN = 8.06k x  CP2 x (g + 1/39.2k)              = 4.63 V   (both follow 3V3: +/-3.7 %)
+    # 0.61 V between them: more than 1.85 A through a cable at the USB Type-C limit and the contacts (0.52 V).
+    s.R("5.1k 1%", "3V3", "MUX_CP2", src="tps2121.pdf p.27-28: a fixed reference on CP2 (XREF); 3V3 is the reference here")
+    s.R("39.2k 1%", "PWR_SRC_ST", "MUX_PR1", src="tps2121.pdf p.27 Figure 10-12: hysteresis resistor from ST to PR1; "
+                                                 "value: tools/check_transient.py T7")

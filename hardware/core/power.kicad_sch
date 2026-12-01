@@ -2663,7 +2663,7 @@
 		)
 		(uuid "7a2b0b87-5e52-5e5e-8136-f0bc04ecfbdc")
 	)
-	(text "XCOMP mode: IN1 has priority while IN1 > 0.86 x IN2, fast switchover"
+	(text "XREF mode: IN1 (rear) has priority down to 4.0 V and takes over again above 4.6 V, fast switchover"
 		(exclude_from_sim no)
 		(at 20.32 105.09 0)
 		(effects
@@ -2673,6 +2673,17 @@
 			(justify left bottom)
 		)
 		(uuid "832768ef-ee72-5b66-8539-e17a53e6801e")
+	)
+	(text "reference and hysteresis (2026-11-30)"
+		(exclude_from_sim no)
+		(at 303.4 166.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "832768ef-ee72-5b66-8539-e17a53e6801f")
 	)
 	(text "holds P4_EN low until 3V3 is above 2.93 V, then 200 ms"
 		(exclude_from_sim no)
@@ -2707,6 +2718,18 @@
 			(justify left bottom)
 		)
 		(uuid "befea197-7f9b-5209-a205-daa6d5fe1795")
+	)
+	(text "Power mux U6"
+		(exclude_from_sim no)
+		(at 303.4 163.71 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "befea197-7f9b-5209-a205-daa6d5fe1796")
 	)
 	(text "Reset supervisor U10"
 		(exclude_from_sim no)
@@ -2807,6 +2830,16 @@
 			(type default)
 		)
 		(uuid "1b1aa501-fa97-5406-b76d-147f206f59aa")
+	)
+	(wire
+		(pts
+			(xy 322.58 189.23) (xy 322.58 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ce2100b-d880-5c6e-9f1f-3a3473a145cc")
 	)
 	(wire
 		(pts
@@ -2997,6 +3030,16 @@
 			(type default)
 		)
 		(uuid "45dc129c-69c8-5886-a350-4549b54ee692")
+	)
+	(wire
+		(pts
+			(xy 307.34 189.23) (xy 307.34 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a0174d0-e4ee-5fc9-8d0b-08eee7069cc4")
 	)
 	(wire
 		(pts
@@ -3420,6 +3463,16 @@
 	)
 	(wire
 		(pts
+			(xy 307.34 181.61) (xy 307.34 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a18e5e81-93c0-5b6d-a863-c0cd5b700816")
+	)
+	(wire
+		(pts
 			(xy 119.38 54.61) (xy 119.38 52.07)
 		)
 		(stroke
@@ -3727,6 +3780,16 @@
 			(type default)
 		)
 		(uuid "ce11e3f9-ea8d-56cc-a803-59f2f81fbbb8")
+	)
+	(wire
+		(pts
+			(xy 322.58 196.85) (xy 322.58 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfd4bbd7-fae4-522d-9db0-f9b66d7c62d8")
 	)
 	(wire
 		(pts
@@ -4228,6 +4291,16 @@
 		)
 		(uuid "b1f08155-901a-5a8a-b7fd-fb36da4b291c")
 	)
+	(label "MUX_CP2"
+		(at 307.34 191.77 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ba277fa3-9f7f-56e9-9338-1f42f3a679c9")
+	)
 	(label "BUCK3V3_FB"
 		(at 434.34 125.73 90)
 		(effects
@@ -4277,6 +4350,16 @@
 			(justify left)
 		)
 		(uuid "dd1eeb07-3db8-5ad8-8dfe-58b7f194c79a")
+	)
+	(label "MUX_PR1"
+		(at 322.58 199.39 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ddf44cdc-5d14-5106-afee-bd720633e53f")
 	)
 	(label "BUCK3V3_FB"
 		(at 381 119.38 0)
@@ -4958,6 +5041,28 @@
 	)
 	(global_label "3V3"
 		(shape passive)
+		(at 307.34 179.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "adca7ee3-a485-53cc-ae21-a709238e832a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 307.34 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "3V3"
+		(shape passive)
 		(at 495.3 118.11 90)
 		(effects
 			(font
@@ -5330,6 +5435,17 @@
 		)
 		(uuid "6bc8be94-4c14-5b27-a693-43b927aa2f87")
 	)
+	(hierarchical_label "PWR_SRC_ST"
+		(shape output)
+		(at 322.58 186.69 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7595e9d1-e8f0-5467-ac8d-63c5c1d65bd0")
+	)
 	(hierarchical_label "USBC_CONN_DN"
 		(shape bidirectional)
 		(at 48.26 50.8 0)
@@ -5472,10 +5588,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "76e26f0d-2fb1-4993-91e0-3f743c39a6fa")
+			(uuid "bd8bce98-c1c8-490f-ba7a-59b15f8f31d1")
 		)
 		(pin "2"
-			(uuid "e741646f-fac5-4c74-b1dc-cce6b774e3b5")
+			(uuid "dd08b4ee-4e3d-40ec-a59b-6774f5ef053b")
 		)
 		(instances
 			(project "maratus-core"
@@ -5552,7 +5668,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "86f55a9e-ea8d-4626-9895-d129516cae01")
+			(uuid "7d0b3333-87d7-4a48-83f3-eee35b424f49")
 		)
 		(instances
 			(project "maratus-core"
@@ -5629,7 +5745,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "204edd88-82b6-424c-ac09-fe6a284c400b")
+			(uuid "2c01dcb7-7b3a-4a91-8d84-bb0dbdc6d890")
 		)
 		(instances
 			(project "maratus-core"
@@ -5706,7 +5822,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ceeb4a0-5e4b-442b-bc11-bc02f491f34b")
+			(uuid "ef667204-9362-4ffb-9f83-f854ae6f0181")
 		)
 		(instances
 			(project "maratus-core"
@@ -5793,10 +5909,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6cadf94-18c0-40d1-8591-72a84cfd866a")
+			(uuid "0ce0c726-ece3-47bf-a943-47600321bacb")
 		)
 		(pin "2"
-			(uuid "63877a3d-491e-4eb5-ac27-a041ca52b30b")
+			(uuid "a3f713c8-b5ec-4e70-91c7-5701820a56e0")
 		)
 		(instances
 			(project "maratus-core"
@@ -5883,55 +5999,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "1abcaa22-7c19-407f-87fc-8902a183bc61")
+			(uuid "f6390c4d-7ed6-4ca3-ad28-1d1cdb9c04b5")
 		)
 		(pin "A4"
-			(uuid "cb4e3ed5-6b7a-4851-b203-3feec9e8fe9c")
+			(uuid "17f0c90e-4372-4fd6-9ebc-9159cbdbe529")
 		)
 		(pin "A5"
-			(uuid "b9056211-775e-436a-99ae-e32fe070c319")
+			(uuid "bf1bb856-3001-41b0-97b4-15deda2fd58b")
 		)
 		(pin "A6"
-			(uuid "81719473-c8be-4273-b69b-7da87dff1ae4")
+			(uuid "522844c0-c205-4ecc-8feb-aa0d72431948")
 		)
 		(pin "A7"
-			(uuid "8f20025f-5889-4794-a114-3a3acde810dd")
+			(uuid "8e5aa982-6fea-459f-8614-3b3838f1e8ba")
 		)
 		(pin "A8"
-			(uuid "c84fe1a6-e951-4075-b4cb-5968f94481f5")
+			(uuid "e1e32296-fcda-43e6-b5a8-0d64eeac5570")
 		)
 		(pin "A9"
-			(uuid "26bb400a-495c-4c1f-9883-be614fe13334")
+			(uuid "98f8192f-5b3e-4115-b6bf-45630fd928f9")
 		)
 		(pin "A12"
-			(uuid "99b49d8c-59a1-45d0-a0e2-8fed0fff5f66")
+			(uuid "f522f325-d575-446a-a182-2f9d6a9026c4")
 		)
 		(pin "B1"
-			(uuid "46bfa887-41a2-455d-a6af-5976345cd081")
+			(uuid "4c39c05c-a3ce-4207-a1c1-a8c98aae343b")
 		)
 		(pin "B4"
-			(uuid "9ac5bae3-73e7-4114-b815-5d1baf0bd2a5")
+			(uuid "6ec961bc-8765-4ba6-8274-2b6f9818186d")
 		)
 		(pin "B5"
-			(uuid "fe0980f1-19ea-45cc-8c8a-bc9c09e4f055")
+			(uuid "08c44afb-18dd-42f2-beaf-da50c2789e60")
 		)
 		(pin "B6"
-			(uuid "2c068a63-8c91-4af0-bdc0-b1cc8c6dde4e")
+			(uuid "7866cadd-f627-4b25-81c4-2aec969b9949")
 		)
 		(pin "B7"
-			(uuid "02431e34-fde3-46ea-aa99-381c1813a5cf")
+			(uuid "79e1e868-b33f-4859-950a-10f9401d65b5")
 		)
 		(pin "B8"
-			(uuid "eaf01258-882b-4e78-b2f0-7dcc04ce50d1")
+			(uuid "18927d99-7860-4d8f-86d0-3f0441c1762d")
 		)
 		(pin "B9"
-			(uuid "e14fc465-4266-4d81-81d2-64b9f0f01492")
+			(uuid "77df0b0e-f5d4-4961-a652-0e7d38612255")
 		)
 		(pin "B12"
-			(uuid "67e250f0-d042-4cbf-9128-59984a9b5e11")
+			(uuid "1b59efa0-e505-45da-888c-28e75cb65d04")
 		)
 		(pin "SH"
-			(uuid "75d2951d-1564-4c60-8de5-d04d268f24e6")
+			(uuid "eacde497-f9aa-4988-bf88-00e663035be4")
 		)
 		(instances
 			(project "maratus-core"
@@ -6008,7 +6124,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "11d9cb85-3e1d-458a-bd76-965ae7ceeb73")
+			(uuid "8c2aa84d-90e6-4290-9d75-23b8632758af")
 		)
 		(instances
 			(project "maratus-core"
@@ -6085,7 +6201,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "72dce96e-a55f-4d59-8391-8dc819b6e2a8")
+			(uuid "8d1bd00a-0a62-4b5b-99e5-61bee9dff0f7")
 		)
 		(instances
 			(project "maratus-core"
@@ -6160,7 +6276,7 @@
 				)
 			)
 		)
-		(property "Source" "tps2121.pdf p.4-5 pins, p.18 Table 9-3 modes, p.25-26 XCOMP example (Figure 10-9)"
+		(property "Source" "tps2121.pdf p.4-5 pins, p.18 Table 9-3 modes, p.27-28 XREF example with hysteresis (Figure 10-12)"
 			(at 45.72 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6172,40 +6288,40 @@
 			)
 		)
 		(pin "1"
-			(uuid "301ee1ba-45c7-42e0-9c3f-385f70755f83")
+			(uuid "58255482-034b-4c48-becc-3fccdcf47f24")
 		)
 		(pin "2"
-			(uuid "9407238c-a928-45db-a7a3-21dc6880bc4a")
+			(uuid "1215a5c6-07a9-4ed0-b6ef-51f64a29ea01")
 		)
 		(pin "3"
-			(uuid "2c22426e-4d8e-4bba-be30-c63f714cde13")
+			(uuid "56cbe60e-1a3f-4587-b784-86db1fa34876")
 		)
 		(pin "4"
-			(uuid "8ed5c098-67e0-4b01-989d-b002d3e220eb")
+			(uuid "bc056b0b-7520-4901-a4d4-9e56560bdd70")
 		)
 		(pin "5"
-			(uuid "ebf5988f-78c2-4ffa-b5db-a0ec5057f638")
+			(uuid "d66092ae-5c67-4430-8bf2-8ce89c92e950")
 		)
 		(pin "6"
-			(uuid "80319a40-7ac1-4b83-bc3d-4b26120e75a4")
+			(uuid "8c7599d6-3dc8-4db5-b950-96feabf7f505")
 		)
 		(pin "7"
-			(uuid "cdef0ace-3845-4206-b3dc-852fa0b2790a")
+			(uuid "30675a22-51d5-4f1c-b9a2-9feff4a853ed")
 		)
 		(pin "8"
-			(uuid "4dc0f95b-fa01-4f9d-8e71-18ad5481a6e7")
+			(uuid "3cabac2f-1c67-418e-abd9-a7604345f675")
 		)
 		(pin "9"
-			(uuid "57b417f8-83d5-4ae5-912a-29437b1c751e")
+			(uuid "bbb931e7-7c62-41b9-9928-337b22cac537")
 		)
 		(pin "10"
-			(uuid "26f4ceea-0412-48a7-9276-9e50068e7ff3")
+			(uuid "0d5cdca3-1712-4a86-a9b5-dc1a1a9d6649")
 		)
 		(pin "11"
-			(uuid "bea903cf-9a94-4727-b6e0-6da6dc7b2b78")
+			(uuid "b2bbac43-5e40-42f4-888a-b4ecf3f35892")
 		)
 		(pin "12"
-			(uuid "6c76c038-139d-4bb4-9ac1-90dd36e025a8")
+			(uuid "370a77b5-9ca7-4c39-a6f8-58df649463f1")
 		)
 		(instances
 			(project "maratus-core"
@@ -6292,10 +6408,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b5e3796-0e22-4689-8d39-79f33d2c4950")
+			(uuid "f9aa7a23-95f8-47a6-8719-90c0fc2a6b0d")
 		)
 		(pin "2"
-			(uuid "f83b64d0-db5d-457f-b429-4e8d19015a0b")
+			(uuid "d9e15c69-d77e-4e75-a7d6-50bf6d112e20")
 		)
 		(instances
 			(project "maratus-core"
@@ -6371,7 +6487,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f02311a-c4da-4b4f-9f26-fceaa0d1cb80")
+			(uuid "186f4cff-d08c-48b6-9006-1a29b397317d")
 		)
 		(instances
 			(project "maratus-core"
@@ -6448,7 +6564,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "39c406fb-af68-4252-9827-5d4048c452a7")
+			(uuid "9ce9f189-eec1-479a-88c0-9529f6f83f46")
 		)
 		(instances
 			(project "maratus-core"
@@ -6535,13 +6651,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ab573db-0704-41b1-84e6-2d2505eee971")
+			(uuid "51c2ca49-02e8-4609-860e-89c3de8f06af")
 		)
 		(pin "2"
-			(uuid "f1732ecf-71c2-44d7-83e0-e28a960917cc")
+			(uuid "79e8c69a-c9ce-484c-9eb4-de7358f5484a")
 		)
 		(pin "3"
-			(uuid "29f4d2a2-41c3-46c8-96d9-b57590aa9678")
+			(uuid "28b0b3e1-903b-4965-8194-223cdb736bee")
 		)
 		(instances
 			(project "maratus-core"
@@ -6618,7 +6734,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac26e260-7bc2-4aea-98ed-2ee437dc70fc")
+			(uuid "14022157-d0bf-4f5b-8705-70f123eff9fc")
 		)
 		(instances
 			(project "maratus-core"
@@ -6705,10 +6821,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc9ee2e3-a307-47e2-86d6-161641ebec96")
+			(uuid "940a8aab-ccea-4a35-9d99-4b7c619757f2")
 		)
 		(pin "2"
-			(uuid "f542c6cc-9e5c-4219-bb38-107c8360fbd2")
+			(uuid "9a71503e-69ce-413e-8e65-fb39af3311ed")
 		)
 		(instances
 			(project "maratus-core"
@@ -6785,7 +6901,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d1efd5a-11d8-43ca-bfe8-4a03369f8eea")
+			(uuid "4505830b-293d-475a-99de-b470dfb9c57c")
 		)
 		(instances
 			(project "maratus-core"
@@ -6860,7 +6976,7 @@
 				)
 			)
 		)
-		(property "Source" "tps2121.pdf p.26 eq. 12-13, values recalculated for 5 V / 5 V"
+		(property "Source" "tps2121.pdf p.26 eq. 13: the divider on PR1"
 			(at 81.28 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6872,10 +6988,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d5955607-7d5d-4b09-9bec-8c9850bb4818")
+			(uuid "130e09b9-1487-4089-9ed3-ee727b819864")
 		)
 		(pin "2"
-			(uuid "7a891cf1-f357-4173-8bb4-4dc70a87830f")
+			(uuid "efb21c8f-8d80-4c8e-b483-d985f52f1b32")
 		)
 		(instances
 			(project "maratus-core"
@@ -6951,10 +7067,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "94d10446-36a1-4f3a-a754-302739c958e1")
+			(uuid "cc48e61a-c8ae-4056-b683-b1630c0ba655")
 		)
 		(pin "2"
-			(uuid "5b894bbf-6108-4cdd-b07f-7323eb209f0d")
+			(uuid "70b2ef44-d29e-40f9-a941-1e600605c22b")
 		)
 		(instances
 			(project "maratus-core"
@@ -7031,7 +7147,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d3171378-1d63-4942-9478-954d31822b81")
+			(uuid "3ecec27b-1017-49e1-95ff-a9a2c3990dca")
 		)
 		(instances
 			(project "maratus-core"
@@ -7108,7 +7224,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "78229a4f-95ec-4acc-8ff1-d31a6c51ee11")
+			(uuid "346b588d-7cfc-40e5-96e2-a28501c22ddd")
 		)
 		(instances
 			(project "maratus-core"
@@ -7184,10 +7300,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f5376ee8-5f1d-4b6b-8c7d-fb9dcd2ea698")
+			(uuid "e44afbc8-9547-4c22-91d4-2f4f3f088f7f")
 		)
 		(pin "2"
-			(uuid "bb80298c-c4b8-4f44-9a79-cd771609457e")
+			(uuid "407fcf00-c9f0-4c67-ae55-becb6b9f42d8")
 		)
 		(instances
 			(project "maratus-core"
@@ -7274,10 +7390,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "385e0815-429f-4fa4-bc44-a3d010855ea8")
+			(uuid "b404f1df-5d78-47ba-8e52-fe46bc15ce3a")
 		)
 		(pin "2"
-			(uuid "77d34b69-f21a-44c8-bc71-2616f01cc2de")
+			(uuid "a040a9d4-fce7-47fc-bbb5-e48ef99d4fb5")
 		)
 		(instances
 			(project "maratus-core"
@@ -7353,10 +7469,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "72bc1743-d247-4879-94ff-140cf10cf20d")
+			(uuid "dcff0766-9d7e-4b3a-b590-d0811d0fb4ae")
 		)
 		(pin "2"
-			(uuid "4d69df32-6638-4658-a39e-5081ede6d8e4")
+			(uuid "89fba9c7-5bcf-4beb-a355-77bde3e7a500")
 		)
 		(instances
 			(project "maratus-core"
@@ -7443,10 +7559,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f571fd87-4291-40b8-8ea5-24da9fa978f6")
+			(uuid "a74355b0-a031-45e1-acba-4a95e191a7c9")
 		)
 		(pin "2"
-			(uuid "c653df03-ce1f-4633-bbb3-a723304be28a")
+			(uuid "f32bd10d-67c5-46cc-b86f-a6be8c360c60")
 		)
 		(instances
 			(project "maratus-core"
@@ -7522,7 +7638,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3ecee6f-b8ae-498a-b841-a0c08632dc07")
+			(uuid "6bb5ac2d-f6e6-4c8a-b05f-61db27a60db2")
 		)
 		(instances
 			(project "maratus-core"
@@ -7599,7 +7715,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed7bd6c6-09a2-48bd-a587-4dbdc07fe115")
+			(uuid "5d7d24ec-b1dd-48fb-b0bd-b066decfdf02")
 		)
 		(instances
 			(project "maratus-core"
@@ -7675,10 +7791,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "938014bd-8a7f-42c5-96d1-52b5c27dfccb")
+			(uuid "0cf0c346-834d-459e-bce3-5b506552bc14")
 		)
 		(pin "2"
-			(uuid "9b33ac6c-f19f-45b6-8981-66b1fd22f58a")
+			(uuid "29f31ac0-4a16-4242-95a7-b4f740b2cbda")
 		)
 		(instances
 			(project "maratus-core"
@@ -7755,7 +7871,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "828fbe4a-c524-4003-83ec-06ef8115e1c0")
+			(uuid "9bd9d513-dffc-4102-963a-67aeed2d5ea5")
 		)
 		(instances
 			(project "maratus-core"
@@ -7842,10 +7958,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2465de22-8a1e-4fa2-a297-dad6a3b37df1")
+			(uuid "9f501718-ee1c-42b7-b190-a49f7aadadf8")
 		)
 		(pin "2"
-			(uuid "5eb1a9f3-fc59-4763-a1f0-f91e4a393073")
+			(uuid "a0d03da7-af6c-405a-8376-2b6d05bbceac")
 		)
 		(instances
 			(project "maratus-core"
@@ -7932,10 +8048,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe5cb7f2-f910-42c1-9113-4d6e5d23260f")
+			(uuid "78db6da1-e202-4f82-a5d1-0fcecb4f1363")
 		)
 		(pin "2"
-			(uuid "2cd2e36a-82ab-4944-942c-279de12ee8f0")
+			(uuid "58e0f66a-7470-4ac0-9a27-f92dbc7d2821")
 		)
 		(instances
 			(project "maratus-core"
@@ -8012,7 +8128,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6162b87-087e-453c-94d7-4d4aa50cdfbf")
+			(uuid "11cb4c85-e21d-45f6-a2b9-50df45940451")
 		)
 		(instances
 			(project "maratus-core"
@@ -8089,7 +8205,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "aa4e4cfb-24fe-4155-aba5-b685e5cef527")
+			(uuid "047ac97f-5b98-4398-bbc9-7aa99f595929")
 		)
 		(instances
 			(project "maratus-core"
@@ -8165,10 +8281,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2dc8d29f-cd40-4fcd-af3f-f2705ae8024c")
+			(uuid "c78ff400-0050-4db4-830d-3857df1894fa")
 		)
 		(pin "2"
-			(uuid "09af9407-5495-4d3e-a3c4-687c94d673e6")
+			(uuid "b8f9bfa4-b826-4a6f-868f-3429c2ef5ca9")
 		)
 		(instances
 			(project "maratus-core"
@@ -8245,7 +8361,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "14f15179-15ac-4913-868b-a69fb5b45954")
+			(uuid "945a0775-efa0-43db-bc76-289b14ca02cc")
 		)
 		(instances
 			(project "maratus-core"
@@ -8322,7 +8438,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c91ff944-1da8-456e-a7fb-23a3b4a48761")
+			(uuid "09e8aafc-3ec5-4f9f-88f1-09ab0a3be87f")
 		)
 		(instances
 			(project "maratus-core"
@@ -8399,7 +8515,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a398bf56-3edb-4779-9494-c0ff109fb422")
+			(uuid "9ab596ac-7317-4f00-bb40-8689069866ae")
 		)
 		(instances
 			(project "maratus-core"
@@ -8475,10 +8591,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f1ed44a-78f3-4455-8c0a-6fd3becf61a0")
+			(uuid "1792512c-cb13-4400-8be7-dcb18dae6c67")
 		)
 		(pin "2"
-			(uuid "9a41c39d-f75a-46ac-a936-c7ea5ec1948d")
+			(uuid "2012da49-404d-4acb-a20d-a2316769991c")
 		)
 		(instances
 			(project "maratus-core"
@@ -8555,7 +8671,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "352192a9-daf9-41a1-9d31-5daf6fcbdbd0")
+			(uuid "4b6f0e18-1e6c-4a75-8f93-77b2d9818e6b")
 		)
 		(instances
 			(project "maratus-core"
@@ -8642,15 +8758,105 @@
 			)
 		)
 		(pin "1"
-			(uuid "fbd2e078-e068-40ba-9bc0-3b11a1480b1c")
+			(uuid "dd2f5c96-72f7-4dcb-9d28-56e6b9d7616d")
 		)
 		(pin "2"
-			(uuid "45f7934c-dff2-4402-992c-4424e13d5401")
+			(uuid "4ea6215c-8624-4d13-a375-a29e88d0b0da")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8b75bec6-9c78-561b-bad7-dd604634b8f9"
 					(reference "R124")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 322.58 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "723e9d6e-be41-504c-8421-7964885e9095")
+		(property "Reference" "R126"
+			(at 324.612 193.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "39.2k 1%"
+			(at 322.58 193.04 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 320.802 193.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 322.58 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "tps2121.pdf p.27 Figure 10-12: hysteresis resistor from ST to PR1; value: tools/check_transient.py T7"
+			(at 322.58 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6cd75d27-e38f-4cec-8b39-56dc42a78546")
+		)
+		(pin "2"
+			(uuid "66dc9201-b49c-4375-bec6-f827102746d3")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8b75bec6-9c78-561b-bad7-dd604634b8f9"
+					(reference "R126")
 					(unit 1)
 				)
 			)
@@ -8721,7 +8927,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "24ad60ca-443f-4441-bfa1-d0a46774e62b")
+			(uuid "9b9912c1-dd7d-4c90-9620-1413e2b5b02c")
 		)
 		(instances
 			(project "maratus-core"
@@ -8798,7 +9004,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "72305e28-8642-47d8-94fc-1abf1955fddb")
+			(uuid "73dc4f43-6082-4ffc-bd19-1ab6caed0f43")
 		)
 		(instances
 			(project "maratus-core"
@@ -8885,10 +9091,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "81f907ca-a07a-41ec-93ef-2844b9323616")
+			(uuid "c6c637f4-afdc-4772-97b2-39ef44d0f9d0")
 		)
 		(pin "2"
-			(uuid "806dfe94-41b6-4036-845a-c5510745dba4")
+			(uuid "0d772673-7ced-4f90-8190-79854daeba96")
 		)
 		(instances
 			(project "maratus-core"
@@ -8964,10 +9170,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9af05797-800d-4630-82fc-fd739d135460")
+			(uuid "af457f01-84b5-436a-9db0-7c227d02830e")
 		)
 		(pin "2"
-			(uuid "042380d3-782f-4d75-937d-e1a5a8cc1028")
+			(uuid "8fce9268-5bad-4da2-88e0-478dd51efc6f")
 		)
 		(instances
 			(project "maratus-core"
@@ -9043,10 +9249,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b1fe0a7-aa92-49bc-b8db-35c736cf1889")
+			(uuid "e7571708-885b-45e8-b2c6-0018d55cb23c")
 		)
 		(pin "2"
-			(uuid "8ab0e98c-425b-4d1e-8ff3-b7380439547c")
+			(uuid "e461e736-2968-41dd-b507-d43d537ec6bd")
 		)
 		(instances
 			(project "maratus-core"
@@ -9123,7 +9329,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "46d43938-568b-4d11-b57f-cef415108088")
+			(uuid "978afe09-a6cb-4c94-a93e-465b3465acd4")
 		)
 		(instances
 			(project "maratus-core"
@@ -9143,7 +9349,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "7d64a2c0-a4be-55e6-8365-fc1220e38fde")
 		(property "Reference" "R109"
 			(at 113.792 124.46 90)
@@ -9198,7 +9404,7 @@
 				)
 			)
 		)
-		(property "Source" "tps2121.pdf p.26 eq. 12 (same divider as the TI example)"
+		(property "Source" "the XCOMP divider until 2026-11-30, not fitted"
 			(at 111.76 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -9210,10 +9416,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "423beeac-a5ee-4013-af90-3b2766ee2649")
+			(uuid "1dbc0825-29da-4b45-a760-6cefdd029749")
 		)
 		(pin "2"
-			(uuid "5250f3bb-50a8-4a8c-887b-3cbe83a9cf55")
+			(uuid "74bfe8c1-b4d0-405d-a8b4-6516b7e7e491")
 		)
 		(instances
 			(project "maratus-core"
@@ -9300,10 +9506,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "16f6e698-3a9c-4b22-8f61-6c4e81e56670")
+			(uuid "0e38bdc8-ae46-4b73-aa10-cb93e5b82c27")
 		)
 		(pin "2"
-			(uuid "41fe5503-cdfa-401f-9238-8bcc619fda5f")
+			(uuid "9e783525-3fc3-41cb-95ba-416bd4b74707")
 		)
 		(instances
 			(project "maratus-core"
@@ -9379,10 +9585,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "06bc2d7b-7eb1-4fe0-ae1a-9be165a837a6")
+			(uuid "dd506039-d256-431f-8621-29c04e330a9c")
 		)
 		(pin "2"
-			(uuid "9a6fcb36-10b8-40d9-b032-2baf632b667a")
+			(uuid "65315679-7c15-41c3-bb41-5ae1d5beda52")
 		)
 		(instances
 			(project "maratus-core"
@@ -9459,7 +9665,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "55eafb6d-f502-44ae-9565-356a160ba681")
+			(uuid "e3ce876d-f552-42ef-8460-692d005c3ab9")
 		)
 		(instances
 			(project "maratus-core"
@@ -9546,10 +9752,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f258ff49-e1ce-44ce-bf3f-963c9f6e7dac")
+			(uuid "5f9ced32-fff8-4d84-8512-d4a86d744bd9")
 		)
 		(pin "2"
-			(uuid "cc93e38d-c2fc-45b7-8bac-bb8d864f8e16")
+			(uuid "d63e37b1-5f6b-453e-aa1e-598651daeb18")
 		)
 		(instances
 			(project "maratus-core"
@@ -9626,7 +9832,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7987843b-1c30-44a9-95ff-5530cb19a9f4")
+			(uuid "90b4deb3-91eb-4f92-b735-05c332ba2b55")
 		)
 		(instances
 			(project "maratus-core"
@@ -9703,7 +9909,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e6c53ed7-44ca-4fd4-90dc-3a23b10d4e79")
+			(uuid "9188feaf-043c-46a1-b717-30bb57fe47fd")
 		)
 		(instances
 			(project "maratus-core"
@@ -9780,7 +9986,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5236dd00-6c4e-4ff1-8c55-540b1d0cc7c4")
+			(uuid "bc5a4327-710a-480a-aacc-3c88b78aa841")
 		)
 		(instances
 			(project "maratus-core"
@@ -9867,22 +10073,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9ab276c-de9e-4d6c-b243-d9dc71da3085")
+			(uuid "b06545b3-a77e-482d-bf77-cf7505aeea0b")
 		)
 		(pin "2"
-			(uuid "11c3894f-52c5-463a-8e23-00976b571696")
+			(uuid "0e567981-c227-4afa-b562-8100af1578a9")
 		)
 		(pin "3"
-			(uuid "68719952-cdd3-492d-b3fd-707fff935a8d")
+			(uuid "3833debe-7fbd-4844-b6d2-00d1a6e07bc5")
 		)
 		(pin "4"
-			(uuid "c53e8bdc-a7ce-4864-81dc-41925b1f7b95")
+			(uuid "18ca3209-3515-4beb-9285-7db9aaba08b9")
 		)
 		(pin "5"
-			(uuid "3f6d4a72-c44f-4f5b-a2fa-957b3110af58")
+			(uuid "029a3e0e-a88f-48cf-9825-b756dae28a4a")
 		)
 		(pin "6"
-			(uuid "edfbdf1f-1070-4510-94f2-27fb09f2e2a6")
+			(uuid "e5a98dd3-30b4-4f96-b164-c4d29aa9e21f")
 		)
 		(instances
 			(project "maratus-core"
@@ -9959,7 +10165,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b3e9a2a3-9d2c-4af7-afcb-59337dfcecaa")
+			(uuid "f6404c05-c8b6-45e5-8988-b29c64527370")
 		)
 		(instances
 			(project "maratus-core"
@@ -9991,7 +10197,7 @@
 				)
 			)
 		)
-		(property "Value" "51.1k 1%"
+		(property "Value" "44.2k 1%"
 			(at 203.2 127 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10034,7 +10240,7 @@
 				)
 			)
 		)
-		(property "Source" "tps2121.pdf p.13 eq. 2"
+		(property "Source" "tps2121.pdf p.13 eq. 2, p.8 the 44.2k row; tools/check_transient.py T5"
 			(at 203.2 127 0)
 			(hide yes)
 			(show_name no)
@@ -10046,10 +10252,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5531801b-02a6-45e0-8a79-db3cc7c8c99c")
+			(uuid "3519bb84-9db3-4aa4-96b1-69b8c037ea65")
 		)
 		(pin "2"
-			(uuid "940cd9e9-f69a-4cd6-a117-c6eaa84b0f37")
+			(uuid "fae89fe5-c872-4099-a9fe-9b6c5d9295cf")
 		)
 		(instances
 			(project "maratus-core"
@@ -10126,7 +10332,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b34db0df-55a8-4859-8d31-e57d45f0609e")
+			(uuid "e66f95fd-64aa-4c3f-872e-8067a072f1b4")
 		)
 		(instances
 			(project "maratus-core"
@@ -10202,10 +10408,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ade30188-eb8a-434b-be36-24606978b096")
+			(uuid "39bd5027-110b-42c6-bed5-34fbcc1dffed")
 		)
 		(pin "2"
-			(uuid "defd6ae1-25ce-44f1-ac43-da0ae24c8aa6")
+			(uuid "82bcd916-a67f-4b30-a35d-2fb1cefe3715")
 		)
 		(instances
 			(project "maratus-core"
@@ -10281,10 +10487,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "19851e4a-5b26-42a8-acf6-af8b2fce6236")
+			(uuid "2f5f3f36-83e0-4859-aa93-6fd5e02e65b7")
 		)
 		(pin "2"
-			(uuid "10b2d48f-c165-42c4-be19-3c8f66f988fb")
+			(uuid "883957ef-9be2-44b3-9508-f02fbaf5422e")
 		)
 		(instances
 			(project "maratus-core"
@@ -10371,10 +10577,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a9dcf1b-bfaa-4468-89af-4a9c5b41c643")
+			(uuid "14f2f63e-fad6-4f5d-b630-0a53a524f89c")
 		)
 		(pin "2"
-			(uuid "ca83e2d7-f424-4f63-9b2e-1aae35dff866")
+			(uuid "dd49afe9-f474-42cc-8e2b-01960bf55162")
 		)
 		(instances
 			(project "maratus-core"
@@ -10461,10 +10667,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "72cae245-527d-4826-9e09-6c84a22dd419")
+			(uuid "2e93a645-7870-4391-88a0-8fef955e9fd3")
 		)
 		(pin "2"
-			(uuid "c1cdd7a2-f0f7-48d7-b4bc-a1ddd98265ca")
+			(uuid "46449498-9421-4e87-8f54-46a00fd4ed61")
 		)
 		(instances
 			(project "maratus-core"
@@ -10541,7 +10747,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3efc6f83-bdc0-42cf-a3dd-f4768f5062ef")
+			(uuid "11f369a7-2cdf-4657-b476-793b8c512e31")
 		)
 		(instances
 			(project "maratus-core"
@@ -10628,10 +10834,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "63668dc1-4e61-4379-9f33-bff61f50a184")
+			(uuid "ded37e10-22f1-4290-adc0-6bd7bf74ba32")
 		)
 		(pin "2"
-			(uuid "bd548f76-a9fc-4ede-96da-0b47f06a405d")
+			(uuid "9dc7b059-1b3f-4f56-8da1-f1a16382d42e")
 		)
 		(instances
 			(project "maratus-core"
@@ -10708,7 +10914,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec3e845c-eff7-4a73-a2f1-e91fd4ab6ef6")
+			(uuid "8a2c0262-a9c9-4ac5-bd1a-9eada2ec4b05")
 		)
 		(instances
 			(project "maratus-core"
@@ -10795,10 +11001,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3dfa528-a803-4518-9016-924166b8e6e0")
+			(uuid "e3b15d7f-2ce9-4d1a-aa2f-194c6a6a2908")
 		)
 		(pin "2"
-			(uuid "d90393d2-a88a-4269-a976-b93672d5caa3")
+			(uuid "233035d3-b4ee-4cb8-973f-4d2a985f50e7")
 		)
 		(instances
 			(project "maratus-core"
@@ -10875,12 +11081,102 @@
 			)
 		)
 		(pin "1"
-			(uuid "04547bbb-29a1-4b82-b2f7-19fb7a639bcb")
+			(uuid "e7ac4714-b206-46ab-9dae-c35871f89051")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8b75bec6-9c78-561b-bad7-dd604634b8f9"
 					(reference "#FLG101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 307.34 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b8163dbc-f827-5a90-be3e-fa1a1b6784c5")
+		(property "Reference" "R125"
+			(at 309.372 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5.1k 1%"
+			(at 307.34 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 305.562 185.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 307.34 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "tps2121.pdf p.27-28: a fixed reference on CP2 (XREF); 3V3 is the reference here"
+			(at 307.34 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c4ee501f-5a2e-4f23-8ca9-b1c3d36bd343")
+		)
+		(pin "2"
+			(uuid "5959f325-c5f5-4d20-a9a8-2a09bd8f77c7")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8b75bec6-9c78-561b-bad7-dd604634b8f9"
+					(reference "R125")
 					(unit 1)
 				)
 			)
@@ -10952,7 +11248,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf5dadea-e8b2-42bd-8d57-66221877ca8e")
+			(uuid "24fb6f7f-d521-4ed4-9383-acfa9a04cf48")
 		)
 		(instances
 			(project "maratus-core"
@@ -11028,10 +11324,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2453dfa8-04bb-4549-b342-ca0262e13c0a")
+			(uuid "be432d2b-67c6-428b-b7e4-d8da19558a6d")
 		)
 		(pin "2"
-			(uuid "2e29a7e5-1800-4b9d-ac62-95d35def13bc")
+			(uuid "5b6530fb-6e02-4bff-b9ee-ae0ae64fd702")
 		)
 		(instances
 			(project "maratus-core"
@@ -11108,7 +11404,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8bbba72f-a8ed-4b6a-a617-927a2cbb0d60")
+			(uuid "1d153aae-31c6-42a7-a239-ede89dc94ae9")
 		)
 		(instances
 			(project "maratus-core"
@@ -11195,10 +11491,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f94bf40-ab24-4768-bc55-b0375174a609")
+			(uuid "e32ffd8c-44cd-4437-820c-8ff08b6ea40e")
 		)
 		(pin "2"
-			(uuid "41d79265-2c69-4537-88f7-7dcbda6554fa")
+			(uuid "8f7c66eb-727b-4334-8caa-fc4d11009ee5")
 		)
 		(instances
 			(project "maratus-core"
@@ -11275,7 +11571,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c91f5162-db22-4db8-ae20-43bd122d17d6")
+			(uuid "aa2f1d09-779a-4602-9d0c-b50f58674006")
 		)
 		(instances
 			(project "maratus-core"
@@ -11352,7 +11648,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "60e9d635-a83c-4c2e-8c04-648b0a51911d")
+			(uuid "f37d5418-5aa9-41ad-9af5-128e33766502")
 		)
 		(instances
 			(project "maratus-core"
@@ -11428,10 +11724,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e2f0648e-06dd-4809-940c-95d10a220164")
+			(uuid "f31e7027-6aea-4829-a905-7f086673ee97")
 		)
 		(pin "2"
-			(uuid "5f1c2276-1a88-46df-8b6b-7483746d3a10")
+			(uuid "7f6929ae-f4bb-4a82-b6d2-a1a1be773a25")
 		)
 		(instances
 			(project "maratus-core"
@@ -11518,10 +11814,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b5c9a49-ab5b-42ce-b909-669a0df6a330")
+			(uuid "fb88344d-cf0a-41d0-8e2b-05f779485cd5")
 		)
 		(pin "2"
-			(uuid "8efc21be-2a89-4ce5-9606-893f8b48b73d")
+			(uuid "80053860-457a-4d45-9c7e-c5907a2f83b8")
 		)
 		(instances
 			(project "maratus-core"
@@ -11597,7 +11893,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "90fafc14-4469-45f0-bdbb-729efc2a59d0")
+			(uuid "89f9fb05-c562-4d67-85db-52965cf691d6")
 		)
 		(instances
 			(project "maratus-core"
@@ -11674,7 +11970,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c806362-dfea-4a6f-b5f6-865958019c33")
+			(uuid "9af2b4de-690a-4bbe-93a1-0c64eb8a7f2d")
 		)
 		(instances
 			(project "maratus-core"
@@ -11750,10 +12046,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6f4a4bc-2fdd-47c8-89ea-ec03ddbafb61")
+			(uuid "f723c11e-1bbe-4ba6-adfe-d5c9dc528b51")
 		)
 		(pin "2"
-			(uuid "a0f74bfb-c3c9-467f-adba-70f7bdec0ffe")
+			(uuid "8147a0b9-e9b3-43c3-8871-7f614ef6b356")
 		)
 		(instances
 			(project "maratus-core"
@@ -11840,10 +12136,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "aef5b191-0694-4fbb-9708-2b491c9c33cf")
+			(uuid "0117e74b-4843-4252-bbcd-533325211e87")
 		)
 		(pin "2"
-			(uuid "2f95a349-3151-4fbd-ada8-105010fe98e9")
+			(uuid "725815e2-0780-4d68-af44-ff77fd1b85c5")
 		)
 		(instances
 			(project "maratus-core"
@@ -11920,7 +12216,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "da0cf595-5c0c-4e54-89b7-ca8ed31867aa")
+			(uuid "8f9893af-eb10-4ed5-b977-0ab7b6793048")
 		)
 		(instances
 			(project "maratus-core"
@@ -11996,10 +12292,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7646442d-bbb2-4e7c-a249-3ccd5b42f702")
+			(uuid "5d868e4f-181a-4c87-ab86-50644f99af98")
 		)
 		(pin "2"
-			(uuid "7a3f4a93-5236-4a14-9292-83e65bc316db")
+			(uuid "e471f9eb-a2aa-4a58-abc1-096cf4cd5a7d")
 		)
 		(instances
 			(project "maratus-core"
@@ -12075,10 +12371,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "64b56bba-7c63-4f9e-9d6d-8ec9cfafc957")
+			(uuid "f378495b-7054-4bf7-99b2-4aa03a6d3aeb")
 		)
 		(pin "2"
-			(uuid "59f07690-a2b4-4b6a-bb78-bf71943ba875")
+			(uuid "8af70edd-353c-4668-b51c-70bfcfb5e2cf")
 		)
 		(instances
 			(project "maratus-core"
@@ -12155,7 +12451,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b2969b0f-3bfb-4e72-8186-35abb740b5f3")
+			(uuid "c61e96fe-4b65-4061-a87f-a33f096791b2")
 		)
 		(instances
 			(project "maratus-core"
@@ -12232,7 +12528,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "567beaf6-7791-4bc6-84e1-7a3f6ab9ffe4")
+			(uuid "9b85f7f4-0ed5-4c92-98eb-fc5e6b498036")
 		)
 		(instances
 			(project "maratus-core"
@@ -12309,7 +12605,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "22205aea-6da9-43c0-bbf3-6d66bf62b55c")
+			(uuid "ce51e1c5-9656-4d90-a2c7-f18262170695")
 		)
 		(instances
 			(project "maratus-core"
@@ -12386,7 +12682,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "db7b54f8-d7a1-4a86-9f97-5ca302b34953")
+			(uuid "08048737-9ba1-4c92-9146-822f8252eeb5")
 		)
 		(instances
 			(project "maratus-core"
@@ -12462,10 +12758,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "533cc5f4-2452-4d64-bbeb-236f62b500e9")
+			(uuid "c9eaff64-90fd-49d7-95ae-0d326658b9ec")
 		)
 		(pin "2"
-			(uuid "067defa7-9bac-4ed4-b644-27f5a668a1cb")
+			(uuid "50a9f407-f270-4aba-99ea-a7345de2a127")
 		)
 		(instances
 			(project "maratus-core"
@@ -12542,7 +12838,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1dac05ca-f7d7-4e60-9e3b-5807d81642de")
+			(uuid "c59d4a7e-9c31-4900-91eb-eb96ab41e4db")
 		)
 		(instances
 			(project "maratus-core"
@@ -12629,19 +12925,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b60968a-f3d5-4586-9930-2d93e648e1f1")
+			(uuid "5a6e4ac6-32d2-47bd-8ed2-286ed3e8e82f")
 		)
 		(pin "2"
-			(uuid "b93d1bab-f7fd-4f90-b94c-a83b747d242a")
+			(uuid "9921137a-5ec8-4df3-9eda-236e2c73972f")
 		)
 		(pin "3"
-			(uuid "01ba55fc-35d7-4b0c-b9d8-883ab0dc4ef8")
+			(uuid "b6834b75-379c-4e69-a3e2-1cadade6a2ed")
 		)
 		(pin "4"
-			(uuid "40142bb9-77b3-4f78-ad56-320e47893944")
+			(uuid "b907310e-c9c2-4cac-b288-788f9777c09e")
 		)
 		(pin "5"
-			(uuid "0a6bddae-caab-464b-b417-721823940ee9")
+			(uuid "04689b17-a070-455f-8f8a-a0886b3e2f6f")
 		)
 		(instances
 			(project "maratus-core"
@@ -12717,10 +13013,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4bb5ee6b-aafc-4863-b474-14d423f1a3d8")
+			(uuid "7caf1ace-a1cc-4d1c-a275-3078066be75b")
 		)
 		(pin "2"
-			(uuid "3b69381b-7cd6-488e-b8b2-e9734d118957")
+			(uuid "fafa1429-0f2d-4bd2-a8ee-e4879cf04bcc")
 		)
 		(instances
 			(project "maratus-core"
@@ -12807,10 +13103,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c5de668d-489e-432f-8c8b-ac2b391bbe93")
+			(uuid "67e544ca-9528-4aa7-9bda-9c637f8bbd1d")
 		)
 		(pin "2"
-			(uuid "7c2abf68-d453-4e8b-b0d7-50b188401bc3")
+			(uuid "5d747f75-3a02-4ff2-a30a-0d9497a64aa4")
 		)
 		(instances
 			(project "maratus-core"
@@ -12886,10 +13182,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf458517-21ce-4af9-88ab-240e59c20f3f")
+			(uuid "685dbabb-ccc8-4775-9e90-4580f2309cf6")
 		)
 		(pin "2"
-			(uuid "af681b62-87fe-4744-b3ba-4703a17ad46e")
+			(uuid "ab072c9f-7204-4325-9734-af53029c38ce")
 		)
 		(instances
 			(project "maratus-core"
@@ -12966,7 +13262,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "90a0ab06-c65f-4e1c-a439-3a7521d73529")
+			(uuid "de2a93e3-3971-4192-858a-7d25baa78a3e")
 		)
 		(instances
 			(project "maratus-core"

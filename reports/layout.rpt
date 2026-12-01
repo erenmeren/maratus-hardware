@@ -1,5 +1,5 @@
 Layout check of hardware/core/maratus-core.kicad_pcb
-File date 2026-11-30 18:33; run 2026-11-30 18:54; zone fills as saved in the file
+File date 2026-12-01 00:17; run 2026-12-01 00:17; zone fills as saved in the file
 Stack-up: JLCPCB JLC04121H-3313, 1.2 mm: F.Cu over In1.Cu, B.Cu over In2.Cu, 0.0994 mm; 50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair
                 0.1041/0.1501 mm (outer layers only)
 
@@ -130,7 +130,7 @@ PASS      D5  /DSI_D0_N spacing: to other pairs 0.496 mm (/DSI_D1_N on F.Cu near
                 45.17,26.38) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
 PASS      D5  /DSI_D1_P spacing: to other pairs 0.299 mm (/DSI_CLK_P on F.Cu near 42.60,35.45); to other fast nets 3.304 mm (/ETH_REFCLK_ALT on F.Cu
                 near 43.42,26.38) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_D1_N spacing: to other pairs 0.242 mm (/DSI_D0_P on F.Cu near 43.00,40.32); to other fast nets 3.598 mm (/ETH_REFCLK_ALT on F.Cu
+PASS      D5  /DSI_D1_N spacing: to other pairs 0.242 mm (/DSI_D0_P on F.Cu near 43.38,40.70); to other fast nets 3.598 mm (/ETH_REFCLK_ALT on F.Cu
                 near 43.77,26.38) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
 
 == USB
@@ -289,14 +289,22 @@ PASS      E3  /ETH_RX_N vias near U7 or D501: 0 of 1 further (limit 6.0 mm from 
 == P4 supplies and core DCDC (INFO)
 INFO      V1  VDD_HP pin: mm to nearest 100 nF: 26 1.41 C208, 54 1.44 C217, 76 3.49 C227, 91 1.37 C231
 INFO      V1  VDD_FLASH pin: mm to nearest 100 nF: 30 3.41 C210, 71 13.48 C210
-INFO      V1  VDD_PSRAM pin: mm to nearest 100 nF: 59 3.49 C221, 67 1.45 C221, 72 1.94 C221
+INFO      V1  VDD_PSRAM pin: mm to nearest 100 nF: 59 5.93 C219, 67 7.94 C219, 72 9.40 C219
 INFO      V1  VDD_MIPI pin: mm to nearest 100 nF: 41 1.63 C212, 73 10.00 C212
 INFO      V1  /p4-core/VDDO_4 pin: mm to nearest 100 nF: 74 none
 INFO      V1  /p4-core/3V3_USBPHY pin: mm to nearest 100 nF: 51 2.62 C215
 INFO      V1  3V3 pin: mm to nearest 100 nF: 9 1.70 C205, 21 1.70 C206, 62 1.97 C220, 75 1.41 C226, 77 1.41 C229, 85 4.04 C229, 96 4.35 C233, 101 2.77
                 C233, 102 2.48 C233
+INFO      V3  VDD_HP pin: mm to nearest 1 uF or more: 26 5.18 C207, 54 13.52 C203, 76 6.97 C203, 91 10.35 C203
+INFO      V3  VDD_FLASH pin: mm to nearest 1 uF or more: 30 4.50 C209, 71 1.40 C222
+INFO      V3  VDD_PSRAM pin: mm to nearest 1 uF or more: 59 3.49 C223, 67 1.45 C223, 72 1.94 C223
+INFO      V3  VDD_MIPI pin: mm to nearest 1 uF or more: 41 4.97 C213, 73 3.48 C224
+INFO      V3  /p4-core/VDDO_4 pin: mm to nearest 1 uF or more: 74 4.80 C225
+INFO      V3  /p4-core/3V3_USBPHY pin: mm to nearest 1 uF or more: 51 4.04 C216
+INFO      V3  3V3 pin: mm to nearest 1 uF or more: 9 4.32 C204, 21 6.62 C204, 62 13.02 C228, 75 10.08 C228, 77 9.74 C202, 85 9.40 C202, 96 6.76 C234,
+                101 5.12 C234, 102 4.80 C234
 INFO      V2  /p4-core/VDD_HP_SW track: 2.85 mm / 112 mil, 0 vias
 INFO      V2  /p4-core/FB_DCDC track: 7.46 mm / 294 mil, 0 vias
 INFO      V2  /p4-core/EN_DCDC track: 9.64 mm / 379 mil, 0 vias
 
-Summary: 127 PASS, 0 FAIL, 2 EXCEPTION, 0 WARN, 56 INFO
+Summary: 127 PASS, 0 FAIL, 2 EXCEPTION, 0 WARN, 63 INFO

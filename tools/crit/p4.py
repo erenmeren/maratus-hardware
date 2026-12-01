@@ -18,8 +18,10 @@ import route
 from critical import GVIA
 
 PLACE = {
-    # east side, column A (pad 1 west, at x 51.27): 3V3 pin 77, 3V3 pin 75, VDD_FLASH pin 71, VDD_PSRAM pin 67
-    "C229": (51.75, 17.24, 0), "C226": (51.75, 18.35, 0), "C222": (51.75, 19.46, 0), "C221": (51.75, 20.58, 0),
+    # east side, column A (pad 1 west, at x 51.27): 3V3 pin 77, 3V3 pin 75, VDD_FLASH pin 71, VDD_PSRAM pins 67 and 72.
+    # Since 2026-12-01 the VDD_PSRAM place holds C223, the 1 uF of the LDO output pin 72 (1.9 mm from it, was 10 mm),
+    # and C221, the 100 nF that stood here, has C223's place in the far row: no room for both beside the pins
+    "C229": (51.75, 17.24, 0), "C226": (51.75, 18.35, 0), "C222": (51.75, 19.46, 0), "C223": (51.75, 20.58, 0),
     # east side, column B (vertical): VDD_HP pin 76 (pad 1 south), VDD_MIPI pin 73 (pad 1 north)
     "C227": (53.36, 17.255, 90), "C224": (53.36, 19.355, -90),
     # between TX_EN (y 17.45) and TXD1 (y 19.4), east of the column: VDDO_4's 1 uF, TXD1's test pad and pull-up
@@ -36,7 +38,7 @@ PLACE = {
     "C210": (40.5, 29.71, 180), "C209": (40.5, 30.82, 180), "R216": (42.1, 30.2, -90),
     "C208": (38.3, 26.3, 180),
     # VDD_PSRAM 100 nF / 1 uF / 1 uF in a row south of R511 (pad 1 north)
-    "C219": (54.6, 27.83, -90), "C218": (55.71, 27.83, -90), "C223": (56.82, 27.83, -90),
+    "C219": (54.6, 27.83, -90), "C218": (55.71, 27.83, -90), "C221": (56.82, 27.83, -90),
     # north: VDD_HP pin 91 (pad 1 south); 3V3 pins 101/102 west of the crystal's resistors, pad 1 east
     "C231": (45.42, 14.8, 90),
     # 3V3 pins 101/102 and 96 in a column just west of the crystal keep-out (NO_F x 39.9), C234 (10 uF) west of it
@@ -105,7 +107,7 @@ YF = 31.95              # B.Cu row of VDD_FLASH from the pocket (VF3) to the fla
 VF3 = (41.35, 31.45)    # VDD_FLASH via under C209 pad 1: the B.Cu gap between VF2 and VF3 is left for ETH_REFCLK_ALT
 VR = (42.6, 29.6)       # DSI_REXT via at R216
 HP26 = (40.85, 25.65)   # VDD_HP via of pin 26 (plan_fanout's corner via)
-VP = (53.85, 27.35)     # VDD_PSRAM via at C219, C218, C223
+VP = (53.85, 27.35)     # VDD_PSRAM via at C219, C218, C221
 YIN = 17.35             # inner via row on the north side
 V98 = (42.75, 15.95)    # TP_GPIO54 escape via
 V88 = (46.45, 7.7)      # C5_BOOT via at the corridor's north end
@@ -135,8 +137,8 @@ def east(pad, p):
     p.track("VDD_MIPI", "F.Cu", PWR, [u(73), (pad("C224", 1)[0], u(73)[1])])
     # VDD_FLASH pin 71 -> C222
     p.track("VDD_FLASH", "F.Cu", PWR, [u(71), (pad("C222", 1)[0], u(71)[1])])
-    # VDD_PSRAM pin 67 -> C221
-    c = pad("C221", 1)
+    # VDD_PSRAM pin 67 -> C223
+    c = pad("C223", 1)
     p.track("VDD_PSRAM", "F.Cu", PWR, [u(67), (50.85, u(67)[1]), (51.1, c[1] + 0.15), (c[0], c[1] + 0.15)])
     # inner vias: VDDO_4 pin 74, VDD_PSRAM pin 72, UART0_RXD pin 70, TP_GPIO36 pin 68
     for n, net, w in ((74, "/p4-core/VDDO_4", PWR), (72, "VDD_PSRAM", PWR), (70, "/p4-core/UART0_RXD", SIG),
@@ -152,7 +154,7 @@ def east(pad, p):
     gnd(p, pad("C229", 2), (pad("C229", 2)[0], 16.58))
     gnd(p, pad("C226", 2), (52.75, 18.35))
     v = (52.6, 20.02)
-    for ref in ("C222", "C221", "C224"):
+    for ref in ("C222", "C223", "C224"):
         gnd(p, pad(ref, 2), v)
     gnd(p, pad("C227", 2), (53.36, 16.3))
 
@@ -161,7 +163,7 @@ def east(pad, p):
     p.via("VDD_FLASH", *FV, *SV)
     p.track("VDD_FLASH", "B.Cu", SIG, [FV, (48.9, FV[1])])
     p.track("VDD_FLASH", "B.Cu", PWR, [(48.9, FV[1]), (42.75, FV[1]), (42.75, 25.0), (42.1, YIB), (u(30)[0], YIB)])
-    # VDD_PSRAM: pin 72's inner via east on B.Cu, south past pin 67's via (on its line to C221) to pin 59's via
+    # VDD_PSRAM: pin 72's inner via east on B.Cu, south past pin 67's via (on its line to C223) to pin 59's via
     p.via("VDD_PSRAM", *PV67, *SV)
     y72 = u(72)[1]
     p.track("VDD_PSRAM", "B.Cu", SIG, [(XI, y72), (51.2, y72)])
@@ -318,13 +320,13 @@ def west_hp(pad, p):
 
 
 def psram_caps(pad, p):
-    """C219 (100 nF), C218, C223 (1 uF) of VDD_PSRAM in the free strip south of the PHY's series resistors: B.Cu
+    """C219 (100 nF), C218 (1 uF), C221 (100 nF) of VDD_PSRAM in the free strip south of the PHY's series resistors: B.Cu
     from pin 59's via, a via, one line along their pads 1."""
     p.track("VDD_PSRAM", "B.Cu", PWR, [PV59, (53.375, 26.25), (VP[0], 26.725), VP])
     p.via("VDD_PSRAM", *VP, *V33)
-    last = pad("C223", 1)
+    last = pad("C221", 1)
     p.track("VDD_PSRAM", "F.Cu", PWR, [VP, last])
-    for ref in ("C219", "C218", "C223"):
+    for ref in ("C219", "C218", "C221"):
         g = pad(ref, 2)
         gnd(p, g, (g[0], g[1] + 0.6))
 
@@ -437,8 +439,8 @@ def flash_parts(pad, p):
     p.track("VDD_FLASH", "B.Cu", PWR, [v, (vv[0] - (vv[1] - v[1]), v[1]), vv])
     t = pad("TP202", 1)
     p.track("VDD_FLASH", "F.Cu", PWR, [v, (t[0] + 0.6, v[1]), (t[0], v[1] + 0.6), t])
-    # TP203 (VDD_PSRAM) on C223's pad 1
-    c, t = pad("C223", 1), pad("TP203", 1)
+    # TP203 (VDD_PSRAM) on C221's pad 1
+    c, t = pad("C221", 1), pad("TP203", 1)
     p.track("VDD_PSRAM", "F.Cu", PWR, [c, (t[0] - 1.1, c[1]), (t[0] - 0.4, t[1] - 0.3), t])
 
 

@@ -12,6 +12,11 @@ sits in it. What it cannot tell: any absolute temperature. The inside air's own 
 guesses, and the film coefficient H is a textbook value for still air. A thermal camera on the first prototype
 decides.
 
+After the map comes a housing estimate over the room: the board and the panel as one temperature each, joined
+by the air gaps (too thin for the air to move: conduction and radiation) and cooled through the floor and the
+panel's front by a still-air film and radiation. Material values and emissivity are ASSUMED; the side walls and
+a Dock behind the body are left out. Only its size matters: tens of kelvin, not a few.
+
 Run from the repo root:  python3 tools/check_thermal.py [board.kicad_pcb] [--report FILE] [--png FILE]
                          out/tools/cadenv/bin/python tools/check_thermal.py --selftest
 Two stages like tools/check_power.py: python3 (pcbnew) reads the board, out/tools/cadenv/bin/python solves.
@@ -47,6 +52,14 @@ POWER = {
     "R409": (0.03, "backlight sense resistor: 0.2 V at 0.14 A"),
 }
 WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, panel connector, 5 V parts, buzzer
+
+# Housing estimate. Lens body, design-spec section 12: 1.6 mm floor behind the board, 1.0 mm lens on the panel.
+FLOOR_T, LENS_T = 1.6, 1.0
+K_AIR, K_WALL, K_PANEL = 0.026, 0.2, 0.5    # W/(m K): air; ASSUMED the body's plastic; ASSUMED the panel's stack and the lens
+EPS = 0.9                                   # ASSUMED emissivity of solder mask, plastic and glass
+PANEL_SRC = "NHD-4.0-480480AF-MSXP-CTP.pdf p.6: backlight 6.1 V at 140 mA, logic 43 mA and touch 15.85 mA at 3.3 V"
+PANEL_W = 6.1 * 0.140 + 3.3 * (0.043 + 0.01585)
+PANEL_MAX = 70.0                            # same page: operating temperature, absolute maximum
 
 
 def extract(board_path):
@@ -87,6 +100,26 @@ def solve(cond, power, h=STEP):
     t = np.zeros((ny, nx))
     t[on] = spsolve(A, power[on])
     return t
+
+
+def housing(p_board):
+    """(board, panel, rear face, front glass) in kelvin over the room for p_board watts on the board."""
+    import mech
+    a_b, a_p = mech.PCB_W * mech.PCB_H * 1e-6, mech.PANEL_W * mech.PANEL_H * 1e-6
+    rad = 4 * 5.67e-8 * 310 ** 3                                               # radiation, linear about 310 K
+    gap = lambda mm: (K_AIR / (mm * 1e-3) + rad / (2 / EPS - 1)) * a_b         # W/K across an air gap over the board
+    g_bp = gap(mech.PART_H + mech.GAP_PARTS_PANEL)
+    film = lambda dt, mm: 1.42 * (max(dt, 0.1) / (mm * 1e-3)) ** 0.25 + EPS * rad   # vertical plate in still air
+    tb = tp = rear = front = 10.0
+    for _ in range(50):
+        g_r = 1 / (1 / gap(mech.STANDOFF) + FLOOR_T * 1e-3 / (K_WALL * a_b) + 1 / (film(rear, mech.PCB_H) * a_b))
+        g_f = 1 / ((mech.PANEL_T + LENS_T) * 1e-3 / (K_PANEL * a_p) + 1 / (film(front, mech.PANEL_H) * a_p))
+        # board: p_board = tb g_r + (tb - tp) g_bp;  panel: (tb - tp) g_bp + PANEL_W = tp g_f
+        det = (g_r + g_bp) * (g_bp + g_f) - g_bp ** 2
+        tb, tp = (p_board * (g_bp + g_f) + g_bp * PANEL_W) / det, (g_bp * p_board + (g_r + g_bp) * PANEL_W) / det
+        rear, front = tb * g_r / (film(rear, mech.PCB_H) * a_b), tp * g_f / (film(front, mech.PANEL_H) * a_p)
+    assert abs(tb * g_r + tp * g_f - p_board - PANEL_W) < 1e-6                 # all the heat leaves
+    return tb, tp, rear, front
 
 
 def selftest():
@@ -165,8 +198,8 @@ def run(geom, report, png):
     say(f"Self-test of the method (a fin with a known answer): worst deviation {geom['selftest']:.1f} %")
     say(f"Board as a plate, {STEP} mm grid; each face gives {H:g} W/(m2 K) to the air inside (ASSUMED); copper {K_CU:g}, laminate {K_FR4:g} W/(m K)")
     say("Copper share of the board area: " + ", ".join(f"{l} {100 * v:.0f} %" for l, v in share.items()))
-    say(f"Heat put in: {total:.2f} W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in this.")
-    say("All figures are kelvin ABOVE THE AIR INSIDE THE HOUSING, whose own rise over the room is not calculated here.")
+    say(f"Heat put in: {total:.2f} W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in the map.")
+    say("The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.")
     say()
     say(f"INFO      board: mean {t[board].mean():.1f} K, highest {t.max():.1f} K at ({x0 + (np.unravel_index(t.argmax(), t.shape)[1] + 0.5) * h:.1f}, "
         f"{y0 + (np.unravel_index(t.argmax(), t.shape)[0] + 0.5) * h:.1f})")
@@ -180,8 +213,16 @@ def run(geom, report, png):
             s = t[cells(geom["parts"][ref])]
             say(f"INFO      {ref:6s} no heat of its own: {s.max():5.1f} K under it")
     say()
-    say("Not covered: the air inside and the housing, the panel above the board, the parts' own junction-to-board rise, "
-        "anything that changes with time. Measure on the prototype.")
+    tb, tp, rear, front = housing(total)
+    say(f"Housing estimate, lens body in still air, heat leaving through the floor and the panel only (ASSUMED: emissivity {EPS:g}, "
+        f"plastic {K_WALL:g}, panel stack {K_PANEL:g} W/(m K)):")
+    say(f"INFO      board mean {tb:.0f} K over the room, its warmest spot about {tb + t.max() - t[board].mean():.0f} K (the map's spread added)")
+    say(f"INFO      panel {tp:.0f} K over the room with its own {PANEL_W:.2f} W ({PANEL_SRC})")
+    say(f"INFO      outside: rear face {rear:.0f} K, front glass {front:.0f} K over the room")
+    say(f"INFO      the panel is at its {PANEL_MAX:.0f} C limit in a room of {PANEL_MAX - tp:.0f} C (same page)")
+    say()
+    say("Not covered: the side walls, a Dock behind the body, the parts' own junction-to-board rise, anything that changes "
+        "with time. The housing figures rest on assumed material values. Measure on the prototype.")
     if report:
         pathlib.Path(report).write_text("\n".join(out) + "\n")
     if png:

@@ -706,13 +706,16 @@ def eth():
 
 
 def supplies():
-    caps = [n for n in PAD if n.startswith("C") and PAD[n].GetParentFootprint().GetValue().startswith("100n")]
-    for net in SUPPLIES:
-        near = []
-        for u in sorted((n for n in pads[net] if n.startswith("U1.")), key=lambda n: int(n[3:]) if n[3:].isdigit() else 0):
-            c = [(dist(pos(u), pos(cp)), cp.split(".")[0]) for cp in caps if PAD[cp].GetNetname() == net]
-            near.append(f"{u[3:]} {min(c)[0]:.2f} {min(c)[1]}" if c else f"{u[3:]} none")
-        rule("INFO", "V1", net, f"{net} pin: mm to nearest 100 nF", ", ".join(near) or "no U1 pin")
+    val = lambda n: PAD[n].GetParentFootprint().GetValue()
+    # V3: Espressif's guide p.11-12 asks for 1 uF "near" the LDO outputs and their loads, 10 uF at VDD_LDO and VDD_DCDCC
+    for rid, what, caps in (("V1", "100 nF", [n for n in PAD if n.startswith("C") and val(n).startswith("100n")]),
+                            ("V3", "1 uF or more", [n for n in PAD if n.startswith("C") and "uF" in val(n)])):
+        for net in SUPPLIES:
+            near = []
+            for u in sorted((n for n in pads[net] if n.startswith("U1.")), key=lambda n: int(n[3:]) if n[3:].isdigit() else 0):
+                c = [(dist(pos(u), pos(cp)), cp.split(".")[0]) for cp in caps if PAD[cp].GetNetname() == net]
+                near.append(f"{u[3:]} {min(c)[0]:.2f} {min(c)[1]}" if c else f"{u[3:]} none")
+            rule("INFO", rid, net, f"{net} pin: mm to nearest {what}", ", ".join(near) or "no U1 pin")
     for n in DCDC:
         rule("INFO", "V2", n, f"{n} track", f"{track_len(n):.2f} mm / {track_len(n) / MIL:.0f} mil, {len(vias[n])} vias")
 

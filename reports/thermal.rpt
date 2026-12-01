@@ -1,9 +1,9 @@
-Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-11-30 18:33): an ASSUMED SCENARIO, not a measurement
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-01 00:17): an ASSUMED SCENARIO, not a measurement
 Self-test of the method (a fin with a known answer): worst deviation 0.2 %
 Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
 Copper share of the board area: F.Cu 80 %, In1.Cu 93 %, In2.Cu 92 %, B.Cu 76 %
-Heat put in: 1.45 W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in this.
-All figures are kelvin ABOVE THE AIR INSIDE THE HOUSING, whose own rise over the room is not calculated here.
+Heat put in: 1.45 W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in the map.
+The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.
 
 INFO      board: mean 26.8 K, highest 32.2 K at (45.8, 19.8)
 INFO      U1     0.50 W:  32.2 K under it   (ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V)
@@ -24,4 +24,10 @@ INFO      U6     no heat of its own:  25.9 K under it
 INFO      U9     no heat of its own:  27.0 K under it
 INFO      BZ701  no heat of its own:  25.0 K under it
 
-Not covered: the air inside and the housing, the panel above the board, the parts' own junction-to-board rise, anything that changes with time. Measure on the prototype.
+Housing estimate, lens body in still air, heat leaving through the floor and the panel only (ASSUMED: emissivity 0.9, plastic 0.2, panel stack 0.5 W/(m K)):
+INFO      board mean 30 K over the room, its warmest spot about 36 K (the map's spread added)
+INFO      panel 23 K over the room with its own 1.05 W (NHD-4.0-480480AF-MSXP-CTP.pdf p.6: backlight 6.1 V at 140 mA, logic 43 mA and touch 15.85 mA at 3.3 V)
+INFO      outside: rear face 16 K, front glass 20 K over the room
+INFO      the panel is at its 70 C limit in a room of 47 C (same page)
+
+Not covered: the side walls, a Dock behind the body, the parts' own junction-to-board rise, anything that changes with time. The housing figures rest on assumed material values. Measure on the prototype.

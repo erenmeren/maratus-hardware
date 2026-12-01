@@ -10,8 +10,10 @@ script (`tools/critical.py`, `tools/crit/`) on the stack-up JLCPCB JLC04121H-331
 CSI lines has been taken off the board. The "Draft" columns of the tables below describe the
 autorouted board of 2026-11-16, not today's. Today's figures are in `reports/layout.rpt`
 (`python3 tools/check_layout.py`: 127 PASS, 0 FAIL, 2 EXCEPTION), `reports/power.rpt`,
-`reports/impedance.rpt`, `reports/thermal.rpt` and `reports/drc.rpt` (6 known violations, 0
-unconnected pads). What is asked of a layout engineer now is a review of that work, not the
+`reports/impedance.rpt`, `reports/thermal.rpt`, `reports/transient.rpt` and `reports/drc.rpt` (6
+known violations, 0 unconnected pads). For the reviewer: `check_layout` V3 lists every P4 supply
+pin's distance to its nearest 1 uF or more; beside the VDD_PSRAM pins there is room for one capacitor only (the 1 uF
+of the LDO output, 1.9 mm from pin 72); the other three stand 6 to 9 mm away. What is asked of a layout engineer now is a review of that work, not the
 drawing of it. It is still a draft: not reviewed, nothing built, nothing measured.
 
 ## What is asked

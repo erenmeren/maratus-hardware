@@ -91,6 +91,9 @@ PLACE.update({
     "R113": (40.2, 41.05, 270),
     "R114": (46.05, 38.8, 180),
     "R115": (67.2, 61.4, 270),
+    # the mux's hysteresis resistor (2026-11-30): PWR_SRC_ST runs on B.Cu under its pad 1, MUX_PR1 ends 1.8 mm east of
+    # its pad 2 at R108; left to itself the placer put it 9 mm from MUX_PR1 and the autorouter could not join it
+    "R126": (38.5, 43.75, 0),
     "R121": (56.5, 39.85, 180),
     "R315": (27.8, 2.85, 270),
     "R316": (19.55, 31.85, 270),
@@ -189,6 +192,8 @@ ENDS = {
     ("R114", "1"): (46.56, 38.8),
     ("R115", "1"): (67.2, 60.89),
     ("R116", "2"): (28.41, 23.3),
+    ("R126", "1"): (37.99, 43.75),
+    ("R126", "2"): (39.01, 43.75),
     ("R117", "1"): (22.69, 26.1),
     ("R121", "1"): (57.01, 39.85),
     ("R122", "1"): (33.61, 23.3),
@@ -279,6 +284,13 @@ def build(pad):
 
 # job name (net#k: k-th missing connection of the net) -> tracks (net, layer, width, points) and vias (net, x, y)
 ROUTED = {
+    # the mux's hysteresis resistor R126, drawn by hand on 2026-11-30 (the autorouter left one end or the other open):
+    # pad 1 to a via on the status line that runs under it on B.Cu, 0.28 mm clear of the pad; pad 2 round R108's
+    # ground pad to the MUX_PR1 via at R108
+    "/PWR_SRC_ST#r126": {"tracks": [('/PWR_SRC_ST', 'F.Cu', 0.1, [(37.99, 43.75), (37.5, 43.26), (37.5, 43)])],
+        "vias": [('/PWR_SRC_ST', 37.5, 43)]},
+    "/power/MUX_PR1#r126": {"tracks": [('/power/MUX_PR1', 'F.Cu', 0.1, [(39.01, 43.75), (40.05, 43.75), (40.75, 44.45)])],
+        "vias": []},
     "/ethernet/PHY_AD3#0": {"tracks": [('/ethernet/PHY_AD3', 'F.Cu', 0.1, [(65.85, 29.65), (65.4, 29.65)]), ('/ethernet/PHY_AD3', 'B.Cu', 0.1, [(65.4, 29.65), (64.2, 29.65), (60.2, 25.65), (56.85, 25.65)]), ('/ethernet/PHY_AD3', 'F.Cu', 0.1, [(56.85, 25.65), (55.2, 25.65)]), ('/ethernet/PHY_AD3', 'B.Cu', 0.1, [(55.2, 25.65), (53.05, 23.5), (53.05, 21.15), (53.3, 20.9)]), ('/ethernet/PHY_AD3', 'F.Cu', 0.1, [(53.3, 20.9), (54.4, 19.8), (54.7, 19.8), (54.7, 19.6), (55.15, 19.15)]), ('/ethernet/PHY_AD3', 'B.Cu', 0.1, [(55.15, 19.15), (55.65, 19.65), (55.65, 21.4)]), ('/ethernet/PHY_AD3', 'F.Cu', 0.1, [(55.65, 21.4), (55.85, 21.6), (56.1, 21.6), (56.3, 21.8), (56.5, 21.8), (56.55, 21.75), (57.15, 21.75), (57.2, 21.8), (58.45, 21.8), (58.5, 21.75), (58.6, 21.85), (59.1, 21.85), (59.15, 21.8), (59.25, 21.8)])],
         "vias": [('/ethernet/PHY_AD3', 65.4, 29.65), ('/ethernet/PHY_AD3', 56.85, 25.65), ('/ethernet/PHY_AD3', 55.2, 25.65), ('/ethernet/PHY_AD3', 53.3, 20.9), ('/ethernet/PHY_AD3', 55.15, 19.15), ('/ethernet/PHY_AD3', 55.65, 21.4)]},
     "/ethernet/PHY_AD0#0": {"tracks": [('/ethernet/PHY_AD0', 'F.Cu', 0.1, [(61.3, 30.9), (61.05, 30.9)]), ('/ethernet/PHY_AD0', 'B.Cu', 0.1, [(61.05, 30.9), (57, 30.9), (56.1, 30), (56.1, 25.05), (53.95, 22.9)]), ('/ethernet/PHY_AD0', 'F.Cu', 0.1, [(53.95, 22.9), (54.05, 22.8), (54.05, 21.95), (54.4, 21.6), (54.4, 21.5), (54.45, 21.5), (54.5, 21.45), (54.7, 21.45), (54.7, 21.4), (55.1, 21), (55.8, 21), (56.3, 21.5), (57.65, 21.5), (57.7, 21.55), (58.4, 21.55), (58.45, 21.5), (59.5, 21.5), (59.6, 21.4)])],
