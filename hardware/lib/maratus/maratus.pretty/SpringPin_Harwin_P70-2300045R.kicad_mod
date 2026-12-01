@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 -1.8 0)
 		(layer "F.Fab")
-		(uuid "8d09a354-2c4e-4360-87f5-726541434419")
+		(uuid "7f3d6261-2810-468b-80c6-5df869c49461")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -18,7 +18,7 @@
 	(property "Value" "SpringPin_Harwin_P70-2300045R"
 		(at 0 1.8 0)
 		(layer "F.Fab")
-		(uuid "09cbd538-26fe-4a48-b62d-669725304b26")
+		(uuid "e9f0facb-79a8-4e65-ae10-d3cea6e64db3")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -30,7 +30,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "55c3a058-6792-4350-965e-ac6dbb8d2c2f")
+		(uuid "13b4dbcf-2ed0-42d8-939f-7432be79565e")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +41,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0857d4c5-fb8e-4024-bb17-39885933a737")
+		(uuid "78cc4112-8efd-46eb-b157-1ebef4998c93")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "de8e2853-e32f-496a-9b74-668e6d91344f")
+		(uuid "6a2c8582-59c4-4f03-8bf3-2fd763e21200")
 	)
 	(fp_circle
 		(center 0 0)
@@ -70,7 +70,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "8d3e8b38-eff8-4d99-9fea-499665f3973c")
+		(uuid "09903a00-3469-45b2-84d3-7443b73a9669")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
@@ -78,7 +78,7 @@
 		(drill 0.85)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "e1246c3f-bb01-453b-a895-e2b86a2b798e")
+		(uuid "b26ddbb9-c8c4-41c3-a687-c8e31aafde38")
 	)
 	(embedded_fonts no)
 )

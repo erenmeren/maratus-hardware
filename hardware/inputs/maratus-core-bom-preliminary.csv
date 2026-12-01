@@ -1,7 +1,7 @@
 Ref,Function,Manufacturer,MPN,Package,Qty,Status,Notes
 U1,Application processor,Espressif,ESP32-P4NRW32X,QFN104 10x10 mm,1,Verified,"Chip revision v3.x, 32 MB PSRAM in package. Needs ESP-IDF v5.5.3+ or v6.0+. Footprint: Espressif KiCad library ESP32-P4."
 ANT1,Wi-Fi antenna,Taoglas,FXP830.07.0100C,"42 x 7 mm flex, 100 mm cable",1,Candidate,"2.4 / 5 GHz dipole, I-PEX MHF I plug, adhesive. 5 GHz peak gain 6.86 dBi exceeds the 3.65 dBi the module was certified with."
-U2,Wi-Fi 6 dual-band coprocessor,Espressif,ESP32-C5-WROOM-1U-N4,18.0 x 21.2 x 3.3 mm module,1,Verified,"External antenna connector (U.FL / MHF I), 4 MB flash. Runs ESP-Hosted slave firmware over SDIO. Supply must deliver 0.6 A."
+U2,Wi-Fi 6 dual-band coprocessor,Espressif,ESP32-C5-WROOM-1U-N8R8,18.0 x 21.2 x 3.3 mm module,1,Verified,"External antenna connector (U.FL / MHF I), 8 MB flash, 8 MB PSRAM (N8R8 since 2026-12-01: the N4 had no stock; pad 19 is the PSRAM's chip select and stays unconnected). Runs ESP-Hosted slave firmware over SDIO. Supply must deliver 0.6 A."
 U3,Boot flash 16 MB,Winbond,W25Q128JVSIQ,SOIC-8 208 mil,1,Candidate,"3.3 V quad SPI NOR powered from VDDO_FLASH. Confirm against Espressif's supported-flash guidance."
 U4,VDD_HP core DCDC,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Verified,"On Espressif's list of verified DCDC parts for the P4. EN and FB driven by the P4."
 U5,3.3 V system buck,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Candidate,"Same part as U4 to keep unique parts low. 5 V in, 3.3 V out, 2 A class. Confirm ratings at capture."

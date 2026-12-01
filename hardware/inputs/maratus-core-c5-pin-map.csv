@@ -17,7 +17,7 @@ C5 module pin,Pin name,Net,Notes
 16,GPIO5,NC,
 17,GPIO4,NC,
 18,GPIO27,C5_STRAP_GPIO27,"Boot strap, default pull-up. Test pad."
-19,GPIO15,NC,
+19,GPIO15,NC,"SPICS1 of the module's PSRAM in the N8R8 (datasheet PDF p.15 Table 3-2 note 3): keep unconnected."
 20,NC,NC,
 21,GPIO23,NC,
 22,NC,NC,

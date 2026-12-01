@@ -13211,7 +13211,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C5-WROOM-1U-N4"
+		(property "Value" "ESP32-C5-WROOM-1U-N8R8"
 			(at 0 12.45 180)
 			(layer "F.Fab")
 			(hide yes)

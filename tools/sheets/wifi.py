@@ -1,9 +1,11 @@
-"""wifi: ESP32-C5-WROOM-1U-N4 (external antenna) as ESP-Hosted SDIO slave, SDIO pull-ups, C5 control lines.
+"""wifi: ESP32-C5-WROOM-1U-N8R8 (external antenna) as ESP-Hosted SDIO slave, SDIO pull-ups, C5 control lines.
 
 Sources (docs/reference/): esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf p.16-19 (straps, boot mode),
 ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf p.5 (Espressif P4X + C5 reference: 10 uF + 0.1 uF,
 EN 10k + 1 uF, 51k on CMD and D0-D3, GPIO25 left open), design-spec.md section 5.
 Module pad nets come from hardware/inputs/maratus-core-c5-pin-map.csv.
+N8R8 since 2026-12-01 (owner): the N4 had no stock. Same package and pads (datasheet PDF p.4 Table 1-2); in a module
+with PSRAM pad 19 (GPIO15) is the PSRAM's chip select (PDF p.15 Table 3-2 note 3), so it stays unconnected.
 Antenna: the module's connector takes U.FL / I-PEX MHF I plugs (same datasheet, p.52). The antenna is not on the
 board: Taoglas FXP830.07.0100C stuck inside the housing (docs/reference/FXP830.07.0100C.pdf).
 """
@@ -19,8 +21,8 @@ def build(s):
         # the six SDIO pads and the wake-up pad sit behind a series resistor, so their pad-side net is NAME_C5
         pads = {r[0]: r[2] + "_C5" if r[2] in SDIO + ("C5_WAKE",) else r[2] for r in list(csv.reader(f))[1:]}
 
-    s.group("U2 ESP32-C5-WROOM-1U-N4 - pad nets from maratus-core-c5-pin-map.csv")
-    s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N4", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - pad nets from maratus-core-c5-pin-map.csv")
+    s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N8R8", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
            src="Espressif KiCad library symbol; pin map checked by tools/check_pinmap.py")
     s.C("10uF 10V", "3V3", fp=C0805, src="P4X-C5 EV board p.5 C1; design-spec 5")
     s.C("100nF", "3V3", src="P4X-C5 EV board p.5 C2")
