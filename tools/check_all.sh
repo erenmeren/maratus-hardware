@@ -27,4 +27,6 @@ run power 1 '^Summary' python3 tools/check_power.py --report reports/power.rpt
 run impedance 1 '^Summary' out/tools/cadenv/bin/python tools/check_impedance.py --report reports/impedance.rpt
 run thermal 1 'board mean .* over the room' python3 tools/check_thermal.py --report reports/thermal.rpt --png out/power/thermal.png
 run transient 1 '^Summary' python3 tools/check_transient.py --report reports/transient.rpt
+run pdn 1 '^Summary' python3 tools/check_pdn.py --report reports/pdn.rpt
+run em 1 '^Summary' python3 tools/check_em.py --report reports/em.rpt
 exit $bad
