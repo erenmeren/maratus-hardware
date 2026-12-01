@@ -102,8 +102,10 @@ def solve(cond, power, h=STEP):
     return t
 
 
-def housing(p_board):
-    """(board, panel, rear face, front glass) in kelvin over the room for p_board watts on the board."""
+def housing(p_board, p_panel=None):
+    """(board, panel, rear face, front glass) in kelvin over the room for p_board watts on the board and p_panel
+    in the panel (the panel's own, PANEL_W, if not given)."""
+    p_panel = PANEL_W if p_panel is None else p_panel
     import mech
     a_b, a_p = mech.PCB_W * mech.PCB_H * 1e-6, mech.PANEL_W * mech.PANEL_H * 1e-6
     rad = 4 * 5.67e-8 * 310 ** 3                                               # radiation, linear about 310 K
@@ -114,11 +116,11 @@ def housing(p_board):
     for _ in range(50):
         g_r = 1 / (1 / gap(mech.STANDOFF) + FLOOR_T * 1e-3 / (K_WALL * a_b) + 1 / (film(rear, mech.PCB_H) * a_b))
         g_f = 1 / ((mech.PANEL_T + LENS_T) * 1e-3 / (K_PANEL * a_p) + 1 / (film(front, mech.PANEL_H) * a_p))
-        # board: p_board = tb g_r + (tb - tp) g_bp;  panel: (tb - tp) g_bp + PANEL_W = tp g_f
+        # board: p_board = tb g_r + (tb - tp) g_bp;  panel: (tb - tp) g_bp + p_panel = tp g_f
         det = (g_r + g_bp) * (g_bp + g_f) - g_bp ** 2
-        tb, tp = (p_board * (g_bp + g_f) + g_bp * PANEL_W) / det, (g_bp * p_board + (g_r + g_bp) * PANEL_W) / det
+        tb, tp = (p_board * (g_bp + g_f) + g_bp * p_panel) / det, (g_bp * p_board + (g_r + g_bp) * p_panel) / det
         rear, front = tb * g_r / (film(rear, mech.PCB_H) * a_b), tp * g_f / (film(front, mech.PANEL_H) * a_p)
-    assert abs(tb * g_r + tp * g_f - p_board - PANEL_W) < 1e-6                 # all the heat leaves
+    assert abs(tb * g_r + tp * g_f - p_board - p_panel) < 1e-6                 # all the heat leaves
     return tb, tp, rear, front
 
 
@@ -239,8 +241,15 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--png")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--housing", metavar="BOARD_W[,PANEL_W]", help="only the housing estimate, for these watts")
     ap.add_argument("--solve", metavar="GEOM", help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.housing:
+        watts = [float(w) for w in args.housing.split(",")]
+        tb, tp, rear, front = housing(*watts)
+        print(f"{watts[0]:g} W on the board, {watts[1] if len(watts) > 1 else PANEL_W:.2f} W in the panel: board {tb:.1f} K, panel {tp:.1f} K, "
+              f"rear face {rear:.1f} K, front glass {front:.1f} K over the room (estimate, assumed material values)")
+        return 0
     if args.selftest:
         return 0 if selftest() < 0.03 else 1
     if args.solve:
