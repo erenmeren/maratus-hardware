@@ -3,13 +3,13 @@ method      every part alone against Samsung's resonance and resistance, a 22 uF
             a capacitor reaches the plane 0.98 mm down (In2.Cu) through two vias of 0.2 mm at its pads
 
 == 3V3
-INFO      P1  22 capacitors, 14 x 100nF, 3 x 10uF 6.3V, 2 x 4.7uF 10V, 1 x 22uF 10V, 1 x 10uF 10V, 1 x 4.7uF 6.3V: 32.7 uF for a small signal at 3.3 V (Samsung's impedance and bias curves; the printed values add up to 77.5 uF); via pairs 0.88 to 1.15 nH
+INFO      P1  22 capacitors, 14 x 100nF, 3 x 10uF 6.3V, 2 x 4.7uF 10V, 1 x 4.7uF 6.3V, 1 x 22uF 10V, 1 x 10uF 10V: 32.7 uF for a small signal at 3.3 V (Samsung's impedance and bias curves; the printed values add up to 77.5 uF); via pairs 0.88 to 1.15 nH
 PASS      P1  as calculated: highest 76 mOhm at 200 MHz, 15 % of the 494 mOhm that 199 mV / 0.40 A allow; peaks between capacitors: 4 mOhm at 1.26 MHz, 3 mOhm at 1.72 MHz, 2 mOhm at 2.47 MHz, 58 mOhm at 8.98 MHz
 PASS      P1  via inductance x 2: highest 130 mOhm at 200 MHz, 26 % of the 494 mOhm that 199 mV / 0.40 A allow; peaks between capacitors: 6 mOhm at 1 MHz, 4 mOhm at 1.37 MHz, 2 mOhm at 1.92 MHz, 92 mOhm at 6.97 MHz
             the limit: the C5 starting to transmit (403 mA, C5 data sheet p.33) from the lowest regulated 3.199 V down to 3 V (tlv62569 p.4, C5 p.32, tps3839 p.7)
 
 == VDD_HP
-INFO      P2  6 capacitors, 4 x 100nF, 1 x 10uF 6.3V, 1 x 22uF 6.3V: 21.6 uF for a small signal at 1.1 V (Samsung's impedance and bias curves; the printed values add up to 32.4 uF); via pairs 0.88 to 1.15 nH
+INFO      P2  6 capacitors, 4 x 100nF, 1 x 22uF 6.3V, 1 x 10uF 6.3V: 21.6 uF for a small signal at 1.1 V (Samsung's impedance and bias curves; the printed values add up to 32.4 uF); via pairs 0.88 to 1.15 nH
 INFO      P2  as calculated: highest 280 mOhm at 200 MHz, 295 % of the 95 mOhm that 110 mV / 1.16 A allow; peaks between capacitors: 9 mOhm at 1.24 MHz, 272 mOhm at 8.05 MHz
 INFO      P2  via inductance x 2: highest 479 mOhm at 200 MHz, 505 % of the 95 mOhm that 110 mV / 1.16 A allow; peaks between capacitors: 13 mOhm at 0.978 MHz, 423 mOhm at 6.32 MHz
             the limit: the whole ASSUMED 1.16 A of the core as one step (tools/check_power.py) from the typical 1.1 V down to 0.99 V; the converter's own error is not counted

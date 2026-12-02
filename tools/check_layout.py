@@ -606,6 +606,61 @@ def sdio():
     for n in SDIO:
         k = len(vias[n]) + len(vias[C5[n]])
         rule("PASS" if k == 0 else "FAIL", "S4", n, f"{n} vias, both legs", str(k), "0", ESP + ' "do not cross layers", brief')
+    clock_guard([R["/SDIO_CLK"], R[C5["/SDIO_CLK"]]])
+
+
+def clock_guard(paths, reach=0.3):
+    """S5: how much of the clock's track has GND copper on the same layer within `reach` mm of its edge, on both
+    sides and on one (pad entries left out). Espressif recommends ground copper round the clock; it gives no figure."""
+    pts = [((u[1], u[2]), (v[1], v[2]), w, info) for r in paths if r for u, v, w, info in r["steps"] if info and w > 0]
+    if not pts:
+        return
+    xs = [c for a, b, _, _ in pts for c in (a[0], b[0])]
+    ys = [c for a, b, _, _ in pts for c in (a[1], b[1])]
+    box = (min(xs) - 1, min(ys) - 1, max(xs) + 1, max(ys) + 1)
+    inside = lambda p: box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]
+    g_segs = [s for s in segs["GND"] if inside(s[2]) or inside(s[3])]
+    g_vias = [v for v in vias["GND"] if inside(v[:2])]
+    g_pads = [PAD[n] for n in pads["GND"] if inside(xy(PAD[n].GetPosition()))]
+
+    def to_seg(p, a, c):
+        dx, dy = c[0] - a[0], c[1] - a[1]
+        f = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy or 1)))
+        return dist(p, (a[0] + f * dx, a[1] + f * dy))
+
+    def gnd(lay, p):
+        return (zone_at(lay, p) == "GND" or any(dist(p, v[:2]) <= v[2] for v in g_vias)
+                or any(l == lay and to_seg(p, a, c) <= w / 2 for l, w, a, c in g_segs)
+                or any(q.IsOnLayer(LID[lay]) and q.HitTest(V(p), 0, LID[lay]) for q in g_pads))
+
+    tot, both, one, gaps = 0.0, 0.0, 0.0, []
+    for a, c, L, (lay, w) in pts:
+        n = max(1, math.ceil(L / STEP))
+        ux, uy = (c[0] - a[0]) / L, (c[1] - a[1]) / L
+        for k in range(n):
+            f = (k + 0.5) / n
+            p = (a[0] + f * (c[0] - a[0]), a[1] + f * (c[1] - a[1]))
+            if any(q.HitTest(V(p), int(ENTRY / MM), LID[lay]) for q in (PAD[x] for x in pads["/SDIO_CLK"] + pads[C5["/SDIO_CLK"]])):
+                continue
+            side = [any(gnd(lay, (p[0] + s * -uy * d, p[1] + s * ux * d)) for d in (w / 2 + 0.12, w / 2 + 0.2, w / 2 + reach))
+                    for s in (1, -1)]
+            tot += L / n
+            both += L / n if all(side) else 0
+            one += L / n if any(side) and not all(side) else 0
+            if not all(side):
+                gaps.append((p, L / n))
+    runs = []                   # stretches without GND on both sides: [mm, first point, last point]
+    for p, l in gaps:
+        if runs and dist(runs[-1][2], p) < 0.2:
+            runs[-1][0] += l
+            runs[-1][2] = p
+        else:
+            runs.append([l, p, p])
+    where = "; ".join(f"{m:.1f} mm from ({a[0]:.1f},{a[1]:.1f}) to ({c[0]:.1f},{c[1]:.1f})" for m, a, c in runs if m >= 0.3)
+    rule("INFO", "S5", "/SDIO_CLK", "ground copper beside the clock",
+         f"both sides {100 * both / tot:.0f} %, one side {100 * one / tot:.0f} %, none {100 * (tot - both - one) / tot:.0f} % "
+         f"of {tot:.1f} mm (GND on the same layer within {reach} mm of the edge, pad entries left out)"
+         + (f"; not on both sides: {where}" if where else ""), "", ESP + ' "surround the SDIO_CLK trace with ground copper"')
 
 
 def crystal():
