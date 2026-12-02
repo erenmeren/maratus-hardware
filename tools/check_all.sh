@@ -29,4 +29,5 @@ run thermal 1 'board mean .* over the room' python3 tools/check_thermal.py --rep
 run transient 1 '^Summary' python3 tools/check_transient.py --report reports/transient.rpt
 run pdn 1 '^Summary' python3 tools/check_pdn.py --report reports/pdn.rpt
 run em 1 '^Summary' python3 tools/check_em.py --report reports/em.rpt
+run buck 1 '^Summary' python3 tools/sim_buck.py --report reports/buck.rpt --png out/sim
 exit $bad

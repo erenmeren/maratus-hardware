@@ -1,17 +1,44 @@
 """Group north: SDIO P4 (U1) to the C5 module (U2), and the 40 MHz crystal Y1.
 
-CLK, CMD, D2, D3 run on F.Cu pin to pin. D0 and D1 dive to B.Cu right next to the P4 (their pin order cannot be
-joined on one layer), run under the F.Cu lines over a GND strip on In2 and come up next to the module.
+SDIO runs on SDMMC slot 1 over the GPIO matrix (since 2026-12-02): GPIO39-44 carry the six lines in the module's pad
+order (hardware/inputs/maratus-core-gpio-map.csv), so all six run on F.Cu pin to pin without a via and without
+crossing: north from the P4, west north of the crystal, and down a staircase into the module's pads 14 to 9.
+The six series parts stand upright in the lines just north of the P4, in two rows; the pull-ups and the clock
+capacitor stand between the lines at the module.
 """
 import pathlib
 import sys
 
 import route  # noqa: E402
-from critical import W50, VIA, GVIA  # noqa: E402
-from route import walk, offset, meander  # noqa: E402
+from critical import W50, GVIA  # noqa: E402
+from route import walk  # noqa: E402
 
 V33 = (0.4, 0.2)
 WS = 0.2            # 3V3 and GND stubs
+
+# ---- SDIO. Line k = 0..5: east to west north of the P4, north to south in the run west, west to east on the way
+# down at the module.
+ORDER = ('D2', 'D3', 'CMD', 'CLK', 'D0', 'D1')
+P4PIN = {'D2': 80, 'D3': 81, 'CMD': 82, 'CLK': 83, 'D0': 84, 'D1': 86}     # GPIO39..44; pad 85 is VDD_IO_5 (3V3)
+C5PIN = {'D2': 14, 'D3': 13, 'CMD': 12, 'CLK': 11, 'D0': 10, 'D1': 9}
+SER = {'D2': 'R306', 'D3': 'R307', 'CMD': 'R303', 'CLK': 'R302', 'D0': 'R304', 'D1': 'R305'}
+PITCH = 0.5
+XV = 49.35          # x of line 0 north of the fan-out (0.175 mm clear of EN_DCDC at x 49.65)
+YR = 4.35           # y of line 0 in the run west
+XD = 31.05          # x of line 0 on the way down at the module (line 5 stays 0.5 mm clear of TP303, TP301)
+YF = 14.0           # where the fan-out ends; the 3V3 via of pad 85 sits in it at (47.25, 14.7)
+C1, C2 = 0.5, 0.3   # 45-degree chamfers: the corner north of the P4, the two corners of the way down
+# series parts upright in the lines north of the P4 (pad 1 south, to the P4): D1, CLK, D3 in row A, D0, CMD in row B,
+# so that no two stand side by side at the 0.5 mm pitch. Beside D2 there is no room (EN_DCDC at x 49.65 up to y 10.6,
+# then the courtyards of U4 and C202): its part stands in its own row west of the corner, the northmost line.
+ROW_A, ROW_B = 12.9, 9.6
+xv = {n: XV - k * PITCH for k, n in enumerate(ORDER)}
+yr = {n: YR + k * PITCH for k, n in enumerate(ORDER)}
+xd = {n: XD + k * PITCH for k, n in enumerate(ORDER)}
+R_D2 = (47.8, YR, 180)          # pad 1 east, to the P4
+# fan-out from the pads (0.35 mm pitch) to the lines: (y where the 45-degree jog starts, extra points before it)
+FAN = {'D1': (16.3, []), 'D0': (14.3, [(47.65, 16.275)]), 'CLK': (14.125, []), 'CMD': (14.025, []),
+       'D3': (14.175, []), 'D2': (14.325, [])}
 
 # ---- crystal
 Y1 = (42.2, 9.98, -90)
@@ -19,36 +46,21 @@ PLACE = {
     'Y1': Y1,
     'R204': (41.6, 14.0, 90), 'R205': (42.75, 14.0, 90),
     'C236': (39.3, 8.88, 180), 'C237': (44.6, 12.75, 0),
-    # SDIO series parts near the P4: row A (CLK, D2), row B (D3)
-    'R302': (47.65, 10.85, 90), 'R306': (48.89, 10.85, 90), 'R307': (48.27, 8.8, 90),
-    # CMD's series part next to the module: the clock passes between its pads
-    'R303': (31.0, 7.94, 180),
-    # D0, D1 series parts next to the module (no room at the P4 beside their vias)
-    'R304': (30.5, 10.48, 180), 'R305': (30.6, 11.75, 180),
     # pull-ups and the clock capacitor between the lines at the module
     'R311': (27.6, 4.765, 0), 'R312': (28.7, 6.035, 0), 'R308': (27.6, 7.305, 0),
     'C304': (27.6, 9.845, 0), 'R309': (27.6, 11.115, 0), 'R310': (27.6, 12.385, 0),
 }
+PLACE.update({SER[n]: (xv[n], ROW_A if n in ('D1', 'CLK', 'D3') else ROW_B, 90) for n in ORDER if n != 'D2'})
+PLACE[SER['D2']] = R_D2
 
-XM = 32.5           # D0/D1 B.Cu run: x of the descent at the module
-YB = 4.8            # y of the B.Cu run westwards (centre of the two lines)
-BP = 0.45           # pitch of the B.Cu pair of lines
-
-# three separate pieces (touching zones of one net would need distinct priorities), each with its own GND vias
-ZONES = [
-    ('In2.Cu', 'GND', (47.6, 3.6, 49.75, 13.7)),
-    ('In2.Cu', 'GND', (33.47, 3.6, 47.58, 5.7)),
-    ('In2.Cu', 'GND', (31.6, 3.6, 33.45, 12.45)),
-]
+ZONES = []
 # B.Cu kept free under the crystal, its capacitors and its traces (round the GND via at 41.35, 12.35)
 NO_B = [(38.5, 7.7, 44.1, 12.1), (39.9, 12.2, 41.05, 15.45), (41.65, 12.2, 43.3, 15.45), (41.05, 12.65, 41.65, 15.45)]
 NO_F = NO_B        # round the crystal no foreign track on F.Cu either: a keep-out for the placer and the router only
-YC = 6.075          # centre of the four F.Cu lines westwards (CMD 6.75, CLK 6.30, D3 5.85, D2 5.40)
 
 
-def draw(pad, eu, ecmd, e3):
-    """The plan with the F.Cu bundle made longer by eu (two Us northwards, the same for its four lines) and CMD by
-    ecmd more (one U southwards). Returns (plan, {net: pin-to-pin track length of the main path})."""
+def draw(pad):
+    """The plan and {net: pin-to-pin track length of the main path}."""
     p = route.Plan()
     run = {}
 
@@ -57,44 +69,22 @@ def draw(pad, eu, ecmd, e3):
         if main:
             run[net] = run.get(net, 0.0) + n
 
-    # ---- SDIO, F.Cu lines: north from the P4, the bundle westwards, into the module's pads
-    a, b = (46.45, YC), (36.35, YC)
-    amp = eu / 4 + 0.5 * (2 - 2 ** 0.5) * 2 + 0.01      # two Us (see route.meander)
-    centre = [a] + (meander(a, b, eu, -1, amp=amp, c=0.5, flat=1.4, gap=2.2)[1:-1] if eu > 1e-6 else []) + [b]
-    line = lambda s: offset(centre, s)                   # s > 0: south of the centre line
-    cmd = line(0.675)
-    cmd_m = meander((36.15, 6.75), (33.9, 6.75), ecmd, 1, amp=2.0, c=0.3, flat=0.4) if ecmd > 1e-6 else []
-    t('/SDIO_CMD', walk([pad('U1', 86), (46.925, 16.3), (46.85, 16.225), (46.85, 7.05), (46.55, 6.75)]) + cmd
-      + cmd_m + walk([(32.11, 6.75), (31.51, 7.35), pad('R303', 1)]))
-    t('/wifi/SDIO_CMD_C5', [pad('R303', 2), pad('U2', 12)])
-    t('/SDIO_CLK', walk([pad('U1', 84), (47.625, 16.3), (47.65, 16.275), pad('R302', 1)]))
-    t('/wifi/SDIO_CLK_C5', walk([pad('R302', 2), (47.65, 6.9), (47.05, 6.30)]) + line(0.225)
-      + walk([(31.3, 6.30), (31.0, 6.6), (31.0, 8.91), (30.7, 9.21), pad('U2', 11)]))
-    t('/SDIO_D3', walk([pad('U1', 83), (47.975, 12.165), (48.27, 11.87), pad('R307', 1)]))
-    t('/wifi/SDIO_D3_C5', walk([pad('R307', 2), (48.27, 6.91), (47.21, 5.85)]) + line(-0.225)
-      + walk([(30.6, 5.85), (29.78, 6.67), (27.35, 6.67)])
-      + (meander((27.35, 6.67), (25.95, 6.67), e3, -1, amp=1.0, c=0.2, flat=0.4) if e3 > 1e-6 else []) + [pad('U2', 13)])
-    t('/SDIO_D2', walk([pad('U1', 82), (48.325, 12.45), (48.89, 11.885), pad('R306', 1)]))
-    t('/wifi/SDIO_D2_C5', walk([pad('R306', 2), (48.89, 6.93), (47.36, 5.40)]) + line(-0.675) + [pad('U2', 14)])
-
-    # ---- D0, D1: F.Cu to vias at the P4, B.Cu run, vias at the module
-    v1, v0 = (48.8, 13.3), (49.25, 12.3)
-    t('/SDIO_D1', walk([pad('U1', 81), (48.675, 13.425), v1]))
-    t('/SDIO_D0', walk([pad('U1', 80), (49.025, 13.9), (49.25, 13.675), v0]))
-    c, xc = 0.6, 48.5
-    bc = [(xc, 11.6), (xc, YB + c), (xc - c, YB), (XM + c, YB), (XM, YB + c), (XM, 10.48)]
-    t('/SDIO_D1', [v1, (48.275, 12.775)] + offset(bc, BP / 2) + [(XM + BP / 2, 11.75)], lay='B.Cu')
-    t('/SDIO_D0', [v0, (48.725, 11.775)] + offset(bc, -BP / 2), lay='B.Cu')
-    u1, u0 = (XM + BP / 2, 11.75), (XM - BP / 2, 10.48)
-    for net, at in (('/SDIO_D1', v1), ('/SDIO_D0', v0), ('/SDIO_D1', u1), ('/SDIO_D0', u0)):
-        p.via(net, *at, *VIA)
-    t('/SDIO_D0', [u0, pad('R304', 1)])
-    t('/wifi/SDIO_D0_C5', [pad('R304', 2), pad('U2', 10)])
-    t('/SDIO_D1', [u1, pad('R305', 1)])
-    t('/wifi/SDIO_D1_C5', [pad('R305', 2), pad('U2', 9)])
-    # ground return vias at both ends, inside the In2 GND strip pieces
-    for x, y in ((48.75, 12.6), (49.4, 4.15), (47.2, 4.15), (34.5, 4.15), (31.9, 11.2), (33.25, 11.1)):
-        p.via('GND', x, y, *GVIA)
+    # ---- SDIO
+    for n in ORDER:
+        x0, y0 = pad('U1', P4PIN[n])
+        start, extra = FAN[n]
+        x = 47.65 if n == 'D0' else x0          # D0 keeps clear of the 3V3 via down to y 14.3, then moves west
+        fan = walk([(x0, y0), (x0, 16.3)] + extra + [(x, start), (xv[n], start - abs(xv[n] - x))])
+        corner = [(xv[n], yr[n] + C1), (xv[n] - C1, yr[n])]
+        py = pad('U2', C5PIN[n])[1]
+        down = [(xd[n] + C2, yr[n]), (xd[n], yr[n] + C2), (xd[n], py - C2), (xd[n] - C2, py), pad('U2', C5PIN[n])]
+        r1, r2 = pad(SER[n], 1), pad(SER[n], 2)
+        if n == 'D2':
+            t('/SDIO_D2', fan + corner + [r1])
+            t('/wifi/SDIO_D2_C5', [r2] + down)
+        else:
+            t('/SDIO_' + n, fan + [r1])
+            t('/wifi/SDIO_%s_C5' % n, [r2] + corner + down)
 
     # ---- pull-ups (pad 1 3V3, pad 2 the line) and the clock capacitor
     for ref, net, line_y in (('R311', '/wifi/SDIO_D2_C5', 5.40), ('R312', '/wifi/SDIO_D3_C5', 6.67),
@@ -103,16 +93,16 @@ def draw(pad, eu, ecmd, e3):
         x2, y2 = pad(ref, 2)
         t(net, [(x2, y2), (x2, line_y)], main=False)
         x1, y1 = pad(ref, 1)
-        xv = 27.6 if ref == 'R312' else 26.45
-        t('3V3', [(x1, y1), (xv, y1)], WS, main=False)
-        p.via('3V3', xv, y1, *V33)
+        xv3 = 27.6 if ref == 'R312' else 26.45
+        t('3V3', [(x1, y1), (xv3, y1)], WS, main=False)
+        p.via('3V3', xv3, y1, *V33)
     x1, y1 = pad('C304', 1)
     t('/wifi/SDIO_CLK_C5', [(x1, y1), (x1, 9.21)], main=False)
     x2, y2 = pad('C304', 2)
     t('GND', [(x2, y2), (28.75, y2)], WS, main=False)
     p.via('GND', 28.75, y2, *GVIA)
 
-    # ---- 3V3 pin 85 between CMD and CLK
+    # ---- 3V3 pin 85 between D1 and D0
     t('3V3', [pad('U1', 85), (47.275, 16.3), (47.25, 16.275), (47.25, 14.7)], WS, main=False)   # via between TX_EN and REF_CLK of the Ethernet band on B.Cu
     p.via('3V3', 47.25, 14.7, *V33)
 
@@ -137,19 +127,13 @@ def draw(pad, eu, ecmd, e3):
     return p, run
 
 
-SDIO = ('CLK', 'CMD', 'D0', 'D1', 'D2', 'D3')
-
-
 def whole(run, n):
     return run['/SDIO_' + n] + run['/wifi/SDIO_' + n + '_C5']
 
 
 def build(pad):
-    _, run = draw(pad, 0.0, 0.0, 0.0)
-    w = {n: whole(run, n) for n in SDIO}
-    eu = (w['D0'] + w['D1']) / 2 - w['CLK']             # the B.Cu lines are the longest: the clock is made as long
-    ecmd = w['CLK'] - w['CMD']
-    e3 = w['CLK'] - w['D3'] - 0.3                        # D3's U at the module is small: 0.3 mm short is kept
-    plan, run = draw(pad, eu, ecmd, e3)
-    print('north: whole runs (mm)', {n: round(whole(run, n), 3) for n in SDIO}, f'eu {eu:.3f} ecmd {ecmd:.3f} e3 {e3:.3f}')
+    plan, run = draw(pad)
+    w = {n: whole(run, n) for n in ORDER}
+    print('north: whole runs (mm)', {n: round(w[n], 3) for n in ORDER},
+          'against CLK (mil)', {n: round((w[n] - w['CLK']) / 0.0254) for n in ORDER})
     return plan

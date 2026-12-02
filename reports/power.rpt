@@ -1,5 +1,5 @@
 Supply check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-01 07:47; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
+File date 2026-12-02 09:01; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
 Self-test of the method, worst deviation from the formula: 6.7 %
 
 == VIN: from P1 to U6 1.85 A
@@ -46,17 +46,17 @@ INFO      V_ACC track 0.800 mm on B.Cu at (44.47, 68.90), 35.9 mm long: 0.64 A, 
 
 == 3V3: from L101 to U2 0.403 A, L401 0.39 A, J2 0.065 A, J4 0.016 A, U4 0.43 A
    currents: design-spec section 3: C5 transmit, backlight boost worst case, panel, touch; ASSUMED: the P4's whole 430 mA through U4
-   grid 0.1 mm, 484170 cells on F.Cu, In2.Cu
+   grid 0.1 mm, 491950 cells on F.Cu, In2.Cu
 INFO      3V3 drop at U2: 4.0 mV at 0.403 A (1 pad)
 INFO      3V3 drop at L401: 3.7 mV at 0.39 A (1 pad)
 INFO      3V3 drop at J2: 2.4 mV at 0.065 A (1 pad)
 INFO      3V3 drop at J4: 2.5 mV at 0.016 A (1 pad)
-INFO      3V3 drop at U4: 3.7 mV at 0.43 A (1 pad)
-INFO      3V3 power lost in the copper: 4.9 mW
+INFO      3V3 drop at U4: 3.6 mV at 0.43 A (1 pad)
+INFO      3V3 power lost in the copper: 4.8 mW
 INFO      3V3 track 0.200 mm on F.Cu at (32.75, 45.02), 1.2 mm long: 0.03 A, 5 A/mm2, rise 0 K (IPC-2221 formula)
 INFO      3V3 track 0.200 mm on F.Cu at (40.52, 15.65), 1.7 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
 INFO      3V3 track 0.200 mm on F.Cu at (17.16, 28.40), 0.9 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
-INFO      3V3 track 0.200 mm on F.Cu at (27.80, 1.99), 0.7 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      3V3 track 0.200 mm on F.Cu at (25.27, 42.00), 0.9 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
 
 == VDD_HP: from L201 to U1 1.16 A
    currents: ASSUMED upper bound: 430 mA at 3.3 V turned into 1.1 V at 90 %, shared equally by the four VDD_HP pins
@@ -90,7 +90,7 @@ INFO      LED_K track 0.200 mm on B.Cu at (27.40, 45.20), 6.8 mm long: 0.00 A, 0
 
 == GND: from P1 to U1 0.43 A, U2 0.403 A, U8 0.39 A, U9 0.638 A
    currents: return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only
-   grid 0.1 mm, 1254739 cells on F.Cu, In1.Cu, In2.Cu, B.Cu
+   grid 0.1 mm, 1248057 cells on F.Cu, In1.Cu, In2.Cu, B.Cu
 INFO      GND drop at U1: 0.7 mV at 0.43 A (1 pad)
 INFO      GND drop at U2: 0.6 mV at 0.403 A (5 pads)
 INFO      GND drop at U8: 0.7 mV at 0.39 A (1 pad)

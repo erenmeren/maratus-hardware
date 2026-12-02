@@ -78,13 +78,13 @@ P4 pin,P4 pin name,Net,Group,Notes
 77,VDD_DCDCC,3V3,power,10 uF on trace + 0.1 uF.
 78,FB_DCDC,FB_DCDC,power,To VDD_HP DCDC feedback node. v3.x: populate feedback resistors and capacitor per Espressif reference.
 79,EN_DCDC,EN_DCDC,power,To VDD_HP DCDC enable.
-80,GPIO39,SDIO_D0,wifi,"SDMMC slot 0 IO MUX. 51k pull-up, series R footprint. -> C5 GPIO8."
-81,GPIO40,SDIO_D1,wifi,51k pull-up. -> C5 GPIO7.
-82,GPIO41,SDIO_D2,wifi,51k pull-up. -> C5 GPIO14.
-83,GPIO42,SDIO_D3,wifi,51k pull-up. -> C5 GPIO13.
-84,GPIO43,SDIO_CLK,wifi,Series R + DNP capacitor footprint for tuning. -> C5 GPIO9.
+80,GPIO39,SDIO_D2,wifi,"SDMMC slot 1 over the GPIO matrix (since 2026-12-02; was slot 0): GPIO39-44 carry the six lines in the module's pad order, so they join without crossing. 51k pull-up, series R footprint. -> C5 GPIO14."
+81,GPIO40,SDIO_D3,wifi,51k pull-up. -> C5 GPIO13.
+82,GPIO41,SDIO_CMD,wifi,51k pull-up. -> C5 GPIO10.
+83,GPIO42,SDIO_CLK,wifi,Series R + DNP capacitor footprint for tuning. -> C5 GPIO9.
+84,GPIO43,SDIO_D0,wifi,51k pull-up. -> C5 GPIO8.
 85,VDD_IO_5,3V3,power,SDIO domain tied to 3.3 V (no SD-card voltage switching). 0.1 uF.
-86,GPIO44,SDIO_CMD,wifi,51k pull-up. -> C5 GPIO10.
+86,GPIO44,SDIO_D1,wifi,51k pull-up. -> C5 GPIO7.
 87,GPIO45,C5_EN,wifi,Resets the C5 (module EN). 10k pull-up + 1 uF at module.
 88,GPIO46,C5_BOOT,wifi,"To C5 GPIO28 boot strap, so the P4 can put the C5 in ROM download mode."
 89,GPIO47,C5_U0RXD,wifi,P4 TX -> C5 U0RXD. Lets the P4 flash and recover the C5 over UART.

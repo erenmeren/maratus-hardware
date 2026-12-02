@@ -9,7 +9,8 @@ script (`tools/critical.py`, `tools/crit/`) on the stack-up JLCPCB JLC04121H-331
 `docs/reference/jlcpcb_impedance_JLC04121H-3313.png`), and the unfitted camera connector J3 with its
 CSI lines has been taken off the board. The "Draft" columns of the tables below describe the
 autorouted board of 2026-11-16, not today's. Today's figures are in `reports/layout.rpt`
-(`python3 tools/check_layout.py`: 127 PASS, 0 FAIL, 2 EXCEPTION), `reports/power.rpt`,
+(`python3 tools/check_layout.py`: 127 PASS, 0 FAIL, 0 EXCEPTION since 2026-12-02, when SDIO moved to SDMMC slot 1
+and its six lines to F.Cu without a via), `reports/power.rpt`,
 `reports/impedance.rpt`, `reports/thermal.rpt`, `reports/transient.rpt` and `reports/drc.rpt` (6
 known violations, 0 unconnected pads). For the reviewer: `check_layout` V3 lists every P4 supply
 pin's distance to its nearest 1 uF or more; beside the VDD_PSRAM pins there is room for one capacitor only (the 1 uF

@@ -110,7 +110,8 @@ HP26 = (40.85, 25.65)   # VDD_HP via of pin 26 (plan_fanout's corner via)
 VP = (53.85, 27.35)     # VDD_PSRAM via at C219, C218, C221
 YIN = 17.35             # inner via row on the north side
 V98 = (42.75, 15.95)    # TP_GPIO54 escape via
-V88 = (46.45, 7.7)      # C5_BOOT via at the corridor's north end
+V88 = (46.225, 7.4)     # C5_BOOT via at the corridor's north end (2026-12-02: straight up from pin 88, so that
+                        # SDIO D1's series part R305 fits east of it)
 V207 = (34.25, 25.95)   # VDD_HP via of C207
 V96 = (43.25, 15.7)     # 3V3 via of pin 96 (between the crystal keep-out and the MDIO via)
 
@@ -344,7 +345,7 @@ def north(pad, p):
     p.track("/C5_U0TXD", "F.Cu", SIG, [(x, y), (x, 16.3), (46.0, 15.825), (46.0, 8.75), (45.75, 8.5)])
     # C5_BOOT: up the corridor's east side to a via; its test pad stands south-west of the grid (ROUTED)
     x, y = u(88)
-    p.track("/C5_BOOT", "F.Cu", SIG, [(x, y), (x, 15.6), (46.6, 15.225), (46.6, 7.85), V88])
+    p.track("/C5_BOOT", "F.Cu", SIG, [(x, y), V88])
     p.via("/C5_BOOT", *V88, *SV)
     # C230 (100 nF, 3V3 pin 85) in the corridor: its own 3V3 via south, GND via north
     a, b = pad("C230", 1), pad("C230", 2)
@@ -475,7 +476,7 @@ ROUTED = {
              "vias": []},
     "vddo4": {"tracks": [('/p4-core/VDDO_4', 'B.Cu', 0.15, [(53.7, 18.95), (53.7, 22.05), (56.45, 24.8), (56.45, 29.8)]), ('/p4-core/VDDO_4', 'F.Cu', 0.15, [(56.45, 29.8), (57, 30.35)])],
              "vias": [('/p4-core/VDDO_4', 56.45, 29.8)]},
-    "c5boot": {"tracks": [('/C5_BOOT', 'B.Cu', 0.1, [(46.3, 7.6), (37.6, 7.6), (30.95, 14.25), (24.35, 14.25), (12.85, 25.75)]), ('/C5_BOOT', 'F.Cu', 0.1, [(12.85, 25.75), (12.55, 25.75)])],
+    "c5boot": {"tracks": [('/C5_BOOT', 'B.Cu', 0.1, [V88, (46.025, 7.6), (37.6, 7.6), (30.95, 14.25), (24.35, 14.25), (12.85, 25.75)]), ('/C5_BOOT', 'F.Cu', 0.1, [(12.85, 25.75), (12.55, 25.75)])],
              "vias": [('/C5_BOOT', 12.85, 25.75)]},
     "c207": {"tracks": [('VDD_HP', 'B.Cu', 0.2, [(34.25, 25.95), (36.9, 25.95), (36.95, 25.9), (40.6, 25.9), (40.85, 25.65)])],
              "vias": []},

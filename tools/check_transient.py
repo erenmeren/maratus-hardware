@@ -108,6 +108,22 @@ def load(path):
              [p.GetNetname().split("/")[-1] for p in f.Pads()]) for f in b.GetFootprints() if not f.IsDNP()]
 
 
+def rail_c(parts, net, bias=False, top=False):
+    """Farads from net to ground: as printed; under the rail's DC voltage; with every part at the top of its tolerance."""
+    fitted = {(r["Value"], r["Footprint"]): r["MPN"] for r in csv.DictReader(PARTS.open())}
+    total = 0.0
+    for r, v, n, fp, _ in parts:
+        if r[0] != "C" or n != {net, "GND"}:
+            continue
+        c, part = num(v), fitted.get((v, fp), "")
+        if bias and part not in BIAS and c >= 1e-6:
+            sys.exit(f"check_transient: no bias curve for {r} ({v}, {part or 'no part number'})")
+        if bias and part in BIAS:
+            c *= (1 + BIAS[part][BIAS_V.index(RAIL_V[net])] / 100) * (1 + ({"K": 0.1, "M": 0.2}[part[8]] if top else 0))
+        total += c
+    return total
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("board", nargs="?", default=str(ROOT / "hardware/core/maratus-core.kicad_pcb"))
@@ -130,21 +146,7 @@ def main():
             sys.exit(f"check_transient: expected one {kind} between {a} and {b}, found {len(got)}")
         return got[0]
 
-    fitted = {(r["Value"], r["Footprint"]): r["MPN"] for r in csv.DictReader(PARTS.open())}
-
-    def rail(net, bias=False, top=False):
-        """Farads from net to ground: as printed; under the rail's DC voltage; with every part at the top of its tolerance."""
-        total = 0.0
-        for r, v, n, fp, _ in parts:
-            if r[0] != "C" or n != {net, "GND"}:
-                continue
-            c, part = num(v), fitted.get((v, fp), "")
-            if bias and part not in BIAS and c >= 1e-6:
-                sys.exit(f"check_transient: no bias curve for {r} ({v}, {part or 'no part number'})")
-            if bias and part in BIAS:
-                c *= (1 + BIAS[part][BIAS_V.index(RAIL_V[net])] / 100) * (1 + ({"K": 0.1, "M": 0.2}[part[8]] if top else 0))
-            total += c
-        return total
+    rail = lambda net, bias=False, top=False: rail_c(parts, net, bias, top)
 
     volts = lambda net: min(float(re.search(r"([\d.]+)V", v)[1]) for r, v, n, _, _ in parts if r[0] == "C" and n == {net, "GND"}
                             and re.search(r"[\d.]+V", v))

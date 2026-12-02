@@ -31,11 +31,7 @@ import sch  # noqa: E402
 import pcbnew  # noqa: E402
 
 # {(rule id, net or "*"): "reason"}: a FAIL listed here is printed as EXCEPTION.
-EXCEPTIONS = {
-    ("S4", "/SDIO_D0"): "the P4's SDIO pin order and the module's cannot be joined on one layer (9 crossings); D0 and D1 take "
-                        "one hop on B.Cu over a ground strip on In2.Cu, ground vias at both ends (tools/crit/north.py)",
-    ("S4", "/SDIO_D1"): "as /SDIO_D0",
-}
+EXCEPTIONS = {}
 
 MM, MIL = 1e-6, 0.0254
 TOL = 0.002      # width and gap tolerance, mm

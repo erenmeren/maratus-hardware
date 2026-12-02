@@ -4,8 +4,8 @@
 Reference data:
 - tools/espressif_pins.json: pin numbers, names and alternates extracted from Espressif's
   official KiCad symbols (espressif/kicad-libraries, commit dd76561).
-- Pin-mux options below: ESP-IDF master (commit 0e6b480f), emac_periph.c and sdmmc_pins.h,
-  and the ESP32-P4 hardware design guidelines.
+- Pin-mux options below: ESP-IDF master (commit 0e6b480f), emac_periph.c, the ESP32-P4 hardware
+  design guidelines (section 1.3.11 for SDMMC slot 1 on the GPIO matrix) and ESP-Hosted 2.12.9's Kconfig.
 
 Run from the repo root:  python3 tools/check_pinmap.py
 Exit code 0 = all checks pass, 1 = at least one failed.
@@ -67,9 +67,12 @@ for sig, opts in RMII.items():
     check(len(used) == 1, f"RMII: {sig} on a valid IO MUX pin {opts}")
 check(gp(23) == "ETH_REFCLK_ALT", "RMII: GPIO23 kept as REF_50M_CLK output option")
 
-# 4. SDIO on SDMMC slot 0 IO MUX pins, and on the C5's fixed slave pins
-SLOT0 = {"SDIO_CLK": 43, "SDIO_CMD": 44, "SDIO_D0": 39, "SDIO_D1": 40, "SDIO_D2": 41, "SDIO_D3": 42}
-check(all(gp(g) == s for s, g in SLOT0.items()), "SDIO: P4 side on SDMMC slot 0 pins GPIO39-44")
+# 4. SDIO on SDMMC slot 1, and on the C5's fixed slave pins. Slot 1 goes through the GPIO matrix, any GPIO
+#    (ESP-IDF SD/SDIO host docs; ESP-Hosted 2.12.9 Kconfig ESP_HOSTED_PRIV_SDIO_PIN_*_SLOT_1, range 0-100 on a
+#    P4 without a board preset). GPIO39-44 carry the lines in the module's pad order (P4 pads 80-86 west to
+#    east against module pads 14-9 north to south), so they join on one layer without crossing.
+SLOT1 = {"SDIO_D2": 39, "SDIO_D3": 40, "SDIO_CMD": 41, "SDIO_CLK": 42, "SDIO_D0": 43, "SDIO_D1": 44}
+check(all(gp(g) == s for s, g in SLOT1.items()), "SDIO: P4 side on GPIO39-44 in the module's pad order (slot 1)")
 C5_SDIO = {"SDIO_CLK": "GPIO9", "SDIO_CMD": "GPIO10", "SDIO_D0": "GPIO8",
            "SDIO_D1": "GPIO7", "SDIO_D2": "GPIO14", "SDIO_D3": "GPIO13"}
 c5net = {}
@@ -82,7 +85,7 @@ check("SDIO_CLK" in alts["GPIO9"] and "SDIO_CMD" in alts["GPIO10"] and "SDIO_DAT
       and "SDIO_DATA1" in alts["GPIO7"] and "SDIO_DATA2" in alts["GPIO14/USB_D+"]
       and "SDIO_DATA3" in alts["GPIO13/USB_D-"], "SDIO: C5 pin functions confirmed by symbol alternates")
 c5_nets = [net for _, _, net in C5]
-for n in list(SLOT0) + ["C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD"]:
+for n in list(SLOT1) + ["C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD"]:
     check(n in gpio_nets and n in c5_nets, f"Link: {n} present on both P4 and C5")
 
 # 5. USB

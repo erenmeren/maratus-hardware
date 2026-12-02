@@ -77,7 +77,9 @@ def build(s):
     # VOUT = 0.6 V x (1 + 453k/100k) = 3.318 V
     s.R("453k 1%", "3V3", "BUCK3V3_FB", src="tlv62569.pdf p.9 eq. 2, R2 <= 200k")
     s.R("100k 1%", "BUCK3V3_FB", "GND")
-    s.C("6.8pF", "3V3", "BUCK3V3_FB", dnp=True, src="tlv62569.pdf p.9: optional feed-forward for R2 = 100k")
+    # fitted since 2026-12-02: in ngspice with TI's model (tools/sim_buck.py) it takes the 3V3 dip of a 1.14 A step from
+    # 112 to 86 mV and its recovery overshoot from about 40 to 23 % of the dip
+    s.C("6.8pF", "3V3", "BUCK3V3_FB", src="tlv62569.pdf p.9: feed-forward, 6.8 pF recommended for R2 = 100k")
     s.C("10uF 10V", "5V_SYS", fp=C0805, src="tlv62569.pdf p.10: 4.7 uF or more at the input")
     s.C("100nF", "5V_SYS")
     s.C("22uF 10V", "3V3", fp=C0805, src="tlv62569.pdf p.9 Table 4: 2.2 uH with 10-44 uF proven for VOUT >= 1.8 V")
