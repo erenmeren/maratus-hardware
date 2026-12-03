@@ -1,3 +1,7 @@
+<!-- boardrepo-badge:v1 -->
+[![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/7a2e2b86-81b3-472d-b95d-0ad83665ae97?ref=github-readme)
+<!-- /boardrepo-badge:v1 -->
+
 # maratus-hardware
 
 Open hardware for **Maratus** (maratus.co): the **Core** (an always-powered 4-inch touchscreen that
