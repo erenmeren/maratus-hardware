@@ -51,7 +51,7 @@ TE 84953-6,Connector_FFC-FPC:TE_84953-6_1x06-1MP_P1.0mm_Horizontal,C408826,TE Co
 2.2uH WPN252010U2R2MT,Inductor_SMD:L_1008_2520Metric,C279871,Sunlord,WPN252010U2R2MT,Extended,0.056,2026-11-13,
 4.7uH LPS4018-472ML,Inductor_SMD:L_Coilcraft_LPS4018,C4153163,Coilcraft,LPS4018-472MRC,Extended,1.2221,2026-11-13,the same part with another packaging suffix
 AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Alpha & Omega,AO3400A,Basic,0.0789,2026-11-13,
-ESP32-P4NRW32X,PCM_Espressif:ESP32-P4,C54540373,Espressif,ESP32-P4NRW32X,Extended,6.1481,2026-11-13,6 in stock on the day
+ESP32-P4NRW32X,PCM_Espressif:ESP32-P4,C54540373,Espressif,ESP32-P4NRW32X,Extended,6.1572,2026-12-02,"0 in stock at JLCPCB and LCSC on 2026-12-02 (6 on 2026-11-13); DigiKey 0 with 23 weeks' lead time: assembled by JLCPCB through its Global Sourcing service or as a consigned part"
 W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,C97521,Winbond,W25Q128JVSIQ,Basic,2.2594,2026-11-13,
 TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,Texas Instruments,TLV62569DBVR,Extended,0.0675,2026-11-13,
 TPS2121RUXR,Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm,C485916,Texas Instruments,TPS2121RUXR,Extended,0.8933,2026-11-13,

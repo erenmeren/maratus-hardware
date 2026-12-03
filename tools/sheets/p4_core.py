@@ -64,7 +64,7 @@ def build(s):
         for i, value in enumerate(caps):
             big = value in ("10uF", "4.7uF")
             s.C(value + (" 6.3V" if big else ""), net, fp=C0603 if big else "Capacitor_SMD:C_0402_1005Metric",
-                src=src if i == 0 else "")
+                src=src if i == 0 else "", note=src.split(":")[0].split(" (")[0])
     s.R("0R", "3V3", "3V3_USBPHY", src="EV p.2 R233; gpio map: 0R series link")
     s.flag("3V3_USBPHY")
     for net in ("VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "VDDO_4"):

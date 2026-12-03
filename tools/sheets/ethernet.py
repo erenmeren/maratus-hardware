@@ -26,7 +26,7 @@ def build(s):
     }, "Package_DFN_QFN:QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm",
         src="DS p.10 pin diagram, p.16-18 pin table; EV p.5 U8. Pins 6, 7, 15, 16, 24 open as on EV")
 
-    s.group("Supply - 0R link, decoupling, internal regulator output, bias resistor")
+    s.group("U7 IP101GRI - Supply: 0R link, decoupling, internal regulator output, bias resistor")
     s.R("0R", "3V3", "PHY_3V3", src="EV p.5 R213")
     for value in ("100nF", "10uF 6.3V", "100nF", "10uF 6.3V"):
         s.C(value, "PHY_3V3", fp=C0603 if value.startswith("10uF") else "Capacitor_SMD:C_0402_1005Metric",
@@ -36,7 +36,7 @@ def build(s):
     s.C("100nF", "PHY_REGOUT", src="EV p.5 C111")
     s.R("6.19k 1%", "PHY_ISET", "GND", src="EV p.5 R165; DS p.18")
 
-    s.group("25 MHz crystal - load capacitance of the crystal not chosen, capacitors as on EV")
+    s.group("U7 IP101GRI - 25 MHz crystal: load capacitance of the crystal not chosen, capacitors as on EV")
     s.part("Y2", "Device:Crystal_GND24", "25MHz 10ppm 3225 (CL TBD)", {"1": "PHY_XI", "3": "PHY_XO", "G": "GND"},
            "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", src="EV p.5 Y3; DS p.57 Table 13: 25 MHz, 50 ppm, 20 pF")
     s.R("0R", "PHY_X1", "PHY_XI", src="EV p.5 R161")
@@ -45,20 +45,20 @@ def build(s):
     s.C("20pF", "PHY_XO", src="EV p.5 C64")
     s.R("10M", "PHY_XI", "PHY_XO", dnp=True, src="EV p.5 R159, not fitted there either")
 
-    s.group("50 MHz reference - PHY output to the P4 and back into the PHY; DNP link for a P4-driven clock")
+    s.group("U7 IP101GRI - 50 MHz reference: PHY output to the P4 and back into the PHY; DNP link for a P4-driven clock")
     s.R("0R", "PHY_CLKO", "RMII_REF_CLK", src="EV p.5 R139: series resistor at the source (HDG p.23)")
     s.R("0R", "RMII_REF_CLK", "PHY_CLKI", src="EV p.5 R142; DS p.16: pin 10 needs 50 MHz in RMII mode")
     s.R("0R", "ETH_REFCLK_ALT", "RMII_REF_CLK", dnp=True,
         src="design-spec 6: GPIO23 option if the crystal is dropped (then remove the PHY_CLKO link)")
 
-    s.group("RMII and SMI - 0R at the PHY outputs, MDIO pull-up, reset pull-down")
+    s.group("U7 IP101GRI - RMII and SMI: 0R at the PHY outputs, MDIO pull-up, reset pull-down")
     for net in ("RXD0", "RXD1", "CRS_DV"):
         s.R("0R", "PHY_" + net, "RMII_" + net, src="EV p.5 R144, R143, R150")
     s.R("1.5k", "PHY_3V3", "ETH_MDIO", src="EV p.5 R163; design-spec 6")
     s.R("10k", "ETH_PHY_RST_N", "GND", src="assumption: keeps the PHY in reset until firmware releases it "
                                            "(design-spec 6). EV drives RESET_N directly, no pull: differs")
 
-    s.group("Strap resistors - sampled at reset release (DS p.47, p.57: 5.1k)")
+    s.group("U7 IP101GRI - Strap resistors: sampled at reset release (DS p.47, p.57: 5.1k)")
     for net, src in zip(UP, ("EV p.5 R149: COL/RMII = 1 selects RMII", "EV p.5 R155: CRS/LEDMOD = 1",
                              "EV p.5 R157: RXER/INTR_32 pull-up", "EV p.5 R141: PHY_AD0 = 1")):
         s.R("5.1k", "PHY_3V3", net, src=src)

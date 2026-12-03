@@ -880,25 +880,60 @@
 	)
 	(text "one per used rear pad of the Core; the value is the pad name (design-spec section 7)"
 		(exclude_from_sim no)
-		(at 20.32 26.67 0)
+		(at 20.32 29.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4b1920bf-f14c-5933-ab44-cd6d9b638dc8")
+		(uuid "106a9981-dc6a-59d1-bbba-cd5a82160211")
+	)
+	(text "Accessory ID"
+		(exclude_from_sim no)
+		(at 262.89 24.13 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5283a191-744e-58b1-b197-bbbdd81dbb4e")
+	)
+	(text "Harness to the base board"
+		(exclude_from_sim no)
+		(at 20.32 74.93 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce8c8c4f-783d-56a3-a5ea-dcca0ebd19c9")
+	)
+	(text "JST PH, 8 wires; twist each Ethernet pair"
+		(exclude_from_sim no)
+		(at 20.32 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d27c45c5-0326-558d-8067-9c5a5e0a9f7b")
 	)
 	(text "1.0 k to GND tells the Core that a Dock is attached (0.30 V on ACC_ID)"
 		(exclude_from_sim no)
-		(at 246.38 26.67 0)
+		(at 262.89 29.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4f6197e5-909a-51f4-bfa7-0df593cc5d27")
+		(uuid "dbc0203b-826c-5c86-9ba3-95caa9fe9d54")
 	)
 	(text "Spring pins"
 		(exclude_from_sim no)
@@ -910,106 +945,53 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "787fce07-42c7-5e8e-9e47-af2390f428ef")
+		(uuid "e8fc982b-3a16-593e-a5f7-37a7f19874da")
 	)
-	(text "Harness to the base board"
-		(exclude_from_sim no)
-		(at 343.08 24.13 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "9e3be343-45c2-520e-9ae0-51e6d918d285")
+	(junction
+		(at 223.52 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25414c8f-5046-592c-bf82-33b8a1c4449b")
 	)
-	(text "Accessory ID"
-		(exclude_from_sim no)
-		(at 246.38 24.13 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ea4ae42-3d4f-5fd7-92d8-252d6acf085c")
-	)
-	(text "JST PH, 8 wires; twist each Ethernet pair"
-		(exclude_from_sim no)
-		(at 343.08 26.67 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a48ee6a0-cc9e-55b7-8872-1be16e1b103e")
+	(junction
+		(at 210.82 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2e570066-0a2f-5624-b648-db8fbd20fc60")
 	)
 	(wire
 		(pts
-			(xy 175.26 33.02) (xy 175.26 35.56)
+			(xy 82.55 40.64) (xy 87.63 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "00ae2496-eb75-54b4-a571-259f764518c8")
+		(uuid "0f22ba63-f8d3-5ab0-b777-9dded68df360")
 	)
 	(wire
 		(pts
-			(xy 220.98 33.02) (xy 220.98 35.56)
+			(xy 36.83 97.79) (xy 34.29 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "02413ca8-0f91-50eb-9e41-b013590316d0")
+		(uuid "16bd688d-1657-5007-a444-f4e0d69ed302")
 	)
 	(wire
 		(pts
-			(xy 129.54 33.02) (xy 129.54 35.56)
+			(xy 41.91 113.03) (xy 41.91 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "163143a9-5cb9-54b5-9cd5-71d67be8c2d1")
+		(uuid "2259ccc4-3378-5ead-8615-f7253a791de7")
 	)
 	(wire
 		(pts
-			(xy 365.76 60.96) (xy 365.76 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17c12600-d9d9-5abd-9da6-52e94604ee87")
-	)
-	(wire
-		(pts
-			(xy 248.92 52.07) (xy 248.92 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d958dff-7cac-563b-bc19-a3d662f1144f")
-	)
-	(wire
-		(pts
-			(xy 68.58 33.02) (xy 68.58 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "229f7a80-31a0-552d-9f99-de44d2d8c500")
-	)
-	(wire
-		(pts
-			(xy 360.68 38.1) (xy 358.14 38.1)
+			(xy 36.83 105.41) (xy 34.29 105.41)
 		)
 		(stroke
 			(width 0)
@@ -1019,27 +1001,17 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 33.02) (xy 22.86 35.56)
+			(xy 205.74 40.64) (xy 210.82 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40e5a7fc-c876-5fd4-a89a-899cd7241e2e")
+		(uuid "4601ede1-263e-5010-ba47-3142636d09a8")
 	)
 	(wire
 		(pts
-			(xy 160.02 33.02) (xy 160.02 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f3bcdce-fcea-5544-901d-96e15dcb6c83")
-	)
-	(wire
-		(pts
-			(xy 360.68 40.64) (xy 358.14 40.64)
+			(xy 36.83 102.87) (xy 34.29 102.87)
 		)
 		(stroke
 			(width 0)
@@ -1049,7 +1021,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 43.18) (xy 358.14 43.18)
+			(xy 36.83 100.33) (xy 34.29 100.33)
 		)
 		(stroke
 			(width 0)
@@ -1059,7 +1031,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 53.34) (xy 358.14 53.34)
+			(xy 36.83 90.17) (xy 34.29 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1069,87 +1041,67 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 33.02) (xy 38.1 35.56)
+			(xy 210.82 40.64) (xy 223.52 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "589421ee-5857-5e94-8af5-f79cfde2399d")
+		(uuid "675c962f-f95c-5404-b3f0-baeb9e7ee27f")
 	)
 	(wire
 		(pts
-			(xy 114.3 33.02) (xy 114.3 35.56)
+			(xy 130.81 40.64) (xy 135.89 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "670129db-78f2-5921-94f8-76a036cd339e")
+		(uuid "9be10250-51bb-59b7-8dca-cc4fe1a5026d")
 	)
 	(wire
 		(pts
-			(xy 205.74 33.02) (xy 205.74 35.56)
+			(xy 48.26 55.88) (xy 53.34 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7cd0cbf9-7d94-5765-9b93-cbe0e33cc341")
+		(uuid "a1ab5c95-95e0-5155-9be0-c81c6a1b1b17")
 	)
 	(wire
 		(pts
-			(xy 53.34 33.02) (xy 53.34 35.56)
+			(xy 163.83 40.64) (xy 168.91 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9be4c638-7549-5e3e-a9f9-cc5d8acd1d61")
+		(uuid "b771c95f-4246-5791-b8e6-65ffeac094bd")
 	)
 	(wire
 		(pts
-			(xy 360.68 45.72) (xy 358.14 45.72)
+			(xy 36.83 107.95) (xy 34.29 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a9b7c96e-a2ba-5985-85c2-c3ce07f57cee")
+		(uuid "d165d76e-9b26-5bdc-b527-8fe6aa161031")
 	)
 	(wire
 		(pts
-			(xy 144.78 33.02) (xy 144.78 35.56)
+			(xy 49.53 40.64) (xy 54.61 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ab3c5e7d-c844-5fe0-990c-6fb860cb68a7")
+		(uuid "d71e804a-6e5c-5013-8bf9-f3da25e487ed")
 	)
 	(wire
 		(pts
-			(xy 248.92 44.45) (xy 248.92 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c747a2fc-b760-59cf-8134-c397c04ddb14")
-	)
-	(wire
-		(pts
-			(xy 190.5 33.02) (xy 190.5 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db2b271f-8b1a-5658-b92f-8e1e4d38763f")
-	)
-	(wire
-		(pts
-			(xy 360.68 48.26) (xy 358.14 48.26)
+			(xy 36.83 95.25) (xy 34.29 95.25)
 		)
 		(stroke
 			(width 0)
@@ -1159,17 +1111,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 33.02) (xy 99.06 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfac5bf6-aee6-5f54-bf38-c2d97bd80977")
-	)
-	(wire
-		(pts
-			(xy 360.68 50.8) (xy 358.14 50.8)
+			(xy 36.83 92.71) (xy 34.29 92.71)
 		)
 		(stroke
 			(width 0)
@@ -1179,149 +1121,86 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 33.02) (xy 83.82 35.56)
+			(xy 223.52 40.64) (xy 236.22 40.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f1cc24f0-162e-5043-b963-b978e2ae3fbb")
+		(uuid "f17059af-f84c-52cb-bb24-d903d5dacf19")
 	)
 	(wire
 		(pts
-			(xy 360.68 55.88) (xy 358.14 55.88)
+			(xy 274.32 36.83) (xy 279.4 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f4affd45-9ab3-52eb-8fcc-91777c0c6fe5")
-	)
-	(label "ETH_RX_N"
-		(at 358.14 55.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "179ccdf1-4612-5a0f-be41-b2469a725ff0")
-	)
-	(label "ACC_ID"
-		(at 175.26 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2e80eca0-e5b9-52cf-ba6c-299c05673c14")
-	)
-	(label "ETH_RX_P"
-		(at 83.82 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "79421ed9-da08-5ab4-9cd0-197da2d4c599")
-	)
-	(label "ETH_RX_N"
-		(at 99.06 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "84d9e9cd-35ac-598f-b0ae-3d226190bbeb")
-	)
-	(label "ACC_ID"
-		(at 248.92 41.91 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9111791d-d80b-5730-8723-6047bbdd186c")
-	)
-	(label "ETH_RX_P"
-		(at 358.14 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a0c08302-b2f2-5b38-9f92-27406004f7c2")
-	)
-	(label "ETH_TX_N"
-		(at 53.34 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c4f17e18-dcc4-5a1b-893e-5efd84920bdc")
+		(uuid "fc736608-1374-5109-b2ff-acb24b1c6ada")
 	)
 	(label "ETH_TX_P"
-		(at 38.1 35.56 270)
+		(at 34.29 97.79 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "c9fac284-ac73-565a-9ef2-9dbb57dcf839")
+		(uuid "0511c0b3-632e-56c8-b7d0-411d1c8f0967")
 	)
-	(label "ETH_TX_P"
-		(at 358.14 45.72 180)
+	(label "ACC_ID"
+		(at 48.26 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cdffa345-00e7-5e96-ad5d-c29084a9a8bb")
+		(uuid "0c81cef2-8433-5c93-b261-2a53c92910cb")
+	)
+	(label "ACC_ID"
+		(at 274.32 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "10307e41-9ac8-55b7-8e03-5038b73204ad")
+	)
+	(label "ETH_RX_N"
+		(at 34.29 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "439b397b-36e9-5215-bde1-8a319fe03e22")
+	)
+	(label "ETH_RX_N"
+		(at 163.83 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "45211243-f042-5b1f-b759-185fd03ac232")
 	)
 	(label "ETH_TX_N"
-		(at 358.14 48.26 180)
+		(at 34.29 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "ef9b5f73-7a24-5d90-8ab7-b27b46845299")
+		(uuid "6b433f0c-45b9-57e7-a50d-8e60d579ad28")
 	)
-	(global_label "VIN"
-		(shape passive)
-		(at 220.98 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "67a97014-9032-54c7-bdb9-484a6e472513")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 220.98 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 358.14 38.1 180)
+	(label "ETH_RX_P"
+		(at 34.29 105.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1329,8 +1208,49 @@
 			(justify right)
 		)
 		(uuid "703b1240-48e8-53b5-baf4-cd41362b4024")
+	)
+	(label "ETH_TX_P"
+		(at 49.53 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "791f50ba-b2d4-58fc-9c64-a60a0fef5048")
+	)
+	(label "ETH_RX_P"
+		(at 130.81 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "acbda2ae-63bb-56d3-a290-8be709641a83")
+	)
+	(label "ETH_TX_N"
+		(at 82.55 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bde78779-04ba-539d-85b1-92da9fd9e2e9")
+	)
+	(global_label "VIN"
+		(shape passive)
+		(at 205.74 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "30c85ee5-cd54-5ce1-b374-397a35cf0781")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 38.1 0)
+			(at 205.74 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1343,16 +1263,16 @@
 	)
 	(global_label "VIN"
 		(shape passive)
-		(at 129.54 35.56 270)
+		(at 34.29 90.17 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "8110e4ad-2d49-583b-863f-f00a5cec95b2")
+		(uuid "a0c08302-b2f2-5b38-9f92-27406004f7c2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 35.56 0)
+			(at 34.29 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1365,38 +1285,16 @@
 	)
 	(global_label "VIN"
 		(shape passive)
-		(at 358.14 40.64 180)
+		(at 34.29 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "986e9f84-f681-5112-9bcf-46dd9bd744ca")
+		(uuid "db443de8-80fb-555d-8cc3-b4987fe53b4f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 358.14 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VIN"
-		(shape passive)
-		(at 144.78 35.56 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bc490633-7a22-5b31-962e-e44a7b1eebca")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 35.56 0)
+			(at 34.29 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1409,7 +1307,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 114.3 33.02 0)
+		(at 184.15 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1419,7 +1317,7 @@
 		(dnp no)
 		(uuid "12a63b8b-d2ad-558e-9881-61a9683fbe06")
 		(property "Reference" "PA7"
-			(at 114.3 26.162 0)
+			(at 184.15 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1429,7 +1327,7 @@
 			)
 		)
 		(property "Value" "a7"
-			(at 114.3 27.94 0)
+			(at 184.15 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1439,7 +1337,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 119.38 33.02 0)
+			(at 189.23 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1450,7 +1348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 33.02 0)
+			(at 189.23 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1461,7 +1359,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 114.3 33.02 0)
+			(at 184.15 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1472,7 +1370,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7fc0d9b1-5e41-4337-9370-36ced8661999")
+			(uuid "fdeb589c-6ed6-4bd3-860c-efd4f25aeb97")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -1484,85 +1382,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 22.86 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21ae003e-4973-518b-81e0-95f510bf4764")
-		(property "Reference" "#PWR01001"
-			(at 22.86 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 22.86 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 22.86 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 22.86 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 22.86 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "460774e4-ab17-4354-b5b8-d2bfd91d8076")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 205.74 33.02 0)
+		(at 86.36 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1572,7 +1393,7 @@
 		(dnp no)
 		(uuid "291c66d2-dce2-5974-afe0-5ff6a899abb6")
 		(property "Reference" "#FLG101"
-			(at 205.74 31.115 0)
+			(at 86.36 53.975 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1583,7 +1404,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 205.74 29.21 0)
+			(at 86.36 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1593,7 +1414,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 33.02 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1604,7 +1425,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 33.02 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1615,7 +1436,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 205.74 33.02 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1626,7 +1447,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "33e0b98e-bcc2-4184-912e-b766eda24a96")
+			(uuid "93eaec2f-0f47-441f-81c6-dcb3cd219549")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -1639,7 +1460,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 190.5 33.02 0)
+		(at 69.85 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1649,7 +1470,7 @@
 		(dnp no)
 		(uuid "3a0c352b-5067-5cd4-9cb4-b28b91202029")
 		(property "Reference" "PB8"
-			(at 190.5 26.162 0)
+			(at 69.85 49.022 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1659,7 +1480,7 @@
 			)
 		)
 		(property "Value" "b8"
-			(at 190.5 27.94 0)
+			(at 69.85 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1669,7 +1490,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 195.58 33.02 0)
+			(at 74.93 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1680,7 +1501,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 195.58 33.02 0)
+			(at 74.93 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1691,7 +1512,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 190.5 33.02 0)
+			(at 69.85 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1702,7 +1523,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7fa16130-d296-4b01-bf51-6652d4603372")
+			(uuid "3a5d1521-adc9-4691-b4d2-dc66ca8ce812")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -1714,85 +1535,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 358.14 50.8 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3b2b45c3-a6ce-5b71-bec6-f0bf691f1d46")
-		(property "Reference" "#PWR01008"
-			(at 358.14 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 358.14 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 358.14 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 358.14 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 358.14 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f7d77125-5a15-416a-868d-f8487523b55c")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 144.78 33.02 0)
+		(at 223.52 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1802,7 +1546,7 @@
 		(dnp no)
 		(uuid "3f33974a-a019-5a5b-a9cb-b775a7e1226b")
 		(property "Reference" "PB2"
-			(at 144.78 26.162 0)
+			(at 223.52 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1812,7 +1556,7 @@
 			)
 		)
 		(property "Value" "b2"
-			(at 144.78 27.94 0)
+			(at 223.52 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1822,7 +1566,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 149.86 33.02 0)
+			(at 228.6 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1833,7 +1577,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 149.86 33.02 0)
+			(at 228.6 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1844,7 +1588,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 144.78 33.02 0)
+			(at 223.52 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1855,7 +1599,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f051e7cc-3644-4acf-9e28-a9159f00436d")
+			(uuid "575b0d2d-532a-4415-8cb2-adcc2dfedfbb")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -1868,7 +1612,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 33.02 0)
+		(at 87.63 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1878,7 +1622,7 @@
 		(dnp no)
 		(uuid "42420d69-12e1-5c9b-a2c8-3844c5e68073")
 		(property "Reference" "PA3"
-			(at 53.34 26.162 0)
+			(at 87.63 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1888,7 +1632,7 @@
 			)
 		)
 		(property "Value" "a3"
-			(at 53.34 27.94 0)
+			(at 87.63 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1898,7 +1642,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 58.42 33.02 0)
+			(at 92.71 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1909,7 +1653,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 33.02 0)
+			(at 92.71 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1920,7 +1664,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 53.34 33.02 0)
+			(at 87.63 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1931,7 +1675,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c06db216-ee7f-4b3f-b9b2-da6b8404f4ac")
+			(uuid "3d494305-e382-4a76-a188-5cdf54141c8f")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -1944,7 +1688,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 129.54 33.02 0)
+		(at 210.82 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1954,7 +1698,7 @@
 		(dnp no)
 		(uuid "4bc1eac6-44b6-5011-b508-20c64d336fa0")
 		(property "Reference" "PB1"
-			(at 129.54 26.162 0)
+			(at 210.82 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1964,7 +1708,7 @@
 			)
 		)
 		(property "Value" "b1"
-			(at 129.54 27.94 0)
+			(at 210.82 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1974,7 +1718,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 134.62 33.02 0)
+			(at 215.9 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1985,7 +1729,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 33.02 0)
+			(at 215.9 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1996,7 +1740,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 129.54 33.02 0)
+			(at 210.82 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2007,7 +1751,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "90c65fac-c107-4e47-af5e-949d8b2c4ca7")
+			(uuid "b65d3187-3024-470b-bf2a-10d71845801e")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2019,85 +1763,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 68.58 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5267c226-e5c2-5cd7-b426-ddc4c8ab560d")
-		(property "Reference" "#PWR01002"
-			(at 68.58 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 68.58 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 68.58 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d67eb640-de2c-4d01-92b8-3c39a2387394")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01002")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 160.02 33.02 0)
+		(at 22.86 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2107,7 +1774,7 @@
 		(dnp no)
 		(uuid "5a86828a-2bdf-554f-b1b2-53c0c3c2b309")
 		(property "Reference" "PB3"
-			(at 160.02 26.162 0)
+			(at 22.86 49.022 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2117,7 +1784,7 @@
 			)
 		)
 		(property "Value" "b3"
-			(at 160.02 27.94 0)
+			(at 22.86 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2127,7 +1794,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 165.1 33.02 0)
+			(at 27.94 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2138,7 +1805,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 33.02 0)
+			(at 27.94 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2149,7 +1816,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 160.02 33.02 0)
+			(at 22.86 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2160,7 +1827,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f927d730-8921-4ec9-9f71-020db211fe13")
+			(uuid "ec428576-bb00-45de-9fbc-43565fc174ec")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2173,7 +1840,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 220.98 33.02 0)
+		(at 236.22 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2183,7 +1850,7 @@
 		(dnp no)
 		(uuid "5dba462f-c9fe-566d-bdbc-d37ff3b22c9c")
 		(property "Reference" "#FLG102"
-			(at 220.98 31.115 0)
+			(at 236.22 38.735 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2194,7 +1861,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 220.98 29.21 0)
+			(at 236.22 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2204,7 +1871,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 220.98 33.02 0)
+			(at 236.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2215,7 +1882,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 33.02 0)
+			(at 236.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2226,7 +1893,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 220.98 33.02 0)
+			(at 236.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2237,7 +1904,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9655ada2-4ac5-411e-839e-6208c990d655")
+			(uuid "9a029ad2-9b16-42cc-8723-e2ecef6bf8c9")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2249,85 +1916,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 248.92 54.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5dec49cc-52e5-5782-8638-597e7f980b9e")
-		(property "Reference" "#PWR01007"
-			(at 248.92 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 248.92 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 248.92 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 248.92 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "32e2d053-eb83-4f1a-8c38-afb1762262de")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01007")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x08_MountingPin")
-		(at 365.76 45.72 0)
+		(at 41.91 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2337,7 +1927,7 @@
 		(dnp no)
 		(uuid "5e56efbb-fca2-56de-8cc8-b458e6dd8b01")
 		(property "Reference" "J1"
-			(at 365.76 35.56 0)
+			(at 41.91 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2347,7 +1937,7 @@
 			)
 		)
 		(property "Value" "B8B-PH-SM4-TB"
-			(at 367.03 58.42 0)
+			(at 43.18 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2357,7 +1947,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_PH_B8B-PH-SM4-TB_1x08-1MP_P2.00mm_Vertical"
-			(at 365.76 45.72 0)
+			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2368,7 +1958,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 365.76 45.72 0)
+			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2379,7 +1969,7 @@
 			)
 		)
 		(property "Description" "Generic connectable mounting pin connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 365.76 45.72 0)
+			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2390,7 +1980,7 @@
 			)
 		)
 		(property "Source" "jst_ePH.pdf p.4 (SMT header: the board's front lies on the Dock's plastic, so no pins may come through); p.1: 2 A per contact. Two contacts for VIN: the Core can draw 1.2 A"
-			(at 365.76 45.72 0)
+			(at 41.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2400,32 +1990,32 @@
 				)
 			)
 		)
-		(pin "4"
-			(uuid "52ce587b-9f52-4cf0-aa82-06b98aa1cc3b")
-		)
-		(pin "8"
-			(uuid "3517a064-da80-4896-a7e0-aaadfcffb466")
-		)
-		(pin "7"
-			(uuid "7abad460-4844-4e1f-a9dc-8e9da060db05")
-		)
-		(pin "1"
-			(uuid "13b26441-7adb-4d9e-a939-e12fd17cc3b3")
-		)
-		(pin "5"
-			(uuid "2b0b8088-5c7e-46b8-bae8-ae64651cdacf")
-		)
-		(pin "MP"
-			(uuid "65e58a05-2daa-4f70-8b57-465be4e86354")
-		)
 		(pin "2"
-			(uuid "0f6b4060-fdd1-42d6-921c-a6167f32c740")
-		)
-		(pin "6"
-			(uuid "e3f78960-b969-4091-b17e-e6879de365cb")
+			(uuid "bfa9a6cd-9a21-4358-af72-4bc6d7f24969")
 		)
 		(pin "3"
-			(uuid "a22f9123-b559-45a6-957c-ce17217729be")
+			(uuid "3e6fdc29-3130-4ef3-97e6-7fb076ee8b60")
+		)
+		(pin "6"
+			(uuid "591a8089-e765-4105-9a71-f70655c12e21")
+		)
+		(pin "7"
+			(uuid "c8cb8766-0824-4f97-908c-e360b7c9de36")
+		)
+		(pin "MP"
+			(uuid "27bc7967-ae40-41c9-901d-77173c06c8bb")
+		)
+		(pin "4"
+			(uuid "b658a8f1-92e3-4436-b160-177ed8175a61")
+		)
+		(pin "5"
+			(uuid "5612255c-aaf4-4a4a-ade9-12298f584cee")
+		)
+		(pin "8"
+			(uuid "f11094ce-a674-434e-8ff3-77f7590ab33d")
+		)
+		(pin "1"
+			(uuid "0e2910a4-f1e8-414a-ad40-d1079780998a")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2437,18 +2027,19 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 175.26 33.02 0)
+		(lib_id "power:GND")
+		(at 69.85 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "653eec40-f486-5dc6-b909-65c3ef71cf26")
-		(property "Reference" "PB4"
-			(at 175.26 26.162 0)
+		(uuid "639edee0-6b13-5065-ae8d-78b355856cde")
+		(property "Reference" "#PWR01005"
+			(at 69.85 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2457,8 +2048,8 @@
 				)
 			)
 		)
-		(property "Value" "b4"
-			(at 175.26 27.94 0)
+		(property "Value" "GND"
+			(at 69.85 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2467,8 +2058,8 @@
 				)
 			)
 		)
-		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 180.34 33.02 0)
+		(property "Footprint" ""
+			(at 69.85 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2479,7 +2070,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 33.02 0)
+			(at 69.85 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2489,8 +2080,8 @@
 				)
 			)
 		)
-		(property "Description" "test point"
-			(at 175.26 33.02 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 69.85 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2501,7 +2092,83 @@
 			)
 		)
 		(pin "1"
-			(uuid "ad9aab79-9a63-465c-ad08-468f30c6ecc2")
+			(uuid "ab746d47-d63d-4d7c-986a-cee35fabc0c0")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 53.34 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "653eec40-f486-5dc6-b909-65c3ef71cf26")
+		(property "Reference" "PB4"
+			(at 53.34 49.022 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "b4"
+			(at 53.34 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
+			(at 58.42 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 53.34 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "42f91bb7-2751-46a6-be1b-84bd2cfc8483")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2513,85 +2180,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 365.76 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "69fa10db-21a7-506f-b617-f11652d14d92")
-		(property "Reference" "#PWR01010"
-			(at 365.76 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 365.76 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 365.76 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 365.76 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 365.76 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dff9b96d-0ee4-4fea-966e-e01a1f67e76e")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 22.86 33.02 0)
+		(at 22.86 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2601,7 +2191,7 @@
 		(dnp no)
 		(uuid "710d5c10-c4fd-5d0f-887d-617563726d1d")
 		(property "Reference" "PA1"
-			(at 22.86 26.162 0)
+			(at 22.86 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2611,7 +2201,7 @@
 			)
 		)
 		(property "Value" "a1"
-			(at 22.86 27.94 0)
+			(at 22.86 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2621,7 +2211,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 27.94 33.02 0)
+			(at 27.94 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2632,7 +2222,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 33.02 0)
+			(at 27.94 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2643,7 +2233,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 22.86 33.02 0)
+			(at 22.86 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2654,7 +2244,7 @@
 			)
 		)
 		(property "Source" "design-spec 7 pad table; harwin_P70-2300045R.pdf pad layout"
-			(at 22.86 33.02 0)
+			(at 22.86 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2665,7 +2255,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c25f240b-4450-4432-8e01-eca238f41e9a")
+			(uuid "b62f9a67-329c-4f3a-beca-e8be9f33a709")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2678,7 +2268,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 99.06 33.02 0)
+		(at 168.91 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2688,7 +2278,7 @@
 		(dnp no)
 		(uuid "7334a456-d998-5291-b520-c775e4f141d5")
 		(property "Reference" "PA6"
-			(at 99.06 26.162 0)
+			(at 168.91 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2698,7 +2288,7 @@
 			)
 		)
 		(property "Value" "a6"
-			(at 99.06 27.94 0)
+			(at 168.91 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2708,7 +2298,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 104.14 33.02 0)
+			(at 173.99 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2719,7 +2309,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 33.02 0)
+			(at 173.99 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2730,7 +2320,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 99.06 33.02 0)
+			(at 168.91 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2741,7 +2331,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "10bff2b8-7187-44f2-9f53-a9166e0d002f")
+			(uuid "cbc2650d-2f7f-4f1c-bba7-d74c98377dec")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2754,7 +2344,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 358.14 43.18 270)
+		(at 279.4 44.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2762,9 +2352,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "760e2682-7f53-5d67-90f0-9d8824b5755b")
-		(property "Reference" "#PWR01009"
-			(at 358.14 43.18 0)
+		(uuid "91e76f8d-689d-5cf2-86bc-eb18db9e376f")
+		(property "Reference" "#PWR01007"
+			(at 279.4 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2775,7 +2365,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 358.14 43.18 0)
+			(at 279.4 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2785,7 +2375,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 358.14 43.18 0)
+			(at 279.4 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2796,7 +2386,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 358.14 43.18 0)
+			(at 279.4 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2807,7 +2397,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 358.14 43.18 0)
+			(at 279.4 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2818,7 +2408,84 @@
 			)
 		)
 		(pin "1"
-			(uuid "2c349e72-cad2-4667-a739-e19665d9212f")
+			(uuid "b68e310e-4576-4a1b-a14c-3971e545a2c5")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 34.29 102.87 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "99437a97-e4cb-5610-b25a-3b8f532e4519")
+		(property "Reference" "#PWR01009"
+			(at 34.29 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 34.29 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 34.29 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 34.29 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 34.29 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "74800383-1049-401a-ae49-90f76f9f5ae8")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -2831,7 +2498,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 35.56 0)
+		(at 34.29 95.25 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2839,9 +2506,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8de26937-0669-5a82-8155-8f1630258d23")
-		(property "Reference" "#PWR01005"
-			(at 190.5 41.91 0)
+		(uuid "a5ce56f8-1f52-5c20-8655-841182d27584")
+		(property "Reference" "#PWR01008"
+			(at 34.29 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2852,7 +2519,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 190.5 39.37 0)
+			(at 34.29 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2862,7 +2529,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 35.56 0)
+			(at 34.29 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2873,7 +2540,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 35.56 0)
+			(at 34.29 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2884,7 +2551,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 190.5 35.56 0)
+			(at 34.29 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2895,12 +2562,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6914ffa-64ed-4fa9-8315-2bd6ec99860f")
+			(uuid "7b5ea424-db8e-4f24-9ad0-62e011936590")
 		)
 		(instances
 			(project "maratus-dock-contact"
 				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01005")
+					(reference "#PWR01008")
 					(unit 1)
 				)
 			)
@@ -2908,7 +2575,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 114.3 35.56 0)
+		(at 86.36 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2916,252 +2583,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "961b0698-3c03-5b36-9523-3052696bfd59")
-		(property "Reference" "#PWR01003"
-			(at 114.3 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 114.3 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 114.3 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 114.3 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2fd4251a-b952-481c-a788-93e75fdb579f")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 83.82 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b060bbc4-48b2-557a-a781-3985535c304a")
-		(property "Reference" "PA5"
-			(at 83.82 26.162 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "a5"
-			(at 83.82 27.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 88.9 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 83.82 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dd572620-da4c-4e5c-9040-c4d5a0d24b89")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "PA5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 248.92 48.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b7bf363b-d390-5fae-9e94-151cbae741f6")
-		(property "Reference" "R101"
-			(at 250.952 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1.0k 1%"
-			(at 248.92 48.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 247.142 48.26 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 248.92 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "design-spec 7 accessory table"
-			(at 248.92 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57840baf-5835-4052-8cad-194ea3215587")
-		)
-		(pin "2"
-			(uuid "ae8ff218-ab3e-47ab-a0b4-d6b04534d75b")
-		)
-		(instances
-			(project "maratus-dock-contact"
-				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "R101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 205.74 35.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c9318d71-0d9b-5c89-a69e-76e9e98484e8")
+		(uuid "a71e6cf8-5c0e-5389-8ed7-b53b71de4267")
 		(property "Reference" "#PWR01006"
-			(at 205.74 41.91 0)
+			(at 86.36 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3172,7 +2596,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 39.37 0)
+			(at 86.36 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3182,7 +2606,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 35.56 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3193,7 +2617,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 35.56 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3204,7 +2628,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 205.74 35.56 0)
+			(at 86.36 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3215,7 +2639,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9137765f-aa8b-407a-b2f7-c2024daa1a07")
+			(uuid "0f3e66c1-ea52-4d49-9e4b-c8b43d00fd51")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -3228,7 +2652,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 38.1 33.02 0)
+		(at 135.89 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3236,9 +2660,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cbd98ad1-cd79-5c38-bb7a-9dd9e7c6093d")
-		(property "Reference" "PA2"
-			(at 38.1 26.162 0)
+		(uuid "b060bbc4-48b2-557a-a781-3985535c304a")
+		(property "Reference" "PA5"
+			(at 135.89 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3247,8 +2671,8 @@
 				)
 			)
 		)
-		(property "Value" "a2"
-			(at 38.1 27.94 0)
+		(property "Value" "a5"
+			(at 135.89 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3258,7 +2682,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 43.18 33.02 0)
+			(at 140.97 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3269,7 +2693,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 33.02 0)
+			(at 140.97 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3280,7 +2704,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 38.1 33.02 0)
+			(at 135.89 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3291,7 +2715,329 @@
 			)
 		)
 		(pin "1"
-			(uuid "e90e6f48-0247-491a-93b7-05cb39bf5469")
+			(uuid "7db1f30b-2021-4164-878c-2bf810eff765")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "PA5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 22.86 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1f0eeec-d492-5ecb-98fd-71ce86fb1e0a")
+		(property "Reference" "#PWR01004"
+			(at 22.86 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 22.86 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 22.86 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 22.86 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d722c6f1-0688-47c3-b157-415a104135c6")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 279.4 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b7bf363b-d390-5fae-9e94-151cbae741f6")
+		(property "Reference" "R101"
+			(at 281.94 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1.0k 1%"
+			(at 281.94 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 277.622 40.64 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 279.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "design-spec 7 accessory table"
+			(at 279.4 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ad4146cb-d7df-41b2-8136-b8ee5342f6a6")
+		)
+		(pin "1"
+			(uuid "2bd7598e-17e5-4278-9404-0cc928d2c02b")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "R101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 41.91 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bf78401d-0519-5c94-81c3-5e7183774c21")
+		(property "Reference" "#PWR01010"
+			(at 41.91 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 41.91 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 41.91 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 41.91 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 41.91 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "44814606-95ae-47a9-b0f9-169dd2656f03")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 54.61 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cbd98ad1-cd79-5c38-bb7a-9dd9e7c6093d")
+		(property "Reference" "PA2"
+			(at 54.61 33.782 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "a2"
+			(at 54.61 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
+			(at 59.69 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 54.61 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a90052e-debd-44ef-8cb0-eb0986d3d8fd")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -3304,7 +3050,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 68.58 33.02 0)
+		(at 104.14 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3314,7 +3060,7 @@
 		(dnp no)
 		(uuid "cefb15f3-c8b4-588d-a5ea-d859e6b8db18")
 		(property "Reference" "PA4"
-			(at 68.58 26.162 0)
+			(at 104.14 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3324,7 +3070,7 @@
 			)
 		)
 		(property "Value" "a4"
-			(at 68.58 27.94 0)
+			(at 104.14 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3334,7 +3080,7 @@
 			)
 		)
 		(property "Footprint" "maratus:SpringPin_Harwin_P70-2300045R"
-			(at 73.66 33.02 0)
+			(at 109.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3345,7 +3091,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 33.02 0)
+			(at 109.22 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3356,7 +3102,7 @@
 			)
 		)
 		(property "Description" "test point"
-			(at 68.58 33.02 0)
+			(at 104.14 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3367,7 +3113,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "862c7078-0de0-4a20-984b-975e56d04137")
+			(uuid "63b9dc75-3a41-4ae2-b217-80fc99ee11e0")
 		)
 		(instances
 			(project "maratus-dock-contact"
@@ -3380,7 +3126,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 35.56 0)
+		(at 22.86 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3388,9 +3134,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dc274998-cbf7-5893-aa5c-6d4dcace5255")
-		(property "Reference" "#PWR01004"
-			(at 160.02 41.91 0)
+		(uuid "d4db24fb-760a-546b-bf80-5d562e558403")
+		(property "Reference" "#PWR01001"
+			(at 22.86 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3401,7 +3147,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 39.37 0)
+			(at 22.86 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3411,7 +3157,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 35.56 0)
+			(at 22.86 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3422,7 +3168,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 35.56 0)
+			(at 22.86 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3433,7 +3179,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 160.02 35.56 0)
+			(at 22.86 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3444,12 +3190,166 @@
 			)
 		)
 		(pin "1"
-			(uuid "c25303fa-20e7-45d1-b5d7-05993841403e")
+			(uuid "191cd02b-5aea-44f3-8ced-da95ac8bdcac")
 		)
 		(instances
 			(project "maratus-dock-contact"
 				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
-					(reference "#PWR01004")
+					(reference "#PWR01001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 184.15 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dbe617be-139f-58ef-983e-ed517b96c7aa")
+		(property "Reference" "#PWR01003"
+			(at 184.15 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 184.15 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 184.15 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 184.15 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8a2081ba-58e1-4aac-930f-46c49d6be808")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 104.14 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e1e0e751-2360-5bba-81a6-b2952d1345ca")
+		(property "Reference" "#PWR01002"
+			(at 104.14 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 104.14 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 104.14 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06b4d2d0-73a3-4cf5-b29f-8a17924cf5c9")
+		)
+		(instances
+			(project "maratus-dock-contact"
+				(path "/86530a0d-f07e-5381-b608-702807a2ecca/50395b71-929a-5a40-8ebc-5c54abb18946"
+					(reference "#PWR01002")
 					(unit 1)
 				)
 			)

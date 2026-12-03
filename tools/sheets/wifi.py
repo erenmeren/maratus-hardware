@@ -29,21 +29,21 @@ def build(s):
     s.R("10k", "3V3", "C5_EN", src="P4X-C5 EV board p.5 R4")
     s.C("1uF", "C5_EN", src="P4X-C5 EV board p.5 C8")
 
-    s.group("SDIO - series footprints (0R, tune on the prototype), 51k pull-ups at the module, DNP cap on CLK")
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO: series footprints (0R, tune on the prototype), 51k pull-ups at the module, DNP cap on CLK")
     for net in SDIO:
         s.R("0R", net, net + "_C5", src="design-spec 5: series resistor footprint on all six lines")
     for net in SDIO[1:]:
         s.R("51k 1%", "3V3", net + "_C5", src="P4X-C5 EV board p.5 R1/R3/R5/R6/R11; no pull-up on CLK")
     s.C("TBD", "SDIO_CLK_C5", dnp=True, src="design-spec 5: DNP capacitor footprint on CLK, value from measurement")
 
-    s.group("Strap footprints (all DNP: GPIO25 and MTDI float, as on the Espressif board) and test pads")
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - strap footprints all DNP: GPIO25 and MTDI float, as on the Espressif board")
     for net in ("C5_STRAP_GPIO25", "C5_STRAP_MTDI"):
         s.R("10k", "3V3", net, dnp=True, src="C5 datasheet p.18 Table 4-4: SDIO sampling/driving edge")
         s.R("10k", net, "GND", dnp=True)
     for net in ("C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD", "C5_STRAP_GPIO27", "C5_STRAP_GPIO26", "C5_WAKE_C5"):
         s.tp(net)
 
-    s.group("Host wake-up - C5 GPIO2 wakes the sleeping P4 on GPIO0 (an LP pin), active high")
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - host wake-up: C5 GPIO2 wakes the sleeping P4 on GPIO0 (an LP pin), active high")
     s.R("0R", "C5_WAKE", "C5_WAKE_C5",
         src="ESP-Hosted docs/features/power-save.md: coprocessor output to an RTC-capable host input, default level "
             "high; its Kconfig default for the P4X-C5 board on SDIO is C5 GPIO2. Same link on the P4X-C5 EV board "

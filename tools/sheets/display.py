@@ -73,6 +73,10 @@ def build(s):
                                                   "typical, 168 mA maximum")
     s.R("100k", "LED_A", "GND", src="assumption: discharges the output capacitor after an open-LED shutdown, so "
                                     "plugging the panel back in does not dump up to 39 V into a 6 V array")
-    s.R("100k", "LCD_BL_PWM", "GND", src="gpio map: backlight off while the P4 is in reset")
+    # 1k since 2026-12-03: after reset GPIO2 is pad JTAG MTCK with its 45k pull-up on (esp32-p4_datasheet_en.pdf p.17
+    # Table 2-1 note 5); against 100k (and the 300k inside CTRL) it sat at about 2.1 V, above CTRL's 1.2 V, so the
+    # backlight came on at full current from reset release until firmware took the pin. With 1k: 0.07 V.
+    s.R("1k", "LCD_BL_PWM", "GND", src="gpio map: backlight off in reset and boot. esp32-p4_datasheet_en.pdf p.17 note 5 "
+                                       "(GPIO2 weak pull-up after reset), p.90 RPU 45k; tps61169.pdf p.5: VL 0.4 V, 300k pull-down")
     s.tp("LED_A")
     s.tp("LED_K")

@@ -1,6 +1,6 @@
 P4 pin,P4 pin name,Net,Group,Notes
 1,GPIO1,TP_GPIO1,spare,Test pad. 32 kHz crystal not fitted (time comes from SNTP).
-2,GPIO2,LCD_BL_PWM,display,LEDC PWM to backlight boost driver CTRL/EN. 100k pull-down so backlight is off in reset.
+2,GPIO2,LCD_BL_PWM,display,LEDC PWM to backlight boost driver CTRL/EN. 1k pull-down so backlight is off in reset and boot (GPIO2 has the pad-JTAG 45k pull-up after reset).
 3,GPIO3,LCD_RST_N,display,"Panel reset, active low. 10k pull-up to 3V3."
 4,GPIO4,TP_RST_N,touch,Touch controller reset.
 5,GPIO5,TP_INT,touch,Touch interrupt.

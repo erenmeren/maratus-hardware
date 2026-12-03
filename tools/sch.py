@@ -7,9 +7,14 @@
 The .kicad_sch files are generated output. Edit tools/sheets/<sheet>.py and regenerate;
 edits made in the KiCad GUI are lost on the next run.
 
-Style: every pin gets a short stub and a label (or a GND symbol / no-connect flag). Parts are
-connected by net name, not by drawn wires. Rails are global labels, nets that leave a sheet are
-hierarchical labels, everything else is a local label.
+Style (since 2026-12-03, after Espressif found the label-only drawing hard to read): parts are drawn
+wired to what they belong to. In each group an IC's left and right pins are wired out to the passives on
+that pin's net: pull-ups go up to a rail label, shunts down to GND, a series part sits in line with the
+next net's parts after it, and a rail pin carries the group's capacitors for that rail. Passives that
+belong to no IC pin form small trees rooted at a label; capacitors from a rail to GND form a bank under
+the rail's label (one bank per `note`, e.g. per P4 supply pad). Every net keeps its name as a label.
+Pins with nothing in the group keep a stub and a label. Rails are global labels, nets that leave a sheet
+are hierarchical labels, everything else is a local label. A group title used again adds to that group.
 
 Checks done here (the generator fails instead of writing a wrong file):
 - every pin of every part is assigned a net or NC, by pin number or pin name
@@ -234,7 +239,7 @@ class Sheet:
         self.count[prefix] += 1
         return f"{prefix}{self.base + self.count[prefix]}"
 
-    def part(self, ref, lib_id, value, pins, fp, src="", dnp=False):
+    def part(self, ref, lib_id, value, pins, fp, src="", dnp=False, note=""):
         """pins: {pin number or pin name: net}. Use NC for a deliberately open pin."""
         if fp:
             pads = footprint_pads(fp)
@@ -252,7 +257,7 @@ class Sheet:
             used.add(key)
         if set(pins) - used:
             raise SystemExit(f"{self.name}/{ref}: {lib_id} has no pin {sorted(set(pins) - used)}")
-        self.items.append(("part", dict(ref=ref, lib_id=lib_id, value=value, nets=nets, fp=fp, src=src, dnp=dnp)))
+        self.items.append(("part", dict(ref=ref, lib_id=lib_id, value=value, nets=nets, fp=fp, src=src, dnp=dnp, note=note)))
         return ref
 
     def R(self, value, a, b, fp=R0402, **kw):
@@ -278,7 +283,7 @@ class Sheet:
         self.single_ok |= set(nets)
 
     # -- rendering --
-    def _instance(self, lib_id, ref, value, x, y, unit=1, rot=0, fp="", src="", dnp=False, key=""):
+    def _instance(self, lib_id, ref, value, x, y, unit=1, rot=0, fp="", src="", dnp=False, key="", place=None):
         props = props_of(lib_id)
         s = (f'\t(symbol (lib_id {q(lib_id)}) (at {num(x)} {num(y)} {rot}) (unit {unit}) (exclude_from_sim no) '
              f'(in_bom {"no" if ref.startswith("#") else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) '
@@ -293,7 +298,12 @@ class Sheet:
             lib_hidden = k in props and ("hide" in dump(props[k]))
             hide = k not in ("Reference", "Value") or lib_hidden or ref.startswith("#") and k == "Reference"
             px, py = float(at[1]), float(at[2])
-            if rot:  # only one-pin symbols at the origin are rotated; keep their text near the pin
+            if place and k in place:  # two-terminal parts placed by the layout: text beside the body
+                fx, fy, just = place[k]
+                s += (f'\t\t(property {q(k)} {q(v)} (at {num(fx)} {num(fy)} {rot % 180}) '
+                      f'{FONT % ((f"(justify {just})" if just else "") + (" (hide yes)" if hide else ""))})\n')
+                continue
+            if rot:  # one-pin symbols: keep their text near the pin
                 px, py = 0, -5.08 if rot == 180 else 0
             s += (f'\t\t(property {q(k)} {q(v)} (at {num(x + px)} {num(y - py)} {at[3] if len(at) > 3 and not rot else 0}) '
                   f'{FONT % ("(hide yes)" if hide else "")})\n')
@@ -321,81 +331,312 @@ class Sheet:
             return s + f'\t(hierarchical_label {q(net)} (shape {interface(self.name)[net][0]}) {tail}'
         return s + f'\t(label {q(net)} {tail}'
 
-    def _layout(self, pw, ph):
-        """Each group is laid out as a box (parts flow left to right, wrapping); boxes are shelf-packed."""
-        left, top, width, fits = 20.32, 20.32, pw - 20, True
-        boxes = []  # (title, note, [(item, unit, pin positions, x, y)], box width, box height)
+    # -- layout: parts are drawn wired to what they belong to --
+    # Each group is a box. An IC (any part that is not a one- or two-terminal part) sits in it with its left and
+    # right pins wired out to "trees": the passives on that pin's net hang off a horizontal bus (pull-ups up to a
+    # rail label, shunts down to GND, a series part in line with the next net's tree after it). Pins whose net has
+    # no passive in the group keep a stub and a label. Passives that belong to no IC pin are drawn as loose trees
+    # rooted at a label; capacitors from a rail to GND form a bank under that rail's label.
+    def _ctx(self, parts):
+        count = collections.Counter(n for kind, it in self.items if kind == "part" for n in it["nets"].values())
+        return dict(free=[p for p in parts if small(p)], count=count, pinnets=set(), iface=interface(self.name))
+
+    def _kids(self, net, ctx, note=None):
+        out = []
+        for it in ctx["free"]:
+            nets = list(it["nets"].values())
+            if net not in nets or nets.count(net) > 1:
+                continue
+            far = next((n for n in nets if n != net), None)
+            ok = far in ("GND", None) or far in RAILS and net not in RAILS   # a local supply hangs off a rail
+            if net in self.supplies and (not ok or (it.get("note") or None) != (note or None)):
+                continue
+            out.append((it, far))
+        return out
+
+    def _tree(self, net, s, ctx, attached, note=None):
+        """Canvas with the bus of `net` starting at (0, 0) and running in direction s (+1 right, -1 left)."""
+        kids = self._kids(net, ctx, note)
+        for it, _ in kids:
+            ctx["free"].remove(it)
+        cv = Canvas()
+        need = net in self.supplies or net in ctx["iface"] or ctx["count"][net] > len(kids) + attached
+        shunts = [(it, far) for it, far in kids if far is None or far == "GND"
+                  or far in self.supplies and not it["lib_id"].startswith("Device:L")]
+        series = [(it, far) for it, far in kids if (it, far) not in shunts]
+        inline = series.pop() if series and not (need and attached) else None
+        edge, taps = 0.0, []
+        if attached and not need:   # the net's name rides on the first piece of the bus
+            taps.append(grid(s * G, s))
+            cv.add("label", net, taps[0], 0, 0 if s > 0 else 180)
+            edge = taps[0] + s * est(net)
+
+        def column(tw):
+            nonlocal edge
+            if s > 0:
+                x = grid(edge + 2 * G, 1)
+                edge = x + G + tw
+            else:
+                x = grid(edge - 2 * G - tw, -1)
+                edge = x - G
+            taps.append(x)
+            return x
+
+        ups = [k for k in shunts if k[1] != "GND"]
+        downs = [k for k in shunts if k[1] == "GND"]
+        for i in range(max(len(ups), len(downs))):   # a pull-up above and a pull-down below share a column
+            pair = [k for k in (ups[i:i + 1] + downs[i:i + 1])]
+            x = column(max(max(text_w(it), est(far) - G if far and far != "GND" else 0) for it, far in pair))
+            for it, far in pair:
+                fx, fy = cv.small(it, net, (x, 0), 270 if far == "GND" else 90)
+                if far == "GND":
+                    cv.add("gnd", fx, fy)
+                elif far:   # the rail's label lies flat on top of the pull-up
+                    cv.add("wire", fx, fy, fx, fy - G, far)
+                    cv.add("label", far, fx, fy - G, 0)
+        drops = []
+        for it, far in series:
+            x = column(text_w(it))
+            drops.append((x, cv.small(it, net, (x, 0), 270), far))
+        if inline:
+            it, far = inline
+            x = grid(edge + 2 * G, 1) if s > 0 else grid(edge - 2 * G, -1)
+            taps.append(x)
+            fx, fy = cv.small(it, net, (x, 0), 0 if s > 0 else 180)
+            over = grid(max(0, text_w(it) / 2 - abs(fx - x) / 2), 1)   # text wider than the part: wire on
+            if over:
+                cv.add("wire", fx, fy, fx + s * over, fy, far)
+            cv.extend(self._far(far, s, ctx), fx + s * over, fy)
+            edge = fx + s * over
+        start = 0.0
+        if not attached:
+            cv.add("label", net, 0, 0, 180 if s > 0 else 0)
+        if attached and need:
+            x = grid(edge + 2 * G, 1) if s > 0 else grid(edge - 2 * G, -1)
+            taps.append(x)
+            cv.add("label", net, x, 0, 0 if s > 0 else 180)
+        pts = sorted({start, *taps}, key=lambda v: s * v)
+        for a, b in zip(pts, pts[1:]):
+            cv.add("wire", a, 0, b, 0, net)
+        bottom = cv.bbox()[3]
+        for x, (fx, fy), far in sorted(drops, key=lambda d: -s * d[0]):
+            sub = self._far(far, s, ctx)
+            sb = sub.bbox()
+            y = max(fy, grid(bottom + G - sb[1], 1))
+            if y > fy:
+                cv.add("wire", fx, fy, fx, y, far)
+            cv.extend(sub, fx, y)
+            bottom = y + sb[3]
+        if note:
+            b = cv.bbox()
+            cv.add("text", note, b[0], b[1] - 1.27, 1.27)
+        return cv
+
+    def _far(self, net, s, ctx):
+        """What hangs on the far end of a series part: the next net's tree, or its label."""
+        if (net in self.supplies or net not in ctx["pinnets"]) and self._kids(net, ctx):
+            return self._tree(net, s, ctx, True)
+        cv = Canvas()
+        cv.add("label", net, 0, 0, 0 if s > 0 else 180)
+        return cv
+
+    def _cluster(self, item, unit, ctx, blocks=True):
+        cv = Canvas()
+        cv.add("sym", item, unit, 0, 0, 0)
+        ends = {}
+        for x, y, a, net, p in place_pins(item, unit, 0, 0, 0):
+            if ends.setdefault((x, y, a), net) != net:
+                raise SystemExit(f"{self.name}/{item['ref']}: stacked pins at {p.num} need one net")
+        trees, done = {"L": [], "R": []}, set()
+        for (x, y, a), net in sorted(ends.items(), key=lambda e: (e[0][1], e[0][0])):
+            side = SIDE[a][0]
+            if (blocks and side in "LR" and net not in ("GND", NC) and net not in done
+                    and self._kids(net, ctx)):
+                done.add(net)
+                trees[side].append((y, x, self._tree(net, -1 if side == "L" else 1, ctx, True)))
+            else:
+                cv.add("stub", net, x, y, a, f"{item['ref']}/{unit}/{num(x)}/{num(y)}")
+        for side, s in (("R", 1), ("L", -1)):
+            if not trees[side]:
+                continue
+            xs = [x for (x, y, a) in ends if SIDE[a][0] == side]
+            edge = max(xs) if s > 0 else min(xs)
+            lab = max([STUB + (5 if n == "GND" else est(n)) for (x, y, a), n in ends.items()
+                       if SIDE[a][0] == side and n != NC and n not in done] + [0])
+            col0 = grid(edge + s * (lab + G), s)
+            placed, prev = [], -1e9
+            for y, x, t in trees[side]:
+                b = t.bbox()
+                ty = y if y + b[1] >= prev + G else grid(prev + G - b[1], 1)
+                placed.append((y, x, t, ty))
+                prev = ty + b[3]
+            jogs = [p for p in placed if p[3] != p[0]]
+            root = col0 + s * (len(jogs) + 1) * G if jogs else col0
+            for y, x, t, ty in placed:
+                net = ends[(x, y, next(a for (xx, yy, a) in ends if (xx, yy) == (x, y)))]
+                if ty == y:
+                    cv.add("wire", x, y, root, y, net)
+                else:
+                    cx = col0 + s * (len(jogs) - jogs.index((y, x, t, ty))) * G
+                    cv.add("wire", x, y, cx, y, net)
+                    cv.add("wire", cx, y, cx, ty, net)
+                    cv.add("wire", cx, ty, root, ty, net)
+                cv.extend(t, root, ty)
+        return cv
+
+    def _group_canvas(self, title, notes, items):
+        parts = [it for kind, it in items if kind == "part"]
+        ctx = self._ctx(parts)
+        big = [it for it in parts if not small(it)]
+        ctx["pinnets"] = {n for it in big for n in it["nets"].values()}
+        elems = []
+        for it in big:
+            for unit in sorted({p.unit for p in pins_of(it["lib_id"]) if p.unit}) or [1]:
+                elems.append(self._cluster(it, unit, ctx))
+        for it in parts:
+            if it not in ctx["free"]:
+                continue
+            nets = list(it["nets"].values())
+            if set(nets) == {"GND"}:     # PWR_FLAG on GND
+                ctx["free"].remove(it)
+                cv = Canvas()
+                cv.small(it, "GND", (0, 0), 90)
+                cv.add("gnd", 0, 0)
+                elems.append(cv)
+                continue
+            sig = [n for n in nets if n != "GND" and n not in self.supplies]
+            root = (sig or [n for n in nets if n != "GND" and n not in RAILS] or [n for n in nets if n != "GND"])[0]
+            if root in self.supplies:
+                elems.append(self._tree(root, 1, ctx, False, it.get("note")))
+            else:
+                elems.append(self._tree(root, 1, ctx, False))
+        for it in list(ctx["free"]):     # anything the rules above did not take: stubs and labels
+            ctx["free"].remove(it)
+            elems.append(self._cluster(it, 1, ctx, blocks=False))
+        for kind, it in items:
+            if kind == "park":
+                cv = Canvas()
+                for i, net in enumerate(it):
+                    cv.add("label", net, 0, G * i, 180)
+                elems.append(cv)
+        # pack the elements in rows
+        width = max([240] + [e.bbox()[2] - e.bbox()[0] for e in elems])
+        box, x, y, row = Canvas(), 0.0, 12.7, 0.0
+        for e in elems:
+            b = e.bbox()
+            w, h = b[2] - b[0], b[3] - b[1]
+            if x > 0 and x + w > width:
+                x, y, row = 0.0, y + row + 2 * G, 0.0
+            box.extend(e, grid(x - b[0], 1), grid(y - b[1], 1))
+            x, row = x + w + 3 * G, max(row, h)
+        box.add("title", title, 0, 3.81 - 2.54 * len(notes), 2.54)
+        for i, note in enumerate(notes):
+            box.add("text", note, 0, 6.35 - 2.54 * (len(notes) - 1 - i), 1.27)
+        return box
+
+    def _layout(self):
+        # nets drawn like rails: the global rails and the local supplies that carry a PWR_FLAG
+        self.supplies = RAILS | {n for kind, it in self.items if kind == "part" and it["lib_id"] == "power:PWR_FLAG"
+                                 for n in it["nets"].values()} - {"GND"}
+        groups, cur = [], None
         for kind, item in self.items:
             if kind == "group":
                 title, _, note = item.partition(" - ")
-                boxes.append([title, note, [], max(2.2 * len(title), 1.2 * len(note)), 10.16])
-                self._cursor = [0, 10.16, 0]  # x, y, row height inside the box
-                continue
-            cur, box = self._cursor, boxes[-1]
-            if kind == "park":
-                box[2].append((item, None, None, cur[0], cur[1]))
-                cur[0], cur[2] = cur[0] + 45.72, max(cur[2], 2.54 * len(item) + 2.54)
-                box[3], box[4] = max(box[3], cur[0]), max(box[4], cur[1] + cur[2])
-                continue
-            pins = pins_of(item["lib_id"])
-            for unit in sorted({p.unit for p in pins if p.unit}) or [1]:
-                pos = {}
-                for p in pins:
-                    if p.unit in (0, unit):
-                        net = item["nets"][p.num]
-                        if pos.setdefault((p.x, p.y, p.ang), net) != net:
-                            raise SystemExit(f"{self.name}/{item['ref']}: stacked pins at {p.num} need one net")
-                big = len(pos) > 3
-                m = dict(L=2.54, R=7.62, T=7.62 if big else 2.54, B=2.54)
-                for (x, y, a), net in pos.items():
-                    if net != NC:
-                        m[SIDE[a][0]] = max(m[SIDE[a][0]], STUB + est(net))
-                xs, ys = [k[0] for k in pos], [k[1] for k in pos]
-                w, h = max(xs) - min(xs) + m["L"] + m["R"] + 2.54, max(ys) - min(ys) + m["T"] + m["B"] + 2.54
-                if cur[0] + w > 0.62 * (width - left) and cur[0] > 0:  # squarish boxes pack better
-                    cur[:] = [0, cur[1] + cur[2] + 5.08, 0]
-                box[2].append((item, unit, pos, cur[0] + m["L"] - min(xs), cur[1] + m["T"] + max(ys)))
-                cur[0], cur[2] = cur[0] + w + 2.54, max(cur[2], h)
-                box[3], box[4] = max(box[3], cur[0]), max(box[4], cur[1] + cur[2])
-        body, libs, uses = "", {"power:GND"}, collections.Counter()
-        self.count["#PWR"] = 0
-        x, y, shelf_h = left, top, 0
-        for title, note, cells, bw, bh in boxes:
+                cur = next((g for g in groups if g[0] == title), None)   # the same title again adds to that group
+                if cur is None:
+                    cur = [title, [], []]
+                    groups.append(cur)
+                if note:
+                    cur[1].append(note)
+            else:
+                cur[2].append((kind, item))
+        return [self._group_canvas(*g) for g in groups]
+
+    def _page(self, boxes, pw, ph):
+        left, top, width = 20.32, 20.32, pw - 20
+        page, x, y, shelf, fits = Canvas(), left, top, 0.0, True
+        for box in boxes:
+            b = box.bbox()
+            bw, bh = b[2] - b[0], b[3] - b[1]
             if x + bw > width and x > left:
-                x, y, shelf_h = left, y + shelf_h + 10.16, 0
-            body += (f'\t(text {q(title)} (exclude_from_sim no) (at {num(x)} {num(y + 3.81)} 0) '
-                     f'(effects (font (size 2.54 2.54) (bold yes)) (justify left bottom)) (uuid "{uid(self.name, "group", title)}"))\n')
-            if note:
-                body += (f'\t(text {q(note)} (exclude_from_sim no) (at {num(x)} {num(y + 6.35)} 0) '
-                         f'(effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{uid(self.name, "note", title)}"))\n')
-            for item, unit, pos, rx, ry in cells:
-                ox, oy = snap(x + rx), snap(y + ry)
-                if unit is None:  # parked nets
-                    for i, net in enumerate(item):
-                        uses[net] += 1
-                        body += (f'\t(hierarchical_label {q(net)} (shape {interface(self.name)[net][0]}) '
-                                 f'(at {num(ox + 35.56)} {num(oy + 2.54 * i)} 180) {FONT % "(justify right)"} '
-                                 f'(uuid "{uid(self.name, "park", net)}"))\n')
-                    continue
-                libs.add(item["lib_id"])
-                body += self._instance(item["lib_id"], item["ref"], item["value"], ox, oy, unit, 0, item["fp"],
-                                       item["src"], item["dnp"])
-                for (px, py, a), net in sorted(pos.items()):
-                    body += self._net(net, ox + px, oy - py, a, f"{item['ref']}/{unit}/{px}/{py}", uses)
-            # stay inside the frame and clear of the title block (bottom right, about 190 x 45 mm)
+                x, y, shelf = left, y + shelf + 10.16, 0.0
+            page.extend(box, grid(x - b[0], 1), grid(y - b[1], 1))
             fits &= y + bh < ph - 15 and not (x + bw > pw - 200 and y + bh > ph - 55)
-            x, shelf_h = x + bw + 12.7, max(shelf_h, bh)
-        return (body, libs, uses) if fits else None
+            x, shelf = x + bw + 12.7, max(shelf, bh)
+        return page if fits else None
+
+    def _emit(self, page):
+        body, libs, uses, iface, n = "", {"power:GND"}, collections.Counter(), interface(self.name), 0
+        self.count["#PWR"] = 0
+        points = collections.Counter()   # connection points, for junctions
+        segs = []
+        for kind, *a in page.p:
+            n += 1
+            key = f"{kind}/{n}"
+            if kind == "sym":
+                it, unit, x, y, rot = a
+                libs.add(it["lib_id"])
+                body += self._instance(it["lib_id"], it["ref"], it["value"], x, y, unit, rot, it["fp"], it["src"],
+                                       it["dnp"], place=small_fields(it, x, y, rot) or big_fields(it, unit, x, y))
+                for px, py, _, net, _ in place_pins(it, unit, x, y, rot):
+                    points[(px, py)] += 1
+            elif kind == "stub":
+                net, x, y, ang, k = a
+                body += self._net(net, x, y, ang, k, uses)
+                if net != NC:
+                    _, dx, dy, _ = SIDE[ang]
+                    segs.append((x, y, x + dx * STUB, y + dy * STUB))
+            elif kind == "wire":
+                x1, y1, x2, y2, net = a
+                if (x1, y1) == (x2, y2):
+                    continue
+                segs.append((x1, y1, x2, y2))
+                body += (f'\t(wire (pts (xy {num(x1)} {num(y1)}) (xy {num(x2)} {num(y2)})) (stroke (width 0) '
+                         f'(type default)) (uuid "{uid(self.name, key)}"))\n')
+            elif kind == "label":
+                net, x, y, ang = a
+                uses[net] += 1
+                tail = (f'(at {num(x)} {num(y)} {ang}) {FONT % f"(justify {JUST[ang]})"} '
+                        f'(uuid "{uid(self.name, key)}"))\n')
+                if net in RAILS:
+                    body += f'\t(global_label {q(net)} (shape passive) {tail}'
+                elif net in iface:
+                    body += f'\t(hierarchical_label {q(net)} (shape {iface[net][0]}) {tail}'
+                else:
+                    body += f'\t(label {q(net)} {tail}'
+            elif kind == "gnd":
+                x, y = a
+                self.count["#PWR"] += 1
+                body += self._instance("power:GND", f"#PWR{self.base * 10 + self.count['#PWR']:05d}", "GND", x, y,
+                                       key=key)
+            elif kind in ("text", "title"):
+                text, x, y, size = a
+                bold = "(bold yes)" if kind == "title" else ""
+                body += (f'\t(text {q(text)} (exclude_from_sim no) (at {num(x)} {num(y)} 0) (effects (font (size '
+                         f'{size} {size}) {bold}) (justify left bottom)) (uuid "{uid(self.name, key)}"))\n')
+        for x1, y1, x2, y2 in segs:
+            points[(x1, y1)] += 1
+            points[(x2, y2)] += 1
+        for (x, y), c in points.items():
+            if c >= 3:
+                body += f'\t(junction (at {num(x)} {num(y)}) (diameter 0) (color 0 0 0 0) (uuid "{uid(self.name, "j", num(x), num(y))}"))\n'
+            for x1, y1, x2, y2 in segs:   # a point inside a wire would join it without a visible reason
+                if (min(x1, x2) < x < max(x1, x2) and y1 == y2 == y) or (min(y1, y2) < y < max(y1, y2) and x1 == x2 == x):
+                    raise SystemExit(f"{self.name}: connection point ({num(x)}, {num(y)}) lies inside a wire")
+        return body, libs, uses
 
     def render(self):
+        boxes = self._layout()
         for paper, pw, ph in PAPERS:
-            out = self._layout(pw, ph)
-            if out:
+            page = self._page(boxes, pw, ph)
+            if page:
                 break
-        body, libs, uses = out
+        body, libs, uses = self._emit(page)
         iface = interface(self.name)
-        unused = [n for n in iface if not uses[n]]
-        single = [n for n, c in uses.items() if c == 1 and n not in iface and n not in RAILS and n != "GND"
+        pins = collections.Counter(n for kind, it in self.items if kind == "part" for n in it["nets"].values())
+        parked = {n for kind, it in self.items if kind == "park" for n in it}
+        unused = [n for n in iface if not pins[n] and n not in parked]
+        single = [n for n, c in pins.items() if c == 1 and n not in iface and n not in RAILS and n not in ("GND", NC)
                   and n not in self.single_ok]
         if self.items and (unused or single):
             raise SystemExit(f"{self.name}: unused hierarchical nets {unused}; local nets on one pin only {single}")
@@ -407,6 +648,167 @@ class Sheet:
         lib_text = "".join("\t\t" + dump(lib_symbol(l)) + "\n" for l in sorted(libs))
         return header(self.name, self.name, paper).replace("\t(lib_symbols)\n", f"\t(lib_symbols\n{lib_text}\t)\n") \
             + body + "\t(embedded_fonts no)\n)\n"
+
+
+G = 2.54
+
+
+def grid(v, s):
+    """v on the 1.27 mm grid, rounded away from the origin in direction s."""
+    k = v / 1.27
+    return round((math.ceil(k - 1e-6) if s > 0 else math.floor(k + 1e-6)) * 1.27, 4)
+
+
+def rot_pt(x, y, r):
+    return {0: (x, y), 90: (-y, x), 180: (-x, -y), 270: (y, -x)}[r % 360]
+
+
+def place_pins(it, unit, x, y, rot):
+    """(x, y, side angle, net, pin) of every pin end of one placed unit, in sheet coordinates."""
+    out = []
+    for p in pins_of(it["lib_id"]):
+        if p.unit in (0, unit):
+            rx, ry = rot_pt(p.x, p.y, rot)
+            out.append((round(x + rx, 4), round(y - ry, 4), (p.ang + rot) % 360, it["nets"][p.num], p))
+    return out
+
+
+def small(it):
+    """One-terminal parts and two-terminal parts with the pins on opposite ends: drawn inside trees."""
+    pins = pins_of(it["lib_id"])
+    if len(pins) == 1:
+        return True
+    if len(pins) != 2:
+        return False
+    a, b = pins
+    return (a.ang - b.ang) % 360 == 180 and (a.x == b.x or a.y == b.y)
+
+
+def text_w(it):
+    return 1.25 * max(len(it["ref"]), len(it["value"])) + 1
+
+
+def small_fields(it, x, y, rot):
+    """Reference and value beside a rotated two-terminal part; None keeps the library positions."""
+    if not small(it) or len(pins_of(it["lib_id"])) == 1:
+        return None
+    a, b = place_pins(it, 1, x, y, rot)[:2]
+    if a[0] == b[0]:   # vertical
+        just = "right" if rot == 180 else "left"   # KiCad mirrors the justification of a part turned upside down
+        return {"Reference": (x + 2.54, y - 1.27, just), "Value": (x + 2.54, y + 1.27, just)}
+    return {"Reference": (x, y - 3.175, None), "Value": (x, y + 3.175, None)}
+
+
+def body_rect(it, unit):
+    """(x0, y0, x1, y1) in sheet coordinates relative to the symbol of a big part's body, or None."""
+    name = it["lib_id"].split(":", 1)[1]
+    for u in kids(lib_symbol(it["lib_id"]), "symbol"):
+        n, style = map(int, uq(u[1])[len(name) + 1:].split("_"))
+        if n in (0, unit) and style <= 1:
+            for r in kids(u, "rectangle"):
+                (x0, y0), (x1, y1) = [map(float, kids(r, k)[0][1:3]) for k in ("start", "end")]
+                if abs(x1 - x0) > 6:
+                    return min(x0, x1), -max(y0, y1), max(x0, x1), -min(y0, y1)
+    return None
+
+
+def big_fields(it, unit, x, y):
+    if small(it) or any(SIDE[p[2]][0] == "T" for p in place_pins(it, unit, 0, 0, 0)):
+        return None
+    r = body_rect(it, unit)
+    if not r:
+        return None
+    return {"Reference": (x + r[0], y + r[1] - 3.81, "left bottom"), "Value": (x + r[0], y + r[1] - 1.27, "left bottom")}
+
+
+class Canvas:
+    """Drawing primitives in local coordinates."""
+    def __init__(self):
+        self.p = []
+
+    def add(self, *prim):
+        self.p.append(tuple(round(v, 4) if isinstance(v, float) else v for v in prim))
+
+    def extend(self, other, dx, dy):
+        for kind, *a in other.p:
+            if kind in ("sym",):
+                it, unit, x, y, rot = a
+                self.p.append((kind, it, unit, round(x + dx, 4), round(y + dy, 4), rot))
+            elif kind == "stub":
+                net, x, y, ang, k = a
+                self.p.append((kind, net, round(x + dx, 4), round(y + dy, 4), ang, k))
+            elif kind == "wire":
+                x1, y1, x2, y2, net = a
+                self.p.append((kind, round(x1 + dx, 4), round(y1 + dy, 4), round(x2 + dx, 4), round(y2 + dy, 4), net))
+            elif kind == "label":
+                net, x, y, ang = a
+                self.p.append((kind, net, round(x + dx, 4), round(y + dy, 4), ang))
+            elif kind == "gnd":
+                self.p.append((kind, round(a[0] + dx, 4), round(a[1] + dy, 4)))
+            else:
+                text, x, y, size = a
+                self.p.append((kind, text, round(x + dx, 4), round(y + dy, 4), size))
+
+    def small(self, it, net, pt, target):
+        """Place a one- or two-terminal part with its pin on `net` at pt, that pin facing `target`
+        (side angle: 90 = pin at the bottom, 270 = at the top, 0 = on the left, 180 = on the right).
+        Returns the far pin's end (or pt for a one-terminal part)."""
+        pins = [p for p in pins_of(it["lib_id"])]
+        near = next(p for p in pins if it["nets"][p.num] == net)
+        r = (target - near.ang) % 360
+        nx, ny = rot_pt(near.x, near.y, r)
+        ox, oy = round(pt[0] - nx, 4), round(pt[1] + ny, 4)
+        self.add("sym", it, 1, ox, oy, r)
+        for x, y, _, n, p in place_pins(it, 1, ox, oy, r):
+            if p is not near:
+                return x, y
+        return pt
+
+    def bbox(self):
+        xs, ys = [], []
+        for kind, *a in self.p:
+            if kind == "sym":
+                it, unit, x, y, rot = a
+                pp = place_pins(it, unit, x, y, rot)
+                px, py = [p[0] for p in pp], [p[1] for p in pp]
+                if small(it):
+                    tw = text_w(it)
+                    if len(pp) == 1:
+                        xs += [x - 2, x + 2 + tw]; ys += [y - 5.08, y]
+                    elif pp[0][0] == pp[1][0]:
+                        xs += [x - 2.54, x + 2.54 + tw]; ys += py
+                    else:
+                        xs += px + [x - tw / 2, x + tw / 2]; ys += [y - 4.5, y + 4.5]
+                else:
+                    xs += [min(px) - 1.27, max(px) + 1.27]
+                    ys += [min(py) - 1.27, max(py) + 1.27]
+                    props, bf = props_of(it["lib_id"]), big_fields(it, unit, x, y)
+                    for k, v in (("Reference", it["ref"]), ("Value", it["value"])):
+                        if bf:
+                            fx, fy = bf[k][:2]
+                            xs += [fx, fx + len(v) * 1.1]; ys += [fy - 1.5, fy]
+                            continue
+                        at = kids(props[k], "at")[0]
+                        fx, fy = x + float(at[1]), y - float(at[2])
+                        xs += [fx - len(v) * 0.6, fx + len(v) * 0.6]; ys += [fy - 1.27, fy + 1.27]
+            elif kind == "stub":
+                net, x, y, ang, _ = a
+                _, dx, dy, _ = SIDE[ang]
+                L = 0 if net == NC else STUB + (5.08 if net == "GND" else est(net))
+                xs += [x, x + dx * L, x - 1, x + 1]; ys += [y, y + dy * L, y - 1, y + 1]
+            elif kind == "wire":
+                xs += [a[0], a[2]]; ys += [a[1], a[3]]
+            elif kind == "label":
+                net, x, y, ang = a
+                L = est(net)
+                d = {0: (1, 0), 180: (-1, 0), 90: (0, -1), 270: (0, 1)}[ang]
+                xs += [x, x + d[0] * L, x - 1, x + 1]; ys += [y, y + d[1] * L, y - 1, y + 1]
+            elif kind == "gnd":
+                xs += [a[0] - 1.5, a[0] + 1.5]; ys += [a[1], a[1] + 5]
+            else:
+                text, x, y, size = a
+                xs += [x, x + len(text) * size * 0.85]; ys += [y - size * 1.3, y]
+        return (min(xs), min(ys), max(xs), max(ys)) if xs else (0, 0, 0, 0)
 
 
 def header(name, title, paper="A3"):
