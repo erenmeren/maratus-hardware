@@ -89,28 +89,32 @@ def equalised(draw, lines):
 
 
 def dsi(pad):
-    """MIPI DSI, P4 (U1, bottom side) to the panel connector J2. The P4's lanes are in the mirrored order of the
-    panel's (D1, CLK, D0 against D0, CLK, D1), which one layer cannot untangle. So: the clock runs straight to
-    its pads; D0 and D1 go round the east end of J2's pad row and enter their pads from below, under the
-    connector's body, which also gives them the right polarity; D1 crosses the clock once, on B.Cu.
-    All three are tuned to the length of D0, the longest."""
+    """MIPI DSI, P4 (U1, bottom side) to the panel connector J2. Since 2026-12-12 J2 is an FH34SRJ with its opening
+    to the north and its contact row on its south side (tools/pcb.py FIXED). The P4's lanes are in the mirrored
+    order of the panel's (D1, CLK, D0 against D0, CLK, D1), which one layer cannot untangle. So: the clock runs
+    straight to its pads from the north, under the connector's body; D0 and D1 go round the east end of J2 and
+    enter their pads from the south, which also gives them the right polarity; D1 crosses the clock once, on B.Cu.
+    All three are tuned to the length of D0, the longest. The lanes south of the contact row close off J2's other
+    pads from that side: their tracks come from the north under the body, and the ground pads between the lanes
+    (5, 8, 11) get a via each north of the pad, those west of D0 (1, 2) one south of them."""
     w, p = W100, W100 + GAP
-    lane_n, lane_s = 46.60, 47.20       # under J2's body, 0.13 mm below the pad row and 0.6 mm apart
-    x_in, x_out = 43.25, 43.85          # down the east end of the pad row: 0.17 mm from pad 24
-    c = 0.2                             # chamfer of the turns under the connector: more would cut pad 24's corner
-    s0, e0 = mid(pad, "U1", 39, 40), mid(pad, "J2", 6, 7)
-    s1, e1 = mid(pad, "U1", 35, 36), mid(pad, "J2", 12, 13)
-    sc, ec = mid(pad, "U1", 37, 38), mid(pad, "J2", 9, 10)
+    y_pad = pad("J2", 3)[1]
+    lane_n, lane_s = y_pad + 0.77, y_pad + 1.37     # south of the contact row: 0.19 mm from the pads, 0.6 mm apart
+    x_in, x_out = 43.30, 43.90          # down past J2's east end: 0.17 mm from its mounting pad
+    c = 0.2                             # chamfer of the turns into the pads: the pads are only 0.77 mm away
+    s0, e0 = mid(pad, "U1", 39, 40), mid(pad, "J2", 3, 4)
+    s1, e1 = mid(pad, "U1", 35, 36), mid(pad, "J2", 9, 10)
+    sc, ec = mid(pad, "U1", 37, 38), mid(pad, "J2", 6, 7)
     x_hop, y_dn, y_up = s1[0] - 0.7, 33.35, 35.45   # D1 steps 0.7 mm west: a ground via fits between its vias and the clock
 
     def draw(extra):
         plan = route.Plan()
-        # D0: P west, N east at the P4 (heading south, left of travel is east). The half turn under the
-        # connector makes the west line 0.84 mm shorter: two bumps towards the west, where the clock has left.
+        # D0: P west, N east at the P4 (heading south, left of travel is east). Its two right turns at J2 make the
+        # west line 0.4 mm shorter: two bumps towards the west, where the clock has left.
         d0 = walk([s0, (s0[0], 33.3), (s0[0], 36.5), (x_out, 36.5 + s0[0] - x_out), (x_out, lane_s - c), (x_out - c, lane_s),
                    (e0[0] + c, lane_s), (e0[0], lane_s - c), e0])
         coupled(plan, "F.Cu", w, d0, "/DSI_D0_N", "/DSI_D0_P", fix=((s0[0], 33.3), (s0[0], 36.5), 2))
-        # D1: P west, N east. Down to the hop under the clock, then the inner lane round the pad row.
+        # D1: P west, N east. Down to the hop under the clock, then the inner lane round J2's east end.
         a, b = hop(plan, ("/DSI_D1_P", "/DSI_D1_N"), w, x_hop, y_dn, y_up)
         coupled(plan, "F.Cu", w, walk([s1, (s1[0], 29.4), (x_hop, 30.1), a]), "/DSI_D1_N", "/DSI_D1_P")
         m0, m1, f1 = (x_in, 36.9), (x_in, 41.2), (x_in, 44.6)
@@ -119,9 +123,22 @@ def dsi(pad):
         coupled(plan, "F.Cu", w, low, "/DSI_D1_N", "/DSI_D1_P", fix=(m1, f1, 2))
         for x, y in ((x_hop - 1.0, y_dn), (x_hop + 0.85, y_dn - 0.75), (x_hop + 0.85, y_up), (x_hop - 0.9, y_up + 0.65)):
             plan.via("GND", x, y, *GVIA)
-        # clock: N west, P east. Straight down, across D1's hop on a diagonal, then west and down into its pads.
-        clk = walk([sc, (sc[0], 33.0), (39.3, 38.0), (36.5, 38.0)] + meander((ec[0], 39.0), (ec[0], 43.7), extra["CLK"], -1) + [ec])
+        # clock: N west, P east. Straight down, across D1's hop on a diagonal, west, then down into its pads with
+        # its meander west of the run, north of the tail's stiffener.
+        clk = walk([sc, (sc[0], 33.0), (39.3, 38.0), (ec[0] + 1.5, 38.0)]
+                   + meander((ec[0], 39.5), (ec[0], 46.3), extra["CLK"], -1) + [ec])
         coupled(plan, "F.Cu", w, clk, "/DSI_CLK_P", "/DSI_CLK_N")
+        # J2's ground pads between and beside the lanes. The vias 1.5 mm north of the pads: the long group's
+        # USBC_CC2_SENSE crosses under J2 on B.Cu on a diagonal through (35.75, 49.1).
+        for n in (5, 8, 11):
+            x, y = pad("J2", n)
+            plan.track("GND", "F.Cu", 0.2, [(x, y), (x, y - 1.5)])
+            plan.via("GND", x, y - 1.5, *GVIA)
+        g = (mid(pad, "J2", 1, 2)[0], y_pad + 1.02)
+        for n in (1, 2):
+            x, y = pad("J2", n)
+            plan.track("GND", "F.Cu", 0.2, [(x, y), (x, y + 0.4), g])
+        plan.via("GND", *g, *GVIA)
         return plan
 
     ZONES.append(("In2.Cu", "GND", (x_hop - 1.4, y_dn - 1.2, x_hop + 1.25, y_up + 1.1)))
@@ -149,10 +166,11 @@ def build(pad, groups=()):
 
 # The other groups, each drawn and checked on its own (2026-11-30): SDIO and the 40 MHz crystal (north), the P4's
 # core converter (dcdc), RMII and the Ethernet pairs (eth), both USB pairs (usb), the 5 V input path and the 3.3 V
-# converter (power). Imported last: they use the helpers and constants above.
-from crit import dcdc, eth, long, north, p4, power, usb  # noqa: E402
+# converter (power); since 2026-12-12 the panel's supply and control lines at J2 (lcd). Imported last: they use the
+# helpers and constants above.
+from crit import dcdc, eth, lcd, long, north, p4, power, usb  # noqa: E402
 
-for _mod in (north, dcdc, eth, usb, power, p4, long):
+for _mod in (north, dcdc, eth, usb, power, p4, long, lcd):
     _name = _mod.__name__.split(".")[-1]
     MODULES[_name], GROUPS[_name] = _mod, _mod.build
     PLACE.update(_mod.PLACE)

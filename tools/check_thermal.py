@@ -8,7 +8,7 @@ under each of those parts and under the parts of WATCH, and the board's mean.
 
 What this is good for: which spots are the warm ones, how far the heat of a converter reaches, whether the crystal
 sits in it. What it cannot tell: any absolute temperature. The inside air's own rise over the room is not in it
-(the panel's backlight, 0.85 W right above the board, heats that air), the watts of the P4 and the C5 module are
+(the panel's backlight, 0.74 W right above the board, heats that air), the watts of the P4 and the C5 module are
 guesses, and the film coefficient H is a textbook value for still air. A thermal camera on the first prototype
 decides.
 
@@ -45,11 +45,11 @@ POWER = {
     "U7": (0.15, "IP101G data sheet p.7, about 150 mW (design-spec section 11)"),
     "U5": (0.12, f"{SPEC}: 2.15 W typical through the 3.3 V converter, 90 % ASSUMED; a little over half in the chip"),
     "L101": (0.10, "as U5: the rest, in the inductor"),
-    "U8": (0.10, "backlight boost: 0.85 W of LEDs at an ASSUMED 80 %, 0.21 W lost, about half in the chip"),
-    "L401": (0.06, "as U8: inductor"),
-    "D401": (0.05, "as U8: diode"),
+    "U8": (0.09, "backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip"),
+    "L401": (0.07, "as U8: inductor"),
+    "D401": (0.02, "as U8: diode, about 0.45 V at 40 mA"),
     "U4": (0.04, "core converter: ASSUMED 0.4 W of core power at 90 %"),
-    "R409": (0.03, "backlight sense resistor: 0.2 V at 0.14 A"),
+    "R409": (0.01, "backlight sense resistor: 0.2 V at 40 mA"),
 }
 WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, panel connector, 5 V parts, buzzer
 
@@ -57,9 +57,9 @@ WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, pan
 FLOOR_T, LENS_T = 1.6, 1.0
 K_AIR, K_WALL, K_PANEL = 0.026, 0.2, 0.5    # W/(m K): air; ASSUMED the body's plastic; ASSUMED the panel's stack and the lens
 EPS = 0.9                                   # ASSUMED emissivity of solder mask, plastic and glass
-PANEL_SRC = "NHD-4.0-480480AF-MSXP-CTP.pdf p.6: backlight 6.1 V at 140 mA, logic 43 mA and touch 15.85 mA at 3.3 V"
-PANEL_W = 6.1 * 0.140 + 3.3 * (0.043 + 0.01585)
-PANEL_MAX = 70.0                            # same page: operating temperature, absolute maximum
+PANEL_SRC = "KD040WXFID017.pdf p.13: backlight 18.6 V at 40 mA; p.11: logic 30 mA (IDD typical) at 3.3 V"
+PANEL_W = 18.6 * 0.040 + 3.3 * 0.030
+PANEL_MAX = 85.0                            # KD040WXFID017.pdf p.11: operating temperature, absolute maximum
 
 
 def extract(board_path):
@@ -200,7 +200,7 @@ def run(geom, report, png):
     say(f"Self-test of the method (a fin with a known answer): worst deviation {geom['selftest']:.1f} %")
     say(f"Board as a plate, {STEP} mm grid; each face gives {H:g} W/(m2 K) to the air inside (ASSUMED); copper {K_CU:g}, laminate {K_FR4:g} W/(m K)")
     say("Copper share of the board area: " + ", ".join(f"{l} {100 * v:.0f} %" for l, v in share.items()))
-    say(f"Heat put in: {total:.2f} W on the board. The panel's backlight (0.85 W) and logic are not on the board and not in the map.")
+    say(f"Heat put in: {total:.2f} W on the board. The panel's backlight (0.74 W) and logic are not on the board and not in the map.")
     say("The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.")
     say()
     say(f"INFO      board: mean {t[board].mean():.1f} K, highest {t.max():.1f} K at ({x0 + (np.unravel_index(t.argmax(), t.shape)[1] + 0.5) * h:.1f}, "

@@ -7,18 +7,19 @@ U4,VDD_HP core DCDC,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Verified,"On Espre
 U5,3.3 V system buck,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Candidate,"Same part as U4 to keep unique parts low. 5 V in, 3.3 V out, 2 A class. Confirm ratings at capture."
 U6,Input power mux,Texas Instruments,TPS2121RUXR,VQFN-HR 12 (2.5 x 2 mm),1,Verified,"2.8-22 V, 4.5 A, priority + seamless switchover, OVP, current limit, reverse blocking. IN1 = rear pads, IN2 = USB-C."
 U7,10/100 Ethernet PHY,IC Plus,IP101GRI,QFN-32,1,Verified,"-40 to 85 C. RMII, 25 MHz crystal, built-in 49.9 ohm terminations. Same PHY as Espressif and Waveshare P4 boards."
-U8,Backlight boost LED driver,Texas Instruments,TPS61169DCKR,SC-70,1,Candidate,"Fed from 3V3. Panel backlight is 6.1 V typical at 140 mA; RSET 1.5 ohm. Confirm on the prototype."
+U8,Backlight boost LED driver,Texas Instruments,TPS61169DCKR,SC-70,1,Candidate,"Fed from 3V3. Panel backlight is 18.6 V typical at 40 mA (Startek KD040WXFID017 p.13); RSET 5.1 ohm (36.9 / 40.0 / 43.1 mA). Confirm on the prototype."
 U9,V_ACC accessory power switch,Texas Instruments,TPS2553DBVR,SOT-23-6,1,Candidate,"Current-limited 5 V output to accessories, about 0.5 A, fault flag to GPIO14."
 U10,Reset supervisor,Texas Instruments,TPS3839K33DBZR,SOT-23-3,1,Verified,"Holds CHIP_PU low below 2.93 V, 200 ms delay. K33 is the variant on the schematic."
+U11,Panel I/O supply (IOVCC 1.8 V),Texas Instruments,TLV75518PDRVR,WSON-6 2 x 2 mm,1,Candidate,"From 3V3. WSON (0.8 mm high at most) because it sits under the panel tail. KiCad library symbol and footprint. JLCPCB C2868686."
+U12,Panel reset level shifter,Texas Instruments,SN74LVC1T45DRLR,SOT-563 1.6 x 1.6 mm,1,Candidate,"LCD_RST_N (3.3 V) to the panel's RESX (1.8 V), non-inverting, DIR tied high. SOT-563 (0.6 mm high at most), under the panel tail. JLCPCB C352970."
 D1,USB-C data ESD,STMicroelectronics,USBLC6-2SC6,SOT-23-6,1,Verified,On USBC_DP / USBC_DN. Datasheet in docs/reference.
 D2-D4,Rear pad ESD arrays,Texas Instruments,TPD4E05U06DQAR,USON-10,3,Verified,"Low-capacitance arrays on Ethernet pairs, accessory USB pair and accessory IO."
 D5-D6,5 V rail TVS,Vishay,SMAJ5.0CA,SMA,2,Candidate,"One per power input (USB-C VBUS and rear pad VIN). Bidirectional, stand-off 5.0 V, clamp 9.2 V."
 D7-D8,Schottky diode,onsemi,MBR0540T1G,SOD-123,2,Verified,"Backlight boost diode and buzzer flyback. 40 V, 0.5 A."
 D9,ACC_ID clamp,onsemi,BAT54SLT1G,SOT-23,1,Verified,Series pair to GND and 3V3 at the ADC pin.
 J1,USB-C receptacle (USB 2.0),GCT,USB4105-GF-A,16-pin SMT,1,Candidate,"Service port and standalone power. CC1/CC2 5.1k to GND. Outdoor variant needs a sealed part."
-LCD1,LCD panel with touch,Newhaven Display,NHD-4.0-480480AF-MSXP-CTP,"4.0 inch, 77.86 x 81.84 x 4.15 mm",1,Candidate,"480 x 480 IPS, ST7701SN, 2-lane MIPI DSI, FT5426G touch. Datasheet in docs/reference."
-J2,LCD FFC connector,Hirose,FH12-24S-0.5SH(55),"24-pin, 0.5 mm, bottom contact",1,Candidate,"KiCad has its footprint. Hirose datasheet not in docs/reference."
-J4,Touch FFC connector,TE Connectivity,84953-6,"6-pin, 1.0 mm, top contact",1,Candidate,"KiCad has its footprint. te.com says it is not currently available: confirm stock."
+LCD1,LCD panel (no touch),Startek,KD040WXFID017,"4.0 inch, 77.00 x 80.00 x 2.30 mm",1,Candidate,"480 x 480 IPS, ST7701S, 2-lane MIPI DSI, 1000 cd/m2 at 40 mA, 20-pin 0.5 mm tail (owner, 2026-12-12; touch left V1 on 2026-12-11). IOVCC 1.8 V typical. Datasheet in docs/reference. No sample yet."
+J2,LCD FFC connector,Hirose,FH34SRJ-20S-0.5SH(50),"20-pin, 0.5 mm, top and bottom contact",1,Candidate,"Footprint drawn from docs/reference/hirose_fh34.pdf p.3 and p.5 (tools/maratus_lib.py). Opening to the north: the tail folds twice. JLCPCB C2802370."
 Y1,P4 crystal,any,40 MHz +/-10 ppm,3225,1,Candidate,Load capacitors tuned on the prototype.
 Y2,PHY crystal,any,25 MHz,3225,1,Candidate,Per IP101GRI datasheet crystal specification.
 L1-L2,Buck inductors,any,per TLV62569 datasheet,-,2,Candidate,

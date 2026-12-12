@@ -40,18 +40,19 @@ WARN_K = 10.0       # project figure
 # A part named here stands for all its pads on that net; they share its current equally.
 SPEC = "design-spec section 3"
 CASES = [
-    ("VIN", ["P1"], {"U6": 1.85}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
-    ("VBUS", ["J1"], {"U6": 1.85}, f"{SPEC}: the same budget from the USB-C port"),
-    ("5V_SYS", ["U6"], {"U5": 1.06, "U9": 0.638, "R703": 0.15},
+    ("VIN", ["P1"], {"U6": 1.75}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
+    ("VBUS", ["J1"], {"U6": 1.75}, f"{SPEC}: the same budget from the USB-C port"),
+    ("5V_SYS", ["U6"], {"U5": 0.96, "U9": 0.638, "R703": 0.15},
      f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer"),
     ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
-    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.39, "J2": 0.065, "J4": 0.016, "U4": 0.43},
-     f"{SPEC}: C5 transmit, backlight boost worst case, panel, touch; ASSUMED: the P4's whole 430 mA through U4"),
+    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43},
+     f"{SPEC}: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; "
+     "ASSUMED: the P4's whole 430 mA through U4"),
     ("VDD_HP", ["L201"], {"U1": 1.16},
      "ASSUMED upper bound: 430 mA at 3.3 V turned into 1.1 V at 90 %, shared equally by the four VDD_HP pins"),
-    ("LED_A", ["D401"], {"J2": 0.147}, "design-spec section 8: backlight at the TPS61169's highest setting"),
-    ("LED_K", ["J2"], {"R409": 0.147}, "as LED_A, the return through the sense resistor"),
-    ("GND", ["P1"], {"U1": 0.43, "U2": 0.403, "U8": 0.39, "U9": 0.638},
+    ("LED_A", ["D401"], {"J2": 0.0431}, "design-spec section 8: backlight at the TPS61169's highest setting"),
+    ("LED_K", ["J2"], {"R409": 0.0431}, "as LED_A, the return through the sense resistor"),
+    ("GND", ["P1"], {"U1": 0.43, "U2": 0.403, "U8": 0.31, "U9": 0.638},
      "return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only"),
 ]
 

@@ -49,8 +49,9 @@ FIXED = {
     # orientation is free; the antenna cable runs from its connector along the board's left edge.
     "U2": (16.6, 13.0, 180),
     "U1": (45.0, 21.5, 0),        # P4: DSI pins on its bottom side, 15 mm above J2 so the two lanes can swap over
-    "J2": (mech.LCD_TAIL_X, mech.FFC_MOUTH_Y - 4.55, 0),   # FH12 body front is 4.55 mm from the footprint origin
-    "J4": (mech.TP_TAIL_X, mech.FFC_MOUTH_Y - 4.6, 0),     # TE 84953 body front is 4.6 mm from the origin
+    # Panel connector, opening to the north (the tail comes back to it after its second fold, mech.FFC_MOUTH_Y):
+    # the FH34SRJ's body front is 3.03 mm in front of the footprint origin, the middle of its contact row.
+    "J2": (mech.LCD_TAIL_X, mech.FFC_MOUTH_Y + 3.03, 180),
     "J1": (mech.USB_X, None, 0),  # y from the footprint's "PCB Edge" line
     # Back side, long axis horizontal (owner, 2026-11-14), near the bottom edge: at mid-height it walled the
     # bottom of B.Cu off from the P4 and two USB-C nets stayed open. Seen from the front: row a on top, pad 1 on
@@ -62,10 +63,12 @@ FIXED = {
     "U3": (26.5, 33.0, 0),        # flash next to the FLASH_* pins (bottom-left corner of U1)
     "U6": (48.2, 61.5, 0),        # power mux just above the rear pads' VIN end (b1, b2)
     "U5": (57.0, 57.5, 0), "U9": (56.0, 47.0, 0),
-    "U8": (24.0, 44.5, 0),        # backlight boost next to the LED pins of J2 (pads 1, 2)
+    "U8": (24.0, 44.5, 0),        # backlight boost, placed for the Newhaven panel's LED pins at J2's west end
+    # The panel's I/O supply U11, its reset shifter U12 and their capacitors stand between the DSI clock and D1,
+    # north of the tail's stiffener, with their routes (tools/crit/lcd.py PLACE, 2026-12-12).
     "D102": (48.0, 55.2, 0),      # VIN TVS next to the rear pads
 }
-NEAR = {"R512": "U7"}             # placed next to this part, not next to the biggest one on its nets
+NEAR = {"R512": "U7"}   # placed next to this part, not next to the biggest one on its nets
 LAST = {"TP104": (65.0, 7.5)}     # only on a plane, no net to follow: after everything else, the free spot nearest to this point
 BACK = {"P1"}                     # footprints on B.Cu, the side that faces the housing floor
 # The open-source-hardware mark (owner, 2026-11-15: anyone who wants may build the Core), on the back's silkscreen in
@@ -78,11 +81,12 @@ RAILS = sch.RAILS | {"GND", "PHY_3V3", "3V3_USBPHY"}
 # 3V3 and GND are planes: their pads only need a short default-width stub to a via.
 POWER_NETS = {"5V_SYS", "VIN", "VBUS", "V_ACC", "VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "PHY_3V3",
               "3V3_USBPHY", "BUCK3V3_SW", "DCDC_SW", "BL_SW", "LED_A", "LED_K", "BUZZER_P", "BUZZER_N"}
-# No parts here (x0, y0, x1, y1): the two FFC tails lying over the board, screw heads, the rear pads (a part
-# above them finds no room for its vias; the fixed parts U6 and BZ701 reach 1 and 2 mm over the field's ends).
-# cmd_place adds the tracks of the critical nets (route.Plan.keepouts).
-KEEPOUT = [(mech.LCD_TAIL_X - 6.75, mech.FFC_MOUTH_Y + 0.5, mech.LCD_TAIL_X + 6.75, H),
-           (mech.TP_TAIL_X - 3.9, mech.FFC_MOUTH_Y + 2.5, mech.TP_TAIL_X + 3.9, H),
+# No parts here (x0, y0, x1, y1): the panel's tail lying over the board (its stiffener north of J2's opening, and
+# the strip below J2 that the Newhaven panel's tails needed, kept free for the first run of the tail), screw heads,
+# the rear pads (a part above them finds no room for its vias; the fixed parts U6 and BZ701 reach 1 and 2 mm over
+# the field's ends). cmd_place adds the tracks of the critical nets (route.Plan.keepouts).
+KEEPOUT = [(mech.LCD_TAIL_X - 6.0, mech.FFC_MOUTH_Y - 3.0, mech.LCD_TAIL_X + 6.0, mech.FFC_MOUTH_Y),
+           (mech.LCD_TAIL_X - 6.75, 52.5, mech.LCD_TAIL_X + 6.75, H),
            *[(x - 3.0, y - 3.0, x + 3.0, y + 3.0) for x, y in mech.HOLES],
            (mech.REAR_PADS[0] - mech.REAR_PADS_SIZE[0] / 2 - 0.3, mech.REAR_PADS[1] - mech.REAR_PADS_SIZE[1] / 2 - 0.3,
             mech.REAR_PADS[0] + mech.REAR_PADS_SIZE[0] / 2 + 0.3, mech.REAR_PADS[1] + mech.REAR_PADS_SIZE[1] / 2 + 0.3)]

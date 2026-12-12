@@ -35,7 +35,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 78.74) (xy 220.98 78.74)
+			(xy 215.9 68.58) (xy 220.98 68.58)
 		)
 		(stroke
 			(width 0)
@@ -65,7 +65,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 144.78) (xy 314.96 144.78)
+			(xy 320.04 134.62) (xy 314.96 134.62)
 		)
 		(stroke
 			(width 0)
@@ -75,7 +75,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 129.54) (xy 314.96 129.54)
+			(xy 320.04 119.38) (xy 314.96 119.38)
 		)
 		(stroke
 			(width 0)
@@ -135,7 +135,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 88.9) (xy 220.98 88.9)
+			(xy 215.9 78.74) (xy 220.98 78.74)
 		)
 		(stroke
 			(width 0)
@@ -145,7 +145,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 93.98) (xy 314.96 93.98)
+			(xy 320.04 83.82) (xy 314.96 83.82)
 		)
 		(stroke
 			(width 0)
@@ -285,16 +285,6 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 68.58) (xy 314.96 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c70877c-8a51-5f11-842c-c8099d4857da")
-	)
-	(wire
-		(pts
 			(xy 165.1 109.22) (xy 160.02 109.22)
 		)
 		(stroke
@@ -315,7 +305,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 104.14) (xy 314.96 104.14)
+			(xy 320.04 93.98) (xy 314.96 93.98)
 		)
 		(stroke
 			(width 0)
@@ -335,7 +325,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 147.32) (xy 314.96 147.32)
+			(xy 320.04 137.16) (xy 314.96 137.16)
 		)
 		(stroke
 			(width 0)
@@ -345,7 +335,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 86.36) (xy 220.98 86.36)
+			(xy 215.9 76.2) (xy 220.98 76.2)
 		)
 		(stroke
 			(width 0)
@@ -375,7 +365,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 76.2) (xy 220.98 76.2)
+			(xy 215.9 66.04) (xy 220.98 66.04)
 		)
 		(stroke
 			(width 0)
@@ -395,23 +385,13 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 137.16) (xy 314.96 137.16)
+			(xy 320.04 127) (xy 314.96 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "42a2bb78-aa2a-5d0a-b00c-dd8101af2d3b")
-	)
-	(wire
-		(pts
-			(xy 320.04 66.04) (xy 314.96 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4574d430-a47a-52b1-a55d-30e066c19152")
 	)
 	(wire
 		(pts
@@ -465,7 +445,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 88.9) (xy 314.96 88.9)
+			(xy 320.04 78.74) (xy 314.96 78.74)
 		)
 		(stroke
 			(width 0)
@@ -475,7 +455,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 91.44) (xy 220.98 91.44)
+			(xy 215.9 81.28) (xy 220.98 81.28)
 		)
 		(stroke
 			(width 0)
@@ -485,7 +465,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 96.52) (xy 314.96 96.52)
+			(xy 320.04 86.36) (xy 314.96 86.36)
 		)
 		(stroke
 			(width 0)
@@ -495,7 +475,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 142.24) (xy 314.96 142.24)
+			(xy 320.04 132.08) (xy 314.96 132.08)
 		)
 		(stroke
 			(width 0)
@@ -505,7 +485,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 101.6) (xy 314.96 101.6)
+			(xy 320.04 91.44) (xy 314.96 91.44)
 		)
 		(stroke
 			(width 0)
@@ -575,7 +555,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 149.86) (xy 314.96 149.86)
+			(xy 320.04 139.7) (xy 314.96 139.7)
 		)
 		(stroke
 			(width 0)
@@ -592,16 +572,6 @@
 			(type default)
 		)
 		(uuid "7a06c991-557e-5b0e-8113-3d2fc8d69175")
-	)
-	(wire
-		(pts
-			(xy 215.9 66.04) (xy 220.98 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c62a1bd-1fed-51df-a71e-c9b60f49dbcc")
 	)
 	(wire
 		(pts
@@ -625,16 +595,6 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 63.5) (xy 314.96 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "849ccf3f-2982-55c0-84cb-1a928f6c527d")
-	)
-	(wire
-		(pts
 			(xy 165.1 83.82) (xy 160.02 83.82)
 		)
 		(stroke
@@ -655,17 +615,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 60.96) (xy 314.96 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ff819db-984b-5254-b380-f0729a27caf8")
-	)
-	(wire
-		(pts
-			(xy 320.04 132.08) (xy 314.96 132.08)
+			(xy 320.04 121.92) (xy 314.96 121.92)
 		)
 		(stroke
 			(width 0)
@@ -685,7 +635,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 73.66) (xy 220.98 73.66)
+			(xy 215.9 63.5) (xy 220.98 63.5)
 		)
 		(stroke
 			(width 0)
@@ -715,7 +665,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 93.98) (xy 220.98 93.98)
+			(xy 215.9 83.82) (xy 220.98 83.82)
 		)
 		(stroke
 			(width 0)
@@ -742,26 +692,6 @@
 			(type default)
 		)
 		(uuid "9b5e03fe-7c4c-5d59-b321-b850f7bccfae")
-	)
-	(wire
-		(pts
-			(xy 215.9 68.58) (xy 220.98 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9badc133-abeb-5640-876a-53cc488bca7a")
-	)
-	(wire
-		(pts
-			(xy 215.9 60.96) (xy 220.98 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9c0ea80f-bdb0-5787-b0ac-004a553e432b")
 	)
 	(wire
 		(pts
@@ -795,17 +725,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 63.5) (xy 220.98 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a31dee1a-5eb8-53c9-9c27-9bb1bc93b140")
-	)
-	(wire
-		(pts
-			(xy 320.04 127) (xy 314.96 127)
+			(xy 320.04 116.84) (xy 314.96 116.84)
 		)
 		(stroke
 			(width 0)
@@ -845,7 +765,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 124.46) (xy 314.96 124.46)
+			(xy 320.04 114.3) (xy 314.96 114.3)
 		)
 		(stroke
 			(width 0)
@@ -895,7 +815,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 134.62) (xy 314.96 134.62)
+			(xy 320.04 124.46) (xy 314.96 124.46)
 		)
 		(stroke
 			(width 0)
@@ -985,7 +905,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 81.28) (xy 220.98 81.28)
+			(xy 215.9 71.12) (xy 220.98 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1015,7 +935,7 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 91.44) (xy 314.96 91.44)
+			(xy 320.04 81.28) (xy 314.96 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1085,7 +1005,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 99.06) (xy 220.98 99.06)
+			(xy 215.9 88.9) (xy 220.98 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1135,7 +1055,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 96.52) (xy 220.98 96.52)
+			(xy 215.9 86.36) (xy 220.98 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1184,7 +1104,7 @@
 		(uuid "077a45ac-9db2-5f3e-9753-bd2b1f817fcc")
 	)
 	(label "ACC_USB_DP"
-		(at 220.98 96.52 0)
+		(at 220.98 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1234,7 +1154,7 @@
 		(uuid "0f2a0238-8d45-5613-8c44-c09f740a9036")
 	)
 	(label "BUZZER_PWM"
-		(at 314.96 93.98 180)
+		(at 314.96 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1254,7 +1174,7 @@
 		(uuid "1360b147-b663-5954-a5b9-ce5e44b4ad46")
 	)
 	(label "USBC_DP"
-		(at 220.98 73.66 0)
+		(at 220.98 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1294,7 +1214,7 @@
 		(uuid "1d850c23-fa69-5d8d-bfb8-5e93b5c31071")
 	)
 	(label "USBC_CONN_DN"
-		(at 314.96 104.14 180)
+		(at 314.96 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1393,18 +1313,8 @@
 		)
 		(uuid "34710bcf-988c-5742-a026-eeae6afb3dd2")
 	)
-	(label "TP_INT"
-		(at 314.96 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "35d14089-d29a-5ce9-908c-f8ce6b2c0e97")
-	)
 	(label "ACC_INT_N"
-		(at 314.96 132.08 180)
+		(at 314.96 121.92 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1424,7 +1334,7 @@
 		(uuid "3d8166fd-f282-5d60-b672-a2f42f337bf5")
 	)
 	(label "ACC_ID_ADC"
-		(at 314.96 124.46 180)
+		(at 314.96 114.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1462,16 +1372,6 @@
 			(justify right bottom)
 		)
 		(uuid "489deb62-b4c0-53a7-9439-eb311496a9f2")
-	)
-	(label "I2C0_SDA"
-		(at 314.96 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4e33a2f2-38f7-5436-9c57-b6c3b6249ed7")
 	)
 	(label "SDIO_D2"
 		(at 101.6 93.98 0)
@@ -1534,7 +1434,7 @@
 		(uuid "5e85f9e4-3043-5962-a267-4a0a525eea77")
 	)
 	(label "SERVICE_BTN_N"
-		(at 220.98 81.28 0)
+		(at 220.98 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1542,16 +1442,6 @@
 			(justify left bottom)
 		)
 		(uuid "6558aa68-1fda-5fd6-9543-2fbe15139b7b")
-	)
-	(label "I2C0_SCL"
-		(at 220.98 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "68075906-999d-591a-974a-7216fccbc8eb")
 	)
 	(label "C5_U0RXD"
 		(at 160.02 81.28 180)
@@ -1562,16 +1452,6 @@
 			(justify right bottom)
 		)
 		(uuid "686a3da0-5554-52c4-ab0d-0b7963a479fb")
-	)
-	(label "TP_RST_N"
-		(at 220.98 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6e1c982a-2aa8-5c38-bb40-d3060eb40581")
 	)
 	(label "ETH_TX_P"
 		(at 101.6 160.02 0)
@@ -1604,7 +1484,7 @@
 		(uuid "74cf4d42-cd99-52ae-8ce6-c58545f5ee12")
 	)
 	(label "ACC_IO2"
-		(at 314.96 129.54 180)
+		(at 314.96 119.38 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1654,7 +1534,7 @@
 		(uuid "7c3e268b-763b-5940-a7b9-893736b2ff78")
 	)
 	(label "USBC_DN"
-		(at 220.98 76.2 0)
+		(at 220.98 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1664,7 +1544,7 @@
 		(uuid "7c48274c-c8e7-581f-912c-e7153c49c23a")
 	)
 	(label "ETH_RX_N"
-		(at 314.96 149.86 180)
+		(at 314.96 139.7 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1674,7 +1554,7 @@
 		(uuid "7fd8c30f-4160-5c07-9754-0fa77095ea3d")
 	)
 	(label "ACC_IO2"
-		(at 220.98 91.44 0)
+		(at 220.98 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1694,7 +1574,7 @@
 		(uuid "82a45498-1f91-5177-b812-571588ab08bc")
 	)
 	(label "ACC_IO1"
-		(at 220.98 88.9 0)
+		(at 220.98 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1724,7 +1604,7 @@
 		(uuid "84f0966a-6612-5269-b97a-6cd4f2756759")
 	)
 	(label "SERVICE_BTN_N"
-		(at 314.96 96.52 180)
+		(at 314.96 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1744,7 +1624,7 @@
 		(uuid "87cf7146-fac5-5afd-8751-2270c34785fe")
 	)
 	(label "ETH_TX_N"
-		(at 314.96 144.78 180)
+		(at 314.96 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1803,16 +1683,6 @@
 		)
 		(uuid "91b1c00b-1e5a-5eea-abd0-017023435f0e")
 	)
-	(label "TP_RST_N"
-		(at 314.96 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "91c80237-6fd6-56fb-9e8f-6079a9073d6a")
-	)
 	(label "ETH_MDIO"
 		(at 101.6 149.86 0)
 		(effects
@@ -1844,7 +1714,7 @@
 		(uuid "98819e10-170c-57eb-9660-81c4899483d1")
 	)
 	(label "USBC_CONN_DP"
-		(at 314.96 101.6 180)
+		(at 314.96 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1874,7 +1744,7 @@
 		(uuid "a52a3e6b-d5ae-5cbd-a662-35d623740ac2")
 	)
 	(label "ACC_IO1"
-		(at 314.96 127 180)
+		(at 314.96 116.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1882,16 +1752,6 @@
 			(justify right bottom)
 		)
 		(uuid "a71067bf-082d-5f1d-9fcb-96b983460563")
-	)
-	(label "I2C0_SCL"
-		(at 314.96 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a7141c2f-397c-5b2f-91be-23ea9ccccf2c")
 	)
 	(label "ACC_PWR_FLT_N"
 		(at 160.02 43.18 180)
@@ -1914,7 +1774,7 @@
 		(uuid "adffdf08-6f52-5f0b-b27c-a4a0394adb2f")
 	)
 	(label "BUZZER_PWM"
-		(at 220.98 78.74 0)
+		(at 220.98 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1923,18 +1783,8 @@
 		)
 		(uuid "ae40c4e6-4afd-53c4-bfea-6ba53732074e")
 	)
-	(label "TP_INT"
-		(at 220.98 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b15a41e6-bcb3-50cf-b0f2-0bda6586d529")
-	)
 	(label "ACC_USB_DP"
-		(at 314.96 134.62 180)
+		(at 314.96 124.46 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1954,7 +1804,7 @@
 		(uuid "b4b1d099-65b6-5e35-8bf6-68a59dbba4f1")
 	)
 	(label "USBC_DN"
-		(at 314.96 91.44 180)
+		(at 314.96 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1964,7 +1814,7 @@
 		(uuid "bf37e2ec-85e9-5569-b90c-7332556a259c")
 	)
 	(label "ETH_TX_P"
-		(at 314.96 142.24 180)
+		(at 314.96 132.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1984,7 +1834,7 @@
 		(uuid "c00e54ef-05ef-57fe-b47b-a27fb5bb22ae")
 	)
 	(label "ACC_ID_ADC"
-		(at 220.98 86.36 0)
+		(at 220.98 76.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2002,16 +1852,6 @@
 			(justify left bottom)
 		)
 		(uuid "cb7d02bd-9216-57ed-92b5-34b62413d718")
-	)
-	(label "I2C0_SDA"
-		(at 220.98 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cb952ceb-9f68-580e-a281-e5047b3b988f")
 	)
 	(label "C5_U0TXD"
 		(at 160.02 83.82 180)
@@ -2124,7 +1964,7 @@
 		(uuid "e4eba9d6-8006-5b99-9dd7-4df82dd56e5b")
 	)
 	(label "ETH_RX_P"
-		(at 314.96 147.32 180)
+		(at 314.96 137.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2174,7 +2014,7 @@
 		(uuid "ee98ee2c-9b4e-505f-875a-607a97b20cca")
 	)
 	(label "ACC_INT_N"
-		(at 220.98 93.98 0)
+		(at 220.98 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2194,7 +2034,7 @@
 		(uuid "f04a4aa3-6803-5d7e-bbd3-874dc61ecfcd")
 	)
 	(label "ACC_USB_DN"
-		(at 314.96 137.16 180)
+		(at 314.96 127 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2234,7 +2074,7 @@
 		(uuid "f18f29ce-31ad-592a-884c-4b49e81cf677")
 	)
 	(label "ACC_USB_DN"
-		(at 220.98 99.06 0)
+		(at 220.98 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2244,7 +2084,7 @@
 		(uuid "f39b7638-8f6f-58e0-be83-59781ccaa130")
 	)
 	(label "USBC_DP"
-		(at 314.96 88.9 180)
+		(at 314.96 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2646,7 +2486,7 @@
 		)
 	)
 	(sheet
-		(at 320.04 86.36)
+		(at 320.04 76.2)
 		(size 45.72 20.32)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2662,7 +2502,7 @@
 		)
 		(uuid "408ac074-61d7-505d-ad23-8c9be41d2e0b")
 		(property "Sheetname" "misc"
-			(at 320.04 85.6484 0)
+			(at 320.04 75.4884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2673,7 +2513,7 @@
 			)
 		)
 		(property "Sheetfile" "misc.kicad_sch"
-			(at 320.04 107.2646 0)
+			(at 320.04 97.1046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2684,7 +2524,7 @@
 			)
 		)
 		(pin "USBC_DP" bidirectional
-			(at 320.04 88.9 180)
+			(at 320.04 78.74 180)
 			(uuid "71505968-9542-55b4-8da1-bcc9faba4a5b")
 			(effects
 				(font
@@ -2694,7 +2534,7 @@
 			)
 		)
 		(pin "USBC_DN" bidirectional
-			(at 320.04 91.44 180)
+			(at 320.04 81.28 180)
 			(uuid "17c6e5c2-49c7-5e59-9054-c170b49ece34")
 			(effects
 				(font
@@ -2704,7 +2544,7 @@
 			)
 		)
 		(pin "BUZZER_PWM" input
-			(at 320.04 93.98 180)
+			(at 320.04 83.82 180)
 			(uuid "7f96d988-3470-56c4-bae9-3d60f0886468")
 			(effects
 				(font
@@ -2714,7 +2554,7 @@
 			)
 		)
 		(pin "SERVICE_BTN_N" output
-			(at 320.04 96.52 180)
+			(at 320.04 86.36 180)
 			(uuid "0016da27-4fe9-5756-81b2-2a2b015dd797")
 			(effects
 				(font
@@ -2724,7 +2564,7 @@
 			)
 		)
 		(pin "USBC_CONN_DP" bidirectional
-			(at 320.04 101.6 180)
+			(at 320.04 91.44 180)
 			(uuid "021caa28-0575-50f5-861f-fb67304e4a40")
 			(effects
 				(font
@@ -2734,7 +2574,7 @@
 			)
 		)
 		(pin "USBC_CONN_DN" bidirectional
-			(at 320.04 104.14 180)
+			(at 320.04 93.98 180)
 			(uuid "4c338dc4-3c39-50a5-8af7-5218957ac8c6")
 			(effects
 				(font
@@ -3159,48 +2999,8 @@
 				(justify right)
 			)
 		)
-		(pin "TP_RST_N" output
-			(at 215.9 60.96 0)
-			(uuid "79dd827e-8e7c-5d07-a020-55531a869871")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "TP_INT" input
-			(at 215.9 63.5 0)
-			(uuid "332c80da-e99e-58ed-9682-ea04cc1224b6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C0_SDA" bidirectional
-			(at 215.9 66.04 0)
-			(uuid "d58b669d-e3df-5ad4-a5f5-62d82121f95f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "I2C0_SCL" bidirectional
-			(at 215.9 68.58 0)
-			(uuid "7eb98e4c-3290-5dd8-9a61-96111b99c8ed")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "USBC_DP" bidirectional
-			(at 215.9 73.66 0)
+			(at 215.9 63.5 0)
 			(uuid "b2c2cf95-eff3-5bc2-9b42-d23c82dcfdaf")
 			(effects
 				(font
@@ -3210,7 +3010,7 @@
 			)
 		)
 		(pin "USBC_DN" bidirectional
-			(at 215.9 76.2 0)
+			(at 215.9 66.04 0)
 			(uuid "76379826-481a-5c1b-b102-2e44b84b6ba2")
 			(effects
 				(font
@@ -3220,7 +3020,7 @@
 			)
 		)
 		(pin "BUZZER_PWM" output
-			(at 215.9 78.74 0)
+			(at 215.9 68.58 0)
 			(uuid "f447729c-09fb-506c-a3be-3c863bcdb756")
 			(effects
 				(font
@@ -3230,7 +3030,7 @@
 			)
 		)
 		(pin "SERVICE_BTN_N" input
-			(at 215.9 81.28 0)
+			(at 215.9 71.12 0)
 			(uuid "b8f0f48f-498f-5555-884c-199fe2f5a87b")
 			(effects
 				(font
@@ -3240,7 +3040,7 @@
 			)
 		)
 		(pin "ACC_ID_ADC" input
-			(at 215.9 86.36 0)
+			(at 215.9 76.2 0)
 			(uuid "654bda3d-ba0c-5ede-a0b1-6923d8879967")
 			(effects
 				(font
@@ -3250,7 +3050,7 @@
 			)
 		)
 		(pin "ACC_IO1" bidirectional
-			(at 215.9 88.9 0)
+			(at 215.9 78.74 0)
 			(uuid "174d2163-131f-5d1e-be74-67b05263a837")
 			(effects
 				(font
@@ -3260,7 +3060,7 @@
 			)
 		)
 		(pin "ACC_IO2" bidirectional
-			(at 215.9 91.44 0)
+			(at 215.9 81.28 0)
 			(uuid "cf6cf45d-721e-55b0-85b5-4e0432969003")
 			(effects
 				(font
@@ -3270,7 +3070,7 @@
 			)
 		)
 		(pin "ACC_INT_N" bidirectional
-			(at 215.9 93.98 0)
+			(at 215.9 83.82 0)
 			(uuid "262652ca-4bb2-514e-bf90-2524e4baffc5")
 			(effects
 				(font
@@ -3280,7 +3080,7 @@
 			)
 		)
 		(pin "ACC_USB_DP" bidirectional
-			(at 215.9 96.52 0)
+			(at 215.9 86.36 0)
 			(uuid "53f2467f-8749-5afa-897a-9974a0057bf7")
 			(effects
 				(font
@@ -3290,7 +3090,7 @@
 			)
 		)
 		(pin "ACC_USB_DN" bidirectional
-			(at 215.9 99.06 0)
+			(at 215.9 88.9 0)
 			(uuid "9a912a40-c302-58ab-bdb6-8eef51adc853")
 			(effects
 				(font
@@ -3308,7 +3108,7 @@
 		)
 	)
 	(sheet
-		(at 320.04 121.92)
+		(at 320.04 111.76)
 		(size 45.72 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3324,7 +3124,7 @@
 		)
 		(uuid "8a420a10-2189-5738-a678-8a6acd5e33b1")
 		(property "Sheetname" "expansion"
-			(at 320.04 121.2084 0)
+			(at 320.04 111.0484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3335,7 +3135,7 @@
 			)
 		)
 		(property "Sheetfile" "expansion.kicad_sch"
-			(at 320.04 152.9846 0)
+			(at 320.04 142.8246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3346,7 +3146,7 @@
 			)
 		)
 		(pin "ACC_ID_ADC" output
-			(at 320.04 124.46 180)
+			(at 320.04 114.3 180)
 			(uuid "09080645-e5a4-5caf-91c9-c5b02385b7b7")
 			(effects
 				(font
@@ -3356,7 +3156,7 @@
 			)
 		)
 		(pin "ACC_IO1" bidirectional
-			(at 320.04 127 180)
+			(at 320.04 116.84 180)
 			(uuid "1c54b0cf-bdf6-5a2c-8119-361e65059efb")
 			(effects
 				(font
@@ -3366,7 +3166,7 @@
 			)
 		)
 		(pin "ACC_IO2" bidirectional
-			(at 320.04 129.54 180)
+			(at 320.04 119.38 180)
 			(uuid "7b6f708c-2a58-5623-a596-dbb03488458a")
 			(effects
 				(font
@@ -3376,7 +3176,7 @@
 			)
 		)
 		(pin "ACC_INT_N" bidirectional
-			(at 320.04 132.08 180)
+			(at 320.04 121.92 180)
 			(uuid "643d6847-0667-53a6-88e2-060c5cb3a9eb")
 			(effects
 				(font
@@ -3386,7 +3186,7 @@
 			)
 		)
 		(pin "ACC_USB_DP" bidirectional
-			(at 320.04 134.62 180)
+			(at 320.04 124.46 180)
 			(uuid "13640963-bb77-51f9-b665-6196e9461b3a")
 			(effects
 				(font
@@ -3396,7 +3196,7 @@
 			)
 		)
 		(pin "ACC_USB_DN" bidirectional
-			(at 320.04 137.16 180)
+			(at 320.04 127 180)
 			(uuid "92990493-777e-5c82-807e-7513621285a1")
 			(effects
 				(font
@@ -3406,7 +3206,7 @@
 			)
 		)
 		(pin "ETH_TX_P" bidirectional
-			(at 320.04 142.24 180)
+			(at 320.04 132.08 180)
 			(uuid "a4bf31dd-7e0a-5910-8220-564998280bb4")
 			(effects
 				(font
@@ -3416,7 +3216,7 @@
 			)
 		)
 		(pin "ETH_TX_N" bidirectional
-			(at 320.04 144.78 180)
+			(at 320.04 134.62 180)
 			(uuid "bc8434d9-9b9c-545b-a333-d7888afe902c")
 			(effects
 				(font
@@ -3426,7 +3226,7 @@
 			)
 		)
 		(pin "ETH_RX_P" bidirectional
-			(at 320.04 147.32 180)
+			(at 320.04 137.16 180)
 			(uuid "1d8a91a0-60da-5f30-9eb2-453d1182f198")
 			(effects
 				(font
@@ -3436,7 +3236,7 @@
 			)
 		)
 		(pin "ETH_RX_N" bidirectional
-			(at 320.04 149.86 180)
+			(at 320.04 139.7 180)
 			(uuid "14ed8731-c2ae-597e-a611-d50b12beb990")
 			(effects
 				(font
@@ -3591,7 +3391,7 @@
 	)
 	(sheet
 		(at 320.04 38.1)
-		(size 45.72 33.02)
+		(size 45.72 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3617,7 +3417,7 @@
 			)
 		)
 		(property "Sheetfile" "display.kicad_sch"
-			(at 320.04 71.7046 0)
+			(at 320.04 61.5446 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3700,46 +3500,6 @@
 		(pin "LCD_BL_PWM" input
 			(at 320.04 58.42 180)
 			(uuid "9bbe2375-3bd0-53b1-84f1-b29e8a3f1806")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "TP_RST_N" input
-			(at 320.04 60.96 180)
-			(uuid "d1fdbb02-1087-540b-ae92-3c1d23f1ab35")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "TP_INT" output
-			(at 320.04 63.5 180)
-			(uuid "ac46958f-6017-59b9-a4ae-7804dd2222c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "I2C0_SDA" bidirectional
-			(at 320.04 66.04 180)
-			(uuid "a17b6497-abee-5569-9bb1-91ba61b9de03")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "I2C0_SCL" bidirectional
-			(at 320.04 68.58 180)
-			(uuid "dfd97f6c-8bf9-5aa3-b35f-d7b9bd2f9a0d")
 			(effects
 				(font
 					(size 1.27 1.27)

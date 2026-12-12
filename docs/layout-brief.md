@@ -10,7 +10,9 @@ script (`tools/critical.py`, `tools/crit/`) on the stack-up JLCPCB JLC04121H-331
 CSI lines has been taken off the board. The "Draft" columns of the tables below describe the
 autorouted board of 2026-11-16, not today's. Today's figures are in `reports/layout.rpt`
 (`python3 tools/check_layout.py`: 127 PASS, 0 FAIL, 0 EXCEPTION since 2026-12-02, when SDIO moved to SDMMC slot 1
-and its six lines to F.Cu without a via, with ground copper on both sides of the clock: S5), `reports/power.rpt`,
+and its six lines to F.Cu without a via, with ground copper on both sides of the clock: S5; again on 2026-12-12, after
+the change to one FH34SRJ panel connector, with the DSI lanes redrawn to 1481 mil each and the panel's supply and
+control lines at J2 drawn by script, `tools/crit/lcd.py`), `reports/power.rpt`,
 `reports/impedance.rpt`, `reports/thermal.rpt`, `reports/transient.rpt` and `reports/drc.rpt` (6
 known violations, 0 unconnected pads). For the reviewer: `check_layout` V3 lists every P4 supply
 pin's distance to its nearest 1 uF or more; beside the VDD_PSRAM pins there is room for one capacitor only (the 1 uF
@@ -130,8 +132,10 @@ layer right after the chip.
 ## Fixed by the housing
 
 Section 12 of the spec and `tools/mech.py` give the numbers. Fixed: the board outline and its
-four screw holes; the USB-C receptacle J1 on the tab; the two FFC connectors J2 and J4 and the
-strips under the two tails where no part may stand; the buzzer BZ701; the service switch SW701
+four screw holes; the USB-C receptacle J1 on the tab; the FFC connector J2 and the strip under its
+tail's stiffener where no part may stand (since 2026-12-12 one connector, a Hirose FH34SRJ-20S-0.5SH
+for the Startek KD040WXFID017 panel without touch, opening to the north: the tail folds twice, and
+only parts 0.8 mm high or less stand under its second run); the buzzer BZ701; the service switch SW701
 at the bottom edge; part heights under the panel. The C5 module may move, but its U.FL connector
 has to reach the flex antenna on the housing floor.
 
@@ -153,6 +157,6 @@ sizes are assumed until Promax sends its PCB layout.
 ## Still open after the layout
 
 Only a built board can show these (`docs/bringup-checklist.md`, all lines untested): the panel's
-init sequence, touch through the cover lens, Wi-Fi range with the flex antenna, Ethernet and
+init sequence, the twice-folded panel tail, Wi-Fi range with the flex antenna, Ethernet and
 high-speed USB through spring contacts, the buzzer next to the magnets, `V_ACC` at 0.5 A. EMC
 has not been looked at.

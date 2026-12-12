@@ -30,7 +30,14 @@ from build123d import (Align, Axis, Circle, Compound, ExportDXF, FontStyle, Pos,
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mech as m  # noqa: E402
 
-LENS = "slim" not in sys.argv[1:]
+# Drawn for the Newhaven panel (77.86 x 81.84 x 4.15 with its touch glass, two tails into J2 and J4). Since 2026-12-12
+# the panel is Startek's KD040WXFID017 (tools/mech.py: 77.00 x 80.00 x 2.30, one tail folded twice): the body, its
+# shelf and its tail slot are to be drawn again. Until then this script and tools/dock_print.py, which builds on it,
+# stop here; the files in mechanical/ are those of the Newhaven panel.
+raise SystemExit("tools/enclosure.py is drawn for the Newhaven panel; since 2026-12-12 the Core has the Startek "
+                 "KD040WXFID017 (tools/mech.py). Draw the body again first.")
+
+LENS ="slim" not in sys.argv[1:]
 BASE = pathlib.Path(__file__).resolve().parent.parent / "mechanical" / "core"
 OUT = BASE if LENS else BASE / "slim"                   # the slim body's files go into their own folder
 WALL, WALL_BOTTOM, FLOOR_T, PLAY = 1.5, 2.0, 1.6, 0.25

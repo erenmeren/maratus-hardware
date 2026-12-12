@@ -110,6 +110,7 @@ def write():
     (PRETTY / "RearPads_2x9_P2.54mm_D2.0mm.kicad_mod").unlink(missing_ok=True)   # the field before NF6268-20PA
     (PRETTY / "Promax_NF6268-20PA.kicad_mod").unlink(missing_ok=True)   # before the through-hole NF9642-20PA
     (PRETTY / f"{SPRING_PIN}.kicad_mod").write_text(spring_pin())
+    (PRETTY / f"{FH34}.kicad_mod").write_text(fh34srj20())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
 
 
@@ -162,3 +163,36 @@ def spring_pin():
             '\t(fp_circle (center 0 0) (end 1.15 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
             '\t(fp_circle (center 0 0) (end 0.75 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
             '\t(pad "1" thru_hole circle (at 0 0) (size 1.8 1.8) (drill 0.85) (layers "*.Cu" "*.Mask"))\n)\n')
+
+
+FH34 = "Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal"
+
+
+def fh34srj20():
+    """J2, the panel connector: Hirose FH34SRJ-20S-0.5SH(50), 20 contacts at 0.5 mm, top and bottom contact, 1.0 mm
+    high, back-flip actuator. docs/reference/hirose_fh34.pdf (FH34 series, Mar 2021): p.3 connector dimensions
+    (20 contacts: A 12, B 9.5, C 10.57, D 11.38; side view 3.8 deep), p.5 recommended PCB pattern: contacts
+    0.3 x 0.8 mm at 0.5 mm, B = 9.5; mounting pads 0.4 x 0.8 mm with E = 11.1 inside and F = 11.9 outside, their far
+    edge 3.3 mm from the contacts' near edge; stencil 0.25 mm wide for the contacts.
+    Origin at the middle of the contact row; the contacts at the rear (-y here is behind the leads, where the
+    actuator is), the opening at +y. Contact No.1 at +x, as p.5 draws it seen from above with the opening down.
+    Body outline (F.Fab) from p.5's underside image: 0.4 mm behind the contacts' rear edge to 3.43 mm in front of it."""
+    text = lambda prop, value, y, layer: (
+        f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
+        f'(effects (font (size 0.8 0.8) (thickness 0.12))))\n')
+    pads = "".join(
+        f'\t(pad "{n}" smd roundrect (at {4.75 - 0.5 * (n - 1):g} 0) (size 0.3 0.8) (layers "F.Cu" "F.Paste" "F.Mask") '
+        f'(roundrect_rratio 0.25) (solder_paste_margin -0.025))\n' for n in range(1, 21))
+    pads += "".join(f'\t(pad "MP" smd roundrect (at {x:g} 2.5) (size 0.4 0.8) (layers "F.Cu" "F.Paste" "F.Mask") '
+                    f'(roundrect_rratio 0.25))\n' for x in (-5.75, 5.75))
+    line = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
+                                             f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
+    return (f'(footprint "{FH34}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
+            '\t(descr "Hirose FH34SRJ-20S-0.5SH(50), 20 contacts, 0.5 mm pitch, top and bottom contact, back-flip '
+            'actuator, 1.0 mm high. Pattern from Hirose FH34 series datasheet p.5")\n'
+            + text("Reference", "REF**", -1.8, "F.SilkS") + text("Value", FH34, 4.6, "F.Fab")
+            + '\t(attr smd)\n'
+            + line(-6.25, -1.05, 6.25, 3.3, "F.CrtYd", 0.05)
+            + line(-6.0, -0.8, 6.0, 3.03, "F.Fab", 0.1)
+            + '\t(fp_line (start 4.75 -0.95) (end 4.75 -1.25) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))\n'
+            + pads + ")\n")
