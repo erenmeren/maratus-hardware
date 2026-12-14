@@ -1,18 +1,19 @@
 """Renders the enclosure STLs: blender -b -P tools/render_enclosure.py  ->  out/enclosure-*.png
 
-Reads mechanical/core/*.stl (written by tools/enclosure.py). Three pictures: closed from the front, open with the
-panel lifted 30 mm, and the rear. The front of the device faces +Z.
+Reads mechanical/core/*.stl (written by tools/enclosure.py). Five pictures: closed from the front, the rear at an angle and
+straight, the bottom wall (since 2026-12-13), and open with the panel lifted 30 mm. The front of the device faces +Z.
 """
 import pathlib
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "mechanical" / "core", ROOT / "out"
 PARTS = {"maratus-core-body": (0.08, 0.08, 0.09), "panel-dummy": (0.01, 0.01, 0.012), "pcb-dummy": (0.02, 0.25, 0.08),
          "lens-dummy": (0.012, 0.012, 0.014),        # the lens body's cover lens; the slim body has none
-         "contact-dummy": (0.03, 0.03, 0.03)}        # P1, NF6268-20PA, in the rear face
+         "targets-dummy": (0.75, 0.55, 0.18),        # P1 since 2026-12-12: 20 gold targets in the rear face
+         "key": (0.08, 0.08, 0.09)}                  # the user key, printed in the body's colour
 PARTS = {name: colour for name, colour in PARTS.items() if (SRC / f"{name}.stl").exists()}
 CENTRE = Vector((37.0, -31.5, 2.0))
 
@@ -26,6 +27,8 @@ for name, colour in PARTS.items():
     bsdf = mat.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (*colour, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.3 if name == "panel-dummy" else 0.12 if name == "lens-dummy" else 0.55
+    if name == "targets-dummy":
+        bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value = 1.0, 0.25
     obj.data.materials.append(mat)
 
 scene = bpy.context.scene
@@ -50,15 +53,17 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 
 
-def shot(name, offset):
+def shot(name, offset, roll=0.0):
     cam.location = CENTRE + Vector(offset)
-    cam.rotation_euler = (cam.location - CENTRE).to_track_quat("Z", "Y").to_euler()
+    cam.rotation_euler = ((cam.location - CENTRE).to_track_quat("Z", "Y") @ Quaternion((0, 0, 1), roll)).to_euler()
     scene.render.filepath = str(OUT / f"enclosure-{name}.png")
     bpy.ops.render.render(write_still=True)
 
 
 shot("front", (90, -110, 250))
 shot("rear", (-110, -120, -250))
+shot("rear-flat", (0, -20, -260), 3.14159265)   # straight from behind, bottom edge down
+shot("bottom", (0, -210, 22))              # the bottom wall: USB-C and the sound holes
 objs["panel-dummy"].location.z = 30
 if "lens-dummy" in objs:
     objs["lens-dummy"].location.z = 55

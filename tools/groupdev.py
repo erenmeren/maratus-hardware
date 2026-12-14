@@ -5,7 +5,7 @@
 
 GROUP.py is a module like those in tools/crit, with
     PLACE   = {ref: (x, y, rotation)}      parts of this group, placed by hand (mm, degrees as tools/pcb.py FIXED)
-    ZONES   = [(layer, net, (x0, y0, x1, y1))]   copper areas of this group, e.g. ("In2.Cu", "GND", box) under a
+    ZONES   = [(layer, net, (x0, y0, x1, y1))]   copper areas of this group, e.g. (critical.SUPPLY, "GND", box) under a
                                            B.Cu track, or ("F.Cu", "VDD_HP", box) for supply copper
     NO_B    = [(x0, y0, x1, y1)]           B.Cu rectangles the autorouter must keep free (no track, no via)
     def build(pad) -> route.Plan           pad(ref, number) -> (x, y) of the pad centre
@@ -16,7 +16,7 @@ GROUP.py and of every --with module to their positions, draws the groups of tool
 and this group, fills the zones and writes OUTDIR/board.kicad_pcb. It prints
   - the track length of each net of this group,
   - every DRC violation that involves a net or a part of this group (clearance, shorts, courtyards, holes ...),
-  - with --view, the path of a PNG of that rectangle of the board (F.Cu red, B.Cu blue, 100 px per mm).
+  - with --view, the path of a PNG of that rectangle of the board (F.Cu red, In2.Cu and B.Cu in KiCad's colours, 100 px per mm).
 Unconnected items are expected and not printed: most of the board's parts are not on this board.
 tools/check_layout.py OUTDIR/board.kicad_pcb then measures the rules. A group that is already in tools/critical.py
 is drawn from there: to work on it, give an empty GROUP.py (PLACE, ZONES = {}, []; build returns route.Plan()).
@@ -101,6 +101,7 @@ def main():
     for mod in others + [group]:
         critical.ZONES.extend(mod.ZONES)
         critical.NO_B.extend(getattr(mod, 'NO_B', []))
+        critical.NO_IN.extend(getattr(mod, 'NO_IN', []))
     base.apply(board)
     added = mine.apply(board)
     pcb.critical_areas(board)
@@ -135,7 +136,7 @@ def main():
     if view:
         x0, y0, x1, y1 = view
         svg, png = outdir / 'view.svg', outdir / 'view.png'
-        subprocess.run(['kicad-cli', 'pcb', 'export', 'svg', '--mode-single', '--layers', 'F.Cu,B.Cu,F.Fab,Edge.Cuts',
+        subprocess.run(['kicad-cli', 'pcb', 'export', 'svg', '--mode-single', '--layers', 'F.Cu,In2.Cu,B.Cu,F.Fab,Edge.Cuts',
                         '--page-size-mode', '2', '--exclude-drawing-sheet', '-o', str(svg), str(out)],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         bb = board.GetBoardEdgesBoundingBox()

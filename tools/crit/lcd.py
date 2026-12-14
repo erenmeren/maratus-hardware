@@ -14,7 +14,8 @@ All on F.Cu inside the area, 0.1 mm signals, 0.15 mm LCD_IOVCC, 0.2 mm 3V3:
   - LCD_IOVCC: U12.6, C409, C407 and U11.1 in a ring north of the parts; from U11.1 south through the 0.52 mm gap
     between U12 and U11 to J2.14.
   - 3V3: U12.1 north to C408.1; U12.5 (DIR, high: A to B) under U12's body west to a via between U12 and the clock.
-    J2.15 north to a via of its own. U11's pins and C402, C406 get their vias from tools/pcb.py plan_fanout.
+    J2.15 north to a via of its own; U11.6 and C406 share one. U11's other pins and C402 get their vias from
+    tools/pcb.py plan_fanout.
   - LCD_TE, LED_K, LED_A: J2.13, J2.19 and J2.17 north to a via each, on B.Cu west under the clock in three lanes
     (y 45.0, 45.6, 46.2), up again west of it, between the clock's meander and USBC_CC2_SENSE's B.Cu diagonal, and on
     F.Cu: LCD_TE to the test pad TP401, LED_K west and north between C404 and C401 into R409.1 (the current sense
@@ -100,6 +101,12 @@ def build(pad):
     p.via("3V3", *v33, *SUP)
     p.track("3V3", "F.Cu", 0.2, [(jx[15], jy), (jx[15], 48.85)])
     p.via("3V3", jx[15], 48.85, *SUP)
+    # U11's input pin 6 and its capacitor C406 on one via (since 2026-12-13: D1's meander on the inner layer lies under
+    # the place where plan_fanout gave C406 a via of its own, and the autorouter did not join the pad)
+    vin = (41.35, 40.95)
+    p.track("3V3", "F.Cu", 0.2, [pad("U11", 6), vin])
+    p.track("3V3", "F.Cu", 0.2, [pad("C406", 1), (41.75, 41.35), vin])
+    p.via("3V3", *vin, *SUP)
 
     # inside via (x, y), west via, F.Cu on from the west via; widths 0.1 (TE), 0.15 (LED lines, 40 mA)
     tp, r409 = pad("TP401", 1), pad("R409", 1)

@@ -30,9 +30,10 @@ OUT = ROOT / "out" / "power"
 SOLVER = ROOT / "out" / "tools" / "cadenv" / "bin" / "python"
 
 SIGMA = 5.8e7       # copper, S/m at 20 C; about 0.39 % less conductance per kelvin above that
-# JLCPCB JLC04121H-3313 (tools/pcb.py STACKUP, docs/reference/jlcpcb_impedance_JLC04121H-3313.png):
+# JLCPCB JLC06121H-3313 (tools/pcb.py STACKUP, docs/reference/jlcpcb_stackups_6layer_1.2mm.json):
 # copper thickness and the depth of each layer's middle below the top, mm.
-LAYERS = {"F.Cu": (0.035, 0.0175), "In1.Cu": (0.0152, 0.1420), "In2.Cu": (0.0152, 1.0222), "B.Cu": (0.035, 1.1466)}
+LAYERS = {"F.Cu": (0.035, 0.0175), "In1.Cu": (0.0152, 0.1420), "In2.Cu": (0.0152, 0.5072), "In3.Cu": (0.0152, 0.6312),
+          "In4.Cu": (0.0152, 0.9964), "B.Cu": (0.035, 1.1209)}
 PLATING = 0.018     # copper in a hole wall, mm. ASSUMED: not read from the fabricator's page.
 WARN_K = 10.0       # project figure
 

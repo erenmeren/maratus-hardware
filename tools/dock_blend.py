@@ -1,11 +1,12 @@
-"""Pictures and a .blend of each Dock with the Core on it, from the files tools/dock.py wrote.
+"""Pictures and a .blend of the Dock (D TILE, the owner's choice of 2026-12-13) with the Core on it, from the files
+tools/dock_print.py wrote.
 
-  out/tools/cadenv/bin/python tools/dock.py                   # writes mechanical/dock-{bar,float}/*.stl, scene.json
-  blender -b -P tools/dock_blend.py [-- draft] [bar|float]    # -> out/dock-{bar,float}-{hero,open,side,rear,inside}.png,
-  blender out/maratus-dock-bar.blend                          #    out/maratus-dock-{bar,float}.blend
+  out/tools/cadenv/bin/python tools/dock_print.py             # writes mechanical/dock-lens-tile/*.stl, scene.json
+  blender -b -P tools/dock_blend.py [-- draft]                # -> out/dock-lens-tile-{hero,open,side,rear,inside}.png,
+  blender out/maratus-dock-lens-tile.blend                    #    out/maratus-dock-lens-tile.blend
 
 All STL files are in the Dock's frame (x right, y back, z up, table at z = 0). 1 Blender unit = 50 mm.
-Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards, the saddle and the
+Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards, the contact cartridge and the
 port drawer can be seen; `open` hides the Core, so the Dock's front with its pins and magnets can be seen.
 The display shows out/dock-screen.png (written by tools/dock.py) when that file exists.
 """
@@ -22,19 +23,13 @@ S = 0.02
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
 ORANGE = dict(color=(1.0, 0.13, 0.008), rough=0.4)
-PALETTE = {       # the Core and the Dock's body are printed in the same material
-    "bar": {"body": dict(color=(0.66, 0.66, 0.62), rough=0.48), "accent": ORANGE},
-    "float": {"body": dict(color=(0.028, 0.028, 0.031), rough=0.46), "accent": ORANGE},
+PALETTE = {       # the Core and the Dock's body are printed in the same material; TILE in FLOAT's old colours
+    "lens-tile": {"body": dict(color=(0.028, 0.028, 0.031), rough=0.46), "accent": ORANGE},
 }
-for _core in ("lens", "slim"):      # tools/dock_print.py (2026-11-18): BAR in BAR's colours, TILE in FLOAT's
-    PALETTE[f"{_core}-bar"], PALETTE[f"{_core}-tile"] = PALETTE["bar"], PALETTE["float"]
-# B MONO (2026-11-21), in the colours of its concept sheet (out/maratus-dock-mono.pdf): SOFT blue, SHARP orange.
-PALETTE["lens-mono"] = {"body": dict(color=(0.0, 0.156, 0.479), rough=0.42), "accent": dict(color=(0.93, 0.86, 0.0), rough=0.4)}
-PALETTE["slim-mono"] = {"body": dict(color=(0.896, 0.175, 0.014), rough=0.45), "accent": dict(color=(0.011, 0.011, 0.012), rough=0.5)}
 COMMON = {"glass": dict(color=(0.004, 0.004, 0.005), rough=0.07), "dark": dict(color=(0.02, 0.05, 0.03), rough=0.6),
           "steel": dict(color=(0.55, 0.55, 0.57), rough=0.3)}
 # What a picture leaves out: `inside` the Dock's outer part, `open` the Core (the Dock as it stands when the Core is off).
-HIDE = {"inside": {"body", "pod", "cap", "shell"}, "open": {"core-body", "core-panel", "core-lens", "core-magnets", "screen"}}
+HIDE = {"inside": {"shell"}, "open": {"core-body", "core-panel", "core-lens", "core-magnets", "screen"}}
 # Camera offset from the target in mm, lens in mm (None: orthographic side view), key light offset.
 SHOTS = {"hero": ((175, -330, 135), 85, (-260, -330, 420)),
          "open": ((175, -330, 135), 85, (-260, -330, 420)),
@@ -132,5 +127,5 @@ def build(key):
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f"maratus-dock-{key}.blend"))
 
 
-for variant in [a for a in ARGS if a in PALETTE] or ("bar", "float"):
+for variant in [a for a in ARGS if a in PALETTE] or PALETTE:
     build(variant)

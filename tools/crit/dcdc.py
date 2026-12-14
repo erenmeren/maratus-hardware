@@ -10,9 +10,10 @@ In1; C203 (output) sits under L201's VDD_HP pad. The divider is one column under
 so that its ground via stays north of the B.Cu band y 14..16 of the Ethernet group). FB runs as one line from U4
 pin 5 south through the divider to the P4's pin 78; EN runs west of it and enters U4 pin 1 under the body between
 pins 4 and 5 (the package's pin order puts FB west of EN, the P4's pins put EN west of FB: one of them must cross).
-VDD_HP goes from C203 on 0.8 / 0.6 mm copper east and south of the divider to two vias at the P4's corner, into an
-In2.Cu strip that joins the VDD_HP area under the chip. The In2 strip cannot reach the output capacitor: between
-y 14 and 16 the Ethernet group's B.Cu tracks need the 3V3 plane under them.
+VDD_HP goes from C203 on 0.8 / 0.6 mm copper east and south of the divider to two vias at the P4's corner, into a
+strip on the supply plane (In4.Cu since 2026-12-13, In2.Cu on the four-layer board) that joins the VDD_HP area under
+the chip. The strip cannot reach the output capacitor: between y 14 and 16 the Ethernet group's B.Cu tracks need the
+3V3 plane under them.
 """
 import route
 
@@ -26,12 +27,12 @@ PLACE = {
     "C201": (50.7, 15.06, 180),   # 22 pF across R201: pin 2 (FB) west
 }
 
-# In2.Cu VDD_HP strip from the corner vias to the area under the chip (x 40.55..49.45, y 17.05..25.95):
+# VDD_HP strip on the supply plane (critical.SUPPLY) from the corner vias to the area under the chip (x 40.55..49.45, y 17.05..25.95):
 # north edge 16.1 (B.Cu tracks of the Ethernet group run up to y 16.0 over the 3V3 plane), south edge 17.1 east of
 # the chip's pad row (3V3 vias of pins 75/77 east of the row must still reach the 3V3 plane). It overlaps the area
 # under the chip in x 47.9..49.45, y 17.05..17.1 (zones of one net on one layer may not overlap at one priority).
 ZONES = [
-    ("In2.Cu", "VDD_HP", (47.9, 16.1, 50.8, 17.1)),
+    ("In4.Cu", "VDD_HP", (47.9, 16.1, 50.8, 17.1)),
 ]
 
 FB, EN, SW = "/p4-core/FB_DCDC", "/p4-core/EN_DCDC", "/p4-core/VDD_HP_SW"

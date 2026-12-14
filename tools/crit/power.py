@@ -4,18 +4,24 @@ Data sheets (docs/reference/): tps2121.pdf section 12.1 p.33 (short wide traces,
 tlv62569.pdf section 10.1 p.13 (caps and inductor close, cap grounds to power GND, FB away from SW), tps2553.pdf
 section 9.4.1 p.25 (100 nF at IN/GND, output caps).
 
-U6 (TPS2121) turned 180: IN1 (VIN, pin 7) faces north-west and IN2 (VBUS, pin 2) north-east, so VIN comes up the
-west side from P1 and VBUS up the east side from J1 without crossing; the outputs (pins 1, 8) leave east and west
-into two 0.5 mm columns that drop through four vias to a B.Cu bar under the chip (north of the Ethernet pairs).
-5V_SYS crosses the USB-C pair once, on B.Cu at y 56.2 (right angle, vias 0.5 mm clear), to U5's input; a 0.5 mm
-B.Cu branch runs north from there to U9.
+Since 2026-12-13 (bottom option A: J1 in the middle, P1 4.5 mm higher) the input path lies in the bottom right corner
+that J1 left, south of the Ethernet pairs' runs (B.Cu, y 57.4 and 58.3) and of U5:
+U6 (TPS2121) turned 180 at (59.8, 65.6): IN1 (VIN, pin 7) faces north-west, IN2 (VBUS, pin 2) north-east, the outputs
+(pins 1, 8) south, joined under the chip. D102 (VIN TVS) and C102 stand at P1's b1. VIN runs from b1 (a plated hole)
+on B.Cu to three vias west of U6 and into pin 7 on F.Cu; 5V_SYS leaves pin 8 west and runs north on F.Cu through
+C104's pad (22 uF, the mux's output capacitor) to C108, U5's input capacitor: the two cross on different layers, the
+5 V path to U5 has no via. VBUS comes from both of J1's VBUS pads on a B.Cu bar under P1's row b, up at x 43.6 east
+of J1, along the bottom edge on F.Cu through D101 (VBUS TVS) and up the east side past C101 into pin 2.
+The control pins: ST, ILM (R115), SS (C103) and GND south; PR1, OV1, OV2, CP2 north, in rows 0.3 mm apart to the
+dividers east of U6 (R107/R108/R126, R111/R112, R113/R114, R125/R110/R109); their supply ends are left to the router.
+D701's VBUS pin 5 (the USB-C ESD array) joins the VBUS bar by a via between its rows and a 0.2 mm B.Cu line down P1's
+column between a7/a6 and b7/b6. A 0.5 mm B.Cu branch runs north from U5's input to U9.
 U5 (TLV62569) turned -90: SW faces north into L101, VIN faces the feed, the GND pin runs under the body (one via
 there) to C108's ground pad right below VIN: the input loop is C108 - VIN - GND - C108. FB is on the east side,
-away from SW. L101's 3V3 end has four vias into the In2 plane.
-D102 (VIN TVS) stands right at P1's VIN pads, D101 (VBUS TVS) east of J1.
-V_ACC leaves U9 east, runs south on F.Cu at x 62.1 (beside J3, over the Ethernet pairs' diagonal, which it crosses
-on the other layer), drops at (62.45, 60.75) and runs on B.Cu along y 68.9 south of P1's row b to b9: it crosses
-no USB pair.
+away from SW. L101's 3V3 end has four vias into the 3V3 plane.
+V_ACC leaves U9 east, runs south on F.Cu at x 62.1 (over the Ethernet pairs' diagonal, which it crosses on the
+other layer), drops at (62.45, 60.75), runs on B.Cu south to y 70.9, west along the bottom edge, between the front
+and rear shell tabs of J1 at y 68.6, and up into b9: it crosses no USB pair.
 """
 import sys
 
@@ -25,12 +31,18 @@ GV = (0.4, 0.2)      # ground via
 PV = (0.45, 0.2)     # power via
 
 PLACE = {
-    "U6": (48.7, 56.4, 180),
-    "D102": (47.95, 70.05, 180),
-    "D101": (64.4, 62.0, 90),
-    "C101": (51.1, 54.8, 90),
-    "C102": (45.1, 55.0, 90),
-    "C104": (44.875, 58.45, -90),
+    "U6": (59.8, 65.6, 180),
+    "D102": (53.3, 65.9, -90),       # VIN pad 1 north, beside b1 (P1's pads stay out of its courtyard)
+    "D101": (48.0, 67.8, 90),        # VBUS pad 1 south, on the run along the bottom edge
+    "C101": (62.85, 68.2, 0),        # on the VBUS column east of U6
+    "C102": (52.9, 61.45, 0),        # VIN, between P1's b1 and C108
+    "C104": (58.5, 62.0, 0),         # on the 5V_SYS column from U6 to C108
+    "R115": (59.55, 68.4, -90), "C103": (60.6, 68.6, -90),     # under ILM and SS
+    # the mux's dividers east of U6, the control net's pad towards the pins' rows: PR1 and OV1 north, CP2 and OV2 south
+    "R108": (63.0, 62.4, 90), "R107": (64.05, 62.4, -90), "R126": (65.1, 62.4, -90),
+    "R112": (66.15, 62.4, 90), "R111": (67.2, 62.4, -90),
+    "R110": (63.0, 65.5, -90), "R125": (64.05, 65.5, 90), "R109": (65.1, 65.5, 90),
+    "R114": (66.15, 65.5, -90), "R113": (67.2, 65.5, 90),
     "U5": (57.55, 56.6, -90),
     "C108": (56.6, 59.85, 0),
     "C109": (55.19, 56.4, 90),
@@ -49,6 +61,7 @@ ZONES = []
 
 VIN, VBUS, V5, VACC, V3 = "VIN", "VBUS", "5V_SYS", "V_ACC", "3V3"
 SW, FB, EN = "/power/BUCK3V3_SW", "/power/BUCK3V3_FB", "5V_SYS"
+ST = "/PWR_SRC_ST"
 
 
 def build(pad):
@@ -58,107 +71,129 @@ def build(pad):
     def via(net, x, y, size=PV):
         p.via(net, x, y, *size)
 
-    # ---------------------------------------------------------------- VIN: P1 b1/b2 -> D102, channels -> U6 pin 7
+    # ---------------------------------------------------------------- VIN: P1 b1 -> D102, C102; B.Cu to U6 pin 7
     b1, b2 = pad("P1", "b1"), pad("P1", "b2")
-    T(VIN, "F.Cu", 2.0, [b2, b1])                                   # b1-b2 on both layers
-    T(VIN, "B.Cu", 2.0, [b2, b1])
-    d1 = pad("D102", 1)
-    T(VIN, "F.Cu", 1.0, [(50.0, b1[1]), (50.0, d1[1])])           # b1 -> D102 VIN pad below
-    d2 = pad("D102", 2)
-    b3 = pad("P1", "b3")
-    T("GND", "F.Cu", 0.8, [b3, (45.4, 69.4), (d2[0], d2[1])])      # D102 GND -> b3 (through-hole GND) and vias
-    for x in (44.0, 44.6):
-        via("GND", x, 70.75, GV)
-    T("GND", "F.Cu", 0.6, [(44.0, 70.75), (d2[0], 70.75)])
-    # channels between row a's pads: x 49.0 (a1/a2) and x 46.0 (a2/a3), 0.7 mm
-    T(VIN, "F.Cu", 0.7, [(49.0, b1[1]), (49.0, 62.9)])
-    T(VIN, "F.Cu", 0.7, [b2, (46.0, b2[1]), (46.0, 62.9)])
-    T(VIN, "F.Cu", 0.9, [(49.0, 62.9), (46.4, 62.9)])              # strip north of row a
-    T(VIN, "F.Cu", 0.8, [(46.4, 63.0), (46.4, 55.4)])              # column west of U6, x 46.0..46.8
+    T(VIN, "F.Cu", 1.6, [b2, b1])                                   # b1-b2 on both layers, narrower than the pads
+    T(VIN, "B.Cu", 1.6, [b2, b1])                                   # (1.8 mm since 2026-12-12; 2.0 mm on 2.1 mm pads)
+    d1, d2 = pad("D102", 1), pad("D102", 2)
+    T(VIN, "F.Cu", 1.2, [b1, (d1[0], b1[1])])                      # into D102's pad 1
+    c102, g = pad("C102", 1), pad("C102", 2)
+    T(VIN, "F.Cu", 0.6, [(c102[0], b1[1]), c102])
+    via("GND", g[0], g[1] - 0.9, GV)
+    T("GND", "F.Cu", 0.4, [g, (g[0], g[1] - 0.9)])
+    for y in (d2[1] - 0.5, d2[1] + 0.5):                            # D102 GND, two vias east of the pad
+        via("GND", d2[0] + 1.35, y, GV)
+        T("GND", "F.Cu", 0.5, [(d2[0], y), (d2[0] + 1.35, y)])
+    # the input current on B.Cu from b1 (a plated hole) to three vias west of U6, then F.Cu into pin 7: 5V_SYS leaves
+    # pin 8 west on F.Cu and runs north, so the two cross on different layers
     x7, y7 = pad("U6", 7)
-    T(VIN, "F.Cu", 0.5, [(46.4, 55.65), (47.35, 55.65), (47.35, y7)])  # widens the way into pin 7; ends on the neck
-    T(VIN, "F.Cu", 0.4, [(46.4, y7), (x7, y7)])                    # neck of the pad's width into pin 7
-    c102 = pad("C102", 1)
-    T(VIN, "F.Cu", 0.6, [c102, (46.4, c102[1])])
-    g = pad("C102", 2)
-    via("GND", g[0] - 0.8, g[1], GV)
-    T("GND", "F.Cu", 0.4, [g, (g[0] - 0.8, g[1])])
+    xv = x7 - 0.825
+    vy = (y7 - 1.9, y7 - 1.3, y7 - 0.7)
+    T(VIN, "B.Cu", 1.2, [b1, (xv - 0.35, b1[1]), (xv, vy[0])])
+    T(VIN, "B.Cu", 1.0, [(xv, vy[0]), (xv, vy[-1])])
+    for y in vy:
+        via(VIN, xv, y)
+    T(VIN, "F.Cu", 0.5, [(xv, vy[0]), (xv, y7 - 0.3), (xv + 0.3, y7)])
+    T(VIN, "F.Cu", 0.4, [(xv + 0.3, y7), (x7, y7)])                 # neck of the pad's width into pin 7
 
-    # ---------------------------------------------------------------- VBUS: J1 -> U6 pin 2, D101, D701 pin 5
-    a4, a9 = pad("J1", "A4"), pad("J1", "A9")
+    # ---------------------------------------------------------------- VBUS: J1 -> B.Cu bar -> D101 -> U6 pin 2
+    j4, j9 = pad("J1", "A4"), pad("J1", "A9")                      # A4/B9 west of the pair, A9/B4 east of it
+    yb = 64.7                                                       # the bar, 0.4 mm under row b's round pads
+    for jp, xs_ in ((j4, (j4[0] - 0.35, j4[0] + 0.25)), (j9, (j9[0] + 0.1, j9[0] + 0.7))):
+        T(VBUS, "F.Cu", 0.6, [jp, (jp[0], yb)])
+        T(VBUS, "F.Cu", 0.45, [(xs_[0], yb), (xs_[1], yb)])
+        for x in xs_:
+            via(VBUS, x, yb)
+    xe_bar = 43.6                                                   # up again east of J1's shell tab
+    T(VBUS, "B.Cu", 0.8, [(j4[0] - 0.35, yb), (xe_bar, yb), (xe_bar, yb + 1.2)])   # down over all three vias
+    for y in (yb, yb + 0.6, yb + 1.2):
+        via(VBUS, xe_bar, y)
+    yr = 70.5                                                       # run along the bottom edge
     x2, y2 = pad("U6", 2)
-    T(VBUS, "F.Cu", 0.4, [(x2, y2), (50.2, y2)])                   # pin 2 east end
-    T(VBUS, "F.Cu", 0.6, [(49.95, 55.6), (50.6, 55.6)])            # block north of the 5V_SYS column
-    T(VBUS, "F.Cu", 1.0, [(51.1, 55.2), (51.1, 62.85), (54.7, 62.85)])
-    T(VBUS, "F.Cu", 1.0, [(54.7, 62.85), (54.7, 64.6)])           # B8 (SBU2, no connect) at x 55.1..55.4 below
-    T(VBUS, "F.Cu", 0.6, [(a4[0], 64.6), a4])
-    c101 = pad("C101", 1)
-    T(VBUS, "F.Cu", 0.8, [c101, (51.1, 56.0)])
+    xl = 62.0                                                       # up the east side
+    T(VBUS, "F.Cu", 1.0, [(xe_bar, yb), (xe_bar, yr - 0.5), (xe_bar + 0.5, yr), (xl - 0.5, yr), (xl, yr - 0.5),
+                          (xl, y2)])                                # past C101's pad 1 on the way up
+    T(VBUS, "F.Cu", 0.6, [(xl, y2), (x2 + 0.6, y2)])
+    T(VBUS, "F.Cu", 0.4, [(x2 + 0.6, y2), (x2, y2)])                # neck into pin 2
+    dv, dg = pad("D101", 1), pad("D101", 2)
+    T(VBUS, "F.Cu", 1.0, [(dv[0], yr), dv])
+    for y in (dg[1] - 0.3, dg[1] + 0.3):
+        via("GND", dg[0] + 1.35, y, GV)
+        T("GND", "F.Cu", 0.5, [(dg[0], y), (dg[0] + 1.35, y)])
     g = pad("C101", 2)
-    via("GND", 52.05, g[1], GV)
-    T("GND", "F.Cu", 0.4, [g, (52.05, g[1])])
-    # A4/B9 group to A9/B4 group: B.Cu under the USB-C pair, south of the Ethernet pairs
-    for x in (54.9, 55.45, 58.55, 59.05):
-        via(VBUS, x, 64.3)
-    T(VBUS, "F.Cu", 0.5, [(54.9, 64.3), (55.45, 64.3)])
-    T(VBUS, "B.Cu", 0.8, [(54.9, 64.3), (59.05, 64.3)])
-    dv = pad("D101", 1)
-    T(VBUS, "F.Cu", 0.8, [(58.55, 64.3), (dv[0], 64.3)])
-    T(VBUS, "F.Cu", 0.6, [(a9[0], 64.3), a9])
-    dg = pad("D101", 2)
-    for y in (dg[1] - 0.55, dg[1]):
-        via("GND", 65.75, y, GV)
-        T("GND", "F.Cu", 0.5, [(dg[0], y), (65.75, y)])
-    # D701 pin 5: enclosed by the pair, so a via between its rows (north of the Ethernet strips) and a B.Cu branch
+    via("GND", g[0] + 0.85, g[1], GV)
+    T("GND", "F.Cu", 0.4, [g, (g[0] + 0.85, g[1])])
+    # D701 pin 5: enclosed by the pair, so a via between its rows, a B.Cu line west, down P1's column between a7/a6 and
+    # b7/b6 and onto the bar
     v5 = pad("D701", 5)
-    via(VBUS, v5[0], 59.43, GV)
-    T(VBUS, "F.Cu", 0.2, [v5, (v5[0], 59.43)])
-    T(VBUS, "B.Cu", 0.2, [(v5[0], 59.43), (51.2, 59.43)])
-    via(VBUS, 51.2, 59.43, GV)
+    vy5 = pad("D701", 2)[1] + 0.99                                  # 0.13 mm under pin 2's pad, 0.29 mm over the RX pair (B.Cu)
+    xcol = (pad("P1", "a7")[0] + pad("P1", "a6")[0]) / 2
+    via(VBUS, v5[0], vy5, GV)
+    T(VBUS, "F.Cu", 0.2, [v5, (v5[0], vy5)])
+    T(VBUS, "B.Cu", 0.2, [(v5[0], vy5), (xcol + 1.0, vy5), (xcol, vy5 + 1.0), (xcol, yb - 0.4), (j4[0] - 0.35, yb)])
 
-    # ---------------------------------------------------------------- 5V_SYS: U6 -> B.Cu bar -> U5, U9
+    # ---------------------------------------------------------------- 5V_SYS: U6 -> west column -> C104 -> C108
     x8, y8 = pad("U6", 8)
     x1, y1 = pad("U6", 1)
-    xw, xe = 47.155, 50.245
-    T(V5, "F.Cu", 0.4, [(x8, y8), (xw, y8)])
-    T(V5, "F.Cu", 0.51, [(xw, y8 - 0.1), (xw, 58.1)])
-    T(V5, "F.Cu", 0.4, [(x1, y1), (xe, y1)])
-    T(V5, "F.Cu", 0.51, [(xe, y1 - 0.1), (xe, 58.1)])
-    for x in (xw, xe):
-        for y in (57.55, 58.1):
-            via(V5, x, y)
-    T(V5, "B.Cu", 1.05, [(xw, 57.825), (xe, 57.825), (51.1, 56.97), (51.1, 56.2), (54.45, 56.2)])
-    # U6 pin 12 (GND) via
-    g12 = pad("U6", 12)
-    T("GND", "F.Cu", 0.2, [g12, (g12[0], 58.65)])
-    via("GND", g12[0], 58.65, GV)
-    # C104 (22 uF) west of the VIN column, on the bar through B.Cu
+    T(V5, "F.Cu", 0.4, [(x8, y8), (x1, y1)])                        # the two output pins joined under the chip
     c4, g4 = pad("C104", 1), pad("C104", 2)
-    via(V5, 43.9, c4[1])
-    T(V5, "F.Cu", 0.6, [c4, (43.9, c4[1])])
-    T(V5, "B.Cu", 0.8, [(43.9, c4[1]), (45.0, 57.825), (xw, 57.825)])
-    via("GND", 43.9, g4[1], GV)
-    T("GND", "F.Cu", 0.6, [g4, (43.9, g4[1])])
-    # U5 input: three vias east of the pair, C109, VIN pin, C108
-    for y in (55.75, 56.3, 56.85):
-        via(V5, 54.45, y)
-    T(V5, "F.Cu", 0.6, [(54.45, 55.75), (54.45, 56.85), (54.6, 57.2)])
-    xv, yv = pad("U5", 4)
-    T(V5, "F.Cu", 0.8, [(54.6, 57.2), (xv, 57.2)])
-    T(V5, "F.Cu", 0.6, [(xv, 57.2), (xv, yv)])
+    xc = c4[0]                                                      # the column, through C104's pad 1
     c8 = pad("C108", 1)
+    yw = c4[1] - 0.6
+    T(V5, "F.Cu", 0.6, [(x8, y8), (xc, y8)])
+    T(V5, "F.Cu", 0.7, [(xc, y8), (xc, yw), (c8[0] + 0.25, yw), (c8[0] + 0.25, c8[1] + 0.45)])
+    via("GND", g4[0] + 0.9, g4[1], GV)
+    T("GND", "F.Cu", 0.5, [g4, (g4[0] + 0.9, g4[1])])
+    # south pins: ST to a via, ILM to R115, SS to C103, GND to a via; R115's and C103's ground pads to one via
+    s9, s10, s11, g12 = pad("U6", 9), pad("U6", 10), pad("U6", 11), pad("U6", 12)
+    T(ST, "F.Cu", 0.1, [s9, (s9[0], s9[1] + 0.5), (s9[0] - 0.3, s9[1] + 0.8)])
+    via(ST, s9[0] - 0.3, s9[1] + 0.8, GV)
+    r15, r15g = pad("R115", 1), pad("R115", 2)
+    c3, c3g = pad("C103", 1), pad("C103", 2)
+    T("/power/MUX_ILM", "F.Cu", 0.2, [s10, r15])
+    T("/power/MUX_SS", "F.Cu", 0.2, [s11, (s11[0], s11[1] + 0.6), (c3[0], s11[1] + 0.6 + c3[0] - s11[0]), c3])
+    T("GND", "F.Cu", 0.2, [g12, (g12[0], g12[1] + 0.3), (g12[0] + 0.5, g12[1] + 0.8)])
+    via("GND", g12[0] + 0.5, g12[1] + 0.8, GV)
+    yg = r15g[1] + 0.65
+    T("GND", "F.Cu", 0.3, [r15g, (r15g[0], yg), (c3g[0], yg), c3g])
+    via("GND", (r15g[0] + c3g[0]) / 2, yg, GV)
+    # north pins to the dividers: rows 0.3 mm apart, the westmost pin turns highest
+    rows = {"/power/MUX_PR1": (6, 63.25, "R108", ("R107", 2), ("R126", 2)),
+            "/power/MUX_OV1": (5, 63.55, "R112", ("R111", 2)),
+            "/power/MUX_OV2": (4, 63.85, "R114", ("R113", 2)),
+            "/power/MUX_CP2": (3, None, "R110", ("R125", 2), ("R109", 2))}
+    for net, (pin, yrow, first, *more) in rows.items():
+        xp, yp = pad("U6", pin)
+        f = pad(first, 1)
+        if yrow is None:
+            T(net, "F.Cu", 0.1, [(xp, yp), (f[0], yp), f])
+        else:
+            T(net, "F.Cu", 0.1, [(xp, yp), (xp, yrow), (f[0], yrow), f])
+        T(net, "F.Cu", 0.1, [f] + [pad(*m) for m in more])
+    for r, dx, dy in (("R108", 0.2, -0.85), ("R112", 0.2, -0.85), ("R110", 0.2, 0.8), ("R114", 0.2, 0.8)):
+        q = pad(r, 2)
+        T("GND", "F.Cu", 0.2, [q, (q[0], q[1] + dy - 0.2 * (1 if dy > 0 else -1)), (q[0] + dx, q[1] + dy)])
+        via("GND", q[0] + dx, q[1] + dy, GV)
+    # U5 input: C109, VIN pin, C108; two vias north of it for the B.Cu branch to U9 (the Ethernet pairs run on B.Cu
+    # 1.2 mm south of them since 2026-12-13)
+    for y in (55.2, 55.75):
+        via(V5, 54.45, y)
+    T(V5, "F.Cu", 0.6, [(54.45, 55.2), (54.45, 56.85), (54.6, 57.2)])
+    xv5, yv5 = pad("U5", 4)
+    T(V5, "F.Cu", 0.8, [(54.6, 57.2), (xv5, 57.2)])
+    T(V5, "F.Cu", 0.6, [(xv5, 57.2), (xv5, yv5)])
     T(V5, "F.Cu", 0.8, [(55.2, 57.2), (c8[0], 58.2), c8])
-    T(V5, "F.Cu", 0.6, [c8, (xv, yv + 0.5)])                       # C108 straight into VIN: the short side of the input loop
+    T(V5, "F.Cu", 0.6, [c8, (xv5, yv5 + 0.5)])                     # C108 straight into VIN: the short side of the input loop
     c9 = pad("C109", 1)
     T(V5, "F.Cu", 0.5, [c9, (c9[0], 57.2)])
     g9 = pad("C109", 2)
     via("GND", g9[0], 55.25, GV)
     T("GND", "F.Cu", 0.4, [g9, (g9[0], 55.25)])
     # GND pin 2 under the body to C108 pad 2, via under the body and two at C108
-    xg, yg = pad("U5", 2)
+    xg, yg5 = pad("U5", 2)
     c8g = pad("C108", 2)
-    T("GND", "F.Cu", 0.6, [(xg, yg), (xg, c8g[1])])
-    via("GND", xg, 56.6, GV)
+    T("GND", "F.Cu", 0.6, [(xg, yg5), (xg, c8g[1])])
+    via("GND", xg, 56.3, GV)                                        # 0.2 mm clear of the RX pair's keep-free strip
     via("GND", 58.4, 59.3, GV)
     T("GND", "F.Cu", 0.5, [c8g, (58.4, 59.3)])
     # EN (5V_SYS) via, B.Cu to the U9 branch
@@ -205,8 +240,8 @@ def build(pad):
     r19f, r19v = pad("R119", 2), pad("R119", 1)
     c7f, c7v = pad("C107", 2), pad("C107", 1)
     T(FB, "F.Cu", 0.15, [(xf, yf), (xf, r20[1]), r20, r19f, c7f])
-    via("GND", 61.5, 57.15, GV)
-    T("GND", "F.Cu", 0.3, [r20g, (61.5, 57.15)])
+    via("GND", r20g[0], 59.3, GV)                                   # south of the Ethernet pairs' runs (B.Cu, y 57.4 and 58.3)
+    T("GND", "F.Cu", 0.3, [r20g, (r20g[0], 59.3)])
     T(V3, "F.Cu", 0.25, [c7v, r19v, (61.5, r19v[1] - 0.55)])
     via(V3, 61.5, r19v[1] - 0.55, GV)
 
@@ -224,5 +259,7 @@ def build(pad):
         via(VACC, 62.45, y)
     T(VACC, "F.Cu", 0.5, [(62.45, 60.75), (62.45, 61.3)])
     b9 = pad("P1", "b9")
-    T(VACC, "B.Cu", 0.8, [(62.45, 60.75), (62.45, 68.9), (b9[0], 68.9), b9])
+    # 0.6 mm since 2026-12-12 (0.8 before). Along the bottom edge under D101 and D102, and between J1's front and rear
+    # shell tabs (y 67.47 and 69.7) under the receptacle
+    T(VACC, "B.Cu", 0.6, [(62.45, 60.75), (62.45, 70.4), (61.95, 70.9), (44.6, 70.9), (42.3, 68.6), (b9[0], 68.6), b9])
     return p

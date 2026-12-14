@@ -65,7 +65,9 @@ VIL_NRST = 0.25
 I33_PEAK = 1.31                         # design-spec section 3
 MUX_RON, ACC_RON = 0.085, 0.135         # tps2121.pdf p.7 (to 85 C), tps2553.pdf p.6 (DBV, over temperature): maximum
 TVS = (7.25, (TVS_CLAMP - 7.25) / 43.5)  # smaj5.0a p.2: highest breakdown voltage, ohm from there to the clamp point
-CONTACT_R = 0.050                       # design-spec section 7: one rear contact (Promax's figure)
+CONTACT_R = 0.050                       # one rear contact: Promax's figure until 2026-12-12; since then a Mill-Max
+                                        # 1942 target (no figure) under a BAT WIRELESS pin, 30 mOhm
+                                        # (batwireless_BWCD-L5.0W2.0H2.5.pdf p.4): 50 mOhm kept as margin
 # Coils: (highest DC resistance in ohm, saturation current in A). coilcraft_xal4020.pdf p.1, sunlord_wpn_series.pdf p.4
 COILS = {"XAL4020-222ME": (0.0387, 5.6), "WPN252010U2R2MT": (0.096, 2.60)}
 # The C5 module's own capacitors on its supply, esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf p.47 Figure 8-1:

@@ -1,8 +1,8 @@
 #!/bin/sh
 # Every check of the Core in one go: writes the reports into reports/ and prints one line per check.
 # From anywhere:  tools/check_all.sh      Exit code 1 when a check that should be clean is not.
-# Known and expected: ERC exits 5 with 2 pin_to_pin warnings, DRC exits 5 with 6 courtyard violations
-# (CLAUDE.md, design-spec sections 10 and 11); read their lines, the exit code alone says nothing.
+# Known and expected: ERC exits 5 with 2 pin_to_pin warnings (CLAUDE.md, design-spec section 11); DRC has been
+# clean since 2026-12-12 (the 6 courtyard violations of J1 under Promax's P1 went with it); read their lines.
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p reports out/power
 sch=hardware/core/maratus-core.kicad_sch

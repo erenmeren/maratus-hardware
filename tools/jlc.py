@@ -7,6 +7,8 @@
 Part numbers: hardware/inputs/jlcpcb-parts.csv, one line per value and footprint, each checked against JLCPCB's
 parts library on the date in the file. A line with an empty part number is a part JLCPCB does not fit; its note says
 why. A part with no line at all stops the script.
+JLCPCB assembles the Core's top side only (BY_HAND): the parts on its back are listed in the not-fitted file with their
+part numbers.
 The Dock's two boards are ordered bare: their parts are few and large, and are soldered by hand
 (hardware/inputs/maratus-dock-bom-preliminary.csv).
 BOM and CPL have the column names JLCPCB asks for. Rotations are KiCad's: JLCPCB turns some packages differently,
@@ -23,9 +25,12 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out" / "fab" / "jlcpcb"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
-BOARDS = {"maratus-core": ("core", 4, True), "maratus-dock-contact": ("dock-contact", 2, False),
+BOARDS = {"maratus-core": ("core", 6, True), "maratus-dock-contact": ("dock-contact", 2, False),
           "maratus-dock-base": ("dock-base", 2, False)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
+# Owner, 2026-12-14: JLCPCB assembles the top side only; he solders the parts on the back himself (a second side costs
+# USD 34 an order for two parts). They go into the not-fitted list with their part number, to be bought apart.
+BY_HAND = "on the back, soldered by hand (owner, 2026-12-14)"
 
 
 def cli(*args):
@@ -34,7 +39,7 @@ def cli(*args):
 
 def gerbers(name, folder, layers):
     board = ROOT / "hardware" / folder / f"{name}.kicad_pcb"
-    copper = "F.Cu,In1.Cu,In2.Cu,B.Cu" if layers == 4 else "F.Cu,B.Cu"
+    copper = ",".join(["F.Cu", *(f"In{k}.Cu" for k in range(1, layers - 1)), "B.Cu"])
     with tempfile.TemporaryDirectory() as tmp:
         cli("pcb", "export", "gerbers", "-o", tmp, "--subtract-soldermask", "-l",
             copper + ",F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", board)
@@ -46,7 +51,16 @@ def gerbers(name, folder, layers):
     return len(files)
 
 
-def bom(name, folder, parts):
+def on_back(name, folder):
+    """References of the parts on the board's back."""
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = pathlib.Path(tmp) / "pos.csv"
+        cli("pcb", "export", "pos", "-o", raw, "--format", "csv", "--units", "mm", "--side", "back", "--exclude-dnp",
+            ROOT / "hardware" / folder / f"{name}.kicad_pcb")
+        return {r["Ref"] for r in csv.DictReader(raw.open())}
+
+
+def bom(name, folder, parts, back=frozenset()):
     """Writes the BOM of the parts JLCPCB fits. Returns their references and the lines it does not fit."""
     with tempfile.TemporaryDirectory() as tmp:
         raw = pathlib.Path(tmp) / "bom.csv"
@@ -63,9 +77,13 @@ def bom(name, folder, parts):
         elif not parts[key]["JLCPCB part"]:
             left.append(f"{refs}: {key[0]} - {parts[key]['Note']}")
         else:
-            line = lines.setdefault(parts[key]["JLCPCB part"], [parts[key]["MPN"], [], key[1].split(":")[-1]])
-            line[1] += refs.split(",")
-            fitted.update(refs.split(","))
+            top = [ref for ref in refs.split(",") if ref not in back]
+            left += [f"{ref}: {key[0]}, {parts[key]['MPN']} ({parts[key]['JLCPCB part']}) - {BY_HAND}"
+                     for ref in refs.split(",") if ref in back]
+            if top:
+                line = lines.setdefault(parts[key]["JLCPCB part"], [parts[key]["MPN"], [], key[1].split(":")[-1]])
+                line[1] += top
+                fitted.update(top)
     if unknown:
         sys.exit(f"{name}: no line in {PARTS.name} for:\n  " + "\n  ".join(unknown))
     with (OUT / f"{name}-bom.csv").open("w", newline="") as f:
@@ -95,7 +113,7 @@ if __name__ == "__main__":
     for name, (folder, layers, assembled) in BOARDS.items():
         print(f"{name}: {gerbers(name, folder, layers)} Gerber and drill files", end="")
         if assembled:
-            fitted, left, kinds = bom(name, folder, parts)
+            fitted, left, kinds = bom(name, folder, parts, on_back(name, folder))
             sides = cpl(name, folder, fitted)
             print(f"; BOM {len(fitted)} parts of {kinds} kinds on the {' and '.join(sorted(sides))} side; "
                   f"{len(left)} lines not fitted", end="")

@@ -18,6 +18,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_thermal  # noqa: E402
 import mech  # noqa: E402
 
+# The owner's heat test (started 2026-12-01) runs in the body printed then, with four corner bosses; since 2026-12-12
+# tools/mech.py has five holes and H2 7 mm lower.
+HOLES_0 = [(3.5, 3.5), (mech.PCB_W - 3.5, 3.5), (3.5, mech.PCB_H - 3.5), (mech.PCB_W - 3.5, mech.PCB_H - 3.5)]
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 R_EACH, PER_GROUP, VOLTS = 220.0, 10, 5.0
 R_GROUP = R_EACH / PER_GROUP
@@ -56,7 +60,7 @@ def main():
         "It rests on assumed material values. This test puts a known power into the printed body and measures."])
     y = block(12, y, "You need", [
         "the printed lens body with a panel fitted (the panel is not connected)",
-        f"perfboard or stripboard cut to {mech.PCB_W:g} x {mech.PCB_H:g} mm, four {mech.HOLE_D} mm holes {mech.HOLES[0][0]} mm from the edges",
+        f"perfboard or stripboard cut to {mech.PCB_W:g} x {mech.PCB_H:g} mm, four {mech.HOLE_D} mm holes {HOLES_0[0][0]} mm from the edges",
         f"{2 * PER_GROUP} resistors of {R_EACH:g} ohm, 0.5 or 0.6 W, metal film",
         "a 5 V USB supply with a cut USB cable, or a bench supply",
         "a multimeter, or a USB power meter that shows volts and amperes",
@@ -83,7 +87,7 @@ def main():
     bx, by = 124, 30
     text(bx, by - 3, "Dummy board, 1 : 1, resistor side", bold=True)
     s.append(f'<rect x="{bx}" y="{by}" width="{mech.PCB_W}" height="{mech.PCB_H}" rx="{mech.PCB_R}" fill="none" stroke="black" stroke-width="0.3"/>')
-    for hx, hy in mech.HOLES:
+    for hx, hy in HOLES_0:
         s.append(f'<circle cx="{bx + hx}" cy="{by + hy}" r="{mech.HOLE_D / 2}" fill="none" stroke="black" stroke-width="0.25"/>')
     for j, ry in enumerate(ROWS):
         for i, rx in enumerate(COLS):

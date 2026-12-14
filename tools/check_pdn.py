@@ -10,9 +10,16 @@ On the pessimistic side: the resistance is the lowest of Samsung's curve (at res
 the inductance is the one at resonance (Samsung's own curve has down to 60 % of it at ten times that frequency).
 What it does not know: under 100 kHz the converter's loop decides, not the capacitors (tools/check_transient.py T3);
 the track from a capacitor's pad to its via and from the plane to the pin; the planes' own capacitance and spreading
-inductance; the C5 module's own capacitors; tolerance, temperature, age; the rails fed by tracks (VDD_FLASH, VDD_PSRAM,
-VDD_MIPI, 5V_SYS), whose capacitor distances tools/check_layout.py measures. PASS and FAIL compare with data-sheet
+inductance; the C5 module's own capacitors; tolerance, temperature, age. PASS and FAIL compare with data-sheet
 figures; INFO has no limit from a data sheet.
+
+P3 (since 2026-12-13): the P4's rails fed by tracks (TRACK_FED), seen from each of their P4 pins. Each capacitor counts
+with the copper between its pad and the pin, found along the net's tracks and vias (the path of least inductance):
+a track is a strip over a plane (Hammerstad's air microstrip, L = Z0 / c), a via a wire against a return via 1 mm off.
+Two cases: the return current on the nearest plane, and on the nearest ground plane for B.Cu tracks too (In3.Cu), since
+the plane next to B.Cu (In4.Cu) is a supply plane. A track on In2.Cu counts as a strip over the nearer of its two
+ground planes, which is on the high side. The P4's own return through its exposed pad is the same for every capacitor
+and left out. INFO: Espressif gives no current step for these rails.
 
 Run from the repo root:  python3 tools/check_pdn.py [board.kicad_pcb] [--report FILE]
                          python3 tools/check_pdn.py --samsung PARTNUMBER...     (prints lines for MLCC; needs the network)
@@ -35,6 +42,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BAND = (1e5, 2e8)                       # Hz. Above 200 MHz a board capacitor does nothing and the board is no longer one point
 MU0 = 4e-7 * math.pi
 MOUNT_X = 2.0                           # the pessimistic case: the via pair's inductance doubled, for the tracks not counted
+SUPPLY = "In4.Cu"                       # the layer of the 3V3 plane and the VDD_HP area (tools/critical.py SUPPLY)
 # Small-signal figures at 0 V and 25 C from Samsung's |Z| and R curves, read 2026-12-01 with --samsung from
 # https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=<the part number without its last letter>:
 # farads below resonance (median of 1/30 to 1/5 of it), ohms at resonance, resonance in Hz.
@@ -43,6 +51,9 @@ MLCC = {"CL05B103KB5NNNC": (9.056e-9, 0.08139, 9.62e7), "CL05B104KO5NNNC": (8.05
         "CL10A475KO8NNNC": (3.1e-6, 0.00642, 3.79e6), "CL10A106KP8NNNC": (6.874e-6, 0.00454, 2.35e6),
         "CL21A106KAYNNNE": (7.774e-6, 0.00419, 2.08e6), "CL21A226MAQNNNE": (1.566e-5, 0.00357, 1.37e6)}
 VDD_HP = (0.99, 1.1)                    # V, lowest and typical: design-spec section 3 (P4 data sheet)
+# The P4's rails fed by tracks and their volts: VDD_FLASH 3.3 V (LDO1, design-spec section 3), VDD_PSRAM 1.8 V (P4 data
+# sheet p.35 and p.88 Table 5-2), VDD_MIPI 2.5 V (LDO3, set in firmware: design-spec section 3)
+TRACK_FED = {"VDD_FLASH": 3.3, "VDD_PSRAM": 1.8, "VDD_MIPI": 2.5}
 
 
 def samsung(mpn):
@@ -95,13 +106,113 @@ def load(path):
         d = pads[0].GetPosition() - pads[1].GetPosition()
         parts.append((f.GetReference(), f.GetValue(), [p.GetNetname().split("/")[-1] for p in pads], f.GetFPIDAsString(),
                       pcbnew.ToMM(math.hypot(d.x, d.y))))
-    planes = {z.GetNetname().split("/")[-1] for z in b.Zones() if z.IsOnLayer(pcbnew.In2_Cu)}
+    planes = {z.GetNetname().split("/")[-1] for z in b.Zones() if z.IsOnLayer(b.GetLayerID(SUPPLY))}
     drills = {pcbnew.ToMM(t.GetDrillValue()) for t in b.GetTracks() if t.GetClass() == "PCB_VIA"}
     text = pathlib.Path(path).read_text()
     stack = re.findall(r'\(layer "([^"]+)"[^()]*(?:\([^()]*\)[^()]*)*?\(thickness ([\d.]+)\)', text[text.index("(stackup"):text.index("(pad_to_mask_clearance")])
     names = [n for n, _ in stack]
-    depth = sum(float(t) for _, t in stack[names.index("F.Cu") + 1:names.index("In2.Cu")])
+    depth = sum(float(t) for _, t in stack[names.index("F.Cu") + 1:names.index(SUPPLY)])
     return parts, planes, max(drills), depth
+
+
+def strip_h(w, h):
+    """Henries per metre of a strip w wide, h over a plane (any unit): Hammerstad's microstrip in air, L = Z0 / c."""
+    u = w / h
+    z0 = 60 * math.log(8 / u + u / 4) if u < 1 else 120 * math.pi / (u + 1.393 + 0.667 * math.log(u + 1.444))
+    return z0 / 299792458
+
+
+def track_fed(path, net):
+    """{P4 pin: [(capacitor, value, part, mm of copper, vias, henries on the nearest plane, henries over ground)]}."""
+    import heapq
+    import pcbnew
+    mm = pcbnew.ToMM
+    b = pcbnew.LoadBoard(str(path))
+    text = pathlib.Path(path).read_text()
+    z, depth = 0.0, {}
+    for name, t in re.findall(r'\(layer "([^"]+)"[^()]*(?:\([^()]*\)[^()]*)*?\(thickness ([\d.]+)\)',
+                              text[text.index("(stackup"):text.index("(pad_to_mask_clearance")]):
+        if name.endswith(".Cu"):
+            depth[name] = z
+        z += float(t)
+    over = {"F.Cu": (depth["In1.Cu"] - depth["F.Cu"],) * 2, "In2.Cu": (depth["In3.Cu"] - depth["In2.Cu"],) * 2,
+            "B.Cu": (depth["B.Cu"] - depth[SUPPLY], depth["B.Cu"] - depth["In3.Cu"])}
+    key = lambda q: (round(q[0], 4), round(q[1], 4))
+    segs, vias, adj = [], [], {}
+
+    def edge(a, c, *w):
+        adj.setdefault(a, []).append((c, w))
+        adj.setdefault(c, []).append((a, w))
+    for t in b.GetTracks():
+        if t.GetNetname() != net:
+            continue
+        if t.Type() == pcbnew.PCB_VIA_T:
+            vias.append((key((mm(t.GetPosition().x), mm(t.GetPosition().y))), mm(t.GetDrillValue()) / 2))
+        elif b.GetLayerName(t.GetLayer()) in over:
+            segs.append((b.GetLayerName(t.GetLayer()), (mm(t.GetStart().x), mm(t.GetStart().y)),
+                         (mm(t.GetEnd().x), mm(t.GetEnd().y)), mm(t.GetWidth())))
+
+    def proj(seg, q):
+        _, a, c, _ = seg
+        dx, dy = c[0] - a[0], c[1] - a[1]
+        n2 = dx * dx + dy * dy
+        u = 0.0 if n2 == 0 else max(0.0, min(1.0, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / n2))
+        return u, (a[0] + u * dx, a[1] + u * dy)
+    on = [[(0.0, key(s[1])), (1.0, key(s[2]))] for s in segs]     # every point that lies on a track splits it
+    for i, s in enumerate(segs):
+        for j, s2 in enumerate(segs):
+            if j != i and s2[0] == s[0]:
+                on[i] += [(u, key(q)) for q in (s2[1], s2[2]) for u, pt in [proj(s, q)] if math.dist(pt, q) < 1e-3]
+        on[i] += [(u, v) for v, _ in vias for u, pt in [proj(s, v)] if math.dist(pt, v) < 0.05]
+    pads = {}
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            if p.GetNetname() != net:
+                continue
+            node = (f.GetReference(), p.GetNumber())
+            pads[node] = f
+            q = (mm(p.GetPosition().x), mm(p.GetPosition().y))
+            for i, s in enumerate(segs):
+                u, pt = proj(s, q)
+                if p.IsOnLayer(b.GetLayerID(s[0])) and p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(pt[0]), pcbnew.FromMM(pt[1]))):
+                    on[i].append((u, key(pt)))
+                    edge(node, (s[0],) + key(pt), 0.0, 0.0, 0.0, 0)
+    for i, (layer, a, c, w) in enumerate(segs):
+        pts = sorted(set(on[i]))
+        for (u0, p0), (u1, p1) in zip(pts, pts[1:]):
+            d = (u1 - u0) * math.dist(a, c)
+            edge((layer,) + p0, (layer,) + p1, strip_h(w, over[layer][0]) * d * 1e-3, strip_h(w, over[layer][1]) * d * 1e-3, d, 0)
+    for v, r in vias:       # a via joins the three signal layers: one via whichever two of them a path uses
+        for la, lb in (("F.Cu", "In2.Cu"), ("In2.Cu", "B.Cu"), ("F.Cu", "B.Cu")):
+            lv = via_pair((depth[lb] - depth[la]) * 1e-3, 1e-3, r * 1e-3)
+            edge((la,) + v, (lb,) + v, lv, lv, 0.0, 1)
+
+    def least(a, goal, k):
+        best, heap = {a: 0.0}, [(0.0, 0.0, 0, 0.0, a)]
+        while heap:
+            l, other, nv, d, u = heapq.heappop(heap)
+            if u == goal:
+                return d, nv, l, other
+            if l > best[u]:
+                continue
+            for v, w in adj.get(u, ()):
+                nl = l + w[k]
+                if nl < best.get(v, math.inf) - 1e-18:   # not for a rounding error: two halves of a via are one via
+                    best[v] = nl
+                    heapq.heappush(heap, (nl, other + w[1 - k], nv + w[3], d + w[2], v))
+        return None
+    fitted = {(r["Value"], r["Footprint"]): r["MPN"] for r in csv.DictReader(ct.PARTS.open())}
+    out = {}
+    for pin in sorted((n for n in pads if n[0] == "U1"), key=lambda n: int(n[1])):
+        rows = []
+        for c in sorted(n for n in pads if n[0].startswith("C")):
+            near, far = least(c, pin, 0), least(c, pin, 1)
+            if near is None:            # not joined by copper (yet): an unrouted board; the DRC counts it
+                continue
+            f = pads[c]
+            rows.append((c[0], f.GetValue(), fitted.get((f.GetValue(), f.GetFPIDAsString()), ""), near[0], near[1], near[2], far[2]))
+        out[pin[1]] = rows
+    return out
 
 
 def main():
@@ -150,7 +261,7 @@ def main():
         f"worst deviation {100 * worst:.1f} %")
     if worst > 0.02:
         sys.exit("check_pdn: the model does not give the known figures")
-    say(f"            a capacitor reaches the plane {depth:.2f} mm down (In2.Cu) through two vias of {drill:g} mm at its pads")
+    say(f"            a capacitor reaches the plane {depth:.2f} mm down ({SUPPLY}) through two vias of {drill:g} mm at its pads")
     say()
 
     v33_low = ct.VFB[0] * (1 + one("3V3", "BUCK3V3_FB") * 0.99 / (one("BUCK3V3_FB") * 1.01))
@@ -163,7 +274,7 @@ def main():
               f"{VDD_HP[0]} V; the converter's own error is not counted", False))
     for net, rid, volts, amps, basis, proven in cases:
         if net not in planes:
-            sys.exit(f"check_pdn: {net} has no zone on In2.Cu any more; the via depth of this model is wrong")
+            sys.exit(f"check_pdn: {net} has no zone on {SUPPLY} any more; the via depth of this model is wrong")
         say(f"== {net}")
         caps, kinds = [], {}
         for r, v, n, fp, apart in parts:
@@ -190,9 +301,27 @@ def main():
                  f"{target * 1e3:.0f} mOhm that {volts * 1e3:.0f} mV / {amps:.2f} A allow; peaks between capacitors: {humps}")
         say(f"            the limit: {basis}")
         say()
+    say("== The P4's rails fed by tracks, from each pin: the capacitor's copper to the pin (mm, vias, nH on the nearest plane / over ground)")
+    for net, volts in TRACK_FED.items():
+        for pin, rows in track_fed(args.board, net).items():
+            for name, k in (("nearest plane", 5), ("over ground", 6)):
+                caps = []
+                for r, v, part, _, _, *ls in rows:
+                    if part not in MLCC or (part not in ct.BIAS and MLCC[part][0] >= 0.7e-6):
+                        sys.exit(f"check_pdn: no Samsung figures for {r} ({v}, {part or 'no part number'}): add it to MLCC, and to BIAS of check_transient.py")
+                    lo, hi = ct.BIAS[part][:2] if part in ct.BIAS else (0.0, 0.0)
+                    caps.append((*MLCC[part], 1 + (lo + (hi - lo) * (volts - ct.BIAS_V[0]) / (ct.BIAS_V[1] - ct.BIAS_V[0])) / 100, ls[k - 5]))
+                curve = scan(caps, 1.0)
+                at = lambda f: min(curve, key=lambda p: abs(p[0] - f))[1] * 1e3
+                top = max(peaks(curve), key=lambda p: p[1], default=None)
+                rule("INFO", "P3", f"{net} pin {pin}, {name}: |Z| {at(1e6):.0f} / {at(1e7):.0f} / {at(5e7):.0f} / {at(1e8):.0f} mOhm at "
+                     f"1 / 10 / 50 / 100 MHz" + (f", highest peak {top[1] * 1e3:.0f} mOhm at {top[0] / 1e6:.3g} MHz" if top else ""))
+            say("            " + ", ".join(f"{r} {v} {d:.1f} mm {n} via{'s' * (n != 1)} {a * 1e9:.1f}/{b * 1e9:.1f} nH" for r, v, _, d, n, a, b in
+                                         sorted(rows, key=lambda row: row[5])))
+    say()
     say("Summary: " + ", ".join(f"{count.get(k, 0)} {k}" for k in ("PASS", "FAIL", "INFO")) + ". Not covered: under 100 kHz (the converter's "
-        "loop), tracks between pad, via and pin, the planes themselves, the C5 module's own capacitors, tolerance, temperature, the rails "
-        "fed by tracks. Measure the rails with a scope on the prototype.")
+        "loop), tracks between pad, via and pin on the plane rails, the planes themselves, the C5 module's own capacitors, tolerance, "
+        "temperature, the P4's own capacitance on its rails. Measure the rails with a scope on the prototype.")
     if args.report:
         pathlib.Path(args.report).write_text("\n".join(out) + "\n")
     sys.exit(1 if count.get("FAIL") else 0)

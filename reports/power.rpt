@@ -1,58 +1,58 @@
 Supply check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-12 15:04; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
+File date 2026-12-14 10:24; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
 Self-test of the method, worst deviation from the formula: 6.7 %
 
 == VIN: from P1 to U6 1.75 A
    currents: design-spec section 3: 5V_SYS budget at the accessory switch's highest limit
-   grid 0.025 mm, 99671 cells on F.Cu, In1.Cu, In2.Cu, B.Cu
-INFO      VIN drop at U6: 11.2 mV at 1.75 A (1 pad)
-INFO      VIN power lost in the copper: 19.6 mW
-INFO      VIN track 0.800 mm on F.Cu at (46.40, 59.20), 7.6 mm long: 1.75 A, 63 A/mm2, rise 7 K (IPC-2221 formula)
-INFO      VIN track 0.700 mm on F.Cu at (46.00, 65.05), 4.3 mm long: 0.94 A, 38 A/mm2, rise 2 K (IPC-2221 formula)
-INFO      VIN track 0.700 mm on F.Cu at (49.00, 65.05), 4.3 mm long: 0.81 A, 33 A/mm2, rise 2 K (IPC-2221 formula)
-INFO      VIN track 0.200 mm on B.Cu at (48.32, 54.52), 2.5 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
+   grid 0.025 mm, 100981 cells on F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu
+INFO      VIN drop at U6: 8.0 mV at 1.75 A (1 pad)
+INFO      VIN power lost in the copper: 14.0 mW
+INFO      VIN track 1.200 mm on B.Cu at (54.22, 63.00), 7.4 mm long: 1.75 A, 42 A/mm2, rise 4 K (IPC-2221 formula)
+INFO      VIN track 0.500 mm on F.Cu at (58.30, 64.15), 1.6 mm long: 0.34 A, 19 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      VIN track 0.200 mm on B.Cu at (59.98, 61.67), 4.7 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      VIN track 0.200 mm on B.Cu at (63.74, 60.00), 4.2 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
 
 == VBUS: from J1 to U6 1.75 A
    currents: design-spec section 3: the same budget from the USB-C port
-   grid 0.025 mm, 65984 cells on F.Cu, B.Cu
-INFO      VBUS drop at U6: 11.1 mV at 1.75 A (1 pad)
-INFO      VBUS power lost in the copper: 19.4 mW
-INFO      VBUS track 1.000 mm on F.Cu at (52.90, 62.85), 3.6 mm long: 1.75 A, 50 A/mm2, rise 5 K (IPC-2221 formula)
-INFO      VBUS track 1.000 mm on F.Cu at (51.10, 59.02), 7.6 mm long: 1.40 A, 40 A/mm2, rise 3 K (IPC-2221 formula)
-INFO      VBUS track 0.800 mm on B.Cu at (56.97, 64.30), 4.1 mm long: 0.20 A, 7 A/mm2, rise 0 K (IPC-2221 formula)
-INFO      VBUS track 0.800 mm on F.Cu at (61.47, 64.30), 5.8 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
+   grid 0.025 mm, 82055 cells on F.Cu, B.Cu
+INFO      VBUS drop at U6: 28.8 mV at 1.75 A (1 pad)
+INFO      VBUS power lost in the copper: 50.5 mW
+INFO      VBUS track 1.000 mm on F.Cu at (43.60, 67.35), 5.3 mm long: 1.75 A, 50 A/mm2, rise 5 K (IPC-2221 formula)
+INFO      VBUS track 1.000 mm on F.Cu at (52.80, 70.50), 17.4 mm long: 1.75 A, 50 A/mm2, rise 5 K (IPC-2221 formula)
+INFO      VBUS track 1.000 mm on F.Cu at (62.00, 67.62), 4.8 mm long: 1.13 A, 32 A/mm2, rise 2 K (IPC-2221 formula)
+INFO      VBUS track 0.800 mm on B.Cu at (38.92, 64.70), 9.4 mm long: 0.40 A, 14 A/mm2, rise 0 K (IPC-2221 formula)
 
 == 5V_SYS: from U6 to U5 0.96 A, U9 0.638 A, R703 0.15 A
    currents: design-spec section 3: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer
-   grid 0.025 mm, 98078 cells on F.Cu, B.Cu
-INFO      5V_SYS drop at U5: 11.4 mV at 0.96 A (2 pads)
-INFO      5V_SYS drop at U9: 13.5 mV at 0.638 A (1 pad)
-INFO      5V_SYS drop at R703: 10.6 mV at 0.15 A (1 pad)
-INFO      5V_SYS power lost in the copper: 18.6 mW
-INFO      5V_SYS track 1.050 mm on B.Cu at (52.77, 56.20), 3.4 mm long: 1.60 A, 43 A/mm2, rise 4 K (IPC-2221 formula)
-INFO      5V_SYS track 0.300 mm on B.Cu at (56.80, 54.45), 4.7 mm long: 0.48 A, 46 A/mm2, rise 2 K (IPC-2221 formula)
-INFO      5V_SYS track 0.500 mm on B.Cu at (55.02, 49.42), 1.6 mm long: 0.64 A, 37 A/mm2, rise 2 K (IPC-2221 formula)
-INFO      5V_SYS track 0.500 mm on B.Cu at (55.60, 47.22), 3.2 mm long: 0.64 A, 36 A/mm2, rise 2 K (IPC-2221 formula)
+   grid 0.025 mm, 81184 cells on F.Cu, B.Cu
+INFO      5V_SYS drop at U5: 16.7 mV at 0.96 A (2 pads)
+INFO      5V_SYS drop at U9: 20.3 mV at 0.638 A (1 pad)
+INFO      5V_SYS drop at R703: 50.1 mV at 0.15 A (1 pad)
+INFO      5V_SYS power lost in the copper: 32.4 mW
+INFO      5V_SYS track 0.700 mm on F.Cu at (57.55, 63.67), 4.6 mm long: 1.75 A, 71 A/mm2, rise 9 K (IPC-2221 formula)
+INFO      5V_SYS track 0.500 mm on B.Cu at (55.02, 49.42), 1.6 mm long: 0.79 A, 45 A/mm2, rise 3 K (IPC-2221 formula)
+INFO      5V_SYS track 0.500 mm on B.Cu at (55.60, 47.22), 3.2 mm long: 0.79 A, 45 A/mm2, rise 3 K (IPC-2221 formula)
+INFO      5V_SYS track 0.500 mm on B.Cu at (54.45, 52.88), 5.8 mm long: 0.79 A, 45 A/mm2, rise 3 K (IPC-2221 formula)
 
 == V_ACC: from U9 to P1 0.638 A
    currents: design-spec section 3: the TPS2553's highest limit
-   grid 0.025 mm, 107649 cells on F.Cu, In1.Cu, In2.Cu, B.Cu
-INFO      V_ACC drop at P1: 28.1 mV at 0.638 A (1 pad)
-INFO      V_ACC power lost in the copper: 17.9 mW
+   grid 0.025 mm, 104397 cells on F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu
+INFO      V_ACC drop at P1: 37.5 mV at 0.638 A (1 pad)
+INFO      V_ACC power lost in the copper: 23.9 mW
 INFO      V_ACC track 0.500 mm on F.Cu at (62.10, 53.22), 14.4 mm long: 0.64 A, 36 A/mm2, rise 2 K (IPC-2221 formula)
-INFO      V_ACC track 0.500 mm on F.Cu at (59.92, 46.05), 4.4 mm long: 0.47 A, 27 A/mm2, rise 1 K (IPC-2221 formula)
-INFO      V_ACC track 0.800 mm on B.Cu at (62.45, 64.82), 8.1 mm long: 0.64 A, 23 A/mm2, rise 1 K (IPC-2221 formula)
-INFO      V_ACC track 0.800 mm on B.Cu at (44.47, 68.90), 35.9 mm long: 0.64 A, 23 A/mm2, rise 1 K (IPC-2221 formula)
+INFO      V_ACC track 0.600 mm on B.Cu at (43.45, 69.75), 3.3 mm long: 0.64 A, 30 A/mm2, rise 1 K (IPC-2221 formula)
+INFO      V_ACC track 0.600 mm on B.Cu at (34.40, 68.60), 15.8 mm long: 0.64 A, 30 A/mm2, rise 1 K (IPC-2221 formula)
+INFO      V_ACC track 0.600 mm on B.Cu at (53.27, 70.90), 17.3 mm long: 0.64 A, 30 A/mm2, rise 1 K (IPC-2221 formula)
 
 == 3V3: from L101 to U2 0.403 A, L401 0.31 A, J2 0.03 A, U11 0.005 A, U4 0.43 A
    currents: design-spec section 3: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; ASSUMED: the P4's whole 430 mA through U4
-   grid 0.1 mm, 492220 cells on F.Cu, In2.Cu
-INFO      3V3 drop at U2: 3.7 mV at 0.403 A (1 pad)
-INFO      3V3 drop at L401: 3.2 mV at 0.31 A (1 pad)
-INFO      3V3 drop at J2: 1.8 mV at 0.03 A (1 pad)
-INFO      3V3 drop at U11: 1.8 mV at 0.005 A (2 pads)
-INFO      3V3 drop at U4: 3.4 mV at 0.43 A (1 pad)
-INFO      3V3 power lost in the copper: 4.0 mW
+   grid 0.1 mm, 498142 cells on F.Cu, In4.Cu
+INFO      3V3 drop at U2: 3.5 mV at 0.403 A (1 pad)
+INFO      3V3 drop at L401: 3.0 mV at 0.31 A (1 pad)
+INFO      3V3 drop at J2: 1.7 mV at 0.03 A (1 pad)
+INFO      3V3 drop at U11: 1.7 mV at 0.005 A (2 pads)
+INFO      3V3 drop at U4: 3.3 mV at 0.43 A (1 pad)
+INFO      3V3 power lost in the copper: 3.8 mW
 INFO      3V3 track 0.200 mm on F.Cu at (39.25, 49.44), 1.2 mm long: 0.03 A, 4 A/mm2, rise 0 K (IPC-2221 formula)
 INFO      3V3 track 0.200 mm on F.Cu at (41.04, 40.90), 0.6 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
 INFO      3V3 track 0.200 mm on F.Cu at (40.78, 42.46), 0.6 mm long: 0.00 A, 0 A/mm2, rise 0 K (IPC-2221 formula)
@@ -60,7 +60,7 @@ INFO      3V3 track 0.200 mm on F.Cu at (40.52, 15.65), 1.7 mm long: 0.00 A, 0 A
 
 == VDD_HP: from L201 to U1 1.16 A
    currents: ASSUMED upper bound: 430 mA at 3.3 V turned into 1.1 V at 90 %, shared equally by the four VDD_HP pins
-   grid 0.025 mm, 155289 cells on F.Cu, In2.Cu, B.Cu
+   grid 0.025 mm, 155289 cells on F.Cu, In4.Cu, B.Cu
 INFO      VDD_HP drop at U1: 11.5 mV at 1.16 A (4 pads)
 INFO      VDD_HP power lost in the copper: 12.3 mW
 INFO      VDD_HP track 0.600 mm on F.Cu at (51.45, 15.88), 2.3 mm long: 1.15 A, 55 A/mm2, rise 4 K (IPC-2221 formula)
@@ -90,15 +90,15 @@ INFO      LED_K track 0.150 mm on F.Cu at (41.25, 47.81), 4.4 mm long: 0.04 A, 8
 
 == GND: from P1 to U1 0.43 A, U2 0.403 A, U8 0.31 A, U9 0.638 A
    currents: return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only
-   grid 0.1 mm, 1282059 cells on F.Cu, In1.Cu, In2.Cu, B.Cu
-INFO      GND drop at U1: 0.6 mV at 0.43 A (1 pad)
-INFO      GND drop at U2: 0.6 mV at 0.403 A (5 pads)
-INFO      GND drop at U8: 0.6 mV at 0.31 A (1 pad)
-INFO      GND drop at U9: 1.4 mV at 0.638 A (1 pad)
-INFO      GND power lost in the copper: 1.6 mW
-INFO      GND track 0.200 mm on F.Cu at (22.61, 44.50), 1.1 mm long: 0.09 A, 13 A/mm2, rise 0 K (IPC-2221 formula)
-INFO      GND track 0.200 mm on F.Cu at (19.95, 64.63), 0.9 mm long: 0.02 A, 2 A/mm2, rise 0 K (IPC-2221 formula)
-INFO      GND track 0.200 mm on F.Cu at (51.60, 48.81), 0.7 mm long: 0.01 A, 2 A/mm2, rise 0 K (IPC-2221 formula)
-INFO      GND track 0.200 mm on F.Cu at (59.41, 62.42), 0.8 mm long: 0.01 A, 1 A/mm2, rise 0 K (IPC-2221 formula)
+   grid 0.1 mm, 2314229 cells on F.Cu, In1.Cu, In2.Cu, In3.Cu, In4.Cu, B.Cu
+INFO      GND drop at U1: 0.3 mV at 0.43 A (1 pad)
+INFO      GND drop at U2: 0.3 mV at 0.403 A (5 pads)
+INFO      GND drop at U8: 0.4 mV at 0.31 A (1 pad)
+INFO      GND drop at U9: 0.6 mV at 0.638 A (1 pad)
+INFO      GND power lost in the copper: 0.8 mW
+INFO      GND track 0.200 mm on F.Cu at (22.61, 44.50), 1.1 mm long: 0.09 A, 12 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      GND track 0.200 mm on F.Cu at (22.84, 42.00), 0.9 mm long: 0.01 A, 1 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      GND track 0.200 mm on F.Cu at (63.00, 61.56), 0.7 mm long: 0.01 A, 1 A/mm2, rise 0 K (IPC-2221 formula)
+INFO      GND track 0.200 mm on F.Cu at (33.05, 56.48), 0.9 mm long: 0.01 A, 1 A/mm2, rise 0 K (IPC-2221 formula)
 
 Summary: 0 WARN. Not covered: contact, solder and part resistance, copper tolerance, heating by neighbours, anything dynamic.

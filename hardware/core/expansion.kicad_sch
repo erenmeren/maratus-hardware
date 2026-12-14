@@ -2034,7 +2034,7 @@
 	)
 	(text "Accessory ID"
 		(exclude_from_sim no)
-		(at 107.95 24.13 0)
+		(at 114.3 24.13 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -2058,7 +2058,7 @@
 	)
 	(text "10k pull-up, 10k series, clamp to the rails; the 0.1 uF sits at the ADC pin on p4-core"
 		(exclude_from_sim no)
-		(at 107.95 29.21 0)
+		(at 114.3 29.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2069,7 +2069,7 @@
 	)
 	(text "100R series, 10k pull-ups, ESD array on the pad side"
 		(exclude_from_sim no)
-		(at 218.44 29.21 0)
+		(at 224.79 29.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2080,7 +2080,7 @@
 	)
 	(text "Accessory IO"
 		(exclude_from_sim no)
-		(at 218.44 24.13 0)
+		(at 224.79 24.13 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -2101,7 +2101,7 @@
 		)
 		(uuid "f91ba0ff-0477-5c6f-88da-6f665ea5251d")
 	)
-	(text "P1 rear contact part"
+	(text "P1 rear contacts"
 		(exclude_from_sim no)
 		(at 20.32 24.13 0)
 		(effects
@@ -2113,7 +2113,7 @@
 		)
 		(uuid "fa2aba1a-dfb4-5fd9-b7f2-3a7a46f73276")
 	)
-	(text "Promax NF9642-20PA, 2 x 10, row a / row b as in design-spec section 7"
+	(text "20 Mill-Max 1942 targets, 2 x 10, row a / row b as in design-spec section 7"
 		(exclude_from_sim no)
 		(at 20.32 29.21 0)
 		(effects
@@ -2125,52 +2125,52 @@
 		(uuid "fce9953a-5a8a-56fa-bc02-164a32143f86")
 	)
 	(junction
-		(at 238.76 67.31)
+		(at 288.29 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "02a5b9d0-84f6-5e79-bc7d-521222d52350")
+		(uuid "505abb86-1f58-5661-aeee-0485e451289f")
 	)
 	(junction
-		(at 250.19 45.72)
+		(at 322.58 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "08098652-cf5b-5510-88a5-cbb9e90ff5f0")
+		(uuid "543eff79-e51f-5557-bb1b-75f6b76b2f5a")
 	)
 	(junction
-		(at 281.94 60.96)
+		(at 256.54 72.39)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1ffa9c38-302a-5d09-abf2-7bb0977e278e")
+		(uuid "56c2e13d-f420-5133-b506-405a84e3a178")
 	)
 	(junction
-		(at 321.31 67.31)
+		(at 245.11 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3fc28068-9b65-5d72-abaa-6cb98d51c41b")
+		(uuid "5888df24-5c27-5511-8348-80e68b882cfc")
 	)
 	(junction
-		(at 165.1 46.99)
+		(at 327.66 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6a96d60c-3761-5222-9e55-ba4dadb3a086")
+		(uuid "7895c43e-cc87-5bd0-8cb9-00150518df18")
 	)
 	(junction
-		(at 316.23 45.72)
+		(at 171.45 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "861c3549-09f6-5773-8b41-7148ba28cace")
+		(uuid "808bd9a1-1943-530e-8b93-540118686a6f")
 	)
 	(junction
-		(at 250.19 72.39)
+		(at 256.54 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a571dc75-9b3c-5208-9db1-bfde696a85d0")
+		(uuid "a71015d7-a9a7-535b-9b39-5ad247f4e709")
 	)
 	(junction
-		(at 238.76 93.98)
+		(at 245.11 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b3ecfcc6-3224-543f-8e5b-97de4539bae0")
+		(uuid "ad081432-f213-5fa5-b471-70f7840d69aa")
 	)
 	(junction
 		(at 87.63 144.78)
@@ -2189,11 +2189,11 @@
 		(uuid "01a1f807-24cd-506e-9ca8-1ea9fb1e360d")
 	)
 	(no_connect
-		(at 294.64 55.88)
+		(at 300.99 55.88)
 		(uuid "211ed98c-5abc-5560-8747-8efa828cd899")
 	)
 	(no_connect
-		(at 269.24 40.64)
+		(at 275.59 40.64)
 		(uuid "2322150b-5ebe-5433-87f4-e0aaae7fefbb")
 	)
 	(no_connect
@@ -2201,7 +2201,7 @@
 		(uuid "28bdbd73-22fb-5326-bb90-0e70c3de69f5")
 	)
 	(no_connect
-		(at 294.64 40.64)
+		(at 300.99 40.64)
 		(uuid "37168ac5-9774-5a43-873e-295146652b65")
 	)
 	(no_connect
@@ -2217,7 +2217,7 @@
 		(uuid "8a70eb37-85bb-5e7c-9f52-762d373aab89")
 	)
 	(no_connect
-		(at 269.24 55.88)
+		(at 275.59 55.88)
 		(uuid "96e15619-82ff-5b35-8253-dd90b062e9af")
 	)
 	(no_connect
@@ -2226,7 +2226,7 @@
 	)
 	(wire
 		(pts
-			(xy 316.23 45.72) (xy 330.2 45.72)
+			(xy 322.58 45.72) (xy 336.55 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2256,7 +2256,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 67.31) (xy 238.76 67.31)
+			(xy 256.54 67.31) (xy 245.11 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2296,7 +2296,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 86.36) (xy 238.76 83.82)
+			(xy 245.11 86.36) (xy 245.11 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2306,7 +2306,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 80.01) (xy 250.19 93.98)
+			(xy 256.54 80.01) (xy 256.54 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2316,7 +2316,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 72.39) (xy 250.19 72.39)
+			(xy 267.97 72.39) (xy 256.54 72.39)
 		)
 		(stroke
 			(width 0)
@@ -2326,7 +2326,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 53.34) (xy 250.19 67.31)
+			(xy 256.54 53.34) (xy 256.54 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2346,7 +2346,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 46.99) (xy 165.1 46.99)
+			(xy 166.37 46.99) (xy 171.45 46.99)
 		)
 		(stroke
 			(width 0)
@@ -2366,7 +2366,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 40.64) (xy 133.35 40.64)
+			(xy 137.16 40.64) (xy 139.7 40.64)
 		)
 		(stroke
 			(width 0)
@@ -2386,7 +2386,7 @@
 	)
 	(wire
 		(pts
-			(xy 294.64 45.72) (xy 311.15 45.72)
+			(xy 300.99 45.72) (xy 317.5 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2396,7 +2396,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 39.37) (xy 165.1 36.83)
+			(xy 171.45 39.37) (xy 171.45 36.83)
 		)
 		(stroke
 			(width 0)
@@ -2416,7 +2416,7 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 50.8) (xy 264.16 50.8)
+			(xy 275.59 50.8) (xy 270.51 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2426,7 +2426,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 40.64) (xy 113.03 40.64)
+			(xy 121.92 40.64) (xy 119.38 40.64)
 		)
 		(stroke
 			(width 0)
@@ -2436,7 +2436,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 50.8) (xy 264.16 72.39)
+			(xy 270.51 50.8) (xy 270.51 72.39)
 		)
 		(stroke
 			(width 0)
@@ -2486,7 +2486,7 @@
 	)
 	(wire
 		(pts
-			(xy 316.23 53.34) (xy 316.23 67.31)
+			(xy 322.58 53.34) (xy 322.58 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2506,7 +2506,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 45.72) (xy 123.19 48.26)
+			(xy 129.54 45.72) (xy 129.54 48.26)
 		)
 		(stroke
 			(width 0)
@@ -2516,7 +2516,7 @@
 	)
 	(wire
 		(pts
-			(xy 321.31 67.31) (xy 335.28 67.31)
+			(xy 327.66 67.31) (xy 341.63 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2536,7 +2536,7 @@
 	)
 	(wire
 		(pts
-			(xy 321.31 59.69) (xy 321.31 57.15)
+			(xy 327.66 59.69) (xy 327.66 57.15)
 		)
 		(stroke
 			(width 0)
@@ -2546,7 +2546,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 45.72) (xy 242.57 45.72)
+			(xy 256.54 45.72) (xy 248.92 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2576,7 +2576,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 67.31) (xy 231.14 67.31)
+			(xy 245.11 67.31) (xy 237.49 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2616,7 +2616,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 93.98) (xy 231.14 93.98)
+			(xy 245.11 93.98) (xy 237.49 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2626,7 +2626,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 46.99) (xy 190.5 46.99)
+			(xy 195.58 46.99) (xy 196.85 46.99)
 		)
 		(stroke
 			(width 0)
@@ -2636,7 +2636,7 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 60.96) (xy 281.94 63.5)
+			(xy 288.29 60.96) (xy 288.29 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2656,7 +2656,7 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 72.39) (xy 261.62 72.39)
+			(xy 270.51 72.39) (xy 267.97 72.39)
 		)
 		(stroke
 			(width 0)
@@ -2666,7 +2666,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 72.39) (xy 242.57 72.39)
+			(xy 256.54 72.39) (xy 248.92 72.39)
 		)
 		(stroke
 			(width 0)
@@ -2676,7 +2676,7 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 59.69) (xy 238.76 57.15)
+			(xy 245.11 59.69) (xy 245.11 57.15)
 		)
 		(stroke
 			(width 0)
@@ -2686,7 +2686,7 @@
 	)
 	(wire
 		(pts
-			(xy 316.23 67.31) (xy 321.31 67.31)
+			(xy 322.58 67.31) (xy 327.66 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2696,7 +2696,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 45.72) (xy 316.23 45.72)
+			(xy 317.5 45.72) (xy 322.58 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2716,7 +2716,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 45.72) (xy 250.19 45.72)
+			(xy 267.97 45.72) (xy 256.54 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2736,7 +2736,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 46.99) (xy 181.61 46.99)
+			(xy 171.45 46.99) (xy 187.96 46.99)
 		)
 		(stroke
 			(width 0)
@@ -2766,7 +2766,7 @@
 	)
 	(wire
 		(pts
-			(xy 294.64 50.8) (xy 297.18 50.8)
+			(xy 300.99 50.8) (xy 303.53 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2776,7 +2776,7 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 45.72) (xy 261.62 45.72)
+			(xy 275.59 45.72) (xy 267.97 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2786,7 +2786,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 93.98) (xy 238.76 93.98)
+			(xy 256.54 93.98) (xy 245.11 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2795,7 +2795,7 @@
 		(uuid "fbf71cf4-534b-5457-92ca-6a3cf35ad0bd")
 	)
 	(label "ACC_ID"
-		(at 160.02 46.99 180)
+		(at 166.37 46.99 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2835,7 +2835,7 @@
 		(uuid "7fc60c8a-ebbf-5684-ada7-fa8bdc9dc9ff")
 	)
 	(label "ACC_IO2_PAD"
-		(at 242.57 72.39 180)
+		(at 248.92 72.39 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2845,7 +2845,7 @@
 		(uuid "8e0d287b-ac8d-5068-836f-402a8dffd8fb")
 	)
 	(label "ACC_IO1_PAD"
-		(at 242.57 45.72 180)
+		(at 248.92 45.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2865,7 +2865,7 @@
 		(uuid "c493faf6-abbd-5d17-8093-0700dd8e63dd")
 	)
 	(label "ACC_INT_N_PAD"
-		(at 330.2 45.72 0)
+		(at 336.55 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2875,7 +2875,7 @@
 		(uuid "d23f014e-60af-5395-8eb9-efd546095a7c")
 	)
 	(label "ACC_ID"
-		(at 297.18 50.8 0)
+		(at 303.53 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2908,7 +2908,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 133.35 40.64 0)
+		(at 139.7 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2917,7 +2917,7 @@
 		)
 		(uuid "3206e76d-03c6-5a15-a589-66e2bd0bcfb5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 133.35 40.64 0)
+			(at 139.7 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2930,7 +2930,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 238.76 57.15 0)
+		(at 245.11 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2939,7 +2939,7 @@
 		)
 		(uuid "417a629f-c64c-56ed-8484-1e0e51811e1c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 57.15 0)
+			(at 245.11 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2974,7 +2974,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 321.31 57.15 0)
+		(at 327.66 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2983,7 +2983,7 @@
 		)
 		(uuid "8d1edad5-7ec2-536f-a4b3-d8dcc9fbe349")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 321.31 57.15 0)
+			(at 327.66 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2996,7 +2996,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 165.1 36.83 0)
+		(at 171.45 36.83 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3005,7 +3005,7 @@
 		)
 		(uuid "93d997d2-0e84-51bf-aebd-d5799629257b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 165.1 36.83 0)
+			(at 171.45 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3018,7 +3018,7 @@
 	)
 	(global_label "3V3"
 		(shape passive)
-		(at 238.76 83.82 0)
+		(at 245.11 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3027,7 +3027,7 @@
 		)
 		(uuid "a28c67cd-98e3-5064-87c2-c4d3cc5b7cf0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 83.82 0)
+			(at 245.11 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3062,7 +3062,7 @@
 	)
 	(hierarchical_label "ACC_INT_N"
 		(shape bidirectional)
-		(at 335.28 67.31 0)
+		(at 341.63 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3073,7 +3073,7 @@
 	)
 	(hierarchical_label "ACC_ID_ADC"
 		(shape output)
-		(at 123.19 48.26 270)
+		(at 129.54 48.26 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3106,7 +3106,7 @@
 	)
 	(hierarchical_label "ACC_IO1"
 		(shape bidirectional)
-		(at 231.14 67.31 180)
+		(at 237.49 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3150,7 +3150,7 @@
 	)
 	(hierarchical_label "ACC_IO2"
 		(shape bidirectional)
-		(at 231.14 93.98 180)
+		(at 237.49 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3194,7 +3194,7 @@
 	)
 	(hierarchical_label "ACC_ID_ADC"
 		(shape output)
-		(at 190.5 46.99 0)
+		(at 196.85 46.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3205,7 +3205,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 250.19 76.2 180)
+		(at 256.54 76.2 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3215,7 +3215,7 @@
 		(dnp no)
 		(uuid "1ca107d3-27ef-58fa-9cf4-5c53aa16dea8")
 		(property "Reference" "R605"
-			(at 252.73 74.93 0)
+			(at 259.08 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3226,7 +3226,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 252.73 77.47 0)
+			(at 259.08 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3237,7 +3237,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 250.19 81.28 0)
+			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3248,7 +3248,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 250.19 81.28 0)
+			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3259,7 +3259,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 250.19 81.28 0)
+			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3270,7 +3270,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 250.19 81.28 0)
+			(at 256.54 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3281,10 +3281,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "166749c6-4743-476c-8368-ddf6dc2c447e")
+			(uuid "734722e1-791b-4143-b0da-8b6f52442934")
 		)
 		(pin "2"
-			(uuid "53eeaa80-58f1-49f3-9aa3-feb8c29adc34")
+			(uuid "b9b976ce-e05d-4009-8750-c4eb4d450952")
 		)
 		(instances
 			(project "maratus-core"
@@ -3297,7 +3297,7 @@
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD4E05U06DQA")
-		(at 281.94 48.26 0)
+		(at 288.29 48.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3307,7 +3307,7 @@
 		(dnp no)
 		(uuid "2a9cfae1-3084-5c04-a46d-007e4708e612")
 		(property "Reference" "D602"
-			(at 276.225 37.973 0)
+			(at 282.575 37.973 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3318,7 +3318,7 @@
 			)
 		)
 		(property "Value" "TPD4E05U06DQA"
-			(at 276.225 40.513 0)
+			(at 282.575 40.513 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3329,7 +3329,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
-			(at 283.845 60.325 0)
+			(at 290.195 60.325 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3340,7 +3340,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf"
-			(at 283.845 62.23 0)
+			(at 290.195 62.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3351,7 +3351,7 @@
 			)
 		)
 		(property "Description" "4-Channel ESD Protection for Super-Speed USB 3.0 Interface, USON-10"
-			(at 281.94 48.26 0)
+			(at 288.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3362,7 +3362,7 @@
 			)
 		)
 		(property "Source" "tpd4e05u06.pdf p.4 Table 4-2: 1 D1+, 2 D1-, 3 GND, 4 D2+, 5 D2-, 8 GND, others NC. p.7: stand-off 5.5 V"
-			(at 281.94 48.26 0)
+			(at 288.29 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3373,34 +3373,34 @@
 			)
 		)
 		(pin "1"
-			(uuid "77c14553-4f71-423e-b589-cfeee95753f0")
+			(uuid "3a5a549a-cd4b-48e8-a0c3-dc2b8030585f")
 		)
 		(pin "2"
-			(uuid "52969257-73fa-4d42-b2f8-8988cede5966")
+			(uuid "5698c593-58a5-44c0-9190-079f5f6b1539")
 		)
 		(pin "3"
-			(uuid "5728802d-983c-4ca8-a2ec-20b425d5d55f")
+			(uuid "a62c1f1b-0cb6-4fc8-8b38-3d9db4fe6a20")
 		)
 		(pin "4"
-			(uuid "baf47d2f-5962-4f23-acda-82982b6801fa")
+			(uuid "d53b80ae-bad4-4181-b53c-0ec1b975bbe0")
 		)
 		(pin "5"
-			(uuid "981fd060-71b5-4cbd-bd42-3eaf3058a903")
+			(uuid "3c092ac1-573d-4856-ac53-f485df802b35")
 		)
 		(pin "6"
-			(uuid "b686db93-fcee-4aa4-a389-e9d871a10cdb")
+			(uuid "cc27ec49-f756-48e7-b16f-7e2ada5f483c")
 		)
 		(pin "7"
-			(uuid "e3626e2c-31d9-4d0a-9a34-2fd2657ad036")
+			(uuid "2b45f3ea-4409-4c9a-aae3-3af99b2a20b7")
 		)
 		(pin "8"
-			(uuid "6f1d897c-ae2b-41e1-80bd-94fcb4858582")
+			(uuid "4599e5a3-dee6-40f5-8292-b40d5f9b6623")
 		)
 		(pin "9"
-			(uuid "bcb4d92b-d849-4b3a-83da-427b33c0bf11")
+			(uuid "59b85749-c9ee-4079-bac5-648fbcc77315")
 		)
 		(pin "10"
-			(uuid "3302adbe-80fb-4212-8dbc-8f222cb0bb7c")
+			(uuid "1089189b-1bf8-4476-a6ab-5c6a636c853a")
 		)
 		(instances
 			(project "maratus-core"
@@ -3477,7 +3477,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "27a3452b-42cc-4dd1-b74f-a6e7b3310b3f")
+			(uuid "043723ce-e0a2-43ec-b3b0-a582cdbdeef0")
 		)
 		(instances
 			(project "maratus-core"
@@ -3490,7 +3490,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 321.31 63.5 0)
+		(at 327.66 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3500,7 +3500,7 @@
 		(dnp no)
 		(uuid "375e5759-6806-5ce0-9ea4-626eb4ea82be")
 		(property "Reference" "R608"
-			(at 323.85 62.23 0)
+			(at 330.2 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3511,7 +3511,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 323.85 64.77 0)
+			(at 330.2 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3522,7 +3522,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 319.532 63.5 90)
+			(at 325.882 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3533,7 +3533,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 321.31 63.5 0)
+			(at 327.66 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3544,7 +3544,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 321.31 63.5 0)
+			(at 327.66 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3555,7 +3555,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 321.31 63.5 0)
+			(at 327.66 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3566,10 +3566,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "91afa8a5-4446-4947-964a-760f93688ad4")
+			(uuid "5495efda-cdb0-40fe-a001-f360c8a0d6f4")
 		)
 		(pin "2"
-			(uuid "5e3a4af3-8b4a-4e26-b012-1c281a88ddb4")
+			(uuid "d6bc13ba-5d42-460a-bb4c-5c932a769c6b")
 		)
 		(instances
 			(project "maratus-core"
@@ -3646,7 +3646,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce3e066c-d956-43c1-8870-1d3d5b04a47f")
+			(uuid "425569fd-2221-4892-840e-d11c7b834a8e")
 		)
 		(instances
 			(project "maratus-core"
@@ -3723,7 +3723,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fde67378-a185-42e5-abbf-4ea1057e4a28")
+			(uuid "41b9f529-5ded-4b9b-a181-f97c4ec22d9c")
 		)
 		(instances
 			(project "maratus-core"
@@ -3736,7 +3736,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 238.76 90.17 0)
+		(at 245.11 90.17 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3746,7 +3746,7 @@
 		(dnp no)
 		(uuid "446e7ca1-5add-56a1-8293-702dfcb19b49")
 		(property "Reference" "R606"
-			(at 241.3 88.9 0)
+			(at 247.65 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3757,7 +3757,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 241.3 91.44 0)
+			(at 247.65 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3768,7 +3768,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 236.982 90.17 90)
+			(at 243.332 90.17 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3779,7 +3779,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 90.17 0)
+			(at 245.11 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3790,7 +3790,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 238.76 90.17 0)
+			(at 245.11 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3801,7 +3801,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 238.76 90.17 0)
+			(at 245.11 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3812,10 +3812,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "74f06954-e1c1-44ba-b75f-ce1cd3f17393")
+			(uuid "54a3bfbf-862f-4394-8632-b5e1196dd040")
 		)
 		(pin "2"
-			(uuid "e7b89185-2bd8-435d-887e-aa8dcf956b69")
+			(uuid "7a746242-4a5c-4974-8dfa-1a715ff56ab5")
 		)
 		(instances
 			(project "maratus-core"
@@ -3892,7 +3892,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d65837c-3fd7-4a43-a524-8399f678b960")
+			(uuid "de58e233-2f56-4a1f-bb02-9f1e2cecb7b7")
 		)
 		(instances
 			(project "maratus-core"
@@ -3969,7 +3969,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "403a9e2c-5c8e-4d79-a526-c360a19f3c2f")
+			(uuid "7d00e7b3-18f4-4a3d-ab52-58d319552649")
 		)
 		(instances
 			(project "maratus-core"
@@ -3982,7 +3982,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 316.23 49.53 180)
+		(at 322.58 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3992,7 +3992,7 @@
 		(dnp no)
 		(uuid "4d12a128-0dfe-5a12-bc66-200a98078758")
 		(property "Reference" "R607"
-			(at 318.77 48.26 0)
+			(at 325.12 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4003,7 +4003,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 318.77 50.8 0)
+			(at 325.12 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4014,7 +4014,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 316.23 54.61 0)
+			(at 322.58 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4025,7 +4025,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 316.23 54.61 0)
+			(at 322.58 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4036,7 +4036,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 316.23 54.61 0)
+			(at 322.58 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4047,7 +4047,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 316.23 54.61 0)
+			(at 322.58 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4058,10 +4058,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "73e330c3-aef6-447d-8f77-af8bbd3dcef9")
+			(uuid "efe4a44f-7bbe-4fe4-9f35-ded61024a074")
 		)
 		(pin "2"
-			(uuid "d34ffc4e-3540-454f-9ebb-09e01c3a21aa")
+			(uuid "0c8f2f5e-d954-4727-89a7-e4c3f967fe9e")
 		)
 		(instances
 			(project "maratus-core"
@@ -4150,34 +4150,34 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc0a6caa-5b78-4ae4-a9ed-fa51a07e284b")
+			(uuid "20fa3364-1a18-495e-b6d3-546759238cbd")
 		)
 		(pin "2"
-			(uuid "5882f5c8-3cb6-4c7f-8011-35da5a821321")
+			(uuid "cb59f3ec-44fc-4965-bc2c-1424eb1a4158")
 		)
 		(pin "3"
-			(uuid "03ec1cee-f432-4da3-8297-712c74819d49")
+			(uuid "21fb0c66-878a-43df-9b13-133c8d88a6fe")
 		)
 		(pin "4"
-			(uuid "b5f16bfd-5cf4-42a9-b23f-7b91d9ac7d95")
+			(uuid "4d40371f-b7a4-459b-acfc-7a854c8169aa")
 		)
 		(pin "5"
-			(uuid "5c3780a6-e2b7-4136-a86b-acc842d589bd")
+			(uuid "6935480f-642a-49de-829e-59d10372ef43")
 		)
 		(pin "6"
-			(uuid "c2209a46-1d1a-4994-9b65-bca022d3e00f")
+			(uuid "4f823895-5947-46e5-84b3-866f6f1d4aa7")
 		)
 		(pin "7"
-			(uuid "f201a5cb-6add-4035-a4d3-47f53408abdc")
+			(uuid "cc9348ea-81f5-4ee7-b3f2-309ad32a9314")
 		)
 		(pin "8"
-			(uuid "51d6a6ac-0d00-4583-9cd1-ec2bef41e5d2")
+			(uuid "f797e3d1-57bc-4c44-a2c2-b620a0a1f0da")
 		)
 		(pin "9"
-			(uuid "b5640b12-9efe-4975-bb34-061ecb7e47fb")
+			(uuid "40df5b04-d975-4be1-a023-6258c181f153")
 		)
 		(pin "10"
-			(uuid "cb534856-db39-48f1-9229-6573ed325412")
+			(uuid "4e95be2c-b6d5-41d4-8e59-8496cd04d71e")
 		)
 		(instances
 			(project "maratus-core"
@@ -4266,10 +4266,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f0a3d6e8-3f80-46ac-b9f3-c51098453d82")
+			(uuid "abfba76a-2dfc-4a5c-9d76-b37bfdd38d62")
 		)
 		(pin "2"
-			(uuid "d7158b19-aafb-40ae-b5c8-c4c4a7515cf6")
+			(uuid "b0ef756b-2afa-4a7e-a468-7c90e9aa5c25")
 		)
 		(instances
 			(project "maratus-core"
@@ -4346,7 +4346,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2709f7b0-6889-421a-95c3-93f866258823")
+			(uuid "cae0ccfe-d8aa-4ebd-a812-492c268a306a")
 		)
 		(instances
 			(project "maratus-core"
@@ -4359,7 +4359,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 238.76 63.5 0)
+		(at 245.11 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4369,7 +4369,7 @@
 		(dnp no)
 		(uuid "6af70d66-7d6d-50e8-8920-5a36c340f8f2")
 		(property "Reference" "R604"
-			(at 241.3 62.23 0)
+			(at 247.65 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4380,7 +4380,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 241.3 64.77 0)
+			(at 247.65 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4391,7 +4391,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 236.982 63.5 90)
+			(at 243.332 63.5 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4402,7 +4402,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 63.5 0)
+			(at 245.11 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4413,7 +4413,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 238.76 63.5 0)
+			(at 245.11 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4424,7 +4424,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 238.76 63.5 0)
+			(at 245.11 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4435,10 +4435,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f956faf3-e60c-4a82-b0f4-edc75809a5a5")
+			(uuid "ca5c19dd-398f-4b4c-82b1-f3d834049f76")
 		)
 		(pin "2"
-			(uuid "f6864c2a-e304-4eb7-b173-584286bf061e")
+			(uuid "1b722826-5f2a-46f9-941a-0460a870dd35")
 		)
 		(instances
 			(project "maratus-core"
@@ -4451,7 +4451,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 185.42 46.99 90)
+		(at 191.77 46.99 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4461,7 +4461,7 @@
 		(dnp no)
 		(uuid "72559993-5898-5ec3-9533-9e8a45da5eac")
 		(property "Reference" "R602"
-			(at 185.42 43.815 90)
+			(at 191.77 43.815 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4471,7 +4471,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 185.42 50.165 90)
+			(at 191.77 50.165 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4481,7 +4481,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 185.42 46.99 0)
+			(at 191.77 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4492,7 +4492,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 46.99 0)
+			(at 191.77 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4503,7 +4503,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 185.42 46.99 0)
+			(at 191.77 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4514,7 +4514,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 185.42 46.99 0)
+			(at 191.77 46.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4525,10 +4525,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "36f39d14-ab0f-44fe-8de5-899f94ea1840")
+			(uuid "686f18d2-6c1c-4810-8d05-f14e99bda85b")
 		)
 		(pin "2"
-			(uuid "1e29d9bb-96b0-4e3f-a829-f1d524052454")
+			(uuid "b82fe3ba-a674-41bd-ad4b-365e1bb15e42")
 		)
 		(instances
 			(project "maratus-core"
@@ -4541,7 +4541,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 281.94 63.5 0)
+		(at 288.29 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4551,7 +4551,7 @@
 		(dnp no)
 		(uuid "7fbba66e-063e-55ec-a1a3-03e83a39fa12")
 		(property "Reference" "#PWR06009"
-			(at 281.94 69.85 0)
+			(at 288.29 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4562,7 +4562,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 281.94 67.31 0)
+			(at 288.29 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4572,7 +4572,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 281.94 63.5 0)
+			(at 288.29 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4583,7 +4583,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 63.5 0)
+			(at 288.29 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4594,7 +4594,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 281.94 63.5 0)
+			(at 288.29 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4605,7 +4605,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "686be0c8-2bef-4944-9094-ddf65cf14ec4")
+			(uuid "2954336d-170b-449f-8545-670242e95078")
 		)
 		(instances
 			(project "maratus-core"
@@ -4682,7 +4682,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f38dac90-92c9-4de8-92f8-2353904a81df")
+			(uuid "807437a4-3bcc-4d3f-8786-92ceeea58269")
 		)
 		(instances
 			(project "maratus-core"
@@ -4695,7 +4695,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 165.1 43.18 0)
+		(at 171.45 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4705,7 +4705,7 @@
 		(dnp no)
 		(uuid "9942bea8-b30e-5c0c-b262-1a1df9a1344f")
 		(property "Reference" "R601"
-			(at 167.64 41.91 0)
+			(at 173.99 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4716,7 +4716,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 167.64 44.45 0)
+			(at 173.99 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4727,7 +4727,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 163.322 43.18 90)
+			(at 169.672 43.18 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4738,7 +4738,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 43.18 0)
+			(at 171.45 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4749,7 +4749,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 165.1 43.18 0)
+			(at 171.45 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4760,7 +4760,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 165.1 43.18 0)
+			(at 171.45 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4771,10 +4771,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2e328d0b-6f0a-4f04-8d03-ab46dade3dca")
+			(uuid "2ac9daf2-4666-495e-83fc-893791d9a06d")
 		)
 		(pin "2"
-			(uuid "7c48cdec-b1c8-4c3a-aed0-c4db2e6cbf6f")
+			(uuid "35cb278e-850e-436d-9722-15d1939a205c")
 		)
 		(instances
 			(project "maratus-core"
@@ -4787,7 +4787,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 113.03 40.64 270)
+		(at 119.38 40.64 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4797,7 +4797,7 @@
 		(dnp no)
 		(uuid "a4c896ae-9737-549e-b085-12b8b96a1764")
 		(property "Reference" "#PWR06008"
-			(at 113.03 40.64 0)
+			(at 119.38 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4808,7 +4808,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 113.03 40.64 0)
+			(at 119.38 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4818,7 +4818,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 113.03 40.64 0)
+			(at 119.38 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4829,7 +4829,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 113.03 40.64 0)
+			(at 119.38 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4840,7 +4840,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 113.03 40.64 0)
+			(at 119.38 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4851,7 +4851,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c5a6bcf1-7d15-434d-9e8f-aeebaf295f29")
+			(uuid "3fc00d49-29e3-435a-b238-70cc1dcef42b")
 		)
 		(instances
 			(project "maratus-core"
@@ -4928,7 +4928,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1d32603f-e4d5-447f-baf0-109ca893c096")
+			(uuid "23f9bffe-ca98-4ae1-88c5-5a381d6a3e0e")
 		)
 		(instances
 			(project "maratus-core"
@@ -4941,7 +4941,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 250.19 49.53 180)
+		(at 256.54 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4951,7 +4951,7 @@
 		(dnp no)
 		(uuid "d153e2ce-a8b7-53f7-a5b0-2ec15a836470")
 		(property "Reference" "R603"
-			(at 252.73 48.26 0)
+			(at 259.08 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4962,7 +4962,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 252.73 50.8 0)
+			(at 259.08 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4973,7 +4973,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 250.19 54.61 0)
+			(at 256.54 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4984,7 +4984,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 250.19 54.61 0)
+			(at 256.54 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4995,7 +4995,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 250.19 54.61 0)
+			(at 256.54 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5006,7 +5006,7 @@
 			)
 		)
 		(property "Source" "design-spec 7"
-			(at 250.19 54.61 0)
+			(at 256.54 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5017,10 +5017,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb0154f0-e89e-46ab-85ad-0852cbaca25d")
+			(uuid "6434c89e-4904-4366-b74d-5032a1c3205a")
 		)
 		(pin "2"
-			(uuid "52337b48-1537-4da4-92f2-4fa044285394")
+			(uuid "73102b7d-7811-4c23-9b95-0958e04cf762")
 		)
 		(instances
 			(project "maratus-core"
@@ -5033,7 +5033,7 @@
 	)
 	(symbol
 		(lib_id "Diode:BAT54S")
-		(at 123.19 40.64 0)
+		(at 129.54 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5043,7 +5043,7 @@
 		(dnp no)
 		(uuid "d5b12167-9bb9-51f8-9661-8bdc85e69706")
 		(property "Reference" "D601"
-			(at 125.73 45.72 0)
+			(at 132.08 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5053,7 +5053,7 @@
 			)
 		)
 		(property "Value" "BAT54S"
-			(at 116.84 37.465 0)
+			(at 123.19 37.465 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5063,7 +5063,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 125.095 37.465 0)
+			(at 131.445 37.465 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5074,7 +5074,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-			(at 120.142 40.64 0)
+			(at 126.492 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5085,7 +5085,7 @@
 			)
 		)
 		(property "Description" "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"
-			(at 123.19 40.64 0)
+			(at 129.54 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5096,7 +5096,7 @@
 			)
 		)
 		(property "Source" "bat54s_onsemi.pdf p.1: pin 1 anode, 2 cathode, 3 common; 30 V, 200 mA"
-			(at 123.19 40.64 0)
+			(at 129.54 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5107,13 +5107,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "14952304-47a1-4f86-b610-9b044292e8f7")
+			(uuid "1447b4a9-85e3-43c9-883a-ee70e6c396cd")
 		)
 		(pin "2"
-			(uuid "c859c65a-9c4b-479d-baf2-3d3472bacaf0")
+			(uuid "62c76989-8966-4a9e-aae5-e98b8a24715a")
 		)
 		(pin "3"
-			(uuid "f46253b6-c08c-48d5-b7da-2e15796a8794")
+			(uuid "49af6aa1-be1d-4d9b-9bb1-258d80eaa88a")
 		)
 		(instances
 			(project "maratus-core"
@@ -5145,7 +5145,7 @@
 				)
 			)
 		)
-		(property "Value" "Promax NF9642-20PA"
+		(property "Value" "20 x Mill-Max 1942-0-00-15-00-00-03-0"
 			(at 44.45 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5155,7 +5155,7 @@
 				)
 			)
 		)
-		(property "Footprint" "maratus:Promax_NF9642-20PA"
+		(property "Footprint" "maratus:Targets_MillMax-1942_2x10_P3.00mm"
 			(at 43.18 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5188,7 +5188,7 @@
 				)
 			)
 		)
-		(property "Source" "design-spec 7 pad table; promax_NF9642-20PA.pdf p.1 (2.0 A per contact at 12 V). a10, b10: spare, GND"
+		(property "Source" "design-spec 7 pad table; millmax_1942-0-00-15-00-00-03-0.pdf p.1 (current: application specific; the Dock's spring pin BWCD-L5.0W2.0H2.5 is rated 1.5 A, batwireless_BWCD-L5.0W2.0H2.5.pdf p.4). a10, b10: spare, GND"
 			(at 43.18 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5200,64 +5200,64 @@
 			)
 		)
 		(pin "a1"
-			(uuid "595624bc-f91b-4770-a701-6c034943d0e7")
+			(uuid "dcccd360-e262-48be-9a9b-8b753226f1e7")
 		)
 		(pin "a2"
-			(uuid "83e1a3b7-afa7-4948-a080-ae32e95e645a")
+			(uuid "ef99be2a-8c06-4e8f-98d1-86de2df1c543")
 		)
 		(pin "a3"
-			(uuid "81e27206-40ec-47d2-af3d-14b36e6eafac")
+			(uuid "18c4ef7e-241c-4ecc-8bc6-d7e94691a7e2")
 		)
 		(pin "a4"
-			(uuid "490b97f0-ed20-49ac-a52d-588a95e00f56")
+			(uuid "37eb810d-47fc-4dc6-937f-7da34e4249aa")
 		)
 		(pin "a5"
-			(uuid "02ed190e-8619-42db-9a17-3a5f74101373")
+			(uuid "66b6893a-bd9f-4402-905d-d7ea1de01e14")
 		)
 		(pin "a6"
-			(uuid "fa378ebe-72e1-44eb-a9e6-2db0999e86a1")
+			(uuid "c65b85b9-16f2-4f39-ae77-deef9d4b8927")
 		)
 		(pin "a7"
-			(uuid "f2097f48-a39d-42c6-b845-ee32e4b7b7d4")
+			(uuid "cf478fc8-366a-416c-b67a-e0cac7d89bd6")
 		)
 		(pin "a8"
-			(uuid "a1240780-7302-4707-aa52-e64d99605233")
+			(uuid "72c2d7af-8f5e-490e-a9f3-0d9b31d53959")
 		)
 		(pin "a9"
-			(uuid "be55041c-8c2e-4c05-8cda-a785c74acc1d")
+			(uuid "d127a592-e069-4897-bbd2-24e7bd1760f5")
 		)
 		(pin "a10"
-			(uuid "a2643993-29c5-4142-a38c-64417817fd68")
+			(uuid "ecddfe83-5a03-4d76-bbdc-66d2b861ad91")
 		)
 		(pin "b1"
-			(uuid "0ec991d9-4caf-4383-afa0-3d59dcb56257")
+			(uuid "8b2d5751-12b7-4003-9cf7-955df9baecc7")
 		)
 		(pin "b2"
-			(uuid "0aad64e4-ec2c-4e5b-8375-74f29bb49d7e")
+			(uuid "be206fd1-0a87-4014-a300-3f9c97778874")
 		)
 		(pin "b3"
-			(uuid "584522bc-94e6-42d5-9647-5e51764686ce")
+			(uuid "76135370-81d4-41c4-960b-adde512559ae")
 		)
 		(pin "b4"
-			(uuid "3fa4a257-fdc0-4eaa-8d70-d1ccade1d1d0")
+			(uuid "c42bfba6-19f2-458b-a782-5f6202d36efc")
 		)
 		(pin "b5"
-			(uuid "c59f6b97-ce16-4f6e-b011-6801ebcaebdf")
+			(uuid "44145470-d9f4-4ab1-b2de-c5e1a5c3a667")
 		)
 		(pin "b6"
-			(uuid "c9b5467c-50c9-4c4f-824f-757141b3efe8")
+			(uuid "b8df830e-4c56-4ea7-a6a3-9187509cc3de")
 		)
 		(pin "b7"
-			(uuid "53da2c4d-24e3-4ff7-bc6e-49ed8c635e29")
+			(uuid "d7ae73d2-6973-4284-9d28-1116fb3d21b7")
 		)
 		(pin "b8"
-			(uuid "a436ff5b-1156-4fca-8faf-3054584b24f6")
+			(uuid "d7fef64d-b79c-4b05-a7ee-d932d598b6fd")
 		)
 		(pin "b9"
-			(uuid "01b4ccfe-b9da-4c88-8770-1be0bd992f6d")
+			(uuid "faf5b0b1-8dd7-48ab-bb3d-f802d7c05dfc")
 		)
 		(pin "b10"
-			(uuid "845e1507-c7ed-466a-a2e3-d19bcc3038dc")
+			(uuid "e7ed29d2-9e58-4e40-b7e2-f2e4ffc95b1b")
 		)
 		(instances
 			(project "maratus-core"
@@ -5334,7 +5334,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa5606f3-133d-4654-92bf-ee9cfd61498b")
+			(uuid "a0b4dd82-a7da-4971-be6c-63be614c4957")
 		)
 		(instances
 			(project "maratus-core"

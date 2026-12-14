@@ -1,73 +1,74 @@
 #!/usr/bin/env python3
-"""Maratus Core enclosure (prototype, 3D-print geometry): one body, the display is its lid.
+"""Maratus Core enclosure (prototype, 3D-print geometry): one body, the display is its lid, a cover lens over it.
 
-  out/tools/cadenv/bin/python tools/enclosure.py [slim]     -> mechanical/core/*.step, *.stl and the lens's .dxf
+  out/tools/cadenv/bin/python tools/enclosure.py     -> mechanical/core/*.step, *.stl and the lens's .dxf
 
-Two fronts, the same board and the same rear and bottom in both:
-- lens (default; owner, 2026-11-14, after Apple HomeView's screen side): the body's outline is a square with 12 mm
-  corners, 4.36 mm larger than the panel on every side, and a 1 mm cover lens with a black border lies over the
-  panel and the walls inside a 1.2 mm rim. The panel's own glass has square corners: its corner stays inside the
-  body's corner with 1.2 mm of wall. The panel sits 2.11 mm higher over the board than in the slim body, so the
-  body's bottom face is where it was and everything on the bottom edge (USB-C, slots) is unchanged.
-- slim (the body before that day): the touch glass is flush with the rim and reaches it on all four sides; the
-  walls are 1.5 mm (2.0 mm at the bottom), the corners 3 mm.
+The lens body (owner, 2026-11-14, after Apple HomeView's screen side): a square with 12 mm corners, and a 1 mm cover
+lens with a black border lies over the panel and the walls inside a 1.2 mm rim. Since 2026-12-12 it holds the Startek
+KD040WXFID017 (77.00 x 80.00 x 2.30 mm, no touch, one tail). Outline, lens and window are those drawn on 2026-11-14
+round the Newhaven panel: both panels light the same 71.86 x 70.18 mm, and the Startek panel lies where its lit area
+falls on the same place, so the lenses made to maratus-core-lens.dxf fit. The body is 1.85 mm thinner than then.
+The slim body of 2026-11-10 (the panel's touch glass flush with the rim) is no longer drawn: the Startek panel has no
+cover glass of its own, its driver and tail sit in the border under the picture, and touch, the reason it was kept,
+went on 2026-12-11. Its files are in git's history (mechanical/core/slim, until 2026-12-12).
 
 Needs build123d (Python 3.12 environment in out/tools/cadenv). Dimensions come from tools/mech.py.
 CAD frame: X = PCB x (device seen from the front), Y = -PCB y, Z = 0 on the PCB's part side, +Z towards the display.
-Assembly: lock nut into its pocket (glue), antenna onto the floor above the board, PCB laid onto the four bosses a
-little towards the top and slid down until the USB-C receptacle is in its pocket (M2 x 4 thread-forming screws from
-the part side), both FFC tails into J2 and J4, panel folded down onto the taped shelf, lens taped over it.
+Assembly: lock nut into its pocket (glue), the user key into its hole from the inside (key.stl, flange inwards),
+antenna onto the floor above the board, PCB lowered straight onto the five bosses (the 20 rear contacts on its back
+into their holes, the USB-C receptacle's front into its slot in the bottom wall; M2 x 4 thread-forming screws from the
+part side), the tail into J2, panel folded down onto the taped shelf, lens taped over it. Since 2026-12-12 the rear
+shows 20 gold contacts in their own holes, the lock hole and the key; before, one window for Promax's 2 x 10 part. Until 2026-12-12 the board was to be laid in towards the top and slid down into the receptacle's pocket under a
+ledge: P1's raised part, 1.5 mm deep in its window with 0.15 mm play since 2026-11-19, does not let it slide.
 Not a tooling design: no draft angles, no sealing, wall strength not analysed, panel and lens are held by tape only.
-Not tried: the panel's touch through the lens.
+The STEP files open in FreeCAD (same OpenCascade kernel); the assembly's parts carry names.
 """
+import json
 import math
 import pathlib
 import sys
 
-from build123d import (Align, Axis, Circle, Compound, ExportDXF, FontStyle, Pos, Rectangle, RectangleRounded,
-                       RegularPolygon, Rot, Text, Unit, export_step, export_stl, extrude, fillet, import_step)
+from build123d import (Align, Axis, Box, Circle, Compound, ExportDXF, FontStyle, Plane, Polygon, Pos, Rectangle,
+                       RectangleRounded, RegularPolygon, Rot, Sphere, Text, Unit, export_step, export_stl, extrude, fillet,
+                       import_step)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mech as m  # noqa: E402
 
-# Drawn for the Newhaven panel (77.86 x 81.84 x 4.15 with its touch glass, two tails into J2 and J4). Since 2026-12-12
-# the panel is Startek's KD040WXFID017 (tools/mech.py: 77.00 x 80.00 x 2.30, one tail folded twice): the body, its
-# shelf and its tail slot are to be drawn again. Until then this script and tools/dock_print.py, which builds on it,
-# stop here; the files in mechanical/ are those of the Newhaven panel.
-raise SystemExit("tools/enclosure.py is drawn for the Newhaven panel; since 2026-12-12 the Core has the Startek "
-                 "KD040WXFID017 (tools/mech.py). Draw the body again first.")
-
-LENS ="slim" not in sys.argv[1:]
-BASE = pathlib.Path(__file__).resolve().parent.parent / "mechanical" / "core"
-OUT = BASE if LENS else BASE / "slim"                   # the slim body's files go into their own folder
-WALL, WALL_BOTTOM, FLOOR_T, PLAY = 1.5, 2.0, 1.6, 0.25
+if "slim" in sys.argv[1:]:
+    raise SystemExit("The slim body is no longer drawn (since 2026-12-12: the Startek panel has no cover glass of its "
+                     "own); tools/enclosure.py draws the lens body.")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = OUT = ROOT / "mechanical" / "core"
+WALL_BOTTOM, FLOOR_T, PLAY = 2.0, m.FLOOR_T, 0.25
 Z_PCB_BACK = -m.PCB_T                                   # -1.2
-Z_FLOOR = Z_PCB_BACK - m.STANDOFF                       # -3.2: inside face of the floor
-Z_REAR = Z_FLOOR - FLOOR_T                              # -4.8: rear face of the device
+Z_FLOOR = Z_PCB_BACK - m.STANDOFF                       # -3.89: inside face of the floor (-4.2 until 2026-12-12)
+Z_REAR = Z_FLOOR - FLOOR_T                              # -5.49: rear face of the device
 Z_PANEL_BACK = m.PART_H + m.GAP_PARTS_PANEL             # 4.5: shelf the panel lies on
-Z_GLASS = Z_PANEL_BACK + m.PANEL_T                      # 8.65: the panel's glass surface
+Z_GLASS = Z_PANEL_BACK + m.PANEL_T                      # 6.8: the panel's glass surface
 SHELF = 1.5                                             # shelf width and height (45 degree wedge, prints unsupported)
-if LENS:
-    R_OUT, RIM, LENS_T = 12.0, 1.2, 1.0                 # outline corners, rim around the lens, lens
-    EDGE = (R_OUT * (math.sqrt(2) - 1) + RIM) / math.sqrt(2)       # panel edge to body edge: 4.36
-    UP = EDGE - (WALL_BOTTOM + PLAY)                    # the panel sits this much higher over the board: 2.11
-    SIDE = EDGE - PLAY                                  # wall beside the panel: 4.11
-else:
-    R_OUT, RIM, LENS_T, UP, SIDE = 3.0, 0.0, 0.0, 0.0, WALL
-Z_TOP = Z_GLASS + LENS_T                                # front face: the lens (9.65), or the glass
-PY0, PY1 = m.PANEL_Y0 - UP, m.PANEL_Y1 - UP             # the panel in the PCB frame
+R_OUT, RIM, LENS_T = 12.0, 1.2, 1.0                     # outline corners, rim around the lens, lens
+EDGE = (R_OUT * (math.sqrt(2) - 1) + RIM) / math.sqrt(2)          # 4.36: the least from a square corner to the outline
+Z_TOP = Z_GLASS + LENS_T                                # front face, the lens: 7.8
+# Outline as drawn on 2026-11-14 round the Newhaven panel (then at -1.93 / -11.613, 77.86 x 81.84, EDGE inside the
+# outline on every side). Kept: the lens and its window follow from it, and ten lenses are made to it.
+OX0, OY0, OX1, OY1 = -6.293, -15.977, 80.293, 74.59
+PY0, PY1 = m.PANEL_Y0, m.PANEL_Y1                       # the panel in the PCB frame
 CX0, CX1 = m.PANEL_X0 - PLAY, m.PANEL_X0 + m.PANEL_W + PLAY
 CY0, PCY1 = PY0 - PLAY, PY1 + PLAY                      # the panel's cavity
-CY1 = m.PANEL_Y1 + PLAY                                 # the board's cavity ends here (72.59) in both bodies
-OX0, OX1, OY0, OY1 = CX0 - SIDE, CX1 + SIDE, CY0 - SIDE, CY1 + WALL_BOTTOM
+CY1 = OY1 - WALL_BOTTOM                                 # the board's cavity ends here (72.59)
+assert abs((m.USER_KEY[0] - OX0) - (m.USER_KEY[1] - OY0)) < 1e-6, "the key is to sit as far from the side as from the top"
+assert min(m.PANEL_X0 - OX0, OX1 - m.PANEL_X0 - m.PANEL_W, PY0 - OY0, OY1 - PY1) >= EDGE, "panel corner through the outline"
 # USB-C receptacle (GCT_USB4105_drawing.pdf p.1): centre 1.73 mm above the PCB, shell 3.31 mm high, mouth 8.34 x
 # 2.56 mm inside. The opening is that mouth plus 0.28 mm all round, with full round ends, as on a phone.
 USB_Z, USB_W, USB_H, USB_TOP = 1.73, 8.9, 3.1, 3.31
 MAGNET_SKIN = 0.5                                       # floor left behind a Dock magnet: it cannot be seen from outside
 AA_R = 5.0                                              # corners of the lens's window; the picture is rounded to match
-# The name (owner, 2026-11-14: it has to be on the product somewhere). Lens body: printed on the lens, in the middle
-# of the wide border under the picture. Slim body: no room on the front, so sunk 0.4 mm into the rear.
-MARK, MARK_SIZE, MARK_REAR_Y, MARK_DEPTH = "maratus", 4.6, 14.0, 0.4
+# The name (owner, 2026-11-14: it has to be on the product somewhere): printed on the lens, in the middle of the wide
+# border under the picture.
+MARK, MARK_SIZE = "maratus", 4.6
+# The board's parts that have no 3D model, as boxes (written by `tools/pcb.py fab`, from its NO_MODEL)
+PLACEHOLDERS = ROOT / "out" / "pcb" / "placeholders.json"
 
 
 def block(x0, y0, x1, y1, z0, z1, r=0.0):
@@ -85,24 +86,31 @@ def slot(x, y, w, h, z0, z1):
     return Pos(x, -y, z0) * extrude(RectangleRounded(w, h, h / 2 - 0.01), amount=z1 - z0)
 
 
+def across(x0, x1, outline):
+    """Prism from x0 to x1 of an outline given as (PCB y, z) points."""
+    face = Plane.YZ * Polygon(*[(-y, z) for y, z in outline], align=None)
+    return Pos(x0, 0, 0) * extrude(face, amount=x1 - x0, dir=(1, 0, 0))     # the outline's turn sets no direction
+
+
 def body():
     part = block(OX0, OY0, OX1, OY1, Z_REAR, Z_TOP, r=R_OUT)
-    part = fillet(part.edges().group_by(Axis.Z)[0], 2.5 if LENS else 1.0)   # rear edge
-    part = fillet(part.edges().group_by(Axis.Z)[-1], 0.4 if LENS else 0.5)  # front rim
-    if LENS:        # seat of the lens: the walls' tops are level with the panel's glass
-        part -= block(OX0 + RIM, OY0 + RIM, OX1 - RIM, OY1 - RIM, Z_GLASS, Z_TOP + 1, r=R_OUT - RIM)
+    part = fillet(part.edges().group_by(Axis.Z)[0], 2.5)                  # rear edge
+    part = fillet(part.edges().group_by(Axis.Z)[-1], 0.4)                 # front rim
+    # seat of the lens: the walls' tops are level with the panel's glass
+    part -= block(OX0 + RIM, OY0 + RIM, OX1 - RIM, OY1 - RIM, Z_GLASS, Z_TOP + 1, r=R_OUT - RIM)
     part -= block(CX0, CY0, CX1, PCY1, Z_FLOOR, Z_TOP + 1, r=0.5)
-    if PCY1 < CY1:  # the board reaches further down than the panel: its cavity goes on under a ledge of the wall,
-        # only as wide as the board and with the board's corners, or it would break through the body's round corners
-        part -= block(-0.4, PCY1 - 3, m.PCB_W + 0.4, CY1, Z_FLOOR, Z_PANEL_BACK, r=m.PCB_R + 0.2)
-    # Shelf under the panel's edge on the top, left and right walls. A wedge: the tapered void leaves 1.5 mm at the
-    # top and nothing at the bottom. Slim: also two tabs in the bottom corners, on the bottom wall.
+    # Below the panel's bottom edge the cavity goes on to the bottom wall, as wide as the board and with its corners
+    # (wider, it would break through the body's round corners), from the floor up to the lens: nothing overhangs the
+    # board, which goes in from above; the tail and the backlight's lead turn round the panel's edge in it; the steps
+    # either side, under the panel's two bottom corners, keep the panel from sliding down.
+    part -= block(-0.4, PCY1 - 3, m.PCB_W + 0.4, CY1, Z_FLOOR, Z_GLASS, r=m.PCB_R + 0.2)
+    # Shelf under the panel's edge on the top, left and right walls and in the two bottom corners. A wedge: the
+    # tapered void leaves 1.5 mm at the top and nothing at the bottom.
     ring = block(CX0, CY0, CX1, PCY1, Z_PANEL_BACK - SHELF, Z_PANEL_BACK)
     void = Pos((CX0 + CX1) / 2, -(CY0 + PCY1) / 2, Z_PANEL_BACK - SHELF) * extrude(
         Rectangle(CX1 - CX0, PCY1 - CY0), amount=SHELF, taper=45)
     shelf = ring - void
-    tab = SHELF if LENS else 5.0
-    shelf -= block(CX0 + tab, PCY1 - SHELF - 0.2, CX1 - tab, PCY1 + 0.2, Z_PANEL_BACK - SHELF, Z_PANEL_BACK)
+    shelf -= block(CX0 + SHELF, PCY1 - SHELF - 0.2, CX1 - SHELF, PCY1 + 0.2, Z_PANEL_BACK - SHELF, Z_PANEL_BACK)
     part += shelf
     for x, y in m.HOLES:                                                  # PCB bosses, pilot holes for M2 screws
         part += cyl(x, y, 5.5, Z_FLOOR, Z_PCB_BACK)
@@ -120,39 +128,56 @@ def body():
         part -= cyl(x, y, m.MAGNET_D + 0.2, Z_REAR + MAGNET_SKIN, Z_PCB_BACK)
     ax, ay, al, aw = m.ANTENNA                                           # 0.4 mm recess that locates the antenna
     part -= block(ax - al / 2 - 0.5, ay - aw / 2 - 0.5, ax + al / 2 + 0.5, ay + aw / 2 + 0.5, Z_FLOOR - 0.4, Z_FLOOR)
-    # Contact part P1 (NF6268-20PA): its housing sinks into a pocket on the inside of the floor (1.0 mm of floor
-    # left), its raised part fills a window through the floor with 0.15 mm play; contact faces at the rear face.
-    px, py = m.REAR_PADS
-    (bl, bw, bh), (rl, rw, _) = m.CONTACT_BASE, m.CONTACT_BOSS
-    part -= slot(px, py, bl + 0.4, bw + 0.4, Z_PCB_BACK - bh - 0.1, Z_FLOOR + 0.01)
-    part -= block(px - rl / 2 - 0.15, py - rw / 2 - 0.15, px + rl / 2 + 0.15, py + rw / 2 + 0.15, Z_REAR - 0.01,
-                  Z_FLOOR, r=0.3)
+    # Rear contacts P1 (since 2026-12-12): a hole through the floor for each of the 20 targets standing on the board's
+    # back; their faces lie in them 0.10 mm behind the rear face, 0.16 mm play round the 1.78 mm face.
+    for x, y in m.TARGETS:
+        part -= cyl(x, y, m.TARGET_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
+    # User key (owner, 2026-12-12): a round hole through the floor; the key (key.stl) goes in from the inside, its
+    # flange on the floor's inside face holds it.
+    part -= cyl(*m.USER_KEY, m.KEY_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
+    part -= cyl(*m.USER_KEY, m.KEY_FLANGE[0] + 0.4, Z_FLOOR - m.KEY_SEAT, Z_FLOOR + 0.01)   # the flange's seat
     # Bottom wall: USB-C opening (owner, 2026-11-14: like a phone's). The receptacle stands on the board's tab, its
-    # mouth mech.USB_TAB[1] beyond the bottom edge, in a pocket on the inside of the wall (also cut into the shelf
-    # above it); the plug goes through an oval hole in the wall's outer part. The plug's overmould stops on the
-    # outer face, which is within the drawing's 1.85 mm of the mouth, so there is no pocket for it any more.
-    # The board is laid in a little towards the top and slid down into the pocket.
+    # mouth mech.USB_TAB[1] beyond the bottom edge, in a slot on the inside of the wall that is open up to the wall's
+    # top, so the board goes straight in from above; the plug goes through an oval hole in the wall's outer part. The
+    # plug's overmould stops on the outer face, which is within the drawing's 1.85 mm of the mouth.
     tw, tl = m.USB_TAB
     mouth = m.PCB_H + tl
     assert 0.3 < OY1 - mouth < 1.85 - 0.3, f"USB-C mouth {OY1 - mouth:.2f} mm behind the outer face"
-    part -= block(m.USB_X - tw / 2 - 0.3, CY1 - 0.7, m.USB_X + tw / 2 + 0.3, mouth + 0.25, Z_PCB_BACK - 0.3, USB_TOP + 0.3)
+    part -= block(m.USB_X - tw / 2 - 0.3, CY1 - 0.7, m.USB_X + tw / 2 + 0.3, mouth + 0.25, Z_PCB_BACK - 0.3, Z_GLASS)
     part -= Pos(m.USB_X, -(mouth + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
         RectangleRounded(USB_W, USB_H, USB_H / 2 - 0.01), amount=(OY1 - mouth) / 2 + 0.5, both=True)
-    # Recesses for the two FFC tails where they turn around the panel's bottom edge (behind the glass); in the lens
-    # body they are cut into the ledge. Then the sound slots for the buzzer.
-    for cx, half in ((m.LCD_TAIL_X, m.LCD_TAIL_W / 2 + 0.5), (m.TP_TAIL_X, m.TP_TAIL_W / 2 + 0.4)):
-        part -= block(cx - half, PCY1 - 0.1, cx + half, PCY1 + 1.2, Z_PANEL_BACK - SHELF, Z_GLASS - m.PANEL_GLASS_T)
-    z0, z1 = 0.1, 3.3
-    for dx in (-2.4, 0.0, 2.4):
-        part -= block(m.BUZZER_X + dx - 0.6, CY1 - 0.2, m.BUZZER_X + dx + 0.6, OY1 + 0.2, z0, z1)
-    # Service switch (owner, 2026-11-14): a fourth slot in the same row. From outside it is a slot like the other
-    # three, 1 mm deep; only its lowest 1.2 mm goes through the wall, at the height of the switch's plunger
-    # (b3u_omron.pdf p.3: body 1.2 mm high), so a pin cannot pass over the switch into the board.
-    sx = m.SERVICE_SW[0]
-    part -= block(sx - 0.6, OY1 - 1.0, sx + 0.6, OY1 + 0.2, z0, z1)
-    part -= block(sx - 0.6, CY1 - 0.2, sx + 0.6, OY1 + 0.2, z0, z0 + 1.2)
-    if not LENS:    # the name, read from behind: turned about Y, so the cut goes into the floor (1.2 mm left)
-        part -= Pos(m.PCB_W / 2, -MARK_REAR_Y, Z_REAR) * Rot(0, 180, 0) * extrude(mark(), amount=-MARK_DEPTH)
+    # Sound holes (since 2026-12-13, bottom option A): a row of round holes either side of the USB-C opening, mirrored,
+    # at its height; the buzzer stands behind the left row. (Three slots at x 23.5 before, and until 2026-12-12 a
+    # fourth for the service switch.)
+    n, d, pitch = m.SOUND_HOLES
+    for cx in m.SOUND_ROWS:
+        for k in range(n):
+            part -= Pos(cx + (k - (n - 1) / 2) * pitch, -(CY1 + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
+                Circle(d / 2), amount=(OY1 - CY1) / 2 + 0.3, both=True)
+    return part
+
+
+def key(h=m.SWITCH_H_MAX + 0.02, label=None):
+    """The user key, to print (mech.USER_KEY): face 0.10 mm behind the rear face, the flange in its 0.2 mm seat in
+    the floor's inside face, a nub towards the KMR231G's plunger. The switch is 1.9 +/-0.2 mm high (ck_kmr2.pdf p.2)
+    and travels 0.25 mm to the click, so the default nub is drawn for the tallest one, 0.02 mm short of its plunger: no
+    preload that could hold the switch pressed; 0.22 mm of free play at the nominal height, 0.42 at the lowest, which
+    rattles. The trial keys of mech.KEY_SET end at the plunger of a switch h mm high and carry `label` engraved on
+    their inside face. The face has a spherical finger dish (mech.KEY_DISH, owner 2026-12-13); its rim stays 0.10 mm
+    behind the rear face."""
+    x, y = m.USER_KEY
+    (fd, ft), top = m.KEY_FLANGE, Z_PCB_BACK - h
+    z0 = Z_FLOOR - m.KEY_SEAT
+    nub = top - (z0 + ft)
+    assert nub > 0.05, f"no room for the key's nub ({nub:.2f} mm)"
+    face, (dd, dh) = Z_REAR + m.KEY_RECESS, m.KEY_DISH
+    assert dd < m.KEY_D and face + dh < z0 - 0.5, "the dish leaves too little of the key"
+    r = ((dd / 2) ** 2 + dh ** 2) / (2 * dh)           # the sphere through the dish's rim and its bottom
+    part = (cyl(x, y, m.KEY_D, face, z0) + cyl(x, y, fd, z0, z0 + ft)
+            + cyl(x, y, 2.0, z0 + ft, top)) - Pos(x, -y, face + dh - r) * Sphere(r)
+    if label:   # 0.25 mm deep on the inside face, beside the nub, read from inside
+        part -= Pos(x, -y - 3.3, z0 + ft - 0.25) * extrude(
+            Text(label, 1.8, font="Noto Sans", font_style=FontStyle.BOLD, align=(Align.CENTER, Align.CENTER)), amount=0.3)
     return part
 
 
@@ -178,20 +203,51 @@ def mark_front():
     return (OX0 + OX1) / 2, (PY0 + ay + ah + OY1 - RIM) / 2
 
 
+# The tail's end: 2.5 mm of its 5.0 mm stiffener stand out of J2 towards the second fold (tools/mech.py), flat.
+# ASSUMED: J2, 1.0 mm high, takes the 0.30 mm end in its middle.
+END_Z = (0.35, 0.65)
+
+
+def tail():
+    """The panel's tail as Startek folds it (KD040WXFID017.pdf p.6), then folded a second time back to J2."""
+    t, x0, zb = m.FPC_T, m.PANEL_X0, Z_PANEL_BACK
+    wc, ww, wl = m.TAIL_WIDE
+    half = m.LCD_TAIL_W / 2
+    # round the panel's bottom edge, the neck and the backlight's lead: as high as the panel (where on the edge they
+    # leave it is not dimensioned)
+    out = [block(x0 + a, PY1, x0 + b, PY1 + m.TAIL_BEND, zb - t, Z_GLASS) for a, b in (m.TAIL_NECK, m.TAIL_BL_LEAD)]
+    out.append(block(x0 + wc - ww / 2, PY1 - wl, x0 + wc + ww / 2, PY1, zb - t, zb))       # flat on the panel's back
+    out.append(block(m.LCD_TAIL_X - half, m.TAIL_FOLD_Y, m.LCD_TAIL_X + half, PY1 - wl, zb - t, zb))
+    y_end = m.FFC_MOUTH_Y - 2.5                                          # back from the fold, under the first run
+    out.append(across(m.LCD_TAIL_X - half, m.LCD_TAIL_X + half, [
+        (m.TAIL_FOLD_Y, zb - t), (m.TAIL_FOLD_Y, zb - 2 * t), (y_end, END_Z[1] - t), (y_end, END_Z[1])]))
+    out.append(block(m.LCD_TAIL_X - half, y_end, m.LCD_TAIL_X + half, m.FFC_MOUTH_Y, *END_Z))
+    return Compound(children=out)
+
+
 def dummies():
     out = {"panel-dummy": block(m.PANEL_X0, PY0, m.PANEL_X0 + m.PANEL_W, PY1, Z_PANEL_BACK, Z_GLASS)}
     pcb = block(0, 0, m.PCB_W, m.PCB_H, Z_PCB_BACK, 0, r=m.PCB_R)
     pcb += block(m.USB_X - m.USB_TAB[0] / 2, m.PCB_H - 1, m.USB_X + m.USB_TAB[0] / 2, m.PCB_H + m.USB_TAB[1], Z_PCB_BACK, 0)
+    kx0, ky0, kx1 = m.KEY_TAB       # the tab under the user key's switch
+    pcb += block(kx0, ky0, kx1, 1, Z_PCB_BACK, 0)
     for x, y in m.HOLES:     # so a printed stand-in can be screwed onto the bosses
         pcb -= cyl(x, y, m.HOLE_D, Z_PCB_BACK, 0)
     out["pcb-dummy"] = pcb
-    px, py = m.REAR_PADS        # P1, NF6268-20PA without its pins (promax_NF6268-20PA.pdf p.1)
-    (bl, bw, bh), (rl, rw, rh) = m.CONTACT_BASE, m.CONTACT_BOSS
-    out["contact-dummy"] = slot(px, py, bl, bw, Z_PCB_BACK - bh, Z_PCB_BACK) + block(
-        px - rl / 2, py - rw / 2, px + rl / 2, py + rw / 2, Z_PCB_BACK - bh - rh, Z_PCB_BACK - bh)
-    if LENS:
-        (x0, y0, x1, y1, r), _ = lens_outline()
-        out["lens-dummy"] = block(x0, y0, x1, y1, Z_GLASS, Z_TOP, r=r)
+    # the 20 rear contacts (millmax_1942-0-00-15-00-00-03-0.pdf p.1): face, knurl and body on the board's back, the
+    # tail through the board and out on the part side
+    fd, fh = m.TARGET_FACE
+    targets = []
+    for x, y in m.TARGETS:
+        z0 = Z_REAR + m.TARGET_RECESS
+        targets += [cyl(x, y, fd, z0, z0 + fh), cyl(x, y, m.TARGET_KNURL[0], z0 + fh, z0 + fh + m.TARGET_KNURL[1]),
+                    cyl(x, y, m.TARGET_BODY_D, z0 + fh + m.TARGET_KNURL[1], z0 + m.TARGET_BODY_L),
+                    cyl(x, y, m.TARGET_TAIL[0], z0 + m.TARGET_BODY_L, z0 + m.TARGET_BODY_L + m.TARGET_TAIL[1])]
+    out["targets-dummy"] = Compound(children=targets)
+    out["key"] = key()
+    (x0, y0, x1, y1, r), _ = lens_outline()
+    out["lens-dummy"] = block(x0, y0, x1, y1, Z_GLASS, Z_TOP, r=r)
+    out["tail-dummy"] = tail()
     return out
 
 
@@ -206,56 +262,130 @@ def plugs():
     return {"plug-lock": lock, "plug-usb": usb}
 
 
+def placeholders():
+    """The board's parts without a 3D model as boxes on the part side (ref -> solid), or {} before `pcb.py fab`."""
+    if not PLACEHOLDERS.exists():
+        return {}
+    return {ref: Pos(x, -y, z / 2) * Rot(0, 0, rot) * Box(w, h, z)
+            for ref, (x, y, rot, w, h, z) in json.loads(PLACEHOLDERS.read_text()).items()}
+
+
+def overlap(a, b):
+    """Volume shared by two shapes (mm3), solid by solid; pairs whose boxes do not meet are skipped."""
+    total = 0.0
+    for s in a.solids():
+        p = s.bounding_box()
+        for t in b.solids():
+            q = t.bounding_box()
+            if (p.min.X > q.max.X or q.min.X > p.max.X or p.min.Y > q.max.Y or q.min.Y > p.max.Y
+                    or p.min.Z > q.max.Z or q.min.Z > p.max.Z):
+                continue
+            h = s & t
+            total += h.volume if h else 0.0
+    return total
+
+
+def top_under(model, x0, y0, x1, y1):
+    """Highest point of the board model over a rectangle of the PCB frame (or None), solid by solid."""
+    top, prism = None, block(x0, y0, x1, y1, 0.01, 20)
+    for t in model.solids():
+        q = t.bounding_box()
+        if q.max.X < x0 or q.min.X > x1 or q.max.Y < -y1 or q.min.Y > -y0 or q.max.Z < 0.01 or (top and q.max.Z <= top):
+            continue
+        cut = t & prism
+        if cut and cut.volume > 1e-6:
+            top = max(top or 0.0, cut.bounding_box().max.Z)
+    return top
+
+
+def walls():
+    """Thinnest wall at the panel cavity's and the board cavity's corners against the round outline (mm)."""
+    corners = [(OX0 + R_OUT, OY0 + R_OUT, CX0 + 0.5, CY0 + 0.5, 0.5), (OX1 - R_OUT, OY0 + R_OUT, CX1 - 0.5, CY0 + 0.5, 0.5),
+               (OX0 + R_OUT, OY1 - R_OUT, -0.4 + m.PCB_R + 0.2, CY1 - m.PCB_R - 0.2, m.PCB_R + 0.2)]
+    return [R_OUT - math.hypot(cx - x, cy - y) - r for cx, cy, x, y, r in corners]
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     part = body()
     parts = dummies()
-    panel, pcb = parts["panel-dummy"], parts["pcb-dummy"]
+    panel, tl = parts["panel-dummy"], parts["tail-dummy"]
     assert part.is_valid, "body"
     export_step(part, str(OUT / "maratus-core-body.step"))
     export_stl(part, str(OUT / "maratus-core-body.stl"), tolerance=0.02, angular_tolerance=0.2)
     bb = part.bounding_box()
-    print(f"body ({'lens' if LENS else 'slim'}): {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm, volume {part.volume / 1000:.1f} cm3")
-    if LENS:
-        ax, ay, aw, ah = m.PANEL_AA
-        print(f"black border around the picture: {m.PANEL_X0 + ax - OX0 - RIM:.2f} mm sides, {PY0 + ay - OY0 - RIM:.2f} mm top, "
-              f"{OY1 - RIM - (PY0 + ay + ah):.2f} mm bottom; rim {RIM} mm; the panel {UP:.2f} mm higher over the board")
-    else:
-        print(f"plastic seen from the front: {CX0 - OX0 + PLAY:.2f} mm sides and top, {OY1 - CY1 + PLAY:.2f} mm bottom")
+    print(f"body: {bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f} mm, volume {part.volume / 1000:.1f} cm3")
+    ax, ay, aw, ah = m.PANEL_AA
+    print(f"black border around the picture: {m.PANEL_X0 + ax - OX0 - RIM:.2f} mm sides, {PY0 + ay - OY0 - RIM:.2f} mm "
+          f"top, {OY1 - RIM - (PY0 + ay + ah):.2f} mm bottom; rim {RIM} mm")
+    print(f"panel edge to outline: {m.PANEL_X0 - OX0:.2f} mm sides, {PY0 - OY0:.2f} top, {OY1 - PY1:.2f} bottom "
+          f"(at least {EDGE:.2f}); open band under the panel's bottom edge {CY1 - PCY1:.2f} mm")
+    w = walls()
+    print(f"thinnest walls: {min(w[:2]):.2f} mm at the panel cavity's top corners, {w[2]:.2f} mm at the board "
+          f"cavity's bottom corners")
     mag = magnets()
     for name, other in (*parts.items(), ("magnets", mag)):
-        v = sum(h.volume for h in (part & s for s in other.solids()) if h)
+        v = overlap(part, other)
         print(f"  overlap body / {name}: {v:.2f} mm3")
         assert v < 0.01, f"body collides with {name}"
+    v = overlap(tl, panel)
+    print(f"  overlap tail / panel: {v:.2f} mm3")
+    assert v < 0.01, "tail collides with the panel"
     print(f"magnets: {len(m.DOCK_MAGNETS)} x {m.MAGNET_D:.0f} x {m.MAGNET_T:.0f} mm behind {MAGNET_SKIN} mm of floor, "
           f"{Z_PCB_BACK - mag.bounding_box().max.Z:.2f} mm under the PCB")
-    export_step(Compound(children=[part, *parts.values()]), str(OUT / "maratus-core-assembly.step"))
+    labelled = []
+    for name, shape in (("body", part), *parts.items()):
+        shape.label = name
+        labelled.append(shape)
+    export_step(Compound(children=labelled, label="maratus-core"), str(OUT / "maratus-core-assembly.step"))
     for name, other in (*parts.items(), *plugs().items()):
         export_stl(other, str(OUT / f"{name}.stl"), tolerance=0.03)
-    if LENS:        # for a laser cutter or a print shop: the lens's outline and its clear window, in millimetres
-        dxf = ExportDXF(unit=Unit.MM)
-        for layer, (x0, y0, x1, y1, r) in zip(("outline", "window"), lens_outline()):
-            dxf.add_layer(layer)
-            dxf.add_shape(Pos((x0 + x1) / 2, -(y0 + y1) / 2) * RectangleRounded(x1 - x0, y1 - y0, r), layer=layer)
-        dxf.add_layer("mark")
-        mx, my = mark_front()
-        dxf.add_shape(Pos(mx, -my) * mark(), layer="mark")
-        dxf.write(str(OUT / "maratus-core-lens.dxf"))
-        (x0, y0, x1, y1, r), _ = lens_outline()
-        print(f"lens: {x1 - x0:.2f} x {y1 - y0:.2f} x {LENS_T} mm, corners {r:.1f} mm -> maratus-core-lens.dxf")
+    (OUT / "key-set").mkdir(exist_ok=True)   # trial keys, to take out the key's play (mech.KEY_SET)
+    for h in m.KEY_SET:
+        k = key(h, f"{h * 100:.0f}")
+        assert k.is_valid and overlap(part, k) < 0.01, f"trial key {h}"
+        export_stl(k, str(OUT / "key-set" / f"key-{h * 100:.0f}.stl"), tolerance=0.02)
+    print(f"trial keys: {len(m.KEY_SET)} in key-set/, made for switches {m.KEY_SET[0]:.2f} to {m.KEY_SET[-1]:.2f} mm high")
+    # for a laser cutter or a print shop: the lens's outline and its clear window, in millimetres
+    dxf = ExportDXF(unit=Unit.MM)
+    for layer, (x0, y0, x1, y1, r) in zip(("outline", "window"), lens_outline()):
+        dxf.add_layer(layer)
+        dxf.add_shape(Pos((x0 + x1) / 2, -(y0 + y1) / 2) * RectangleRounded(x1 - x0, y1 - y0, r), layer=layer)
+    dxf.add_layer("mark")
+    mx, my = mark_front()
+    dxf.add_shape(Pos(mx, -my) * mark(), layer="mark")
+    dxf.write(str(OUT / "maratus-core-lens.dxf"))
+    (x0, y0, x1, y1, r), _ = lens_outline()
+    print(f"lens: {x1 - x0:.2f} x {y1 - y0:.2f} x {LENS_T} mm, corners {r:.1f} mm -> maratus-core-lens.dxf")
     board = BASE / "maratus-core-pcb.step"      # written by `tools/pcb.py fab`: the routed board with its 3D models
-    if board.exists():      # KiCad's STEP frame: y flipped, z = 0 on the board's back face
-        pcb3d = Pos(0, 0, -m.PCB_T) * import_step(str(board))
-        bb = pcb3d.bounding_box()
-        if abs(bb.size.X - m.PCB_W) > 0.5 or abs(bb.size.Y - m.PCB_H) > 1.5:
-            print(f"  board model is {bb.size.X:.1f} x {bb.size.Y:.1f} mm, not this layout's board: run tools/pcb.py fab")
-            return
-        print(f"board model: parts reach {bb.max.Z:.2f} mm in front of the PCB ({Z_PANEL_BACK - bb.max.Z:.2f} mm below "
-              f"the panel) and {Z_PCB_BACK - bb.min.Z:.2f} mm behind it ({bb.min.Z - Z_FLOOR:.2f} mm above the floor)")
-        for name, a in (("body", part), ("panel", panel), ("magnets", mag)):
-            v = sum(h.volume for h in (t & s for t in a.solids() for s in pcb3d.solids()) if h)
-            print(f"  overlap {name} / board model: {v:.2f} mm3")
-            assert v < 0.05, f"{name} collides with the board model"
+    if not board.exists():
+        return
+    pcb3d = Pos(0, 0, -m.PCB_T) * import_step(str(board))   # KiCad's STEP frame: y flipped, z = 0 on the board's back
+    bb = pcb3d.bounding_box()
+    if abs(bb.size.X - m.PCB_W) > 0.5 or abs(bb.size.Y - (m.PCB_H + m.USB_TAB[1] - m.KEY_TAB[1])) > 0.3:   # with both tabs
+        print(f"  board model is {bb.size.X:.1f} x {bb.size.Y:.1f} mm, not this layout's board: run tools/pcb.py fab")
+        return
+    boxes = placeholders()
+    model = Compound(children=[*pcb3d.solids(), *boxes.values()])
+    bb = model.bounding_box()
+    print(f"board model ({len(boxes)} parts without a model as boxes: {', '.join(boxes)}): parts reach {bb.max.Z:.2f} mm "
+          f"in front of the PCB ({Z_PANEL_BACK - bb.max.Z:.2f} mm below the panel) and {Z_PCB_BACK - bb.min.Z:.2f} mm "
+          f"behind it ({bb.min.Z - Z_FLOOR:.2f} mm above the floor)")
+    for name, a in (("body", part), ("panel", panel), ("magnets", mag), ("tail", tl), ("key", parts["key"]),
+                    ("targets", parts["targets-dummy"])):
+        v = overlap(a, model)
+        print(f"  overlap {name} / board model: {v:.2f} mm3")
+        assert v < 0.05, f"{name} collides with the board model"
+    # what lies under the folded tail, against the tail's underside on the panel's back
+    x0, (wc, ww, wl), under = m.PANEL_X0, m.TAIL_WIDE, Z_PANEL_BACK - m.FPC_T
+    jx0, jx1, jy0, jy1 = m.TAIL_JOINT
+    for what, rect in (("its wide part", (x0 + wc - ww / 2, PY1 - wl, x0 + wc + ww / 2, PY1)),
+                       ("the backlight lead's joint", (x0 + jx0, PY1 - jy1, x0 + jx1, PY1 - jy0)),
+                       ("the first run up to the fold", (m.LCD_TAIL_X - m.LCD_TAIL_W / 2, m.TAIL_FOLD_Y,
+                                                         m.LCD_TAIL_X + m.LCD_TAIL_W / 2, PY1 - wl))):
+        z = top_under(model, *rect)
+        print(f"  under the tail, {what}: " + (f"parts reach {z:.2f} mm, {under - z:.2f} mm below the tail"
+                                                 if z is not None else "no parts"))
 
 
 if __name__ == "__main__":

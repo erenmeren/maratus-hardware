@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Collect the files to print into one folder per Core body (owner, 2026-11-21: "less confusing"):
+"""Collect the files to print into one folder (owner, 2026-11-21: "less confusing"):
 
   python3 tools/print_set.py [dest]          (default out/print)
-  -> dest/lens/*.stl, dest/slim/*.stl, dest/README.md
+  -> dest/lens/*.stl, dest/README.md
 
-Each body's folder holds its Core body with its two plugs and the Docks for it: A BAR (the same parts in both
-folders: one BAR fits both bodies), B MONO and D TILE. Only parts to print; the stand-ins the scripts write for the
-interference checks (core-*, magnets, boards) are left out.
-Run tools/enclosure.py (both bodies) and tools/dock_print.py (both bodies, bar, tile and mono) first.
+Since 2026-12-12 there is one Core body, the lens body with the Startek panel (the slim body is gone); its folder holds
+the Core body with its two plugs and the seven trial keys, and the Dock for it: D TILE (the owner's choice of
+2026-12-13; A BAR and B MONO were dropped), with its contact cartridge. Only parts to print; the stand-ins the
+scripts write for the interference checks (core-*, magnets, boards, pins) are left out. Run tools/enclosure.py and
+tools/dock_print.py first.
 """
 import pathlib
 import shutil
@@ -16,54 +17,44 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MECH = ROOT / "mechanical"
 DEST = pathlib.Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else ROOT / "out" / "print"
-CORE = {"lens": MECH / "core", "slim": MECH / "core" / "slim"}
+CORE = {"lens": MECH / "core"}
 # name in the print folder: (source folder, file)
 PARTS = {
     "core-body.stl": ("core", "maratus-core-body.stl"),
     "core-plug-lock.stl": ("core", "plug-lock.stl"),
     "core-plug-usb.stl": ("core", "plug-usb.stl"),
-    "bar-body.stl": ("bar", "body.stl"),
-    "bar-cap-left.stl": ("bar", "cap-left.stl"),
-    "bar-cap-right.stl": ("bar", "cap-right.stl"),
-    "bar-drawer.stl": ("bar", "drawer.stl"),
-    "mono-foot.stl": ("mono", "foot.stl"),
-    "mono-plate.stl": ("mono", "plate.stl"),
-    "mono-drawer.stl": ("mono", "drawer.stl"),
+    **{f"core-key-{h}.stl": ("core", f"key-set/key-{h}.stl") for h in (175, 180, 185, 190, 195, 200, 205)},
+    "dock-contacts.stl": ("tile", "contacts-print.stl"),
     "tile-shell.stl": ("tile", "shell.stl"),
     "tile-plate.stl": ("tile", "plate.stl"),
     "tile-drawer.stl": ("tile", "drawer.stl"),
 }
 README = """# Maratus print files
 
-One folder per Core body. Print from the folder of the body you print: MONO and TILE fit only that body.
-
-- `lens/`: the lens body (cover glass, 12 mm corners), with A BAR, B MONO SOFT and D TILE.
-- `slim/`: the slim body (glass to the edge, 3 mm corners), with A BAR, B MONO SHARP and D TILE.
-
-A BAR fits both bodies: its files are the same in both folders.
+`lens/`: the Core as it is since 2026-12-13 (Startek panel, lens body, 13.29 mm thick, 20 gold contacts at the
+bottom of the back, USB-C in the middle of the bottom edge), with the Dock D TILE drawn for it (the owner's choice of
+2026-12-13; A BAR and B MONO were dropped).
+The slim body is gone since 2026-12-12: a `slim/` folder left from before is not for this Core.
 
 | File | Part | Notes |
 | --- | --- | --- |
 | `core-body.stl` | Core body | Two 10 x 2 mm magnets glued into its floor from the inside. |
 | `core-plug-lock.stl`, `core-plug-usb.stl` | Plugs | Soft material (TPU). |
-| `bar-body.stl` | A BAR bar | Print standing on one end: open at both ends, no supports. |
-| `bar-cap-left.stl`, `bar-cap-right.stl` | A BAR end caps | Orange. Pushed into the bar's ends. |
-| `bar-drawer.stl` | A BAR port drawer | One countersunk M2 x 16 from below into it. |
-| `mono-foot.stl` | B MONO foot | Print standing on its open bottom. SOFT: supports inside the curved back. |
-| `mono-plate.stl` | B MONO base plate | Four countersunk M2 screws into the foot, two into the drawer. |
-| `mono-drawer.stl` | B MONO port drawer | Slides into the rear wall, flush. |
+| `core-key-175.stl` ... `core-key-205.stl` | Rear key, seven trials | The first that does not rattle on the switch (the number is the switch height it is made for, in 1/100 mm). |
+| `dock-contacts.stl` | Contact cartridge | Print face down (as the file lies). 20 BWCD spring pins on their board, screwed on from the board's back (two M2 x 4 self-tapping); then into the Dock's pocket with two countersunk M2 x 6 from the front. |
 | `tile-shell.stl` | D TILE shell | Print standing on its open bottom; supports inside the sloped top. |
 | `tile-plate.stl` | D TILE base plate | Orange. Four countersunk M2 screws into the shell, two into the drawer. |
 | `tile-drawer.stl` | D TILE port drawer | |
 
-Under every Dock: four clear self-adhesive bumpers, 3M Bumpon SJ5302 (7.9 mm across, 2.2 mm high), pressed into the
+Under the Dock: four clear self-adhesive bumpers, 3M Bumpon SJ5302 (7.9 mm across, 2.2 mm high), pressed into the
 four round recesses in its bottom; 1.0 mm stands out, so the Dock does not slide.
 
-Every Dock takes four magnets 10 x 2 mm N42 (two stacks of two), glued into the pockets from the inside before
-the plate or the caps go on, the same pole towards the Core as the Core's magnets need (check with the Core before the glue
-sets); and optionally one M4 x 8 bolt into the Core's M4 nut, from inside with the plate off.
-The pockets for the Promax contact parts are drawn from Promax's PDF drawings; the parts have not arrived, so
-their fit is not tried. Generated by tools/print_set.py from tools/enclosure.py and tools/dock_print.py.
+The Dock takes four magnets 10 x 2 mm N42 (two stacks of two), glued into the pockets from the inside before
+the plate goes on, the same pole towards the Core as the Core's magnets need (check with the Core before the glue
+sets). A peg on its face goes into the Core's lock hole and puts the Core in place.
+The spring pins press 0.9 mm, as on the contact test's BW block: their stroke is not in the data sheet, so try the
+contact test first; if it needs another press, the cartridge is drawn again, nothing else.
+Generated by tools/print_set.py from tools/enclosure.py and tools/dock_print.py.
 """
 
 
@@ -71,8 +62,7 @@ def main():
     for body, core_dir in CORE.items():
         out = DEST / body
         out.mkdir(parents=True, exist_ok=True)
-        sources = {"core": core_dir, "bar": MECH / f"dock-{body}-bar", "mono": MECH / f"dock-{body}-mono",
-                   "tile": MECH / f"dock-{body}-tile"}
+        sources = {"core": core_dir, "tile": MECH / f"dock-{body}-tile"}
         for name, (kind, file) in PARTS.items():
             src = sources[kind] / file
             assert src.exists(), f"missing {src}: run the generator first"

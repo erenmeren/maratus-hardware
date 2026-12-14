@@ -109,41 +109,45 @@ def write():
     (PRETTY / f"{CONTACT}.kicad_mod").write_text(contact())
     (PRETTY / "RearPads_2x9_P2.54mm_D2.0mm.kicad_mod").unlink(missing_ok=True)   # the field before NF6268-20PA
     (PRETTY / "Promax_NF6268-20PA.kicad_mod").unlink(missing_ok=True)   # before the through-hole NF9642-20PA
+    (PRETTY / "Promax_NF9642-20PA.kicad_mod").unlink(missing_ok=True)   # before the single Mill-Max targets
     (PRETTY / f"{SPRING_PIN}.kicad_mod").write_text(spring_pin())
     (PRETTY / f"{FH34}.kicad_mod").write_text(fh34srj20())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
 
 
 PRETTY = OUT.with_name("maratus.pretty")
-CONTACT = "Promax_NF9642-20PA"
+CONTACT = "Targets_MillMax-1942_2x10_P3.00mm"
 
 
 def contact():
-    """P1, the Core's half of the Dock connector: Promax NF9642-20PA, flat contacts, through-hole (owner, 2026-11-19;
-    the through-hole version of NF6268-20PA, drawing of 2026-11-23). docs/reference/promax_NF9642-20PA.pdf p.1:
-    2 rows of 10 at 3.00 mm, rows 2.40 mm apart, pins 1.10 mm, 1.70 mm below the housing; recommended PCB layout
-    1.30 mm hole, 2.10 mm pad. Housing 50.40 x 7.40 x 2.50 mm with a 38.00 x 5.50 mm part 2.00 mm higher (4.50 in all; Promax's
-    STEP of 2026-11-23; owner, 2026-11-23: the standard housing, not a 3.50 mm one).
-    Pads numbered as the old field: row a at -y, pad 1 at -x (on the back: right, seen from
-    the front). No holes under the housing's two 2.30 mm flange holes: the pins hold it."""
+    """P1, the Core's half of the Dock connector since 2026-12-12 (owner: the 2 x 10 pairs are still a problem, buy the
+    contacts one by one and make a hole in the case for each): 20 single Mill-Max 1942-0-00-15-00-00-03-0 flat targets
+    on the board's back, 2 rows of 10 at 3.00 mm, rows 3.00 mm apart (design-spec section 7).
+    docs/reference/millmax_1942-0-00-15-00-00-03-0.pdf p.1: face 1.78 mm x 0.76, knurl 1.47, body 1.35, 4.19 mm from
+    the face to the end of the body, tail 0.51 x 3.18; alternate mounting (used here) a soldertail in a 0.610 mm hole,
+    note 8: the hole at least 0.004 in (0.1 mm) over the tail. Drill 0.70 mm for the board maker's tolerance; 1.80 mm
+    pad, so the body's 1.35 mm end sits on copper. Each target stands on its pad with its face 4.19 mm off the board;
+    its tail comes through to the other side, 1.97 mm out of the copper there (soldered by hand from that side).
+    Pads numbered as Promax's part before it: row a at -y, pad 1 at -x (on the back: right, seen from the front)."""
     text = lambda prop, value, y, layer: (
         f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
         f'(effects (font (size 1 1) (thickness 0.15))))\n')
-    pads = "".join(
-        f'\t(pad "{row}{i + 1}" thru_hole circle (at {3.0 * (i - 4.5):g} {y:g}) (size 2.1 2.1) (drill 1.3) '
-        f'(layers "*.Cu" "*.Mask"))\n'
-        for row, y in (("a", -1.2), ("b", 1.2)) for i in range(10))
+    xy = [(row, i, 3.0 * (i - 4.5), y) for row, y in (("a", -1.5), ("b", 1.5)) for i in range(10)]
+    pads = "".join(f'\t(pad "{row}{i + 1}" thru_hole circle (at {x:g} {y:g}) (size 1.8 1.8) (drill 0.7) '
+                   f'(layers "*.Cu" "*.Mask"))\n' for row, i, x, y in xy)
     assert pads.count("(pad ") == 20
+    circ = lambda x, y, r, layer, w: (f'\t(fp_circle (center {x:g} {y:g}) (end {x + r:g} {y:g}) '
+                                      f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
+    fab = "".join(circ(x, y, 1.78 / 2, "F.Fab", 0.1) + circ(x, y, 1.35 / 2, "F.Fab", 0.05) for _, _, x, y in xy)
     line = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
                                              f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
     return (f'(footprint "{CONTACT}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
-            '\t(descr "Promax NF9642-20PA flat-contact connector, 2 x 10 at 3.00 mm, rows 2.40 mm apart, through-hole. '
-            'Promax recommended layout: 1.30 mm hole, 2.10 mm pad. design-spec section 7")\n'
-            + text("Reference", "REF**", -4.6, "F.SilkS") + text("Value", CONTACT, 4.6, "F.Fab")
+            '\t(descr "20 Mill-Max 1942-0-00-15-00-00-03-0 flat target contacts, 2 x 10 at 3.00 mm, rows 3.00 mm apart, '
+            'soldertail mount (0.61 mm minimum hole, 0.70 drilled). design-spec section 7")\n'
+            + text("Reference", "REF**", -3.6, "F.SilkS") + text("Value", CONTACT, 3.6, "F.Fab")
             + '\t(attr through_hole exclude_from_pos_files)\n'
-            + line(-25.45, -3.95, 25.45, 3.95, "F.CrtYd", 0.05)
-            + line(-25.2, -3.7, 25.2, 3.7, "F.Fab", 0.1) + line(-19.0, -2.75, 19.0, 2.75, "F.Fab", 0.1)
-            + pads + ")\n")
+            + line(-14.9, -2.9, 14.9, 2.9, "F.CrtYd", 0.05)
+            + fab + pads + ")\n")
 
 
 SPRING_PIN = "SpringPin_Harwin_P70-2300045R"

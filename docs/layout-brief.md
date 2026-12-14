@@ -16,8 +16,27 @@ control lines at J2 drawn by script, `tools/crit/lcd.py`), `reports/power.rpt`,
 `reports/impedance.rpt`, `reports/thermal.rpt`, `reports/transient.rpt` and `reports/drc.rpt` (6
 known violations, 0 unconnected pads). For the reviewer: `check_layout` V3 lists every P4 supply
 pin's distance to its nearest 1 uF or more; beside the VDD_PSRAM pins there is room for one capacitor only (the 1 uF
-of the LDO output, 1.9 mm from pin 72); the other three stand 6 to 9 mm away. What is asked of a layout engineer now is a review of that work, not the
+of the LDO output, since 2026-12-13 on pin 72's line: 1.4 mm of copper and no via from pin 72, but 4.2 mm and two vias
+from pin 67, which had it 1.3 mm away before; since 2026-12-14 a 1 uF on the line of each of pins 59 and 67, 1.4 mm of
+copper and no via, with a ground via in its pad, and pin 72 4.5 mm and two vias from the nearest); the other capacitors of
+the rail stand 6 to 9 mm away. `check_pdn` P3 (since 2026-12-13) gives each capacitor's copper path to each P4 pin of the
+rails fed by tracks, with its inductance and the impedance at the pin; `check_layout` V4 gives both converters' input loops. What is asked of a layout engineer now is a review of that work, not the
 drawing of it. It is still a draft: not reviewed, nothing built, nothing measured.
+
+Note of 2026-12-14. The board has six layers now, on the stack-up JLCPCB JLC06121H-3313 (1.2 mm nominal;
+`docs/reference/jlcpcb_impedance_JLC06121H-3313.png`): F.Cu parts and signals, In1.Cu ground, In2.Cu an inner signal
+layer, In3.Cu ground, In4.Cu 3V3 with the VDD_HP area, B.Cu signals. The widths on F.Cu and B.Cu are those of the
+four-layer board; on In2.Cu 50 ohm is 0.1349 mm and the 100 ohm pair 0.1082 mm at a gap of 0.1999 mm. Drawn by script
+on In2.Cu, between the two ground planes: the three DSI pairs (down beside the P4, up at J2, two vias a line), the
+middle of the six SDIO lines (two vias a line), both Ethernet pairs, both branches of the 50 MHz clock with RMII_TX_EN
+(they ran on B.Cu over the 3V3 plane before) and the long links of VDD_PSRAM and VDD_FLASH. The autorouter draws on
+F.Cu and B.Cu only. For SDIO this follows the other sentence of Espressif's guide ("for multi-layer PCB designs, it is
+recommended to route SDIO traces to an inner layer through vias immediately after being drawn out from the chip"),
+not "no layer change" as in the table below; not met in full: the lines run about 6 mm on F.Cu at the P4 before they
+go down, and each signal via has one ground via beside it, not a pair. Figures of 2026-12-14: DRC 0 violations and
+0 unconnected pads; `check_layout` 140 PASS, 0 FAIL, 0 EXCEPTION; DSI 1435 mil on every line; SDIO within +39 mil of
+the clock. Through vias only, so a change to In2.Cu leaves a stub of about 0.6 mm. Still a draft: not reviewed,
+nothing built, nothing measured.
 
 ## What is asked
 
@@ -48,9 +67,12 @@ rewrite the board.
 The schematic is generated from `tools/sheets/*.py`. A change to the schematic goes into those
 files, not into the `.kicad_sch`.
 
-Board: 74.0 x 72.0 mm plus a 12.0 x 1.2 mm tab for the USB-C receptacle, 1.2 mm thick, 4 copper
-layers: F.Cu parts and signals, In1.Cu ground, In2.Cu 3V3, B.Cu signals. Parts on the front
-only; the back carries the rear contact part P1 (since 2026-11-19 Promax NF6268-20PA, through-hole). Rules of the draft: 0.09 mm clearance, 0.1 mm tracks,
+Board: 74.0 x 72.0 mm plus a 12.0 x 1.2 mm tab for the USB-C receptacle (and since 2026-12-13 a 6.4 x 3.7 mm tab
+at the top left for the user key's switch), 1.2 mm thick, 4 copper
+layers: F.Cu parts and signals, In1.Cu ground, In2.Cu 3V3, B.Cu signals (six layers since 2026-12-14: note at the
+top). Parts on the front
+only; the back carries the rear contacts P1 (since 2026-12-12 20 single Mill-Max 1942 flat targets, through-hole; Promax's
+2 x 10 part before) and, since the same day, the user key SW701 (C&K KMR231G) with its ESD diode D703. Rules of the draft: 0.09 mm clearance, 0.1 mm tracks,
 0.4 / 0.2 mm vias, power nets 0.2 mm tracks and 0.45 / 0.2 mm vias.
 
 Checks run on 2026-11-16 (reports in `reports/`):
@@ -127,16 +149,17 @@ Where the draft's rules sit against those limits:
 Targets: 100 ohm differential for MIPI, 90 ohm differential for USB, 50 ohm single-ended for
 SDIO (Espressif, above). Whether four layers are enough is the engineer's call: the two signal
 layers are full round the P4, and Espressif's own advice is to take MIPI and SDIO to an inner
-layer right after the chip.
+layer right after the chip. (Done on 2026-12-14 with six layers: note at the top.)
 
 ## Fixed by the housing
 
 Section 12 of the spec and `tools/mech.py` give the numbers. Fixed: the board outline and its
-four screw holes; the USB-C receptacle J1 on the tab; the FFC connector J2 and the strip under its
+screw holes (five since 2026-12-12: H1 moved to (3.5, 10.5) for the user key, H5 at (14.5, 66.0) beside the rear
+contacts); the USB-C receptacle J1 on the tab; the FFC connector J2 and the strip under its
 tail's stiffener where no part may stand (since 2026-12-12 one connector, a Hirose FH34SRJ-20S-0.5SH
 for the Startek KD040WXFID017 panel without touch, opening to the north: the tail folds twice, and
-only parts 0.8 mm high or less stand under its second run); the buzzer BZ701; the service switch SW701
-at the bottom edge; part heights under the panel. The C5 module may move, but its U.FL connector
+only parts 0.8 mm high or less stand under its second run); the buzzer BZ701; the user key SW701 and D703
+on the back at the top left seen from the front (since 2026-12-12; the service switch at the bottom edge before); part heights under the panel. The C5 module may move, but its U.FL connector
 has to reach the flex antenna on the housing floor.
 
 Rear contacts (changed 2026-11-19, after the measurements above): P1 is now Promax
@@ -145,6 +168,12 @@ NF6268-20PA on the back, 2 x 10 through-hole pins at 3.00 mm, rows 2.40 mm apart
 1.9 mm long; the buzzer moved to (25.8, 58.5) to make room, and the board was placed and routed
 again, so the lengths in the table above are from the board before that day. The hole and pad
 sizes are assumed until Promax sends its PCB layout.
+
+Rear contacts again (2026-12-12): Promax's part was never bought. P1 is now 20 single Mill-Max
+1942-0-00-15-00-00-03-0 flat targets on the back, 2 x 10 at 3.00 mm, rows 3.00 mm apart, centre (37.0, 66.0),
+0.70 mm holes and 1.80 mm pads (the data sheet asks for at least 0.61 mm); each stands 4.19 mm on its pad and its
+tail comes through to the part side, 1.97 mm out of the copper, soldered by hand from there. The routes of the
+locked groups that ended in the old pads were moved onto the new ones, and the board was placed and routed again.
 
 ## Acceptance
 

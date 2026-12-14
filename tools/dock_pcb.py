@@ -28,7 +28,8 @@ def contact_pins():
     """Spring pin positions on the contact board, seen from the Core's side, with the field centre at FIELD: row a
     at x + 1.75, pad 1 lowest. That was the Core's pad field until 2026-11-14. The Core's field now lies horizontal
     (row a on top, pad 1 on the right, seen from the Core's front), so this board meets it only when it is mounted
-    a quarter turn anticlockwise (its right edge up). The board is not redrawn yet: see tools/dock.py build()."""
+    a quarter turn anticlockwise (its right edge up). Not redrawn: the TILE Dock's contact board for the spring pins
+    (38 x 9 x 1.2 mm, tools/dock_print.py) is not drawn in KiCad yet."""
     from sheets.dock_contact import PADS
     out = {}
     for pad in PADS:
@@ -38,7 +39,7 @@ def contact_pins():
 
 
 BOARDS = {
-    # Both Docks (tools/dock.py: BAR and FLOAT) take the same two boards.
+    # Drawn for the Docks of 2026-11-10 (BAR and FLOAT, dropped); the TILE Dock (tools/dock_print.py) uses the base board.
     # Contact board: its back lies on the floor of a recess in the Dock's front, a printed saddle holds it from the
     # front, so it has no holes. The pins are through-hole; the harness header stands upright beside them on the
     # back and goes through a window in the recess floor. The ID resistor is in the strip above the header.

@@ -1,8 +1,8 @@
-"""misc: buzzer, service switch, USB-C data. (The unfitted camera connector J3 was taken off on 2026-11-30.)
+"""misc: buzzer, user key (the service switch until 2026-12-12), USB-C data. (The unfitted camera connector J3 was taken off on 2026-11-30.)
 
 Sources: docs/design-spec.md sections 4 and 9; SCH_ESP32-P4X_FUNCTION_EV_BOARD_V1.7_20260203.pdf p.3
 (CSI connector J9 pin order). Datasheets in docs/reference/ (PDF page indexes): usblc6-2.pdf,
-cmt-8504-100-smt.pdf, ao3400a.pdf, mbr0540.pdf, b3u_omron.pdf.
+cmt-8504-100-smt.pdf, ao3400a.pdf, mbr0540.pdf, ck_kmr2.pdf, pesd5v0s1ba.pdf.
 """
 from sch import NC, C0805
 
@@ -31,10 +31,14 @@ def build(s):
     s.R("100R", "BUZZER_PWM", "BUZZER_GATE", src="assumption: gate series resistor")
     s.R("100k", "BUZZER_GATE", "GND", src="design-spec 9: 100k pull-down")
 
-    s.group("Service switch - recessed, active low")
-    s.part("SW701", "Switch:SW_Push", "B3U-3000P", {"1": "SERVICE_BTN_N", "2": "GND"},
-           "Button_Switch_SMD:SW_SPST_B3U-3000P",
-           src="b3u_omron.pdf p.1, p.3: side-actuated (owner, 2026-11-14: pressed through a slot in the bottom wall), "
-               "SPST-NO, no ground terminal, 1.59 N, 10 uA at 1 V minimum load. Until then B3U-1000P on the back")
+    s.group("User key - on the board's back under a flush key in the rear face, active low")
+    s.part("SW701", "Switch:SW_Push_Shielded", "KMR231G LFS", {"1": "SERVICE_BTN_N", "2": "GND", "SH": "GND"},
+           "Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG",
+           src="ck_kmr2.pdf p.1: 3.0 N, 0.25 mm travel, 150,000 cycles, 1.9 mm high; p.2: G version, pad 5 (SH here) "
+               "ties the frame to GND, recommended layout 5.0 x 2.6 mm as KiCad's footprint (owner, 2026-12-12: a "
+               "flush key on the back at E; design-spec 9). Until then the side-actuated B3U-3000P at the bottom edge")
     s.R("10k", "3V3", "SERVICE_BTN_N", src="design-spec 9")
     s.C("100nF", "SERVICE_BTN_N", src="assumption: debounce")
+    s.part("D703", "Device:D_TVS", "PESD5V0S1BA", {"1": "SERVICE_BTN_N", "2": "GND"}, "Diode_SMD:D_SOD-323",
+           src="pesd5v0s1ba.pdf p.2 (pins K1, K2, bidirectional), p.3 (30 kV contact, IEC 61000-4-2), p.4 (5 V "
+               "standoff, 35 pF), p.8 (SOD323 footprint). Beside SW701 (owner, 2026-12-01; design-spec 11 item 13)")

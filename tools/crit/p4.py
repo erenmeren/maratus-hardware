@@ -15,19 +15,25 @@ pad; those connections, the west pins to their grid parts and ETH_REFCLK_ALT (pi
 router out/critdev/p4/maze2.py (ROUTED). Left for the autorouter: the long lines from the parts outwards, the CSI
 vias, VDD_MIPI's two vias, the flash-side ends of the series resistors' far nets."""
 import route
-from critical import GVIA
+from critical import GVIA, INNER
 
 PLACE = {
-    # east side, column A (pad 1 west, at x 51.27): 3V3 pin 77, 3V3 pin 75, VDD_FLASH pin 71, VDD_PSRAM pins 67 and 72.
-    # Since 2026-12-01 the VDD_PSRAM place holds C223, the 1 uF of the LDO output pin 72 (1.9 mm from it, was 10 mm),
-    # and C221, the 100 nF that stood here, has C223's place in the far row: no room for both beside the pins
-    "C229": (51.75, 17.24, 0), "C226": (51.75, 18.35, 0), "C222": (51.75, 19.46, 0), "C223": (51.75, 20.58, 0),
+    # east side, column A (pad 1 west, at x 51.27): 3V3 pin 77, 3V3 pin 75, VDD_FLASH pin 71, VDD_PSRAM pin 67.
+    # Since 2026-12-14 every PSRAM supply pin has a 1 uF on its own F.Cu line, no via between pin and pad
+    # (Espressif HDG: 0.1 uF + 1 uF near VDD_PSRAM_0 and VDD_PSRAM_1, 1 uF near VDDO_PSRAM): C223 on pin 67's line,
+    # 1.1 mm from the pin, and C218 on pin 59's (below). The 1 uF and not the 100 nF, because tools/check_pdn.py P3
+    # gives a peak of 41 mOhm at pin 59 with it and 195 mOhm at 8 MHz with the 100 nF there (the two have nearly
+    # the same inductance; at 100 MHz the 100 nF would be 7 % better). C222 (pin 71's 1 uF) stands on pin 71's
+    # line. The regulator's output pin 72 reaches C223 through its via and 2.4 mm of the inner link: its 1 uF stood
+    # on pin 72's own line from 2026-12-13, with pin 67 two vias and 4.2 mm away, and before that on pin 67's line.
+    "C229": (51.75, 17.24, 0), "C226": (51.75, 18.35, 0), "C222": (51.75, 19.9, 0), "C223": (51.75, 20.975, 0),
     # east side, column B (vertical): VDD_HP pin 76 (pad 1 south), VDD_MIPI pin 73 (pad 1 north)
     "C227": (53.36, 17.255, 90), "C224": (53.36, 19.355, -90),
     # between TX_EN (y 17.45) and TXD1 (y 19.4), east of the column: VDDO_4's 1 uF, TXD1's test pad and pull-up
     "C225": (55.15, 18.45, 0), "TP207": (57.75, 18.6, 0), "R214": (59.9, 18.3, 180),
-    # south-east: 3V3 pin 62 between TXD0 and MDC; VDD_HP pin 54 between CRS_DV and USBC_DP
-    "C220": (52.3, 22.4, 0), "C217": (51.75, 25.16, 0),
+    # south-east: 3V3 pin 62 between TXD0 and MDC; VDD_PSRAM pin 59 (1 uF) on the pin's line between RXD1 and
+    # RXD0, which the eth group spreads by 0.13 mm each; VDD_HP pin 54 between CRS_DV and USBC_DP
+    "C220": (52.3, 22.4, 0), "C218": (51.75, 23.775, 0), "C217": (51.75, 25.16, 0),
     # south, under the CSI pins: VDD_MIPI pin 41 (100 nF, 10 nF, 1 uF, pad 1 west on pin 41's line), R217 (DNP)
     "C212": (46.23, 27.985, 0), "C211": (46.23, 29.095, 0), "R217": (46.95, 30.215, 180), "C213": (46.23, 31.34, 0),
     # south-west: the flash and its series resistors (see flash()), VDD_FLASH pin 30 and DSI_REXT pin 34 in the
@@ -37,8 +43,9 @@ PLACE = {
     "R207": (32.5, 28.2, 180), "R211": (32.5, 31.17, 180), "R209": (32.5, 33.71, 180),
     "C210": (40.5, 29.71, 180), "C209": (40.5, 30.82, 180), "R216": (42.1, 30.2, -90),
     "C208": (38.3, 26.3, 180),
-    # VDD_PSRAM 100 nF / 1 uF / 1 uF in a row south of R511 (pad 1 north)
-    "C219": (54.6, 27.83, -90), "C218": (55.71, 27.83, -90), "C221": (56.82, 27.83, -90),
+    # VDD_PSRAM's two 100 nF in a row south of R511 (pad 1 north), on the inner link from pin 59's via (C218, a
+    # 1 uF, stood between them until 2026-12-14)
+    "C219": (54.6, 27.83, -90), "C221": (55.71, 27.83, -90),
     # north: VDD_HP pin 91 (pad 1 south); 3V3 pins 101/102 west of the crystal's resistors, pad 1 east
     "C231": (45.42, 14.8, 90),
     # 3V3 pins 101/102 and 96 in a column just west of the crystal keep-out (NO_F x 39.9), C234 (10 uF) west of it
@@ -85,15 +92,24 @@ for _y, _row in zip(WROWS, WGRID):
             PLACE[_ref] = (_x, _y, _rot)
 ZONES = []
 NO_B = []
+# Pads with their own ground via inside: joined to the ground pour without thermal spokes (tools/pcb.py cmd_import;
+# the pour reaches C223's pad from one side only, which KiCad reports as a starved thermal)
+VIA_IN_PAD = [("C223", "2"), ("C218", "2")]
 
 PWR = 0.2           # supply track: the widest that enters the P4's 0.2 mm pads
 SIG = 0.1
+RAIL = 0.4          # VDD_PSRAM's link on the inner signal layer: 0.13 mm or more from the vias beside it
 V33 = (0.4, 0.2)
 SV = (0.4, 0.2)     # signal escape via
 XI = 49.15          # inner via column on the east side: between the pad row (49.55) and the exposed pad (48.75)
-FV = (50.6, 19.575)     # VDD_FLASH via on pin 71's line
-PV67 = (50.55, 20.975)  # VDD_PSRAM via on pin 67's line
-PV59 = (50.9, 23.775)   # VDD_PSRAM via at pin 59, between RXD1 and RXD0
+FV = (50.55, 19.825)    # VDD_FLASH via on the bend of pin 71's line to C222 (0.3 mm south of pin 72's line)
+PV67 = (50.55, 20.975)  # VDD_PSRAM via on pin 67's line to C223
+PV72 = (50.65, 19.3)    # VDD_PSRAM via of pin 72 (0.125 mm under pin 73's line): the regulator's output goes down
+                        # here to the inner link, which joins it to pin 67's via and pin 59's
+PV59 = (50.9, 23.775)   # VDD_PSRAM via on pin 59's line to C218, between RXD1 and RXD0
+GP = 0.07               # a ground via in a capacitor's pad 2 stands this far east of the pad's centre (JLCPCB fills
+                        # and caps the vias of a six-layer board: docs/layout-brief.md)
+V69 = (50.62, 20.42)    # UART0_TXD via just outside the pad row, south of pin 71's line to C222
 V74 = (53.95, 18.3)     # VDDO_4 via at C225
 V63 = (50.62, 22.3)     # TP_GPIO32 escape via
 V62 = (51.15, 22.55)    # 3V3 via of pin 62
@@ -105,7 +121,7 @@ YF = 31.95              # B.Cu row of VDD_FLASH from the pocket (VF3) to the fla
 VF3 = (41.35, 31.45)    # VDD_FLASH via under C209 pad 1: the B.Cu gap between VF2 and VF3 is left for ETH_REFCLK_ALT
 VR = (42.6, 29.6)       # DSI_REXT via at R216
 HP26 = (40.85, 25.65)   # VDD_HP via of pin 26 (plan_fanout's corner via)
-VP = (53.85, 27.35)     # VDD_PSRAM via at C219, C218, C221
+VP = (53.85, 27.35)     # VDD_PSRAM via at C219 and C221
 YIN = 17.35             # inner via row on the north side
 V98 = (42.75, 15.95)    # TP_GPIO54 escape via
 V88 = (46.225, 7.4)     # C5_BOOT via at the corridor's north end (2026-12-02: straight up from pin 88, so that
@@ -132,44 +148,56 @@ def east(pad, p):
     # 3V3 pin 75 -> C226, 3V3 via just outside the pad row
     p.track("3V3", "F.Cu", PWR, [u(75), (50.45, u(75)[1]), (50.62, 18.35), pad("C226", 1)])
     p.via("3V3", 50.62, 18.35, *V33)
-    # VDD_MIPI pin 73 -> C224, between the pads of C226 and C222
+    # VDD_MIPI pin 73 -> C224, between the pads of C226 and C223
     p.track("VDD_MIPI", "F.Cu", PWR, [u(73), (pad("C224", 1)[0], u(73)[1])])
-    # VDD_FLASH pin 71 -> C222
-    p.track("VDD_FLASH", "F.Cu", PWR, [u(71), (pad("C222", 1)[0], u(71)[1])])
-    # VDD_PSRAM pin 67 -> C223
-    c = pad("C223", 1)
-    p.track("VDD_PSRAM", "F.Cu", PWR, [u(67), (50.85, u(67)[1]), (51.1, c[1] + 0.15), (c[0], c[1] + 0.15)])
+    # VDD_PSRAM pin 72 (the regulator's output) -> its via, down to the inner link
+    p.track("VDD_PSRAM", "F.Cu", PWR, [u(72), PV72])
+    p.via("VDD_PSRAM", *PV72, *SV)
+    # VDD_FLASH pin 71 -> C222: east, south-east past FV, east into C222's pad 1
+    c = pad("C222", 1)
+    p.track("VDD_FLASH", "F.Cu", PWR, [u(71), (50.3, u(71)[1]), FV, (FV[0] + c[1] - FV[1], c[1]), c])
+    # VDD_PSRAM pin 67 -> its via (the inner link to pins 72 and 59) -> C223, straight east
+    p.track("VDD_PSRAM", "F.Cu", PWR, [u(67), PV67, pad("C223", 1)])
     # inner vias: VDDO_4 pin 74, VDD_PSRAM pin 72, UART0_RXD pin 70, TP_GPIO36 pin 68
     for n, net, w in ((74, "/p4-core/VDDO_4", PWR), (72, "VDD_PSRAM", PWR), (70, "/p4-core/UART0_RXD", SIG),
                       (68, "/p4-core/TP_GPIO36", SIG)):
         x, y = u(n)
         p.track(net, "F.Cu", w, [(x, y), (XI, y)])
         p.via(net, XI, y, *SV)
-    # UART0_TXD pin 69: via just outside the pad row
+    # UART0_TXD pin 69: via just outside the pad row, south of pin 71's line
     x, y = u(69)
-    p.track("/p4-core/UART0_TXD", "F.Cu", SIG, [(x, y), (50.62, y)])
-    p.via("/p4-core/UART0_TXD", 50.62, y, *SV)
+    p.track("/p4-core/UART0_TXD", "F.Cu", SIG, [(x, y), (V69[0] - (V69[1] - y), y), V69])
+    p.via("/p4-core/UART0_TXD", *V69, *SV)
     # ground vias
     gnd(p, pad("C229", 2), (pad("C229", 2)[0], 16.58))
     gnd(p, pad("C226", 2), (52.75, 18.35))
     v = (52.6, 20.02)
-    for ref in ("C222", "C223", "C224"):
+    for ref in ("C222", "C224"):
         gnd(p, pad(ref, 2), v)
+    # C223: the ground via in its pad 2 (east of it VDD_MIPI's link runs on B.Cu, 0.15 mm from this via)
+    g = pad("C223", 2)
+    gnd(p, g, (g[0] + GP, g[1]))
     gnd(p, pad("C227", 2), (53.36, 16.3))
 
     # VDD_FLASH leaves pin 71's line by a via and runs on B.Cu under the chip to pin 30's inner via: west between
-    # the inner vias of 72 and 70 (0.1 mm there), between the exposed pad's via rows, down at x 42.75
+    # the inner vias of 72 and 70 (0.1 mm there, on pin 71's row), between the exposed pad's via rows, down at x 42.75
     p.via("VDD_FLASH", *FV, *SV)
-    p.track("VDD_FLASH", "B.Cu", SIG, [FV, (48.9, FV[1])])
-    p.track("VDD_FLASH", "B.Cu", PWR, [(48.9, FV[1]), (42.75, FV[1]), (42.75, 25.0), (42.1, YIB), (u(30)[0], YIB)])
-    # VDD_PSRAM: pin 72's inner via east on B.Cu, south past pin 67's via (on its line to C223) to pin 59's via
+    p.track("VDD_FLASH", "B.Cu", SIG, [FV, (FV[0] - (FV[1] - u(71)[1]), u(71)[1]), (48.9, u(71)[1])])
+    p.track("VDD_FLASH", "B.Cu", PWR, [(48.9, u(71)[1]), (42.75, u(71)[1]), (42.75, 25.0), (42.1, YIB), (u(30)[0], YIB)])
+    # VDD_PSRAM: pin 72's inner via east on B.Cu, and from its via south past pin 67's via to pin 59's via. That link
+    # lies on the inner signal layer since 2026-12-13 (six layers), RAIL wide, between two ground planes: half the via
+    # length of the way down to B.Cu, and less inductance along the copper (tools/check_pdn.py P3).
     p.via("VDD_PSRAM", *PV67, *SV)
     y72 = u(72)[1]
-    p.track("VDD_PSRAM", "B.Cu", SIG, [(XI, y72), (51.2, y72)])
-    p.track("VDD_PSRAM", "B.Cu", PWR, [(51.2, y72), (51.2, 21.6), (51.75, 22.15), (51.75, 23.4), (51.375, u(59)[1]), PV59])
-    p.track("VDD_PSRAM", "B.Cu", PWR, [(51.2, PV67[1]), PV67])
-    p.track("VDD_PSRAM", "F.Cu", PWR, [u(59), PV59])
+    p.track("VDD_PSRAM", "B.Cu", SIG, [(XI, y72), PV72])
+    p.track("VDD_PSRAM", INNER, RAIL, [PV72, (51.2, y72)])
+    p.track("VDD_PSRAM", INNER, RAIL, [(51.2, y72), (51.2, 21.6), (51.75, 22.15), (51.75, 23.4), (51.375, u(59)[1]), PV59])
+    p.track("VDD_PSRAM", INNER, RAIL, [(51.2, PV67[1]), PV67])
+    # VDD_PSRAM pin 59 -> its via -> C218 (1 uF), straight east; the ground via in C218's pad 2
+    p.track("VDD_PSRAM", "F.Cu", PWR, [u(59), PV59, pad("C218", 1)])
     p.via("VDD_PSRAM", *PV59, *SV)
+    g = pad("C218", 2)
+    gnd(p, g, (g[0] + GP, g[1]))
     # VDDO_4: pin 74's inner via east on B.Cu to a via at C225
     y74 = u(74)[1]
     p.track("/p4-core/VDDO_4", "B.Cu", PWR, [(XI, y74), (XI + 0.375, 18.9), (53.65, 18.9), (53.95, 18.6), V74])
@@ -280,11 +308,12 @@ def flash(pad, p):
     gnd(p, pad("C238", 2), (34.1, 29.95))
     g = pad("U3", 4)
     gnd(p, g, (g[0] - 1.2, g[1]))
-    # VDD_FLASH pin 30: inner via, B.Cu straight down to the pocket's via, C210 and C209 on it
+    # VDD_FLASH pin 30: inner via, straight down to the pocket's via on the inner signal layer (B.Cu until 2026-12-13),
+    # C210 and C209 on it
     x, y = u(30)
     p.track("VDD_FLASH", "F.Cu", PWR, [(x, y), (x, YIB)])
     p.via("VDD_FLASH", x, YIB, *SV)
-    p.track("VDD_FLASH", "B.Cu", PWR, [(x, YIB), (x, VF2[1] - (x - VF2[0])), VF2])
+    p.track("VDD_FLASH", INNER, 0.3, [(x, YIB), (x, VF2[1] - (x - VF2[0])), VF2])
     p.via("VDD_FLASH", *VF2, *V33)
     c1, c2 = pad("C210", 1), pad("C209", 1)
     p.track("VDD_FLASH", "F.Cu", PWR, [c1, VF2, c2])
@@ -319,13 +348,14 @@ def west_hp(pad, p):
 
 
 def psram_caps(pad, p):
-    """C219 (100 nF), C218 (1 uF), C221 (100 nF) of VDD_PSRAM in the free strip south of the PHY's series resistors: B.Cu
-    from pin 59's via, a via, one line along their pads 1."""
-    p.track("VDD_PSRAM", "B.Cu", PWR, [PV59, (53.375, 26.25), (VP[0], 26.725), VP])
+    """C219 and C221 (100 nF each) of VDD_PSRAM in the free strip south of the PHY's series resistors: on the
+    inner signal layer from pin 59's via (0.5 mm wide, 0.4 mm from the ground via at (52.75, 25.0); on B.Cu and
+    0.2 mm wide until 2026-12-13), a via, one line along their pads 1. C218 stood here until 2026-12-14."""
+    p.track("VDD_PSRAM", INNER, 0.5, [PV59, (PV59[0], 24.0), (VP[0], 24.0 + VP[0] - PV59[0]), VP])
     p.via("VDD_PSRAM", *VP, *V33)
     last = pad("C221", 1)
     p.track("VDD_PSRAM", "F.Cu", PWR, [VP, last])
-    for ref in ("C219", "C218", "C221"):
+    for ref in ("C219", "C221"):
         g = pad(ref, 2)
         gnd(p, g, (g[0], g[1] + 0.6))
 
@@ -340,10 +370,11 @@ def north(pad, p):
     p.track("GND", "F.Cu", PWR, [pad("C231", 2), (45.08, 13.5)])
     # C5_U0TXD (90), C5_BOOT (88): north in the corridor east of C231 to their test pads north of C237
     x, y = u(90)
-    p.track("/C5_U0TXD", "F.Cu", SIG, [(x, y), (x, 16.3), (46.0, 15.825), (46.0, 8.75), (45.75, 8.5)])
+    # (since 2026-12-13 both step 0.2 mm west past SDIO D1's via to the inner layer at (46.46, 10.5): crit/north.py)
+    p.track("/C5_U0TXD", "F.Cu", SIG, [(x, y), (x, 16.3), (46.0, 15.825), (46.0, 11.4), (45.8, 11.2), (45.8, 8.55), (45.75, 8.5)])
     # C5_BOOT: up the corridor's east side to a via; its test pad stands south-west of the grid (ROUTED)
     x, y = u(88)
-    p.track("/C5_BOOT", "F.Cu", SIG, [(x, y), V88])
+    p.track("/C5_BOOT", "F.Cu", SIG, [(x, y), (x, 11.175), (x - 0.175, 11.0), (x - 0.175, 10.0), (x, 9.825), V88])
     p.via("/C5_BOOT", *V88, *SV)
     # C230 (100 nF, 3V3 pin 85) in the corridor: its own 3V3 via south, GND via north
     a, b = pad("C230", 1), pad("C230", 2)
@@ -454,7 +485,9 @@ def routed(p):
 
 
 ROUTED = {
-    "refclk": {"tracks": [('/ETH_REFCLK_ALT', 'F.Cu', 0.1509, [(40.1, 25.525), (39.875, 25.525), (39.8, 25.6), (38.6, 25.6), (38.3, 25.9), (38.3, 26.8), (38.35, 26.85), (38.35, 26.9)]), ('/ETH_REFCLK_ALT', 'B.Cu', 0.1509, [(38.35, 26.9), (39.05, 26.2), (40.9, 26.2), (41.3, 25.8), (41.3, 20.55), (44.05, 17.8), (48.55, 17.8), (48.9, 17.45), (53.7, 17.45), (54.55, 18.3), (54.55, 22.1)]), ('/ETH_REFCLK_ALT', 'F.Cu', 0.1509, [(54.55, 22.1), (54.85, 22.4)])],
+    # refclk: since 2026-12-13 (six layers) its long run lies on the inner signal layer (critical.INNER, W50_IN), on
+    # the way it had on B.Cu: there it crossed from the 3V3 area of the supply plane to the VDD_HP area
+    "refclk": {"tracks": [('/ETH_REFCLK_ALT', 'F.Cu', 0.1509, [(40.1, 25.525), (39.875, 25.525), (39.8, 25.6), (38.6, 25.6), (38.3, 25.9), (38.3, 26.8), (38.35, 26.85), (38.35, 26.9)]), ('/ETH_REFCLK_ALT', 'In2.Cu', 0.1349, [(38.35, 26.9), (39.05, 26.2), (40.9, 26.2), (41.3, 25.8), (41.3, 20.55), (44.05, 17.8), (48.55, 17.8), (48.9, 17.45), (53.7, 17.45), (54.55, 18.3), (54.55, 22.1)]), ('/ETH_REFCLK_ALT', 'F.Cu', 0.1509, [(54.55, 22.1), (54.85, 22.4)])],
              "vias": [('/ETH_REFCLK_ALT', 38.35, 26.9), ('/ETH_REFCLK_ALT', 54.55, 22.1)]},
     "tp26": {"tracks": [('/p4-core/TP_GPIO26', 'B.Cu', 0.1, [(50.5, 25.25), (50.5, 32.6), (50.6, 32.7)]), ('/p4-core/TP_GPIO26', 'F.Cu', 0.1, [(50.6, 32.7), (50.2, 33.1)])],
              "vias": [('/p4-core/TP_GPIO26', 50.6, 32.7)]},
@@ -464,7 +497,7 @@ ROUTED = {
              "vias": [('/p4-core/UART0_RXD', 49.9, 45.9)]},
     "tp36": {"tracks": [('/p4-core/TP_GPIO36', 'B.Cu', 0.1, [(49.2, 20.8), (49.5, 21.1), (49.5, 22.8), (48.8, 23.5), (48.8, 32.7), (49.1, 33)]), ('/p4-core/TP_GPIO36', 'F.Cu', 0.1, [(49.1, 33), (49.1, 41.1), (49.85, 41.85)])],
              "vias": [('/p4-core/TP_GPIO36', 49.1, 33)]},
-    "txd": {"tracks": [('/p4-core/UART0_TXD', 'B.Cu', 0.1, [(50.5, 20.4), (50.2, 20.7), (50.2, 43.6), (50.3, 43.7)]), ('/p4-core/UART0_TXD', 'F.Cu', 0.1, [(50.3, 43.7), (50.15, 43.85), (50.15, 44.05)])],
+    "txd": {"tracks": [('/p4-core/UART0_TXD', 'B.Cu', 0.1, [V69, (50.3, 20.42), (50.2, 20.52), (50.2, 43.6), (50.3, 43.7)]), ('/p4-core/UART0_TXD', 'F.Cu', 0.1, [(50.3, 43.7), (50.15, 43.85), (50.15, 44.05)])],
              "vias": [('/p4-core/UART0_TXD', 50.3, 43.7)]},
     "tp33": {"tracks": [('/p4-core/TP_GPIO33', 'B.Cu', 0.1, [(49.1, 22.2), (49.1, 22.85), (48.55, 23.4), (48.55, 34.6), (49.5, 35.55), (49.5, 39.3)]), ('/p4-core/TP_GPIO33', 'F.Cu', 0.1, [(49.5, 39.3), (49.85, 39.65)])],
              "vias": [('/p4-core/TP_GPIO33', 49.5, 39.3)]},

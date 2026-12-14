@@ -1,14 +1,21 @@
 """Group north: SDIO P4 (U1) to the C5 module (U2), and the 40 MHz crystal Y1.
 
 SDIO runs on SDMMC slot 1 over the GPIO matrix (since 2026-12-02): GPIO39-44 carry the six lines in the module's pad
-order (hardware/inputs/maratus-core-gpio-map.csv), so all six run on F.Cu pin to pin without a via and without
-crossing: north from the P4, west north of the crystal, and down a staircase into the module's pads 14 to 9.
+order (hardware/inputs/maratus-core-gpio-map.csv), so all six run pin to pin without crossing: north from the P4,
+west north of the crystal, and down a staircase into the module's pads 14 to 9.
 
-Ground copper round the clock (Espressif's P4 guidelines: "surround the SDIO_CLK trace with ground copper"; since
-2026-12-02): a 0.14 mm GND track on each side of CLK, 0.1 mm from it, the neighbours 0.5 mm from CLK. Where the
-neighbours stand 0.85 mm from CLK there is room for GND vias on the guards: north of the P4 below and above R302, at
-two bulges of the run west and along the clock's last row at the module, so that no guard runs more than about
-10 mm without a via (a tenth of a wavelength or less up to about 1.5 GHz). The other data lines are 0.42 mm apart.
+Since 2026-12-13 (six layers) the middle of that way lies on the inner signal layer, between two ground planes
+(Espressif's P4 guidelines for boards of more than four layers): the lines go down north of R302, where they stand
+0.42 to 0.85 mm apart, in two rows of vias with the clock's two guard vias among them (ROW_A, ROW_B), and the five
+data lines come up again in two rows at the west end of the run west (RISE), 5 to 7 mm before their
+series parts; from there the staircase is on F.Cu as before. The clock stays inside down to its last row and
+comes up 3 mm before the module's pad (X_CLK).
+
+Ground copper round the clock (Espressif: "surround the SDIO_CLK trace with ground copper"; since 2026-12-02): a
+0.14 mm GND track on each side of CLK, 0.1 mm from it, on the clock's layer, the neighbours 0.5 mm from CLK. Where
+the neighbours stand 0.85 mm from CLK there is room for GND vias on the guards: in both via patterns, at a bulge
+of the run west and along the clock's last row at the module, so that no guard runs more than about 10 mm without a
+via (a tenth of a wavelength or less up to about 1.5 GHz). The other data lines are 0.42 mm apart.
 R302 (CLK) stands north of the P4, at the source; the other five series parts stand in the module's rows at 1.27 mm.
 The pull-ups and the clock capacitor stand between the lines at the module.
 """
@@ -16,7 +23,7 @@ import pathlib
 import sys
 
 import route  # noqa: E402
-from critical import W50, GVIA  # noqa: E402
+from critical import GVIA, INNER, VIA, W50, W50_IN  # noqa: E402
 from route import walk  # noqa: E402
 
 V33 = (0.4, 0.2)
@@ -36,12 +43,29 @@ G, G_WIDE = 0.25, 0.425   # guard offsets
 XC = 47.73          # CLK north of the fan-out
 YC = 5.75           # CLK in the run west (D2 at 4.41 clears U10's pin 2 on the way down)
 XDC = 32.84         # CLK on the way down (D1 at 33.76 clears TP303)
-YT = 9.7            # the lines close in from S_WIDE to S between YT and YT - 0.35
-BULGES = (43.0, 37.5)   # x of the run's two bulges with guard vias
+YT = 9.3            # the lines close in from S_WIDE to S between YT and YT - 0.35
+BULGES = (43.0,)    # x of the run's bulge with guard vias (a second one at 37.5 until 2026-12-13: the guards' vias
+                    # at X_G stand 2.6 mm west of it now)
 C1, C2, C3 = 0.5, 0.3, 0.3  # 45-degree chamfers: corner north of the P4, into the way down, out of it
 R302_Y = 11.6       # CLK's series part, upright (pad 1 south, to the P4)
 R_X = {'D2': 30.62, 'D3': 30.62, 'CMD': 30.62, 'D0': 32.4, 'D1': 32.4}    # the others in the module's rows (pad 1 east)
-GUARD_VIAS_LOW = (13.15, 10.3)   # y of the guard vias beside CLK below and above R302
+GUARD_VIA_LOW = 13.15            # y of the ground vias beside CLK below R302
+# down to the inner layer north of R302: D1, D3 and the guards' vias in row A, the others in row B (y). The rows are
+# 1.0 mm apart: at 0.6 mm the antipads of CMD's, D2's and D3's vias ran together in the ground planes and D3 had
+# 0.57 mm without reference copper (check_layout G5, limit 0.5 mm).
+ROW_A, ROW_B = 10.5, 9.5
+ROW_G = ROW_A - 0.15            # the guards' vias: within 1.0 mm of row B's vias too (check_layout G4)
+DIVE = {'D1': ROW_A, 'D3': ROW_A, 'D0': ROW_B, 'CLK': ROW_B, 'CMD': ROW_B, 'D2': ROW_B}
+G_D2 = ((50.0, 10.15), (35.7, 3.4))     # D2 is the outermost line: a ground via of its own beside each of its vias
+# up again on the run west: the lines spread to S_WIDE between XW + 0.35 and XW, come up at RISE, the guards' vias
+# stand at X_G, and on F.Cu the lines close in again between XN and XN - 0.35.
+#   - north of the clock (XW[False]): D2 and CMD at 35.7, D3 1.0 mm on at 34.7, because D3 passes between their vias;
+#   - south of it (XW[True]): the lines spread only west of PWR_SRC_ST's via at (36.0, 7.4), whose antipad D1 would
+#     cross at the wide pitch; D0 at 35.2, D1 at 34.7 (it passes D0's via on one side only).
+XW, XN = {False: 36.25, True: 35.4}, 34.45
+X_G = 34.85
+RISE = {'D2': 35.7, 'CMD': 35.7, 'D3': 34.7, 'D0': 35.2, 'D1': 34.7}
+X_CLK = 29.0                     # the clock comes up in its last row, between the guard vias of both rows
 Y_NG, Y_SG = 8.575, 9.845        # the guard vias' rows at the module, midway between CMD, CLK and D0
 STRIP_OFF, STRIP_W = 0.43, 0.45  # the guard strip along the clock's last row: centre from CLK, width
 X_NG_VIAS, X_SG_VIAS = (31.9, 29.3, 26.7), (32.0, 29.6, 28.75)   # 28.75: C304's own GND via
@@ -91,39 +115,58 @@ def draw(pad):
         x0, y0 = pad('U1', P4PIN[n])
         extra, (xs, ys) = FAN[n]
         xl, xu = XC - S_WIDE[n], XC - S[n]
-        yr = YC + S[n]
+        yr, yw = YC + S[n], YC + S_WIDE[n]
         xd = XDC + S[n]
         py = pad('U2', C5PIN[n])[1]
         fan = walk([(x0, y0), (x0, 16.3)] + extra + [(xs, ys), (xl, ys - abs(xl - xs))])
-        up = [(xl, YT), (xu, YT - abs(xu - xl)), (xu, yr + C1), (xu - C1, yr)]
+        dive = (xl, DIVE[n])
+        up = [dive, (xl, YT), (xu, YT - abs(xu - xl)), (xu, yr + C1), (xu - C1, yr)]
         west = run_west(yr, 0.35 * (S[n] > 0) - 0.35 * (S[n] < 0))
         down = [(xd + C2, yr), (xd, yr + C2), (xd, py - C3), (xd - C3, py)]
         if n == 'CLK':
             r1, r2 = pad('R302', 1), pad('R302', 2)
+            net, rise = '/wifi/SDIO_CLK_C5', (X_CLK, py)
             t('/SDIO_CLK', fan + [r1])
-            t('/wifi/SDIO_CLK_C5', [r2] + up + west + down + [pad('U2', C5PIN[n])])
+            t(net, [r2, dive])
+            t(net, up + west + down + [rise], W50_IN, INNER)
+            t(net, [rise, pad('U2', C5PIN[n])])
         else:
             r1, r2 = pad(SER[n], 1), pad(SER[n], 2)
-            t('/SDIO_' + n, fan + up + west + down + [r1])
+            net, rise, b = '/SDIO_' + n, (RISE[n], yw), abs(yw - yr)
+            t(net, fan + [dive])
+            xw = XW[S[n] > 0]
+            t(net, up + west + [(xw + b, yr), (xw, yw), rise], W50_IN, INNER)
+            t(net, [rise, (XN, yw), (XN - b, yr)] + down + [r1])
             t('/wifi/SDIO_%s_C5' % n, [r2, pad('U2', C5PIN[n])])
+        p.via(net, *dive, *VIA)
+        p.via(net, *rise, *VIA)
+    for x, y in G_D2:
+        p.via('GND', x, y, *GVIA)
 
-    # ---- the clock's guards: sigma -1 on the CMD side (east, then north), +1 on the D0 side (west, then south)
+    # ---- the clock's guards, on its layer: sigma -1 on the CMD side (east, then north), +1 on the D0 side (west, then
+    # south). Inner layer from the vias at row A to the clock's via in its last row.
     for sigma in (-1, 1):
         xl, xu = XC - sigma * G_WIDE, XC - sigma * G
-        yg = YC + sigma * G
+        yg, yw, d = YC + sigma * G, YC + sigma * G_WIDE, G_WIDE - G
         xd = XDC + sigma * G
-        for y in GUARD_VIAS_LOW:
+        for y in (GUARD_VIA_LOW, ROW_G):
             p.via('GND', xl, y, *GVIA)
-        pts = [(xl, GUARD_VIAS_LOW[1]), (xl, YT), (xu, YT - (G_WIDE - G)), (xu, yg + C1), (xu - C1, yg)]
-        pts += run_west(yg, sigma * (G_WIDE - G))
-        for xb in BULGES:
-            p.via('GND', xb, yg + sigma * (G_WIDE - G), *GVIA)
-        # along the clock's last row the guard is a 0.45 mm strip 0.13 mm from CLK, its vias midway to the next row
+        pts = [(xl, ROW_G), (xl, YT), (xu, YT - d), (xu, yg + C1), (xu - C1, yg)]
+        pts += run_west(yg, sigma * d)
+        for xb in (*BULGES, X_G):
+            p.via('GND', xb, yw, *GVIA)
+        xw = XW[sigma > 0]
+        pts += [(xw + d, yg), (xw, yw), (XN, yw), (XN - d, yg)]
+        # along the clock's last row the guard is a 0.45 mm strip 0.13 mm from CLK, its vias midway to the next row;
+        # west of the clock's via the northern one goes on on F.Cu (south of the clock stands C304's ground pad)
         yvia, vias = (Y_NG, X_NG_VIAS) if sigma < 0 else (Y_SG, X_SG_VIAS)
         ystrip = pad('U2', C5PIN['CLK'])[1] + sigma * STRIP_OFF
         pts += [(xd + C2, yg), (xd, yg + C2), (xd, ystrip - 0.2), (xd - 0.2, ystrip)]
-        t('GND', pts, GW, main=False)
-        t('GND', [(xd - 0.2 - (0.35 if sigma < 0 else 0.15), ystrip), (vias[-1], ystrip)], STRIP_W, main=False)
+        t('GND', pts, GW, INNER, main=False)
+        t('GND', [(xd - 0.35, ystrip), (X_CLK + 0.45, ystrip)], STRIP_W, INNER, main=False)
+        if sigma < 0:
+            t('GND', [(vias[1], yvia), (X_CLK - 0.245, yvia), (X_CLK - 0.45, ystrip)], GW, main=False)
+            t('GND', [(X_CLK - 0.45, ystrip), (vias[-1], ystrip)], STRIP_W, main=False)
         for x in vias:
             if x != 28.75:
                 p.via('GND', x, yvia, *GVIA)

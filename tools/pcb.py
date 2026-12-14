@@ -57,7 +57,11 @@ FIXED = {
     # bottom of B.Cu off from the P4 and two USB-C nets stayed open. Seen from the front: row a on top, pad 1 on
     # the right. Only its middle 13.5 mm is under the LCD tail; KEEPOUT keeps parts off the rest.
     "P1": (*mech.REAR_PADS, 0),
-    "SW701": (*mech.SERVICE_SW, 180), # part side at the bottom edge, plunger towards the edge (slot in the bottom wall)
+    # User key on the back under the round key in the rear face (owner, 2026-12-12; mech.USER_KEY): KMR231G, its
+    # ground pad towards the board's middle, so that its pads stay 0.7 mm inside the top edge. Its ESD diode beside it,
+    # towards the board's middle, its SERVICE_BTN_N pad towards the switch.
+    "SW701": (*mech.USER_KEY, 180),
+    "D703": (mech.USER_KEY[0] + 4.5, 1.0, 180),
     "BZ701": (*mech.BUZZER, 0),
     "U7": (59.5, 21.5, 0),        # PHY: RMII pins face U1, its passives get the top right corner
     "U3": (26.5, 33.0, 0),        # flash next to the FLASH_* pins (bottom-left corner of U1)
@@ -70,7 +74,7 @@ FIXED = {
 }
 NEAR = {"R512": "U7"}   # placed next to this part, not next to the biggest one on its nets
 LAST = {"TP104": (65.0, 7.5)}     # only on a plane, no net to follow: after everything else, the free spot nearest to this point
-BACK = {"P1"}                     # footprints on B.Cu, the side that faces the housing floor
+BACK = {"P1", "SW701", "D703"}    # footprints on B.Cu, the side that faces the housing floor
 # The open-source-hardware mark (owner, 2026-11-15: anyone who wants may build the Core), on the back's silkscreen in
 # a place free of pads and vias on the routed board of 2026-11-15. KiCad's own footprint: footprint, x, y.
 LOGO = ("Symbol:OSHW-Logo2_9.8x8mm_SilkScreen", 10.0, 58.0)
@@ -81,12 +85,12 @@ RAILS = sch.RAILS | {"GND", "PHY_3V3", "3V3_USBPHY"}
 # 3V3 and GND are planes: their pads only need a short default-width stub to a via.
 POWER_NETS = {"5V_SYS", "VIN", "VBUS", "V_ACC", "VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "PHY_3V3",
               "3V3_USBPHY", "BUCK3V3_SW", "DCDC_SW", "BL_SW", "LED_A", "LED_K", "BUZZER_P", "BUZZER_N"}
-# No parts here (x0, y0, x1, y1): the panel's tail lying over the board (its stiffener north of J2's opening, and
-# the strip below J2 that the Newhaven panel's tails needed, kept free for the first run of the tail), screw heads,
-# the rear pads (a part above them finds no room for its vias; the fixed parts U6 and BZ701 reach 1 and 2 mm over
-# the field's ends). cmd_place adds the tracks of the critical nets (route.Plan.keepouts).
+# No parts here (x0, y0, x1, y1): the panel's tail lying over the board (its stiffener north of J2's opening), screw
+# heads, the rear pads (their tails come through on the part side; a part above them finds no room for its vias).
+# cmd_place adds the tracks of the critical nets (route.Plan.keepouts). The strip below J2 that the Newhaven panel's
+# tails needed (x 30.25..43.75 from y 52.5) is free since 2026-12-13: the Startek tail's first run lies on the
+# panel's back (tools/enclosure.py measures what stands under it), and the USB-C pair and D701 use the strip.
 KEEPOUT = [(mech.LCD_TAIL_X - 6.0, mech.FFC_MOUTH_Y - 3.0, mech.LCD_TAIL_X + 6.0, mech.FFC_MOUTH_Y),
-           (mech.LCD_TAIL_X - 6.75, 52.5, mech.LCD_TAIL_X + 6.75, H),
            *[(x - 3.0, y - 3.0, x + 3.0, y + 3.0) for x, y in mech.HOLES],
            (mech.REAR_PADS[0] - mech.REAR_PADS_SIZE[0] / 2 - 0.3, mech.REAR_PADS[1] - mech.REAR_PADS_SIZE[1] / 2 - 0.3,
             mech.REAR_PADS[0] + mech.REAR_PADS_SIZE[0] / 2 + 0.3, mech.REAR_PADS[1] + mech.REAR_PADS_SIZE[1] / 2 + 0.3)]
@@ -188,7 +192,8 @@ def geometry(fp):
 def outline(board):
     r = mech.PCB_R
     tw, tl = mech.USB_TAB       # the tab under the USB-C receptacle, in the bottom edge
-    pts = [(r, 0), (W - r, 0), "arc", (W, r), (W, H - r), "arc", (W - r, H),
+    kx0, ky0, kx1 = mech.KEY_TAB  # the tab under the user key, in the top edge (since 2026-12-13)
+    pts = [(r, 0), (kx0, 0), (kx0, ky0), (kx1, ky0), (kx1, 0), (W - r, 0), "arc", (W, r), (W, H - r), "arc", (W - r, H),
            (mech.USB_X + tw / 2, H), (mech.USB_X + tw / 2, H + tl), (mech.USB_X - tw / 2, H + tl), (mech.USB_X - tw / 2, H),
            (r, H), "arc", (0, H - r), (0, r), "arc", (r, 0)]
     corners = iter([(W - r, r), (W - r, H - r), (r, H - r), (r, r)])
@@ -217,7 +222,7 @@ def zone(board, net, layer, box=None, priority=0, name=""):
     z.SetLayer(layer)
     if net:
         z.SetNet(board.FindNet(net))
-    x0, y0, x1, y1 = box or (0, 0, W, H)
+    x0, y0, x1, y1 = box or (0, mech.KEY_TAB[1], W, H)    # the fill keeps to the outline: this takes in the key's tab
     z.Outline().NewOutline()
     for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
         z.Outline().Append(IU(x), IU(y))
@@ -231,9 +236,13 @@ def zone(board, net, layer, box=None, priority=0, name=""):
     return z
 
 
-# JLCPCB JLC04121H-3313 (4 layers, 1.2 mm nominal, 1.16 mm finished), layer by layer from JLCPCB's impedance
-# calculator: docs/reference/jlcpcb_impedance_JLC04121H-3313.png. Dielectric constants: JLCPCB's impedance page,
-# read 2026-11-16 (docs/layout-brief.md). Loss tangents are KiCad's default, not a figure of JLCPCB.
+# JLCPCB JLC06121H-3313 (6 layers, 1.2 mm nominal, 1.14 mm of copper and laminate; JLCPCB's default six-layer build
+# at this thickness, no extra charge), layer by layer from JLCPCB's stack-up list, read 2026-12-13:
+# docs/reference/jlcpcb_stackups_6layer_1.2mm.json. The outer prepreg is that of the four-layer JLC04121H-3313 the
+# board had until 2026-12-13 (3313, 0.0994 mm), so the outer widths did not change. Dielectric constants: JLCPCB's
+# impedance page, read 2026-11-16 (docs/layout-brief.md). Loss tangents are KiCad's default, not a figure of JLCPCB.
+# Layers (critical.GND_PLANES, INNER, SUPPLY): F.Cu parts and signals, In1.Cu GND, In2.Cu inner signals between two
+# ground planes, In3.Cu GND, In4.Cu 3V3 with the VDD_HP area, B.Cu signals.
 # pcbnew's Python module cannot set a stack-up, so cmd_place writes this into the saved file.
 STACKUP = '''\t\t(stackup
 \t\t\t(layer "F.SilkS" (type "Top Silk Screen"))
@@ -242,9 +251,13 @@ STACKUP = '''\t\t(stackup
 \t\t\t(layer "F.Cu" (type "copper") (thickness 0.035))
 \t\t\t(layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1) (loss_tangent 0.02))
 \t\t\t(layer "In1.Cu" (type "copper") (thickness 0.0152))
-\t\t\t(layer "dielectric 2" (type "core") (thickness 0.865) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+\t\t\t(layer "dielectric 2" (type "core") (thickness 0.35) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
 \t\t\t(layer "In2.Cu" (type "copper") (thickness 0.0152))
-\t\t\t(layer "dielectric 3" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1) (loss_tangent 0.02))
+\t\t\t(layer "dielectric 3" (type "prepreg") (thickness 0.1088) (material "2116") (epsilon_r 4.16) (loss_tangent 0.02))
+\t\t\t(layer "In3.Cu" (type "copper") (thickness 0.0152))
+\t\t\t(layer "dielectric 4" (type "core") (thickness 0.35) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+\t\t\t(layer "In4.Cu" (type "copper") (thickness 0.0152))
+\t\t\t(layer "dielectric 5" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1) (loss_tangent 0.02))
 \t\t\t(layer "B.Cu" (type "copper") (thickness 0.035))
 \t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
 \t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))
@@ -265,8 +278,8 @@ def critical_areas(board):
     """The copper areas and the router keep-outs of tools/critical.py (after critical.build())."""
     for layer, net, box in critical.ZONES:
         zone(board, net, board.GetLayerID(layer), box=box, priority=2, name=f"critical: {net}")
-    for box in critical.NO_B:
-        area = zone(board, "", pcbnew.B_Cu, box=box, name="critical: no track below")
+    for layer, box in [("B.Cu", box) for box in critical.NO_B] + [(critical.INNER, box) for box in critical.NO_IN]:
+        area = zone(board, "", board.GetLayerID(layer), box=box, name="critical: no track below")
         area.SetIsRuleArea(True)
         area.SetDoNotAllowTracks(True)
         area.SetDoNotAllowVias(True)
@@ -475,7 +488,7 @@ def plan_fanout(board, crit, nets=("GND", "3V3")):
     rects = np.array([rect(p) for _, p in pads])
     u1 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "U1").GetPosition()
     halo = (MM(u1.x) - 8.6, MM(u1.y) - 8.6, MM(u1.x) + 8.6, MM(u1.y) + 8.6)     # the P4's fan-out area stays free
-    blocked = [halo, *[box for layer, net, box in critical.ZONES if layer == "In2.Cu"]]
+    blocked = [halo, *[box for layer, net, box in critical.ZONES if layer == critical.SUPPLY]]
     plan, fine = [], []
 
     def gap(x, y, skip):        # distance from a point to the nearest pad rectangle other than `skip`
@@ -491,7 +504,7 @@ def plan_fanout(board, crit, nets=("GND", "3V3")):
             return False
         if any(b[0] < x < b[2] and b[1] < y < b[3] for b in blocked):
             return False
-        if any(b[0] - 0.25 < x < b[2] + 0.25 and b[1] - 0.25 < y < b[3] + 0.25 for b in critical.NO_B):
+        if any(b[0] - 0.25 < x < b[2] + 0.25 and b[1] - 0.25 < y < b[3] + 0.25 for b in critical.NO_B + critical.NO_IN):
             return False        # a via is copper on B.Cu too
         return gap(x, y, i) >= 0.36 and all(math.hypot(x - q[3], y - q[4]) >= 0.6 for q in plan) and not crit.near(x, y, 0.2)
 
@@ -512,7 +525,7 @@ def plan_fanout(board, crit, nets=("GND", "3V3")):
     for i, (fp, pad) in enumerate(pads):
         if fp.GetReference() == "U1" and pad.GetNetname() == "VDD_HP":
             # Core supply: its four pins sit on four sides of the P4. Each gets a via just inside the pad row,
-            # into a small VDD_HP area on In2.Cu under the chip (see cmd_place), which ties them together.
+            # into a small VDD_HP area on the supply plane under the chip (see cmd_place), which ties them together.
             x0, y0, x1, y1 = (float(v) for v in rects[i])
             cx, cy, fx, fy = (x0 + x1) / 2, (y0 + y1) / 2, MM(fp.GetPosition().x), MM(fp.GetPosition().y)
             dx, dy = cx - fx, cy - fy
@@ -533,7 +546,7 @@ def plan_fanout(board, crit, nets=("GND", "3V3")):
             fine.append((fp, pad.GetNetname(), cx, cy, w, h))
             continue
         if min(w, h) >= 1.25 and fp.GetPadCount() > 8 and side == "F" \
-                and not any(b[0] - 0.25 < cx < b[2] + 0.25 and b[1] - 0.25 < cy < b[3] + 0.25 for b in critical.NO_B):
+                and not any(b[0] - 0.25 < cx < b[2] + 0.25 and b[1] - 0.25 < cy < b[3] + 0.25 for b in critical.NO_B + critical.NO_IN):
             plan.append((pad.GetNetname(), cx, cy, cx, cy, side))
             continue
         ox, oy = cx - MM(fp.GetPosition().x), cy - MM(fp.GetPosition().y)
@@ -575,7 +588,7 @@ def plan_fanout(board, crit, nets=("GND", "3V3")):
         for out, side in ((o, s) for o in (0.0, 0.35, 0.7, 1.05) for s in (0.0, 0.15, -0.15, 0.3, -0.3)):
             x, y = round(sx + n[0] * out + abs(n[1]) * side, 3), round(sy + n[1] * out + abs(n[0]) * side, 3)
             if 0.7 < x < W - 0.7 and 0.7 < y < H - 0.7 and gap(x, y, len(rects)) >= 0.33 and not crit.near(x, y, 0.2) \
-                    and not any(b[0] - 0.25 < x < b[2] + 0.25 and b[1] - 0.25 < y < b[3] + 0.25 for b in critical.NO_B) \
+                    and not any(b[0] - 0.25 < x < b[2] + 0.25 and b[1] - 0.25 < y < b[3] + 0.25 for b in critical.NO_B + critical.NO_IN) \
                     and all(math.hypot(x - q[3], y - q[4]) >= 0.6 for q in plan) and all(clear(r["net"], q, (x, y)) for q in r["pads"]):
                 plan.extend((r["net"], px, py, x, y, "F") for px, py in r["pads"])
                 break
@@ -691,9 +704,9 @@ def cmd_place():
     info = sheet_groups()
     PCB.unlink(missing_ok=True)
     board = pcbnew.NewBoard(str(PCB))
-    board.SetCopperLayerCount(4)
-    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
-    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)      # as a signal layer the router shreds the 3V3 plane
+    board.SetCopperLayerCount(6)
+    for name in (*critical.GND_PLANES, critical.SUPPLY):     # as a signal layer the router shreds a plane
+        board.SetLayerType(board.GetLayerID(name), pcbnew.LT_POWER)
     rules(board)
     outline(board)
     for name in nets:
@@ -732,10 +745,12 @@ def cmd_place():
     assert not off, f"pads of fixed parts are not where the critical routes were drawn from: {off[:6]}"
     holes(board, mech.HOLES)
     logo(board)
-    zone(board, "GND", pcbnew.In1_Cu, name="GND plane")
-    zone(board, "3V3", pcbnew.In2_Cu, name="3V3 plane")
+    supply = board.GetLayerID(critical.SUPPLY)
+    for name in critical.GND_PLANES:
+        zone(board, "GND", board.GetLayerID(name), name="GND plane")
+    zone(board, "3V3", supply, name="3V3 plane")
     ux, uy, _ = pos["U1"]       # inside the P4's pad rows there are only ground vias, so this area cuts no 3V3 via off
-    zone(board, "VDD_HP", pcbnew.In2_Cu, box=(ux - 4.45, uy - 4.45, ux + 4.45, uy + 4.45), priority=1, name="VDD_HP under U1")
+    zone(board, "VDD_HP", supply, box=(ux - 4.45, uy - 4.45, ux + 4.45, uy + 4.45), priority=1, name="VDD_HP under U1")
     critical_areas(board)
     plan = plan_fanout(board, crit)
     apply_fanout(board, plan)
@@ -758,12 +773,41 @@ def cmd_place():
     print(f"placed {len(comps)} parts ({len(FIXED)} fixed, {auto} automatic), {len(nets)} nets -> {PCB.relative_to(sch.ROOT)}")
 
 
+def outer_only(text):
+    """The inner signal layer carries the scripted lines only: the router's net classes are split in two.
+
+    Left to itself the router drew supply tracks on the inner signal layer (VBUS, 0.2 mm in 0.5 oz copper:
+    check_power warned of 74 A/mm2). A net without locked copper there goes into a twin class "NAME_outer" with
+    "use_layer F.Cu B.Cu" in its circuit scope. A net with locked copper there stays as it is: with "use_layer"
+    the router no longer counts that copper as a connection and draws the net a second time on the outer layers
+    (seen on both Ethernet transmit lines). check_layout G6 and G7 hold the result against this.
+    """
+    net, wiring = text.index("(network"), text.index("(wiring")
+    inner = set(re.findall(r'\(wire\s*\(path %s [^)]*\)\s*\(net ("[^"]*"|[^\s)]+)\)' % re.escape(critical.INNER), text[wiring:]))
+    assert inner, "no locked copper on the inner signal layer"
+    done = []
+
+    def split(m):
+        name, nets, body = m.group(1), re.findall(r'"[^"]*"|\S+', m.group(2)), m.group(3)
+        assert body.count("      (circuit\n") == 1, name
+        stay, out = [n for n in nets if n in inner], [n for n in nets if n not in inner]
+        done.append((name, len(stay), len(out)))
+        both = [(name, stay, body), (name + "_outer" if stay else name, out, body.replace("      (circuit\n", "      (circuit\n        (use_layer F.Cu B.Cu)\n"))]
+        return "".join(f"\n    (class {n} {' '.join(ns)}{b}" for n, ns, b in both if ns)
+
+    head, n = re.subn(r'\n    \(class (\S+)(.*?)(\n      \(circuit\n.*?\n    \))', split, text[net:wiring], flags=re.S)
+    assert n == text.count("\n    (class ", net, wiring) and sum(k for _, k, _ in done) == len(inner), (done, sorted(inner))
+    print("router: outer layers only for", sum(k for *_, k in done), "nets; all layers for the", len(inner), f"with locked copper on {critical.INNER}")
+    return text[:net] + head + text[wiring:]
+
+
 def tune_dsn(dsn, u1, keepout=True):
-    """Router-only changes to the exported DSN: clearance margin, and no new vias under the P4.
+    """Router-only changes to the exported DSN: clearance margin, no new vias under the P4, and nothing of the
+    router's on the inner signal layer.
 
     The router gets 0.093 mm clearance, a little over KiCad's 0.09 mm, for rounding at arcs and vias. Without the
     via keep-out it drops signal vias between the P4's pad rows and its exposed pad, which cuts the VDD_HP area
-    on In2.Cu into pieces. The keep-out is not in the KiCad board: the fan-out vias there are intended.
+    on the supply plane into pieces. The keep-out is not in the KiCad board: the fan-out vias there are intended.
     keepout=False drops it for a last pass: a pad whose way out is blocked may then leave inwards. Check the
     DRC report for VDD_HP afterwards.
     """
@@ -775,6 +819,7 @@ def tune_dsn(dsn, u1, keepout=True):
     if keepout:
         x0, y0, x1, y1 = ((u1[0] - 4.45) * 1000, -(u1[1] + 4.45) * 1000, (u1[0] + 4.45) * 1000, -(u1[1] - 4.45) * 1000)
         keep += "".join(f'    (via_keepout "" (rect {layer} {x0:g} {y0:g} {x1:g} {y1:g}))\n' for layer in ("F.Cu", "B.Cu"))
+    text = outer_only(text)
     marker = "    (via "       # the first one is the via list of the structure section
     assert marker in text and text.index(marker) < text.index("(placement")
     dsn.write_text(text.replace(marker, keep + marker, 1))
@@ -829,6 +874,8 @@ def cmd_import():
     for ref in ("J1", "P1"):    # USB-C GND pins, contact part's GND pins: two thermal spokes do not fit
         for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    for ref, num in critical.VIA_IN_PAD:    # a pad with its own via: solid to the pour, where the pour reaches it
+        board.FindFootprintByReference(ref).FindPadByNumber(num).SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     tracks = board.GetTracks()
     vias = sum(t.GetClass() == "PCB_VIA" for t in tracks)
     narrow = [t for t in tracks if t.GetClass() != "PCB_VIA" and t.GetWidth() < IU(0.1)]
@@ -839,8 +886,8 @@ def cmd_import():
     stubs = [t for t in tracks if t.GetClass() != "PCB_VIA" and t.GetLength() < IU(0.005)]
     for t in stubs:
         board.Remove(t)
-    zone(board, "GND", pcbnew.F_Cu, name="GND pour")
-    zone(board, "GND", pcbnew.B_Cu, name="GND pour")
+    for layer in (pcbnew.F_Cu, board.GetLayerID(critical.INNER), pcbnew.B_Cu):   # the inner signal layer too: its
+        zone(board, "GND", layer, name="GND pour")                                # copper balances the planes' (warp)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(PCB), board)
     print(f"imported {len(tracks) - vias - len(stubs)} track segments, {vias} vias, widened {len(narrow)} segments "
@@ -853,7 +900,7 @@ def cmd_fab():
     (fab / "gerber").mkdir(parents=True, exist_ok=True)
     cli = lambda *a: subprocess.run(["kicad-cli", "pcb", *a, str(PCB)], check=True, stdout=subprocess.DEVNULL)
     cli("export", "gerbers", "-o", str(fab / "gerber"), "--subtract-soldermask", "-l",
-        "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Fab,Edge.Cuts")
+        "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Fab,Edge.Cuts")
     cli("export", "drill", "-o", str(fab / "gerber") + "/", "--excellon-separate-th", "--generate-map", "--map-format", "pdf")
     cli("export", "pos", "-o", str(fab / "maratus-core-pos.csv"), "--format", "csv", "--units", "mm", "--side", "front",
         "--exclude-dnp")

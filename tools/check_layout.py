@@ -39,10 +39,15 @@ ENTRY = 1.0      # pad entry: path length next to each pad that the width and ga
 STEP = 0.05      # sampling step along a track centre line, mm
 SIDE = 0.3       # edge gap up to which the two lines of a pair count as running side by side, mm
 VOID = 0.5       # longest run without reference copper that counts as an antipad, mm
-REF = {"F.Cu": "In1.Cu", "B.Cu": "In2.Cu"}
+REF = {"F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In4.Cu"}     # the plane next to each signal layer
+GND_PLANES, SUPPLY = ("In1.Cu", "In3.Cu"), "In4.Cu"                # tools/critical.py
 W50, W90, W100, GAP = 0.1509, 0.1356, 0.1041, 0.1501
-STACKUP = ("JLCPCB JLC04121H-3313, 1.2 mm: F.Cu over In1.Cu, B.Cu over In2.Cu, 0.0994 mm; "
-           "50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm (outer layers only)")
+INNER = "In2.Cu"                                                   # there the same impedances have other widths
+W_IN, GAP_IN = {W50: 0.1349, W90: 0.1384, W100: 0.1082}, 0.1999   # tools/critical.py W50_IN, W90_IN, W100_IN, GAP_IN
+STACKUP = ("JLCPCB JLC06121H-3313, 6 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In4.Cu (3V3), 0.0994 mm; "
+           "In2.Cu between In1.Cu and In3.Cu (GND); "
+           "50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; "
+           "on In2.Cu 0.1349 mm, 0.1384/0.1999 mm, 0.1082/0.1999 mm")
 ESP, PRJ, FAB, PHY = "Espressif", "project", "fabricator's calculator", "IP101G data sheet p.55"
 
 DSI = [("/DSI_CLK_P", "/DSI_CLK_N"), ("/DSI_D0_P", "/DSI_D0_N"), ("/DSI_D1_P", "/DSI_D1_N")]
@@ -121,8 +126,11 @@ def arc_points(s, m, e):
 # ---- the board as plain data
 segs = collections.defaultdict(list)   # net -> [(layer, width, start, end)], arcs as polylines
 vias = collections.defaultdict(list)   # net -> [(x, y, radius)]
+loose = collections.defaultdict(collections.Counter)   # net -> {layer: mm of tracks that are not locked (the router's)}
 for t in b.GetTracks():
     net = t.GetNetname()
+    if t.GetClass() != "PCB_VIA" and not t.IsLocked():
+        loose[net][b.GetLayerName(t.GetLayer())] += t.GetLength() * MM
     if t.GetClass() == "PCB_VIA":
         p = xy(t.GetPosition())
         vias[net].append((p[0], p[1], t.GetWidth(pcbnew.F_Cu) * MM / 2))
@@ -306,18 +314,18 @@ def samples(r):
 
 def geometry(r, partner, width, gap):
     """Shares of the path's length (pad entries left out) at the right width, side by side with partner,
-    and at the right gap to partner."""
+    and at the right gap to partner. width and gap are those of the outer layers: on INNER their counterparts count."""
     tot = ok_w = side = ok_g = 0.0
     other = collections.defaultdict(list)
     for s in segs[partner] if partner else []:
         other[s[0]].append(s)
     for p, lay, w, dl in samples(r):
         tot += dl
-        ok_w += dl * (abs(w - width) <= TOL)
+        ok_w += dl * (abs(w - (W_IN[width] if lay == INNER else width)) <= TOL)
         if other[lay]:
             e = min(pt_seg(p, s[2], s[3])[0] - (w + s[1]) / 2 for s in other[lay])
             side += dl * (e <= SIDE)
-            ok_g += dl * (abs(e - gap) <= TOL)
+            ok_g += dl * (abs(e - (GAP_IN if lay == INNER else gap)) <= TOL)
     if tot == 0:
         return 1.0, 1.0, 1.0
     return ok_w / tot, side / tot, ok_g / tot
@@ -373,7 +381,7 @@ def width_rule(rid, net, r, partner, width, gap, source, info=False):
     w, side, g = geometry(r, partner, width, gap)
     rule("PASS" if w >= 0.9 else "FAIL", rid, net, f"{net} width and gap",
          f"{100 * w:.0f} % at width, {100 * side:.0f} % side by side, {100 * g:.0f} % at gap",
-         f">= 90 % at {width} mm +/-{TOL}, gap {gap} mm", source, info)
+         f">= 90 % at {width} mm +/-{TOL}, gap {gap} mm ({W_IN[width]} and {GAP_IN} mm on {INNER})", source, info)
 
 
 def pair_skew(rid, net, ra, rb, limit_mil, source, info=False):
@@ -429,27 +437,51 @@ def missing(refs=(), pins=(), on=(), parts=()):
 
 
 def general(fast):
-    for rid, lay, nets, src in (("G1", "In1.Cu", None, ESP + ' "Layer 2 (GND): No signal traces here"'),
-                                ("G3", "In2.Cu", set(fast), PRJ + " (fabricator's widths hold on the outer layers only)")):
+    for rid, lays, nets, src in (("G1", GND_PLANES, None, ESP + ' "Layer 2 (GND): No signal traces here"'),
+                                 ("G3", (SUPPLY,), set(fast), PRJ + " (the supply plane carries no fast track)")):
         on = collections.Counter()
         for net, ss in segs.items():
             if nets is None or net in nets:
                 for l, _, a, c in ss:
-                    if l == lay:
+                    if l in lays:
                         on[net] += dist(a, c)
-        what = "tracks on In1.Cu" if rid == "G1" else "fast-net tracks on In2.Cu"
+        what = ("tracks on " if rid == "G1" else "fast-net tracks on ") + ", ".join(lays)
         rule("FAIL" if on else "PASS", rid, "*", what,
              f"{sum(on.values()):.1f} mm on {len(on)} nets" + (": " + ", ".join(f"{n} {v:.1f}" for n, v in on.most_common()) if on else ""),
              "0 mm", src)
 
-    gnd1 = pcbnew.SHAPE_POLY_SET()
-    for net, ps in zones["In1.Cu"]:
-        if net == "GND":
-            gnd1.BooleanAdd(ps)
-    areas = sorted((abs(gnd1.Outline(i).Area()) * MM * MM for i in range(gnd1.OutlineCount())), reverse=True)
-    rule("PASS" if len(areas) == 1 else "FAIL", "G2", "*", "GND zone on In1.Cu",
-         f"{len(areas)} piece" + "s" * (len(areas) != 1) + (", mm2: " + ", ".join(f"{a:.1f}" for a in areas) if len(areas) > 1 else ""),
-         "1 piece", "brief: ground reference without a break")
+    # G6: the inner signal layer is for the scripted lines: nothing of the router's there (tools/pcb.py outer_only),
+    # and which other nets the scripts put there and how near a fast line they come
+    stray = {n: c[INNER] for n, c in loose.items() if c[INNER] > 0}
+    rule("FAIL" if stray else "PASS", "G6", "*", f"the router's tracks on {INNER}",
+         ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(stray.items())) or "none", "none",
+         "project: the inner signal layer between the ground planes is kept for the scripted lines")
+    # G7: the router adds only the last step into a pad to a scripted fast net; a second run of the whole net
+    # (seen when a net class was kept off the layer its locked copper is on) shows here
+    added = {n: sum(loose[n].values()) for n in fast if sum(loose[n].values()) > 1.0}
+    rule("FAIL" if added else "PASS", "G7", "*", "the router's copper on a fast net",
+         ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(added.items())) or
+         f"at most {max((sum(loose[n].values()) for n in fast), default=0):.2f} mm on a net", "1.0 mm a net",
+         "project: the fast nets are drawn by script and locked")
+    mine = [(n, t) for n in fast for t in segs[n] if t[0] == INNER]
+    rows = []
+    for net, ss in segs.items():
+        other = [t for t in ss if t[0] == INNER]
+        if net not in fast and net != "GND" and other:
+            e, n = min(((seg_gap(t, m), n) for t in other for n, m in mine), default=(None, None))
+            rows.append(f"{net} {sum(dist(t[2], t[3]) for t in other):.1f} mm" + (f" ({e:.2f} mm from {n})" if n else ""))
+    if mine:
+        rule("INFO", "G6", "*", f"other scripted nets on {INNER}, nearest fast line there", "; ".join(sorted(rows)) or "none")
+
+    for lay in GND_PLANES:
+        gnd1 = pcbnew.SHAPE_POLY_SET()
+        for net, ps in zones[lay]:
+            if net == "GND":
+                gnd1.BooleanAdd(ps)
+        areas = sorted((abs(gnd1.Outline(i).Area()) * MM * MM for i in range(gnd1.OutlineCount())), reverse=True)
+        rule("PASS" if len(areas) == 1 else "FAIL", "G2", "*", f"GND zone on {lay}",
+             f"{len(areas)} piece" + "s" * (len(areas) != 1) + (", mm2: " + ", ".join(f"{a:.1f}" for a in areas) if len(areas) > 1 else ""),
+             "1 piece", "brief: ground reference without a break")
 
     gnd_vias = vias["GND"]
     for net in fast:
@@ -591,7 +623,7 @@ def sdio():
             if joined("C", m, "leg", R[m]):
                 w, _, _ = geometry(R[m], None, W50, 0)
                 rule("PASS" if w >= 0.9 else "FAIL", "S1", m, f"{m} width", f"{100 * w:.0f} % at width",
-                     f">= 90 % at {W50} mm +/-{TOL}", FAB)
+                     f">= 90 % at {W50} mm +/-{TOL} ({W_IN[W50]} mm on {INNER})", FAB)
     clk = whole["/SDIO_CLK"]
     for n in SDIO[1:]:
         if clk is None or whole[n] is None:
@@ -603,9 +635,13 @@ def sdio():
         if whole[n] is not None:
             rule("PASS" if whole[n] / MIL <= 2000 else "WARN", "S3", n, f"{n} whole run", f"{whole[n] / MIL:.0f} mil",
                  "2000 mil (ideally)", ESP)
+    # S4: no change of layer, or (six layers) every line once down to the inner layer and once up again
+    ks = {n: len(vias[n]) + len(vias[C5[n]]) for n in SDIO}
     for n in SDIO:
-        k = len(vias[n]) + len(vias[C5[n]])
-        rule("PASS" if k == 0 else "FAIL", "S4", n, f"{n} vias, both legs", str(k), "0", ESP + ' "do not cross layers", brief')
+        inner = sum(R[m]["layers"].get(INNER, 0.0) for m in (n, C5[n]) if R[m])
+        rule("PASS" if ks[n] in (0, 2) and len(set(ks.values())) == 1 else "FAIL", "S4", n, f"{n} vias, both legs",
+             f"{ks[n]}, {inner:.1f} mm on {INNER}", "0, or 2 on every line (down to the inner layer and up)",
+             ESP + ' "do not cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias"')
     clock_guard([R["/SDIO_CLK"], R[C5["/SDIO_CLK"]]])
 
 
@@ -769,6 +805,16 @@ def supplies():
             rule("INFO", rid, net, f"{net} pin: mm to nearest {what}", ", ".join(near) or "no U1 pin")
     for n in DCDC:
         rule("INFO", "V2", n, f"{n} track", f"{track_len(n):.2f} mm / {track_len(n) / MIL:.0f} mil, {len(vias[n])} vias")
+    # V4: both TLV62569's input loop (input capacitor -> VIN pin 4 -> GND pin 2 -> capacitor), the one with the fast edges
+    for ic, cin in (("U4", "C202"), ("U5", "C108")):
+        c1, vin, gnd, c2 = pos(f"{cin}.1"), pos(f"{ic}.4"), pos(f"{ic}.2"), pos(f"{cin}.2")
+        loop = [c1, vin, gnd, c2]
+        area = abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(loop, loop[1:] + loop[:1]))) / 2
+        near = lambda q: sum(1 for x, y, _ in vias["GND"] if dist((x, y), q) <= 1.2)
+        rule("INFO", "V4", ic, f"{ic} input loop ({cin})",
+             f"{cin} pad 1 to VIN {dist(c1, vin):.2f} mm, GND pin to {cin} pad 2 {dist(gnd, c2):.2f} mm, area through the four pad "
+             f"centres {area:.1f} mm2, GND vias within 1.2 mm: {cin} {near(c2)}, {ic} pin 2 {near(gnd)}",
+             source="tlv62569 p.13 section 10.1: input and output capacitors and the inductor as close as possible to the IC")
 
 
 SDIO_ON = [("U1", n) for n in SDIO] + [("U2", C5[n]) for n in SDIO]
