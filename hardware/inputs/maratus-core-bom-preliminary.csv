@@ -1,26 +1,33 @@
 Ref,Function,Manufacturer,MPN,Package,Qty,Status,Notes
 U1,Application processor,Espressif,ESP32-P4NRW32X,QFN104 10x10 mm,1,Verified,"Chip revision v3.x, 32 MB PSRAM in package. Needs ESP-IDF v5.5.3+ or v6.0+. Footprint: Espressif KiCad library ESP32-P4."
-U2,Wi-Fi 6 dual-band coprocessor,Espressif,ESP32-C5-WROOM-1-N4,18.0 x 27.5 x 3.3 mm module,1,Verified,"PCB antenna, 4 MB flash. Runs ESP-Hosted slave firmware over SDIO. Supply must deliver 0.6 A."
+ANT1,Wi-Fi antenna,Taoglas,FXP830.07.0100C,"42 x 7 mm flex, 100 mm cable",1,Candidate,"2.4 / 5 GHz dipole, I-PEX MHF I plug, adhesive. 5 GHz peak gain 6.86 dBi exceeds the 3.65 dBi the module was certified with."
+U2,Wi-Fi 6 dual-band coprocessor,Espressif,ESP32-C5-WROOM-1U-N8R8,18.0 x 21.2 x 3.3 mm module,1,Verified,"External antenna connector (U.FL / MHF I), 8 MB flash, 8 MB PSRAM (N8R8 since 2026-12-01: the N4 had no stock; pad 19 is the PSRAM's chip select and stays unconnected). Runs ESP-Hosted slave firmware over SDIO. Supply must deliver 0.6 A."
 U3,Boot flash 16 MB,Winbond,W25Q128JVSIQ,SOIC-8 208 mil,1,Candidate,"3.3 V quad SPI NOR powered from VDDO_FLASH. Confirm against Espressif's supported-flash guidance."
 U4,VDD_HP core DCDC,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Verified,"On Espressif's list of verified DCDC parts for the P4. EN and FB driven by the P4."
-U5,3.3 V system buck,Texas Instruments,TLV62569DBVR,SOT-23-5,1,Candidate,"Same part as U4 to keep unique parts low. 5 V in, 3.3 V out, 2 A class. Confirm ratings at capture."
+U13,3.3 V system buck,Texas Instruments,TPS62130RGTR,VQFN-16 3 x 3 mm (RGT),1,Candidate,"Since 2026-12-14 (U5, a TLV62569DBVR, until then: outside its data sheet on input voltage and output capacitance). 3-17 V in, 20 V absolute; 3 A; FSW low, 2.5 MHz nominal; 316k / 100k divider: 3.328 V (tps62130.pdf p.4, p.11, p.14). Coil XAL4020-222ME as before. JLCPCB C43590."
 U6,Input power mux,Texas Instruments,TPS2121RUXR,VQFN-HR 12 (2.5 x 2 mm),1,Verified,"2.8-22 V, 4.5 A, priority + seamless switchover, OVP, current limit, reverse blocking. IN1 = rear pads, IN2 = USB-C."
 U7,10/100 Ethernet PHY,IC Plus,IP101GRI,QFN-32,1,Verified,"-40 to 85 C. RMII, 25 MHz crystal, built-in 49.9 ohm terminations. Same PHY as Espressif and Waveshare P4 boards."
-U8,Backlight boost LED driver,Texas Instruments,TPS61169DCKR,SC-70,1,Candidate,"Final choice depends on the panel's LED string voltage and current (panel datasheet needed)."
+U8,Backlight boost LED driver,Texas Instruments,TPS61169DCKR,SC-70,1,Candidate,"Fed from 3V3. Panel backlight is 18.6 V typical at 40 mA (Startek KD040WXFID017 p.13); RSET 5.1 ohm (36.9 / 40.0 / 43.1 mA). Confirm on the prototype."
 U9,V_ACC accessory power switch,Texas Instruments,TPS2553DBVR,SOT-23-6,1,Candidate,"Current-limited 5 V output to accessories, about 0.5 A, fault flag to GPIO14."
-U10,Reset supervisor,Texas Instruments,TPS3839G33DBZR,SOT-23-3,1,Candidate,"Holds CHIP_PU low on brownout. Confirm threshold near 3.0 V."
-D1,USB-C data ESD,STMicroelectronics,USBLC6-2SC6,SOT-23-6,1,Candidate,On USBC_DP / USBC_DN.
-D2-D4,Rear pad ESD arrays,Texas Instruments,TPD4E05U06DQAR,USON-10,3,Candidate,"Low-capacitance arrays on Ethernet pairs, accessory USB pair and accessory IO."
-D5-D6,5 V rail TVS,any,SMF5.0A class,SOD-123FL,2,Candidate,One per power input (USB-C VBUS and rear pad VIN).
+U10,Reset supervisor,Texas Instruments,TPS3839K33DBZR,SOT-23-3,1,Verified,"Holds CHIP_PU low below 2.93 V, 200 ms delay. K33 is the variant on the schematic."
+U11,Panel I/O supply (IOVCC 1.8 V),Texas Instruments,TLV75518PDRVR,WSON-6 2 x 2 mm,1,Candidate,"From 3V3. WSON (0.8 mm high at most) because it sits under the panel tail. KiCad library symbol and footprint. JLCPCB C2868686."
+U12,Panel reset level shifter,Texas Instruments,SN74LVC1T45DRLR,SOT-563 1.6 x 1.6 mm,1,Candidate,"LCD_RST_N (3.3 V) to the panel's RESX (1.8 V), non-inverting, DIR tied high. SOT-563 (0.6 mm high at most), under the panel tail. JLCPCB C352970."
+D1,USB-C data ESD,STMicroelectronics,USBLC6-2SC6,SOT-23-6,1,Verified,On USBC_DP / USBC_DN. Datasheet in docs/reference.
+D2-D4,Rear pad ESD arrays (TPD4E05U06),Texas Instruments,TPD4E05U06DQAR,USON-10,3,Verified,"D501 second stage at the PHY on the Ethernet pairs, D602 on the accessory IO, D603 on the accessory USB pair at the contacts; drawn flow-through on TI's DQA0010A land pattern (tpd4e05u06.pdf p.29) since 2026-12-14."
+D5-D6,5 V rail TVS,Vishay,SMAJ5.0CA,SMA,2,Candidate,"One per power input (USB-C VBUS and rear pad VIN). Bidirectional, stand-off 5.0 V, clamp 9.2 V."
+D7-D8,Schottky diode,onsemi,MBR0540T1G,SOD-123,2,Verified,"Backlight boost diode and buzzer flyback. 40 V, 0.5 A."
+D9,ACC_ID clamp,onsemi,BAT54SLT1G,SOT-23,1,Verified,Series pair to GND and 3V3 at the ADC pin.
+D10-D11,Ethernet ESD at the rear contacts,Texas Instruments,TPD4E02B04DQAR,USON-10 (DQA),2,Candidate,"Since 2026-12-14: one per Ethernet pair at the contacts, flow-through (D604 TX, D605 RX). +/-3.6 V working range, 0.25 pF (tpd4e02b04.pdf p.4-5). Datasheet in docs/reference. JLCPCB C106794."
 J1,USB-C receptacle (USB 2.0),GCT,USB4105-GF-A,16-pin SMT,1,Candidate,"Service port and standalone power. CC1/CC2 5.1k to GND. Outdoor variant needs a sealed part."
-J2,LCD + touch FPC connector,Hirose,FH12-30S-0.5SH(55),"30-pin, 0.5 mm",1,Candidate,Pin count and contact side must match the chosen panel's FPC drawing.
-J3,Camera FPC footprint (DNP),-,-,"22-pin, 0.5 mm",0,Reserved,Footprint only. Not populated in V1.
-Y1,P4 crystal,any,40 MHz +/-10 ppm,3225,1,Candidate,Load capacitors tuned on the prototype.
-Y2,PHY crystal,any,25 MHz,3225,1,Candidate,Per IP101GRI datasheet crystal specification.
-L1-L2,Buck inductors,any,per TLV62569 datasheet,-,2,Candidate,
-L3,Backlight boost inductor,any,per LED driver datasheet,-,1,Candidate,
-BZ1,Buzzer,any,"SMD electromagnetic transducer, about 9 mm",SMD,1,Candidate,"Driven by N-MOSFET + flyback diode from LEDC PWM. Pick for >= 85 dB at 10 cm."
-Q1,Buzzer driver,any,small-signal N-MOSFET,SOT-23,1,Candidate,
-SW1,Service switch,any,low-profile tact switch,SMD,1,Candidate,"Behind the rear housing, reached with a pin tool only."
-P1,Rear accessory contact field,PCB feature,18 gold pads,2 x 9 at 2.54 mm,1,Defined,"No component: pads are part of the main PCB. ENIG for prototypes, hard gold for production."
+LCD1,LCD panel (no touch),Startek,KD040WXFID017,"4.0 inch, 77.00 x 80.00 x 2.30 mm",1,Candidate,"480 x 480 IPS, ST7701S, 2-lane MIPI DSI, 1000 cd/m2 at 40 mA, 20-pin 0.5 mm tail (owner, 2026-12-12; touch left V1 on 2026-12-11). IOVCC 1.8 V typical. Datasheet in docs/reference. Five samples ordered 2026-12-14, not arrived."
+J2,LCD FFC connector,Hirose,FH34SRJ-20S-0.5SH(50),"20-pin, 0.5 mm, top and bottom contact",1,Candidate,"Footprint drawn from docs/reference/hirose_fh34.pdf p.3 and p.5 (tools/maratus_lib.py). Opening to the north: the tail folds twice. JLCPCB C2802370."
+Y1,P4 crystal,any,40 MHz +/-10 ppm,3225,1,Candidate,"YXC XL2EL89CPI-111YLC-40M (JLCPCB C5444549), CL 15 pF. Load capacitors 24 pF C0G, calculated on 2026-12-14; a starting point, measured on the prototype."
+Y2,PHY crystal,YXC,XL2EL89CSI-111YLC-25M,3225,1,Candidate,"Since 2026-12-14: 25 MHz, CL 20 pF as the IP101G data sheet names it (p.57 Table 13), +/-10 ppm (yxc_XL2EL89CSI-111YLC-25M.pdf p.3). Load capacitors 33 pF C0G, calculated; a starting point. The start-up margin is to be tested on the prototype; fallback: the 10 pF crystal SX32Y025000BA1T001 with 15 pF on the same pads. JLCPCB C5280577."
+L1-L2,Buck inductors,any,per TPS62130 (L101) and TLV62569 (L201) data sheets,-,2,Candidate,
+L3,Backlight boost inductor,Coilcraft,LPS4018-472ML,4 x 4 x 1.8 mm,1,Candidate,"4.7 uH, 1.9 A saturation, from the TPS61169 datasheet Table 7-2."
+BZ1,Buzzer,Same Sky (CUI),CMT-8504-100-SMT-TR,8.5 x 8.5 x 4.0 mm,1,Candidate,"Magnetic, rated 5 V, 4 kHz, 100 dB at 10 cm, 150 mA max. On 5V_SYS, driven from LEDC PWM."
+Q1,Buzzer driver,Alpha & Omega,AO3400A,SOT-23,1,Candidate,"30 V, under 48 mOhm at 2.5 V gate drive."
+SW1,User key switch,C&K,KMR231G LFS,SMD 4.2 x 2.8 mm,1,Candidate,"On the board's back under a round key flush with the rear face (owner, 2026-12-12). 3.0 N, 0.25 mm travel, 150,000 cycles, ground pin to GND (ck_kmr2.pdf p.1-2). PESD5V0S1BA beside it. Until 2026-12-12 the side-actuated Omron B3U-3000P at the bottom edge."
+-,Dock magnets,supermagnete,S-10-02-N,"10 x 2 mm disc, N42, Ni-Cu-Ni",4,Candidate,"Glued into the body's floor, not on the PCB: outer pair for BAR, inner pair for FLOAT. About 1.3 kg on steel (supplier page, 2026-11-12). Second source: first4magnets F670."
+P1,Rear contacts (Core half of the Dock connector),Mill-Max,1942-0-00-15-00-00-03-0,"flat target, face 1.78 mm, 7.37 mm long, soldertail",20,Candidate,"20 single targets on the board's back, 2 x 10 at 3.00 mm, rows 3.00 mm apart, each through its own 2.1 mm hole in the floor, faces 0.10 mm behind the rear face (owner, 2026-12-12). About GBP 0.22 each at Mouser UK (cached page, 2026-12-12). Dock side: BAT WIRELESS BWCD-L5.0W2.0H2.5 spring pins. Until 2026-12-12 Promax NF9642-20PA, never bought."
 -,"Passives (R, C, ferrites)",any,-,0402 / 0603,about 120,Estimate,Count firms up at schematic capture.

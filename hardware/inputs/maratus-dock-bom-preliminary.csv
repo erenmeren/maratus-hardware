@@ -1,0 +1,26 @@
+Ref,Board,Function,Manufacturer,MPN,Package,Qty,Status,Notes
+-,contact board (not drawn),Spring pins onto the Core's 20 rear targets,BAT WIRELESS,BWCD-L5.0W2.0H2.5,"5.0 mm free, flange 2.00 x 0.50 mm, plunger 0.90 mm",20,Candidate,"LCSC C2826549. batwireless_BWCD-L5.0W2.0H2.5.pdf p.5: 75 +/- 20 g at its working height; stroke and working height not given, so the contact test comes first (design-spec section 7). Pressed 0.9 mm in the Dock."
+-,contact board (not drawn),Accessory ID resistor,any,1.0 k 1%,0402,1,Defined,"From ACC_ID to GND: tells the Core a Dock is attached (0.30 V at the Core, design-spec section 7)."
+-,contact board (not drawn),Harness header,JST,not chosen,"PH series, 8-pin, 2.0 mm",1,Open,On the board's back; 2.4 mm are kept free behind the board. Chosen when the board (38 x 9 x 1.2 mm) is drawn.
+J1,dock-base,USB-C receptacle (power only),GCT,USB4105-GF-A,16-pin SMT,1,Candidate,Same part as the Core's J1. CC1/CC2 5.1 k to GND.
+J2,dock-base,RJ45 jack with 10/100 magnetics,Wurth Elektronik,7499010121A,"Through-hole, 16.1 x 25.4 x 13.55 mm",1,Candidate,"1:1, centre taps on pins 2 and 5. Position over the board edge is an assumption (wurth_7499010121A.pdf p.1)."
+J3,dock-base,Harness header,JST,B8B-PH-K-S,"8-pin, 2.0 mm, through-hole top entry",1,Candidate,jst_ePH.pdf p.3.
+D1,dock-base,5 V input TVS,Vishay,SMAJ5.0CA,SMA,1,Candidate,Same part as on the Core.
+R101-R102,dock-base,USB-C CC pull-downs,any,5.1 k,0402,2,Defined,
+R103,dock-base,Shield bleed resistor,any,1 M,0402,1,Assumption,Jack shield to GND. For EMC review.
+C101,dock-base,Input bulk capacitor,any,10 uF 10 V,0805,1,Assumption,
+C102-C104,dock-base,Input and centre-tap capacitors,any,100 nF,0402,3,Defined,Centre taps to capacitors only (IP101G datasheet p.7).
+C105,dock-base,Shield capacitor,any,1 nF 2 kV,1206,1,Assumption,Jack shield to GND. For EMC review.
+-,harness,Housing,JST,PHR-8,8-pin,2,Candidate,jst_ePH.pdf p.3.
+-,harness,Crimp contact,JST,SPH-002T-P0.5S,AWG 30-24,16,Candidate,"jst_ePH.pdf p.2. AWG 24 wire, Ethernet pairs twisted. Length to be measured on the print."
+-,mechanical,Printed shell,-,mechanical/dock-lens-tile/shell.stl,"D TILE, the Core's outline, 2.2 mm walls",1,Prototype,Black. Print standing on its open bottom.
+-,mechanical,Printed base plate,-,mechanical/dock-lens-tile/plate.stl,3 mm,1,Prototype,Orange.
+-,mechanical,Printed port drawer,-,mechanical/dock-lens-tile/drawer.stl,port panel 49.2 x 20 x 1.3 mm with a 3.5 mm shelf,1,Prototype,Carries the base board.
+-,mechanical,Printed contact cartridge,-,mechanical/dock-lens-tile/contacts-print.stl,-,1,Prototype,Holds the 20 pins upright and carries the contact board. Print face down.
+-,mechanical,Plate screw,any,"M2 countersunk, thread-forming","length not set (3 mm plate, 7 mm pilot holes)",4,Open,From below through the plate into the shell's pillars.
+-,mechanical,Drawer screw,any,"M2 countersunk, thread-forming",length not set,2,Open,From below through the plate into the drawer's shelf.
+-,mechanical,Base board screw,any,M2 x 4 thread-forming,-,2,Defined,Board onto the drawer's shelf.
+-,mechanical,Contact board screw,any,M2 x 4 self-tapping,-,2,Defined,"Board onto the cartridge's pillars, from the board's back."
+-,mechanical,Cartridge screw,any,M2 x 6 countersunk,-,2,Defined,"Cartridge into the Dock's face, from the front."
+-,mechanical,Magnets,supermagnete,S-10-02-N,"10 x 2 mm disc, N42, Ni-Cu-Ni",4,Candidate,"Two stacks of two, glued into the shell from the inside. The same part as in the Core. Pull is calculated, not measured."
+-,mechanical,Feet,3M,Bumpon SJ5302,"7.9 x 2.2 mm, clear, self-adhesive",4,Candidate,In the four recesses under the plate; 1.0 mm stands out.

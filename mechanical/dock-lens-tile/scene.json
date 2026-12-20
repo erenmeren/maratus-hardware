@@ -1,0 +1,42 @@
+{
+ "parts": {
+  "shell": "body",
+  "plate": "accent",
+  "contacts": "body",
+  "drawer": "body",
+  "core-body": "body",
+  "core-panel": "glass",
+  "core-magnets": "steel",
+  "dock-magnets": "steel",
+  "base-board": "dark",
+  "dock-contact": "dark",
+  "core-lens": "glass"
+ },
+ "screen": [
+  [
+   -35.93,
+   11.835483152077899,
+   29.378909490540785
+  ],
+  [
+   35.93,
+   11.835483152077899,
+   29.378909490540785
+  ],
+  [
+   35.93,
+   75.44016364631,
+   59.03825909950307
+  ],
+  [
+   -35.93,
+   75.44016364631,
+   59.03825909950307
+  ]
+ ],
+ "size": [
+  86.6,
+  87.7,
+  62.0
+ ]
+}
