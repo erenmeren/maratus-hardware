@@ -4,17 +4,18 @@ crossings of a fast track on the other layer and their angle, vias near fast tra
 in In2.Cu areas of other nets, tracks in NO_B (B.Cu) / NO_F (F.Cu)."""
 import json, math, sys, collections
 import pcbnew
-from lmaze import FAST, CHIP
+from lmaze import FAST
 from islands import seg_dist, seg_seg
 
 MM = pcbnew.ToMM
 b = pcbnew.LoadBoard(sys.argv[1])
 R = json.load(open(sys.argv[2]))
 crit = json.load(open(sys.argv[3]))
+CHIP = crit["CHIP"]
 fast = []
 for t in b.GetTracks():
     if t.GetNetname() in FAST and t.GetClass() != "PCB_VIA":
-        L = {pcbnew.F_Cu: "F.Cu", pcbnew.B_Cu: "B.Cu"}.get(t.GetLayer())
+        L = {pcbnew.F_Cu: "F.Cu", pcbnew.B_Cu: "B.Cu", pcbnew.In2_Cu: "In2.Cu"}.get(t.GetLayer())
         if L:
             fast.append((t.GetNetname(), L, (MM(t.GetStart().x), MM(t.GetStart().y)), (MM(t.GetEnd().x), MM(t.GetEnd().y)), MM(t.GetWidth()) / 2))
 inbox = lambda x, y, bx, m=0: bx[0] - m < x < bx[2] + m and bx[1] - m < y < bx[3] + m
@@ -34,8 +35,8 @@ for name, r in R.items():
                 p = (a[0] + (c[0] - a[0]) * (k + 0.5) / n, a[1] + (c[1] - a[1]) * (k + 0.5) / n)
                 if any(fl == lay and seg_dist(p, fa, fc) - fh - w / 2 < 0.3 for fn, fl, fa, fc, fh in fast):
                     near_tot[name] += math.dist(a, c) / n
-            for fn, fl, fa, fc, fh in fast:     # crossing on the other layer
-                if fl != lay and seg_seg(a, c, fa, fc) < fh + w / 2 - 1e-6 and math.dist(a, c) > 1e-6 and math.dist(fa, fc) > 1e-6:
+            for fn, fl, fa, fc, fh in fast:     # crossing on the other outer layer (In2.Cu lies between two planes)
+                if fl != lay and fl != "In2.Cu" and seg_seg(a, c, fa, fc) < fh + w / 2 - 1e-6 and math.dist(a, c) > 1e-6 and math.dist(fa, fc) > 1e-6:
                     u = ((c[0] - a[0]) / math.dist(a, c), (c[1] - a[1]) / math.dist(a, c))
                     v = ((fc[0] - fa[0]) / math.dist(fa, fc), (fc[1] - fa[1]) / math.dist(fa, fc))
                     ang = math.degrees(math.acos(min(1, abs(u[0] * v[0] + u[1] * v[1]))))
@@ -54,7 +55,10 @@ for name, r in R.items():
                 issues.append((name, f"via in NO_B at ({x},{y})"))
         for lay, zn, bx in crit["ZONES"]:
             if zn != net and inbox(x, y, bx, 0.2):
-                issues.append((name, f"via in In2 area {zn} {bx} at ({x},{y})"))
+                issues.append((name, f"via in the plane area {zn} {bx} at ({x},{y})"))
+        for bx in crit.get("NO_VIA", []):
+            if inbox(x, y, bx, 0.2):
+                issues.append((name, f"via in NO_VIA {bx} at ({x},{y})"))
         d = min((seg_dist((x, y), fa, fc) - fh - 0.2 for fn, fl, fa, fc, fh in fast), default=9)
         if d < 0.3:
             issues.append((name, f"via {d:.3f} mm (edge) from a fast track at ({x},{y})"))

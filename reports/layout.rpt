@@ -1,5 +1,5 @@
 Layout check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-14 10:24; run 2026-12-14 10:24; zone fills as saved in the file
+File date 2026-12-20 10:53; run 2026-12-20 16:51; zone fills as saved in the file
 Stack-up: JLCPCB JLC06121H-3313, 6 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In4.Cu (3V3), 0.0994 mm; In2.Cu between In1.Cu and In3.Cu (GND);
                 50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; on In2.Cu 0.1349 mm, 0.1384/0.1999
                 mm, 0.1082/0.1999 mm
@@ -9,10 +9,11 @@ PASS      G1  tracks on In1.Cu, In3.Cu: 0.0 mm on 0 nets (limit 0 mm, source Esp
 PASS      G3  fast-net tracks on In4.Cu: 0.0 mm on 0 nets (limit 0 mm, source project (the supply plane carries no fast track))
 PASS      G6  the router's tracks on In2.Cu: none (limit none, source project: the inner signal layer between the ground planes is kept for the
                 scripted lines)
-PASS      G7  the router's copper on a fast net: at most 0.84 mm on a net (limit 1.0 mm a net, source project: the fast nets are drawn by script and
+PASS      G7  the router's copper on a fast net: at most 0.87 mm on a net (limit 1.0 mm a net, source project: the fast nets are drawn by script and
                 locked)
-INFO      G6  other scripted nets on In2.Cu, nearest fast line there: VDD_FLASH 4.8 mm (0.16 mm from /ETH_REFCLK_ALT); VDD_PSRAM 11.4 mm (1.51 mm from
-                /ETH_REFCLK_ALT)
+INFO      G6  other scripted nets on In2.Cu, nearest fast line there: /p4-core/FB_DCDC 4.0 mm (0.54 mm from /SDIO_D2); VDD_FLASH 18.2 mm (1.90 mm from
+                /DSI_CLK_N); VDD_HP 13.9 mm (1.72 mm from /SDIO_D3); VDD_MIPI 11.5 mm (0.25 mm from /DSI_D0_N); VDD_PSRAM 23.3 mm (0.89 mm from
+                /ETH_RX_N)
 PASS      G2  GND zone on In1.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G2  GND zone on In3.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G4  /DSI_CLK_P GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
@@ -21,195 +22,221 @@ PASS      G4  /DSI_D0_P GND via at each via: 0 of 2 vias without one (limit 1.0 
 PASS      G4  /DSI_D0_N GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /DSI_D1_P GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /DSI_D1_N GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /ETH_TX_P GND via at each via: 0 of 1 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /ETH_TX_N GND via at each via: 0 of 1 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /ETH_RX_P GND via at each via: 0 of 1 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /ETH_RX_N GND via at each via: 0 of 1 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /ETH_TX_P GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /ETH_TX_N GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /ETH_RX_P GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /ETH_RX_N GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /SDIO_CLK GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /SDIO_CMD GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /SDIO_D0 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /SDIO_D1 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /SDIO_D2 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /SDIO_D3 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /wifi/SDIO_CLK_C5 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /RMII_REF_CLK GND via at each via: 0 of 3 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+EXCEPTION G4  /SDIO_D3 GND via at each via: 1 of 2 vias without one: (46.40,17.35) [exception: ring via under the chip at (46.40, 17.35), F.Cu to
+                In2.Cu: C249's VDD_HP finger on In4.Cu and the VDD_MIPI link on In2.Cu leave no place for a ground via nearer than the one at (45.10,
+                17.85), 1.39 mm] (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /RMII_REF_CLK GND via at each via: 0 of 4 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+EXCEPTION G4  /RMII_TXD0 GND via at each via: 1 of 2 vias without one: (46.65,21.64) [exception: ring via under the chip at (46.65, 21.64), F.Cu to
+                B.Cu, nearest ground via 1.46 mm (the VDD_MIPI link on In2.Cu lies between). The reference changes there from GND on In1.Cu to the
+                supply copper on In4.Cu: the return goes through the ring's capacitors at the pin row, a ground via would not carry it] (limit 1.0 mm,
+                source Espressif, 1.0 mm project)
+EXCEPTION G4  /RMII_TXD1 GND via at each via: 1 of 3 vias without one: (46.65,21.14) [exception: ring via under the chip at (46.65, 21.14), F.Cu to
+                B.Cu, nearest ground via 1.49 mm: as RMII_TXD0] (limit 1.0 mm, source Espressif, 1.0 mm project)
 PASS      G4  /RMII_TX_EN GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G4  /ETH_REFCLK_ALT GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
-PASS      G5  /DSI_CLK_P reference copper (mm): F over GND 4.7, F over no copper 0.4, In2 over GND 29.1, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+PASS      G4  /RMII_RXD0 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /RMII_RXD1 GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G4  /RMII_CRS_DV GND via at each via: 0 of 2 vias without one (limit 1.0 mm, source Espressif, 1.0 mm project)
+EXCEPTION G4  /ETH_REFCLK_ALT GND via at each via: 3 of 4 vias without one: (57.85,7.85) (53.85,32.70) (50.90,32.70) [exception: R508 is not fitted:
+                the line is the option of a later board without the PHY's crystal and carries no signal in operation (at bring-up the P4's 50 MHz test
+                output is read at R508 pin 1 to measure Y1). The grid router drew it with the slow lines (tools/crit/long.py, F.Cu and B.Cu, 4 vias);
+                a board that uses it has to draw it as a clock line] (limit 1.0 mm, source Espressif, 1.0 mm project)
+PASS      G5  /DSI_CLK_P reference copper (mm): F over GND 0.0, F over no copper 0.4, In2 over GND 37.2, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
 INFO      G5  /DSI_CLK_P short gaps (antipads next to vias): 0.84 mm in all
-PASS      G5  /DSI_CLK_N reference copper (mm): F over GND 4.7, F over no copper 0.4, In2 over GND 29.1, In2 over no copper 0.5 (limit gap 0.5 mm; GND
+PASS      G5  /DSI_CLK_N reference copper (mm): F over GND 0.0, F over no copper 0.4, In2 over GND 37.2, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /DSI_CLK_N short gaps (antipads next to vias): 0.92 mm in all
-PASS      G5  /DSI_D0_P reference copper (mm): F over GND 6.2, F over no copper 0.4, In2 over GND 27.6, In2 over no copper 0.5 (limit gap 0.5 mm; GND
+INFO      G5  /DSI_CLK_N short gaps (antipads next to vias): 0.85 mm in all
+PASS      G5  /DSI_D0_P reference copper (mm): F over GND 0.0, F over no copper 0.4, In2 over GND 37.2, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /DSI_D0_P short gaps (antipads next to vias): 0.95 mm in all
-PASS      G5  /DSI_D0_N reference copper (mm): F over GND 6.0, F over no copper 0.7, In2 over GND 27.7, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+INFO      G5  /DSI_D0_P short gaps (antipads next to vias): 0.85 mm in all
+PASS      G5  /DSI_D0_N reference copper (mm): F over GND 0.0, F over no copper 0.5, In2 over GND 37.1, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /DSI_D0_N short gaps (antipads next to vias): 1.08 mm in all
-PASS      G5  /DSI_D1_P reference copper (mm): F over GND 7.4, F over no copper 0.4, In2 over GND 26.5, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+INFO      G5  /DSI_D0_N short gaps (antipads next to vias): 0.91 mm in all
+PASS      G5  /DSI_D1_P reference copper (mm): F over GND 7.9, F over no copper 0.4, In2 over GND 29.3, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /DSI_D1_P short gaps (antipads next to vias): 0.78 mm in all
-PASS      G5  /DSI_D1_N reference copper (mm): F over GND 7.4, F over no copper 0.4, In2 over GND 26.5, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+INFO      G5  /DSI_D1_P short gaps (antipads next to vias): 0.82 mm in all
+PASS      G5  /DSI_D1_N reference copper (mm): F over GND 7.8, F over no copper 0.4, In2 over GND 29.3, In2 over no copper 0.4 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /DSI_D1_N short gaps (antipads next to vias): 0.78 mm in all
-PASS      G5  /USBC_DP reference copper (mm): F over GND 2.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /USBC_DN reference copper (mm): F over GND 2.1 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /USBC_CONN_DP reference copper (mm): F over GND 54.9 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /USBC_CONN_DN reference copper (mm): F over GND 55.1 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /ACC_USB_DP reference copper (mm): F over GND 57.2, F over no copper 0.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
-INFO      G5  /ACC_USB_DP short gaps (antipads next to vias): 0.24 mm in all
-PASS      G5  /ACC_USB_DN reference copper (mm): F over GND 56.6, F over no copper 0.5 (limit gap 0.5 mm; GND only, source Espressif, brief)
-INFO      G5  /ACC_USB_DN short gaps (antipads next to vias): 0.45 mm in all
-PASS      G5  /ETH_TX_P reference copper (mm): F over GND 6.5, F over no copper 0.3, In2 over GND 53.6, In2 over no copper 0.4 (limit gap 0.5 mm,
+INFO      G5  /DSI_D1_N short gaps (antipads next to vias): 0.82 mm in all
+PASS      G5  /USBC_DP reference copper (mm): F over GND 1.3 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /USBC_DN reference copper (mm): F over GND 0.6 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /USBC_CONN_DP reference copper (mm): F over GND 49.5 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /USBC_CONN_DN reference copper (mm): F over GND 49.6 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /ACC_USB_DP reference copper (mm): F over GND 53.6, F over no copper 0.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
+INFO      G5  /ACC_USB_DP short gaps (antipads next to vias): 0.20 mm in all
+PASS      G5  /ACC_USB_DN reference copper (mm): F over GND 53.6, F over no copper 0.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
+INFO      G5  /ACC_USB_DN short gaps (antipads next to vias): 0.20 mm in all
+PASS      G5  /ETH_TX_P reference copper (mm): F over GND 9.7, F over no copper 0.7, In2 over GND 48.7, In2 over no copper 0.5 (limit gap 0.5 mm,
                 source Espressif, brief)
-INFO      G5  /ETH_TX_P short gaps (antipads next to vias): 0.68 mm in all
-PASS      G5  /ETH_TX_N reference copper (mm): F over GND 6.0, F over no copper 0.4, In2 over GND 54.6, In2 over no copper 0.4 (limit gap 0.5 mm,
+INFO      G5  /ETH_TX_P short gaps (antipads next to vias): 1.20 mm in all
+PASS      G5  /ETH_TX_N reference copper (mm): F over GND 9.3, F over no copper 0.7, In2 over GND 49.3, In2 over no copper 0.4 (limit gap 0.5 mm,
                 source Espressif, brief)
-INFO      G5  /ETH_TX_N short gaps (antipads next to vias): 0.83 mm in all
-PASS      G5  /ETH_RX_P reference copper (mm): F over GND 3.7, F over no copper 0.4, In2 over GND 62.0, In2 over no copper 0.4 (limit gap 0.5 mm,
+INFO      G5  /ETH_TX_N short gaps (antipads next to vias): 1.07 mm in all
+PASS      G5  /ETH_RX_P reference copper (mm): F over GND 7.1, F over no copper 0.7, In2 over GND 56.1, In2 over no copper 0.4 (limit gap 0.5 mm,
                 source Espressif, brief)
-INFO      G5  /ETH_RX_P short gaps (antipads next to vias): 0.78 mm in all
-PASS      G5  /ETH_RX_N reference copper (mm): F over GND 3.4, F over no copper 0.3, In2 over GND 62.0, In2 over no copper 0.4 (limit gap 0.5 mm,
+INFO      G5  /ETH_RX_P short gaps (antipads next to vias): 1.10 mm in all
+PASS      G5  /ETH_RX_N reference copper (mm): F over GND 6.6, F over no copper 0.7, In2 over GND 56.4, In2 over no copper 0.5 (limit gap 0.5 mm,
                 source Espressif, brief)
-INFO      G5  /ETH_RX_N short gaps (antipads next to vias): 0.72 mm in all
-PASS      G5  /SDIO_CLK reference copper (mm): F over GND 4.0 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /SDIO_CMD reference copper (mm): F over GND 12.4, F over no copper 0.8, In2 over GND 16.2, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+INFO      G5  /ETH_RX_N short gaps (antipads next to vias): 1.22 mm in all
+PASS      G5  /SDIO_CLK reference copper (mm): F over no copper 0.4, In2 over GND 27.4, In2 over no copper 0.6 (limit gap 0.5 mm; GND only, source
+                Espressif, brief)
+INFO      G5  /SDIO_CLK short gaps (antipads next to vias): 1.02 mm in all
+PASS      G5  /SDIO_CMD reference copper (mm): F over no copper 0.4, In2 over GND 28.1, In2 over no copper 0.6 (limit gap 0.5 mm; GND only, source
+                Espressif, brief)
+INFO      G5  /SDIO_CMD short gaps (antipads next to vias): 1.02 mm in all
+PASS      G5  /SDIO_D0 reference copper (mm): F over GND 0.0, F over no copper 0.4, In2 over GND 27.4, In2 over no copper 0.6 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /SDIO_CMD short gaps (antipads next to vias): 1.23 mm in all
-PASS      G5  /SDIO_D0 reference copper (mm): F over GND 11.8, F over no copper 0.8, In2 over GND 14.7, In2 over no copper 0.4 (limit gap 0.5 mm; GND
+INFO      G5  /SDIO_D0 short gaps (antipads next to vias): 1.02 mm in all
+PASS      G5  /SDIO_D1 reference copper (mm): F over no copper 0.4, In2 over GND 27.7, In2 over no copper 0.4 (limit gap 0.5 mm; GND only, source
+                Espressif, brief)
+INFO      G5  /SDIO_D1 short gaps (antipads next to vias): 0.77 mm in all
+PASS      G5  /SDIO_D2 reference copper (mm): F over GND 3.2, F over no copper 0.4, In2 over GND 23.7, In2 over no copper 0.5 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /SDIO_D0 short gaps (antipads next to vias): 1.24 mm in all
-PASS      G5  /SDIO_D1 reference copper (mm): F over GND 11.3, F over no copper 0.6, In2 over GND 15.1, In2 over no copper 0.7 (limit gap 0.5 mm; GND
+INFO      G5  /SDIO_D2 short gaps (antipads next to vias): 0.94 mm in all
+PASS      G5  /SDIO_D3 reference copper (mm): F over GND 0.0, F over no copper 0.4, In2 over GND 28.1, In2 over no copper 0.6 (limit gap 0.5 mm; GND
                 only, source Espressif, brief)
-INFO      G5  /SDIO_D1 short gaps (antipads next to vias): 1.31 mm in all
-PASS      G5  /SDIO_D2 reference copper (mm): F over GND 10.7, F over no copper 0.8, In2 over GND 17.9, In2 over no copper 0.4 (limit gap 0.5 mm; GND
-                only, source Espressif, brief)
-INFO      G5  /SDIO_D2 short gaps (antipads next to vias): 1.18 mm in all
-PASS      G5  /SDIO_D3 reference copper (mm): F over GND 9.9, F over no copper 0.4, In2 over GND 18.1, In2 over no copper 1.3 (limit gap 0.5 mm; GND
-                only, source Espressif, brief)
-INFO      G5  /SDIO_D3 short gaps (antipads next to vias): 1.75 mm in all
-PASS      G5  /wifi/SDIO_CLK_C5 reference copper (mm): F over GND 4.0, F over no copper 0.4, In2 over GND 24.4, In2 over no copper 0.4 (limit gap 0.5
-                mm; GND only, source Espressif, brief)
-INFO      G5  /wifi/SDIO_CLK_C5 short gaps (antipads next to vias): 0.85 mm in all
-PASS      G5  /wifi/SDIO_CMD_C5 reference copper (mm): F over GND 4.3 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /wifi/SDIO_D0_C5 reference copper (mm): F over GND 5.6, F over no copper 0.5 (limit gap 0.5 mm; GND only, source Espressif, brief)
-INFO      G5  /wifi/SDIO_D0_C5 short gaps (antipads next to vias): 0.50 mm in all
-PASS      G5  /wifi/SDIO_D1_C5 reference copper (mm): F over GND 5.6, F over no copper 0.5 (limit gap 0.5 mm; GND only, source Espressif, brief)
-INFO      G5  /wifi/SDIO_D1_C5 short gaps (antipads next to vias): 0.50 mm in all
-PASS      G5  /wifi/SDIO_D2_C5 reference copper (mm): F over GND 4.3 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /wifi/SDIO_D3_C5 reference copper (mm): F over GND 4.3 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /p4-core/XTAL_P reference copper (mm): F over GND 1.7 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /p4-core/XTAL_N reference copper (mm): F over GND 1.4, F over no copper 0.3 (limit gap 0.5 mm, source Espressif, brief)
-INFO      G5  /p4-core/XTAL_N short gaps (antipads next to vias): 0.29 mm in all
-PASS      G5  /p4-core/XTAL_P_X reference copper (mm): F over GND 5.5 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /p4-core/XTAL_N_X reference copper (mm): F over GND 2.5 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /RMII_REF_CLK reference copper (mm): F over GND 2.2, F over no copper 0.5, In2 over GND 52.0, In2 over no copper 1.2 (limit gap 0.5 mm,
+INFO      G5  /SDIO_D3 short gaps (antipads next to vias): 0.96 mm in all
+PASS      G5  /wifi/SDIO_CLK_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /wifi/SDIO_CMD_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /wifi/SDIO_D0_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /wifi/SDIO_D1_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /wifi/SDIO_D2_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /wifi/SDIO_D3_C5 reference copper (mm): F over GND 5.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /p4-core/XTAL_P reference copper (mm): F over GND 0.7 (limit gap 0.5 mm, source Espressif, brief)
+PASS      G5  /p4-core/XTAL_N reference copper (mm): F over GND 1.2 (limit gap 0.5 mm, source Espressif, brief)
+PASS      G5  /p4-core/XTAL_P_X reference copper (mm): F over GND 3.1 (limit gap 0.5 mm, source Espressif, brief)
+PASS      G5  /p4-core/XTAL_N_X reference copper (mm): F over GND 6.4 (limit gap 0.5 mm, source Espressif, brief)
+PASS      G5  /RMII_REF_CLK reference copper (mm): B over 3V3 64.7, B over VDD_HP 0.9, B over no copper 3.4, F over GND 3.9, F over no copper 1.1
+                (limit gap 0.5 mm, source Espressif, brief)
+INFO      G5  /RMII_REF_CLK short gaps (antipads next to vias): 4.55 mm in all
+PASS      G5  /RMII_TXD0 reference copper (mm): B over 3V3 5.5, B over no copper 1.1, F over GND 8.4, F over no copper 0.4 (limit gap 0.5 mm, source
+                Espressif, brief)
+INFO      G5  /RMII_TXD0 short gaps (antipads next to vias): 1.50 mm in all
+EXCEPTION G5  /RMII_TXD1 reference copper (mm): B over 3V3 4.2, B over no copper 1.4, F over GND 10.5, F over no copper 0.4; gaps over 0.5 mm: 0.80 mm
+                at (49.37,21.30) [exception: B.Cu at (49.37, 21.30): the line crosses the column of the ring capacitors' ground vias (x 49.56, 0.92 mm
+                apart) beside its own via in R214's pad, and their antipads in the 3V3 plane on In4.Cu join. GND on In3.Cu is whole behind the gap as
+                far as the line's own via] (limit gap 0.5 mm, source Espressif, brief)
+INFO      G5  /RMII_TXD1 short gaps (antipads next to vias): 0.96 mm in all
+PASS      G5  /RMII_TX_EN reference copper (mm): B over 3V3 16.8, B over VDD_HP 1.3, B over no copper 2.2, F over GND 16.6, F over no copper 0.4
+                (limit gap 0.5 mm, source Espressif, brief)
+INFO      G5  /RMII_TX_EN short gaps (antipads next to vias): 2.60 mm in all
+PASS      G5  /RMII_RXD0 reference copper (mm): B over 3V3 5.3, B over no copper 1.1, F over GND 3.8, F over no copper 0.5 (limit gap 0.5 mm, source
+                Espressif, brief)
+INFO      G5  /RMII_RXD0 short gaps (antipads next to vias): 1.58 mm in all
+PASS      G5  /RMII_RXD1 reference copper (mm): B over 3V3 6.2, B over no copper 0.8, F over GND 3.1, F over no copper 0.4 (limit gap 0.5 mm, source
+                Espressif, brief)
+INFO      G5  /RMII_RXD1 short gaps (antipads next to vias): 1.24 mm in all
+PASS      G5  /RMII_CRS_DV reference copper (mm): B over 3V3 4.7, B over no copper 1.1, F over GND 4.7, F over no copper 0.4 (limit gap 0.5 mm, source
+                Espressif, brief)
+INFO      G5  /RMII_CRS_DV short gaps (antipads next to vias): 1.58 mm in all
+PASS      G5  /ETH_REFCLK_ALT reference copper (mm): B over 3V3 46.8, B over no copper 2.1, F over GND 4.7, F over no copper 0.6 (limit gap 0.5 mm,
                 source Espressif, brief)
-INFO      G5  /RMII_REF_CLK short gaps (antipads next to vias): 1.72 mm in all
-PASS      G5  /RMII_TXD0 reference copper (mm): F over GND 9.9 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /RMII_TXD1 reference copper (mm): F over GND 11.8, F over no copper 0.3 (limit gap 0.5 mm, source Espressif, brief)
-INFO      G5  /RMII_TXD1 short gaps (antipads next to vias): 0.34 mm in all
-PASS      G5  /RMII_TX_EN reference copper (mm): F over GND 12.8, F over no copper 1.0, In2 over GND 8.6, In2 over no copper 0.4 (limit gap 0.5 mm,
-                source Espressif, brief)
-INFO      G5  /RMII_TX_EN short gaps (antipads next to vias): 1.37 mm in all
-PASS      G5  /RMII_RXD0 reference copper (mm): F over GND 4.7 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /RMII_RXD1 reference copper (mm): F over GND 4.5 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /RMII_CRS_DV reference copper (mm): F over GND 4.9 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /ETH_REFCLK_ALT reference copper (mm): F over GND 2.1, F over no copper 0.5, In2 over GND 25.7, In2 over no copper 1.2 (limit gap 0.5
-                mm, source Espressif, brief)
-INFO      G5  /ETH_REFCLK_ALT short gaps (antipads next to vias): 1.73 mm in all
-PASS      G5  /ethernet/PHY_CLKI reference copper (mm): F over GND 0.6 (limit gap 0.5 mm, source Espressif, brief)
-PASS      G5  /ethernet/PHY_CLKO reference copper (mm): F over GND 0.6 (limit gap 0.5 mm, source Espressif, brief)
+INFO      G5  /ETH_REFCLK_ALT short gaps (antipads next to vias): 2.73 mm in all
+PASS      G5  /ethernet/PHY_CLKO reference copper (mm): F over GND 1.7 (limit gap 0.5 mm, source Espressif, brief)
+PASS      G8  parts on the back other than D703, P1, SW701: none (limit none, source project: owner's ruling of 2026-12-14)
 
 == DSI, U1 to J2
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /DSI_CLK_P               U1.38 to J2.7              36.45   1435  F 6.4 In2 29.6                2  0.1082 0.1041
-  /DSI_CLK_N               U1.37 to J2.6              36.45   1435  F 6.4 In2 29.6                2  0.1082 0.1041
-  /DSI_D0_P                U1.39 to J2.4              36.45   1435  F 7.8 In2 28.2                2  0.1082 0.1041
-  /DSI_D0_N                U1.40 to J2.3              36.45   1435  F 7.8 In2 28.4                2  0.1082 0.1041
-  /DSI_D1_P                U1.35 to J2.10             36.45   1435  F 9.0 In2 27.2                2  0.1082 0.1041
-  /DSI_D1_N                U1.36 to J2.9              36.45   1435  F 9.0 In2 27.0                2  0.1082 0.1041
-PASS      D1  /DSI_CLK_P width and gap: 100 % at width, 99 % side by side, 92 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+  /DSI_CLK_P               U1.38 to J2.7              39.68   1562  F 1.6 In2 38.1                2  0.1082 0.1041
+  /DSI_CLK_N               U1.37 to J2.6              39.68   1562  F 1.6 In2 37.9                2  0.1082 0.1041
+  /DSI_D0_P                U1.39 to J2.4              39.68   1562  F 1.6 In2 37.9                2  0.1082 0.1041
+  /DSI_D0_N                U1.40 to J2.3              39.68   1562  F 1.7 In2 37.8                2  0.1082 0.1041
+  /DSI_D1_P                U1.35 to J2.10             39.68   1562  F 9.5 In2 30.2                2  0.1082 0.1041
+  /DSI_D1_N                U1.36 to J2.9              39.68   1562  F 9.4 In2 30.1                2  0.1082 0.1041
+PASS      D1  /DSI_CLK_P width and gap: 100 % at width, 99 % side by side, 90 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      D1  /DSI_CLK_N width and gap: 100 % at width, 99 % side by side, 92 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      D1  /DSI_CLK_N width and gap: 100 % at width, 100 % side by side, 90 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082
+                and 0.1999 mm on In2.Cu), source fabricator's calculator)
+PASS      D1  /DSI_D0_P width and gap: 100 % at width, 89 % side by side, 84 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      D1  /DSI_D0_P width and gap: 100 % at width, 90 % side by side, 85 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      D1  /DSI_D0_N width and gap: 100 % at width, 95 % side by side, 85 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      D1  /DSI_D0_N width and gap: 100 % at width, 96 % side by side, 87 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      D1  /DSI_D1_P width and gap: 100 % at width, 91 % side by side, 83 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      D1  /DSI_D1_P width and gap: 100 % at width, 90 % side by side, 80 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
-                0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      D1  /DSI_D1_N width and gap: 100 % at width, 96 % side by side, 83 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      D1  /DSI_D1_N width and gap: 100 % at width, 96 % side by side, 84 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
 PASS      D2  /DSI_CLK length difference: 0 mil (limit 10 mil, source Espressif)
 PASS      D2  /DSI_D0 length difference: 0 mil (limit 10 mil, source Espressif)
 PASS      D2  /DSI_D1 length difference: 0 mil (limit 10 mil, source Espressif)
-PASS      D3  difference between pairs: 0 mil (/DSI_CLK 1435, /DSI_D0 1435, /DSI_D1 1435 mil) (limit 30 mil, source Espressif)
+PASS      D3  difference between pairs: 0 mil (/DSI_CLK 1562, /DSI_D0 1562, /DSI_D1 1562 mil) (limit 30 mil, source Espressif)
 INFO      D3  spread over all six lines: 0 mil
 INFO      D4  vias per line: /DSI_CLK_P 2, /DSI_CLK_N 2, /DSI_D0_P 2, /DSI_D0_N 2, /DSI_D1_P 2, /DSI_D1_N 2
-PASS      D5  /DSI_CLK_P spacing: to other pairs 0.246 mm (/DSI_D0_P on F.Cu near 44.48,26.38); to other fast nets 2.507 mm (/ACC_USB_DN on F.Cu near
-                35.30,48.90) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_CLK_N spacing: to other pairs 0.246 mm (/DSI_D1_N on F.Cu near 44.12,26.38); to other fast nets 2.507 mm (/ACC_USB_DN on F.Cu near
-                34.70,48.90) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_D0_P spacing: to other pairs 0.234 mm (/DSI_D1_N on In2.Cu near 43.75,37.49); to other fast nets 1.687 mm (/ACC_USB_DN on F.Cu near
-                33.80,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_D0_N spacing: to other pairs 0.542 mm (/DSI_D1_N on In2.Cu near 44.05,37.61); to other fast nets 1.687 mm (/ACC_USB_DN on F.Cu near
-                33.20,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_D1_P spacing: to other pairs 0.483 mm (/DSI_CLK_P on In2.Cu near 42.75,34.35); to other fast nets 1.687 mm (/ACC_USB_DN on F.Cu
-                near 36.80,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
-PASS      D5  /DSI_D1_N spacing: to other pairs 0.234 mm (/DSI_D0_P on In2.Cu near 43.40,41.20); to other fast nets 1.687 mm (/ACC_USB_DN on F.Cu near
-                36.20,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_CLK_P spacing: to other pairs 0.241 mm (/DSI_D0_P on F.Cu near 41.98,26.05); to other fast nets 2.207 mm (/ACC_USB_DN on F.Cu near
+                35.61,49.15) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_CLK_N spacing: to other pairs 0.246 mm (/DSI_D1_N on F.Cu near 41.62,26.38); to other fast nets 2.207 mm (/ACC_USB_DN on F.Cu near
+                35.01,49.15) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_D0_P spacing: to other pairs 0.234 mm (/DSI_D1_N on In2.Cu near 42.34,52.25); to other fast nets 1.387 mm (/ACC_USB_DN on F.Cu near
+                34.11,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_D0_N spacing: to other pairs 0.542 mm (/DSI_D1_N on In2.Cu near 42.46,52.55); to other fast nets 1.114 mm (/ETH_RX_N on In2.Cu near
+                42.46,52.55) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_D1_P spacing: to other pairs 0.542 mm (/DSI_D0_P on In2.Cu near 37.27,51.60); to other fast nets 1.387 mm (/ACC_USB_DN on F.Cu near
+                37.11,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
+PASS      D5  /DSI_D1_N spacing: to other pairs 0.234 mm (/DSI_D0_P on In2.Cu near 42.50,51.31); to other fast nets 1.387 mm (/ACC_USB_DN on F.Cu near
+                36.51,50.85) (limit 0.208 mm to other pairs, 0.312 mm to other fast nets, source Espressif)
 
 == USB
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /USBC_DP                 U1.53 to R701.2             2.82    111  F 2.8                         0  0.1356
-  /USBC_DN                 U1.52 to R702.2             2.82    111  F 2.8                         0  0.1356
-  /USBC_CONN_DP            R701.1 to J1.A6            58.52   2304  F 58.4                        0  0.1356 0.1000
-  /USBC_CONN_DN            R702.1 to J1.A7            58.52   2304  F 58.5                        0  0.1356 0.1000
-  /ACC_USB_DP              U1.50 to P1.a8             58.13   2288  F 57.4                        0  0.1356
-  /ACC_USB_DN              U1.49 to P1.a9             58.13   2288  F 57.6                        0  0.1356
-PASS      U1  /USBC_DP width and gap: 100 % at width, 0 % side by side, 0 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384 and
+  /USBC_DP                 U1.53 to R701.2             1.89     74  F 1.6                         0  0.1356
+  /USBC_DN                 U1.52 to R702.2             1.23     48  F 1.2                         0  0.1356
+  /USBC_CONN_DP            R701.1 to J1.A6            53.03   2088  F 53.0                        0  0.1356 0.1000
+  /USBC_CONN_DN            R702.1 to J1.A7            53.03   2088  F 53.0                        0  0.1356 0.1000
+  /ACC_USB_DP              U1.50 to P1.a8             56.16   2211  F 55.4                        0  0.1356
+  /ACC_USB_DN              U1.49 to P1.a9             56.16   2211  F 55.4                        0  0.1356
+PASS      U1  /USBC_DP width and gap: 100 % at width, 100 % side by side, 100 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U1  /USBC_DN width and gap: 100 % at width, 0 % side by side, 0 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384 and
+PASS      U1  /USBC_DN width and gap: 100 % at width, 100 % side by side, 100 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U1  /USBC_CONN_DP width and gap: 97 % at width, 80 % side by side, 68 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /USBC_CONN_DP width and gap: 97 % at width, 78 % side by side, 72 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U1  /USBC_CONN_DN width and gap: 99 % at width, 74 % side by side, 66 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /USBC_CONN_DN width and gap: 98 % at width, 78 % side by side, 73 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U1  /ACC_USB_DP width and gap: 100 % at width, 83 % side by side, 71 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /ACC_USB_DP width and gap: 100 % at width, 94 % side by side, 85 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U1  /ACC_USB_DN width and gap: 100 % at width, 80 % side by side, 70 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /ACC_USB_DN width and gap: 100 % at width, 94 % side by side, 85 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      U2  /USBC length difference: 0 mil (limit 50 mil, source Espressif "equal lengths", 50 mil project)
+PASS      U2  /USBC length difference: 26 mil (limit 50 mil, source Espressif "equal lengths", 50 mil project)
 PASS      U2  /USBC_CONN length difference: 0 mil (limit 50 mil, source Espressif "equal lengths", 50 mil project)
 PASS      U2  /ACC_USB length difference: 0 mil (limit 50 mil, source Espressif "equal lengths", 50 mil project)
-INFO      U3  /USBC_DP vias and stubs: 0 vias, 0.00 mm of track off the pin-to-pin path
+INFO      U3  /USBC_DP vias and stubs: 0 vias, 0.24 mm of track off the pin-to-pin path
 INFO      U3  /USBC_DN vias and stubs: 0 vias, 0.00 mm of track off the pin-to-pin path
-INFO      U3  /USBC_CONN_DP vias and stubs: 0 vias, 1.30 mm of track off the pin-to-pin path
-INFO      U3  /USBC_CONN_DN vias and stubs: 0 vias, 1.31 mm of track off the pin-to-pin path
-INFO      U3  /ACC_USB_DP vias and stubs: 0 vias, 1.70 mm of track off the pin-to-pin path
-INFO      U3  /ACC_USB_DN vias and stubs: 0 vias, 0.97 mm of track off the pin-to-pin path
+INFO      U3  /USBC_CONN_DP vias and stubs: 0 vias, 1.15 mm of track off the pin-to-pin path
+INFO      U3  /USBC_CONN_DN vias and stubs: 0 vias, 0.66 mm of track off the pin-to-pin path
+INFO      U3  /ACC_USB_DP vias and stubs: 0 vias, 0.87 mm of track off the pin-to-pin path
+INFO      U3  /ACC_USB_DN vias and stubs: 0 vias, 0.87 mm of track off the pin-to-pin path
+INFO      U4  /ACC_USB_DP P1.a8 to its first clamp: D603.2, 2.74 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp (judged for E4; INFO
+                here), source project judgement: owner's item 4 of 2026-12-14, the clamps at the contacts)
+INFO      U4  /ACC_USB_DN P1.a9 to its first clamp: D603.1, 2.74 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp (judged for E4; INFO
+                here), source project judgement: owner's item 4 of 2026-12-14, the clamps at the contacts)
 
 == SDIO, U1 to series part to U2
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /SDIO_CLK                U1.83 to R302.1             4.62    182  F 4.6                         0  0.1509
-  /wifi/SDIO_CLK_C5        R302.2 to U2.11            30.79   1212  F 5.5 In2 25.1                2  0.1349 0.1509
-  /SDIO_CMD                U1.82 to R303.1            31.35   1234  F 14.3 In2 16.9               2  0.1349 0.1509
-  /wifi/SDIO_CMD_C5        R303.2 to U2.12             5.01    197  F 5.0                         0  0.1509
-  /SDIO_D0                 U1.84 to R304.1            29.33   1155  F 13.6 In2 15.2               2  0.1349 0.1509
-  /wifi/SDIO_D0_C5         R304.2 to U2.10             6.79    267  F 6.8                         0  0.1509
-  /SDIO_D1                 U1.86 to R305.1            29.21   1150  F 13.0 In2 16.2               2  0.1349 0.1509
-  /wifi/SDIO_D1_C5         R305.2 to U2.9              6.79    267  F 6.8                         0  0.1509
-  /SDIO_D2                 U1.80 to R306.1            31.39   1236  F 12.6 In2 18.5               2  0.1349 0.1509
-  /wifi/SDIO_D2_C5         R306.2 to U2.14             5.01    197  F 5.0                         0  0.1509
-  /SDIO_D3                 U1.81 to R307.1            31.37   1235  F 11.5 In2 19.9               2  0.1349 0.1509
-  /wifi/SDIO_D3_C5         R307.2 to U2.13             5.01    197  F 5.0                         0  0.1509
-  /SDIO_CLK                whole run                  35.40   1394
-  /SDIO_CMD                whole run                  36.36   1432
-  /SDIO_D0                 whole run                  36.12   1422
-  /SDIO_D1                 whole run                  36.00   1417
-  /SDIO_D2                 whole run                  36.40   1433
-  /SDIO_D3                 whole run                  36.38   1432
+  /SDIO_CLK                U1.83 to R302.1            29.84   1175  F 1.4 In2 28.5                2  0.1349 0.1509
+  /wifi/SDIO_CLK_C5        R302.2 to U2.11             6.49    256  F 6.5                         0  0.1509
+  /SDIO_CMD                U1.82 to R303.1            30.56   1203  F 1.4 In2 29.2                2  0.1349 0.1509
+  /wifi/SDIO_CMD_C5        R303.2 to U2.12             6.49    256  F 6.5                         0  0.1509
+  /SDIO_D0                 U1.84 to R304.1            29.93   1178  F 1.4 In2 28.5                2  0.1349 0.1509
+  /wifi/SDIO_D0_C5         R304.2 to U2.10             6.49    256  F 6.5                         0  0.1509
+  /SDIO_D1                 U1.86 to R305.1            29.95   1179  F 1.4 In2 28.6                2  0.1349 0.1509
+  /wifi/SDIO_D1_C5         R305.2 to U2.9              6.49    256  F 6.5                         0  0.1509
+  /SDIO_D2                 U1.80 to R306.1            29.29   1153  F 4.6 In2 24.6                2  0.1349 0.1509
+  /wifi/SDIO_D2_C5         R306.2 to U2.14             6.49    256  F 6.5                         0  0.1509
+  /SDIO_D3                 U1.81 to R307.1            30.57   1204  F 1.4 In2 29.1                2  0.1349 0.1509
+  /wifi/SDIO_D3_C5         R307.2 to U2.13             6.49    256  F 6.5                         0  0.1509
+  /SDIO_CLK                whole run                  36.33   1430
+  /SDIO_CMD                whole run                  37.05   1459
+  /SDIO_D0                 whole run                  36.42   1434
+  /SDIO_D1                 whole run                  36.44   1435
+  /SDIO_D2                 whole run                  35.78   1409
+  /SDIO_D3                 whole run                  37.06   1459
 PASS      S1  /SDIO_CLK width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
 PASS      S1  /wifi/SDIO_CLK_C5 width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
 PASS      S1  /SDIO_CMD width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
@@ -222,129 +249,236 @@ PASS      S1  /SDIO_D2 width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.00
 PASS      S1  /wifi/SDIO_D2_C5 width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
 PASS      S1  /SDIO_D3 width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
 PASS      S1  /wifi/SDIO_D3_C5 width: 100 % at width (limit >= 90 % at 0.1509 mm +/-0.002 (0.1349 mm on In2.Cu), source fabricator's calculator)
-PASS      S2  /SDIO_CMD against the clock: +38 mil (limit +/-50 mil, source Espressif)
-PASS      S2  /SDIO_D0 against the clock: +28 mil (limit +/-50 mil, source Espressif)
-PASS      S2  /SDIO_D1 against the clock: +23 mil (limit +/-50 mil, source Espressif)
-PASS      S2  /SDIO_D2 against the clock: +39 mil (limit +/-50 mil, source Espressif)
-PASS      S2  /SDIO_D3 against the clock: +39 mil (limit +/-50 mil, source Espressif)
-PASS      S3  /SDIO_CLK whole run: 1394 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S3  /SDIO_CMD whole run: 1432 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S3  /SDIO_D0 whole run: 1422 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S3  /SDIO_D1 whole run: 1417 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S3  /SDIO_D2 whole run: 1433 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S3  /SDIO_D3 whole run: 1432 mil (limit 2000 mil (ideally), source Espressif)
-PASS      S4  /SDIO_CLK vias, both legs: 2, 25.1 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S2  /SDIO_CMD against the clock: +28 mil (limit +/-50 mil, source Espressif)
+PASS      S2  /SDIO_D0 against the clock: +4 mil (limit +/-50 mil, source Espressif)
+PASS      S2  /SDIO_D1 against the clock: +4 mil (limit +/-50 mil, source Espressif)
+PASS      S2  /SDIO_D2 against the clock: -22 mil (limit +/-50 mil, source Espressif)
+PASS      S2  /SDIO_D3 against the clock: +29 mil (limit +/-50 mil, source Espressif)
+PASS      S3  /SDIO_CLK whole run: 1430 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S3  /SDIO_CMD whole run: 1459 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S3  /SDIO_D0 whole run: 1434 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S3  /SDIO_D1 whole run: 1435 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S3  /SDIO_D2 whole run: 1409 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S3  /SDIO_D3 whole run: 1459 mil (limit 2000 mil (ideally), source Espressif)
+PASS      S4  /SDIO_CLK vias, both legs: 2, 28.5 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-PASS      S4  /SDIO_CMD vias, both legs: 2, 16.9 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S4  /SDIO_CMD vias, both legs: 2, 29.2 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-PASS      S4  /SDIO_D0 vias, both legs: 2, 15.2 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S4  /SDIO_D0 vias, both legs: 2, 28.5 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-PASS      S4  /SDIO_D1 vias, both legs: 2, 16.2 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S4  /SDIO_D1 vias, both legs: 2, 28.6 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-PASS      S4  /SDIO_D2 vias, both legs: 2, 18.5 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S4  /SDIO_D2 vias, both legs: 2, 24.6 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-PASS      S4  /SDIO_D3 vias, both legs: 2, 19.9 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
+PASS      S4  /SDIO_D3 vias, both legs: 2, 29.1 mm on In2.Cu (limit 0, or 2 on every line (down to the inner layer and up), source Espressif "do not
                 cross layers"; for multi-layer boards "route SDIO traces to an inner layer through vias")
-INFO      S5  ground copper beside the clock: both sides 86 %, one side 4 %, none 10 % of 28.2 mm (GND on the same layer within 0.3 mm of the edge,
-                pad entries left out); not on both sides: 2.1 mm from (48.0,15.3) to (47.7,13.4); 0.5 mm from (32.8,8.8) to (32.5,9.2); 0.9 mm from
-                (29.2,9.2) to (28.3,9.2) (source Espressif "surround the SDIO_CLK trace with ground copper")
+INFO      S5  ground copper beside the clock: both sides 80 %, one side 11 %, none 9 % of 30.5 mm (GND on the same layer within 0.3 mm of the edge,
+                pad entries left out); not on both sides: 4.7 mm from (45.4,17.3) to (45.1,12.7); 0.5 mm from (45.1,5.2) to (44.8,5.0); 0.4 mm from
+                (35.3,5.0) to (35.1,5.2); 0.4 mm from (35.1,9.0) to (34.9,9.2) (source Espressif "surround the SDIO_CLK trace with ground copper")
 
 == 40 MHz crystal
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /p4-core/XTAL_P          U1.100 to R204.1            2.29     90  F 2.3                         0  0.1509
-  /p4-core/XTAL_N          U1.99 to R205.1             2.27     89  F 2.3                         0  0.1509
-  /p4-core/XTAL_P_X        R204.2 to Y1.1              6.20    244  F 6.2                         0  0.1509
-  /p4-core/XTAL_N_X        R205.2 to Y1.3              2.53    100  F 2.1                         0  0.1509
+  /p4-core/XTAL_P          U1.100 to R204.1            1.48     58  F 1.2                         0  0.1000
+  /p4-core/XTAL_N          U1.99 to R205.1             2.07     81  F 1.8                         0  0.1000
+  /p4-core/XTAL_P_X        R204.2 to Y1.1              3.51    138  F 3.5                         0  0.1000
+  /p4-core/XTAL_N_X        R205.2 to Y1.3              6.81    268  F 6.8                         0  0.1000
 PASS      X1  /p4-core/XTAL_P vias: 0 (limit 0, source Espressif)
 PASS      X1  /p4-core/XTAL_N vias: 0 (limit 0, source Espressif)
 PASS      X1  /p4-core/XTAL_P_X vias: 0 (limit 0, source Espressif)
 PASS      X1  /p4-core/XTAL_N_X vias: 0 (limit 0, source Espressif)
-PASS      X2  Y1 to U1.99: 4.52 mm edge to edge (limit 4.5 mm, source Espressif)
-PASS      X2  Y1 to U1.100: 4.52 mm edge to edge (limit 4.5 mm, source Espressif)
+PASS      X2  Y1 to U1.99: 4.55 mm edge to edge (limit 4.5 mm, source Espressif)
+PASS      X2  Y1 to U1.100: 4.55 mm edge to edge (limit 4.5 mm, source Espressif)
 PASS      X3  other nets in Y1's courtyard: none (limit none but GND, source Espressif)
 PASS      X3  In1.Cu GND under Y1's courtyard: 100.0 % filled (limit 100 %, source Espressif)
-PASS      X4  R204 to U1.100: 2.16 mm centre to centre (limit 3.0 mm, source Espressif "close to the chip side", 3.0 mm project)
-PASS      X4  R205 to U1.99: 2.15 mm centre to centre (limit 3.0 mm, source Espressif "close to the chip side", 3.0 mm project)
-INFO      X5  /p4-core/XTAL_P length: 2.29 mm / 90 mil, 2.29 mm of track in all
-INFO      X5  /p4-core/XTAL_N length: 2.27 mm / 89 mil, 2.27 mm of track in all
-INFO      X5  /p4-core/XTAL_P_X length: 6.20 mm / 244 mil, 6.72 mm of track in all
-INFO      X5  /p4-core/XTAL_N_X length: 2.53 mm / 100 mil, 3.90 mm of track in all
+PASS      X4  R204 to U1.100: 1.19 mm centre to centre (limit 3.0 mm, source Espressif "close to the chip side", 3.0 mm project)
+PASS      X4  R205 to U1.99: 1.47 mm centre to centre (limit 3.0 mm, source Espressif "close to the chip side", 3.0 mm project)
+INFO      X5  /p4-core/XTAL_P length: 1.48 mm / 58 mil, 1.22 mm of track in all
+INFO      X5  /p4-core/XTAL_N length: 2.07 mm / 81 mil, 2.07 mm of track in all
+INFO      X5  /p4-core/XTAL_P_X length: 3.51 mm / 138 mil, 4.94 mm of track in all
+INFO      X5  /p4-core/XTAL_N_X length: 6.81 mm / 268 mil, 8.30 mm of track in all
+PASS      X6  other-net tracks and vias near Y1's nets: none (limit 0.3 mm, GND excepted, source project judgement (crystal study of 2026-12-14);
+                Espressif "as far away from the clock trace as possible" (HDG p.25))
+INFO      X6  other-net tracks near Y1's nets inside U1's or U7's courtyard (the neighbouring pins): 3V3 track on F.Cu 0.200 mm from U1.100 at
+                (39.17,16.62); 3V3 track on F.Cu 0.285 mm from /p4-core/XTAL_N at (40.92,16.16)
+PASS      X6  other-net tracks and vias near Y2's nets: none (limit 0.3 mm, GND excepted, source project judgement (crystal study of 2026-12-14);
+                Espressif "as far away from the clock trace as possible" (HDG p.25))
+INFO      X6  other-net tracks near Y2's nets inside U1's or U7's courtyard (the neighbouring pins): /ethernet/PHY_COL track on F.Cu 0.250 mm from
+                U7.3 at (61.70,19.70); /ethernet/PHY_TXER track on F.Cu 0.250 mm from U7.2 at (62.90,20.05)
 
 == RMII
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /RMII_REF_CLK            U1.93 to R507.1            56.91   2240  F 2.6 In2 54.1                3  0.1349 0.1000 0.1509
-  /RMII_TXD0               U1.65 to U7.9              10.62    418  F 10.3                        0  0.1000
-  /RMII_TXD1               U1.66 to U7.8              11.78    464  F 11.5                        0  0.1000
-  /RMII_TX_EN              U1.92 to U7.5              24.48    964  F 14.5 In2 9.5                2  0.1000
-  /RMII_RXD0               U1.58 to R509.2             5.29    208  F 5.3                         0  0.1000
-  /RMII_RXD1               U1.60 to R510.2             5.23    206  F 5.1                         0  0.1000
-  /RMII_CRS_DV             U1.57 to R511.2             5.55    219  F 5.4                         0  0.1000
-  /ETH_REFCLK_ALT          U1.25 to R508.1            30.97   1219  F 3.1 In2 27.3                2  0.1349 0.1509
-  /ethernet/PHY_CLKI       U7.10 to R507.2             1.26     50  F 1.1                         0  0.1509
-  /ethernet/PHY_CLKO       U7.14 to R506.1             1.26     50  F 1.1                         0  0.1509
-PASS      R1  clock to the PHY against clock to the MAC: R506.2 to U1.93 29.66 mm / 1168 mil, R506.2 to U7.10 via R507 29.81 mm / 1174 mil, difference
-                6 mil (limit 200 mil, source IP101G data sheet p.55 "as long as", 200 mil project)
-INFO      R2  /RMII_REF_CLK: 56.91 mm / 2240 mil, 3 vias
-INFO      R2  /RMII_TXD0: 10.62 mm / 418 mil, 0 vias
-INFO      R2  /RMII_TXD1: 11.78 mm / 464 mil, 0 vias
-INFO      R2  /RMII_TX_EN: 24.48 mm / 964 mil, 2 vias
-INFO      R2  /RMII_RXD0: 5.29 mm / 208 mil, 0 vias
-INFO      R2  /RMII_RXD1: 5.23 mm / 206 mil, 0 vias
-INFO      R2  /RMII_CRS_DV: 5.55 mm / 219 mil, 0 vias
-INFO      R2  /ETH_REFCLK_ALT: 30.97 mm / 1219 mil, 2 vias
-INFO      R2  /ethernet/PHY_CLKI: 1.26 mm / 50 mil, 0 vias
-INFO      R2  /ethernet/PHY_CLKO: 1.26 mm / 50 mil, 0 vias
+  /RMII_REF_CLK            U1.93 to U7.10             72.20   2842  B 70.3 F 1.9                  4  0.1000
+  /RMII_TXD0               U1.65 to U7.9              16.86    664  B 7.0 F 9.6                   2  0.1000
+  /RMII_TXD1               U1.66 to U7.8              17.76    699  B 6.3 F 11.4                  3  0.1000
+  /RMII_TX_EN              U1.92 to U7.5              38.84   1529  B 20.7 F 18.1                 2  0.1000
+  /RMII_RXD0               U1.58 to R509.2            12.12    477  B 6.9 F 5.2                   2  0.1000
+  /RMII_RXD1               U1.60 to R510.2            12.00    472  B 7.5 F 4.5                   2  0.1000
+  /RMII_CRS_DV             U1.57 to R511.2            12.36    487  B 6.2 F 6.1                   2  0.1000
+  /ETH_REFCLK_ALT          U1.25 to R508.1            56.44   2222  B 49.7 F 6.3                  4  0.1000
+  /ethernet/PHY_CLKO       U7.14 to R506.1             2.33     92  F 2.3                         0  0.1000
+PASS      R1  clock to the PHY against clock to the MAC: R506.2 to U1.93 40.75 mm / 1604 mil, R506.2 to U7.10 40.75 mm / 1604 mil, difference 0 mil
+                (limit 200 mil, source IP101G data sheet p.55 "as long as", 200 mil project)
+INFO      R2  /RMII_REF_CLK: 72.20 mm / 2842 mil, 4 vias
+INFO      R2  /RMII_TXD0: 16.86 mm / 664 mil, 2 vias
+INFO      R2  /RMII_TXD1: 17.76 mm / 699 mil, 3 vias
+INFO      R2  /RMII_TX_EN: 38.84 mm / 1529 mil, 2 vias
+INFO      R2  /RMII_RXD0: 12.12 mm / 477 mil, 2 vias
+INFO      R2  /RMII_RXD1: 12.00 mm / 472 mil, 2 vias
+INFO      R2  /RMII_CRS_DV: 12.36 mm / 487 mil, 2 vias
+INFO      R2  /ETH_REFCLK_ALT: 56.44 mm / 2222 mil, 4 vias
+INFO      R2  /ethernet/PHY_CLKO: 2.33 mm / 92 mil, 0 vias
 
 == Ethernet pairs, U7 to P1
   net                      path                          mm    mil  layers on path (mm)        vias  widths on path (mm)
-  /ETH_TX_P                U7.30 to P1.a2             62.91   2477  F 7.1 In2 55.3                1  0.1082 0.1041
-  /ETH_TX_N                U7.29 to P1.a3             62.70   2468  F 6.2 In2 56.2                1  0.1082 0.1041
-  /ETH_RX_P                U7.27 to P1.a5             67.82   2670  F 3.9 In2 63.7                1  0.1082 0.1041
-  /ETH_RX_N                U7.26 to P1.a6             67.82   2670  F 4.0 In2 62.8                1  0.1082 0.1041
-PASS      E1  /ETH_TX_P width and gap: 100 % at width, 95 % side by side, 90 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+  /ETH_TX_P                U7.30 to P1.a2             64.25   2530  F 14.4 In2 49.3               2  0.1082 0.1041
+  /ETH_TX_N                U7.29 to P1.a3             64.25   2530  F 13.3 In2 49.7               2  0.1082 0.1041
+  /ETH_RX_P                U7.27 to P1.a5             68.90   2713  F 11.8 In2 56.6               2  0.1082 0.1041
+  /ETH_RX_N                U7.26 to P1.a6             68.90   2713  F 11.4 In2 57.0               2  0.1082 0.1041
+PASS      E1  /ETH_TX_P width and gap: 100 % at width, 90 % side by side, 84 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      E1  /ETH_TX_N width and gap: 100 % at width, 93 % side by side, 90 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      E1  /ETH_TX_N width and gap: 100 % at width, 90 % side by side, 84 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      E1  /ETH_RX_P width and gap: 100 % at width, 96 % side by side, 91 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      E1  /ETH_RX_P width and gap: 100 % at width, 91 % side by side, 85 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-PASS      E1  /ETH_RX_N width and gap: 100 % at width, 93 % side by side, 91 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
+PASS      E1  /ETH_RX_N width and gap: 100 % at width, 91 % side by side, 84 % at gap (limit >= 90 % at 0.1041 mm +/-0.002, gap 0.1501 mm (0.1082 and
                 0.1999 mm on In2.Cu), source fabricator's calculator)
-INFO      E2  /ETH_TX length difference: 9 mil (source IP101G data sheet p.55 (no figure))
+INFO      E2  /ETH_TX length difference: 0 mil (source IP101G data sheet p.55 (no figure))
 INFO      E2  /ETH_RX length difference: 0 mil (source IP101G data sheet p.55 (no figure))
-PASS      E3  /ETH_TX_P vias near U7 or D501: 0 of 1 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to the device",
-                6.0 mm project)
-PASS      E3  /ETH_TX_N vias near U7 or D501: 0 of 1 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to the device",
-                6.0 mm project)
-PASS      E3  /ETH_RX_P vias near U7 or D501: 0 of 1 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to the device",
-                6.0 mm project)
-PASS      E3  /ETH_RX_N vias near U7 or D501: 0 of 1 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to the device",
-                6.0 mm project)
+PASS      E3  /ETH_TX_P vias near U7, D501, D604 or D605: 0 of 2 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to
+                the device", 6.0 mm project)
+PASS      E3  /ETH_TX_N vias near U7, D501, D604 or D605: 0 of 2 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to
+                the device", 6.0 mm project)
+PASS      E3  /ETH_RX_P vias near U7, D501, D604 or D605: 0 of 2 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to
+                the device", 6.0 mm project)
+PASS      E3  /ETH_RX_N vias near U7, D501, D604 or D605: 0 of 2 further (limit 6.0 mm from a pad, source IP101G data sheet p.55 "vias only close to
+                the device", 6.0 mm project)
+PASS      E4  /ETH_TX_P P1.a2 to its first clamp: D604.2, 2.81 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp, source project judgement:
+                owner's item 4 of 2026-12-14, the clamps at the contacts)
+PASS      E4  /ETH_TX_N P1.a3 to its first clamp: D604.1, 2.81 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp, source project judgement:
+                owner's item 4 of 2026-12-14, the clamps at the contacts)
+PASS      E4  /ETH_RX_P P1.a5 to its first clamp: D605.2, 2.81 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp, source project judgement:
+                owner's item 4 of 2026-12-14, the clamps at the contacts)
+PASS      E4  /ETH_RX_N P1.a6 to its first clamp: D605.1, 2.81 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp, source project judgement:
+                owner's item 4 of 2026-12-14, the clamps at the contacts)
 
 == P4 supplies and core DCDC (INFO)
-INFO      V1  VDD_HP pin: mm to nearest 100 nF: 26 1.41 C208, 54 1.44 C217, 76 3.49 C227, 91 1.37 C231
-INFO      V1  VDD_FLASH pin: mm to nearest 100 nF: 30 3.41 C210, 71 13.48 C210
-INFO      V1  VDD_PSRAM pin: mm to nearest 100 nF: 59 5.93 C219, 67 7.94 C219, 72 9.40 C219
-INFO      V1  VDD_MIPI pin: mm to nearest 100 nF: 41 1.63 C212, 73 10.00 C212
+INFO      V1  VDD_HP pin: mm to nearest 100 nF: 26 1.48 C208, 54 2.20 C217, 76 2.98 C227, 91 2.98 C231
+INFO      V1  VDD_FLASH pin: mm to nearest 100 nF: 30 2.98 C210, 71 12.82 C210
+INFO      V1  VDD_PSRAM pin: mm to nearest 100 nF: 59 1.51 C221, 67 2.16 C221, 72 3.76 C221
+INFO      V1  VDD_MIPI pin: mm to nearest 100 nF: 41 1.48 C212, 73 10.13 C212
 INFO      V1  /p4-core/VDDO_4 pin: mm to nearest 100 nF: 74 none
-INFO      V1  /p4-core/3V3_USBPHY pin: mm to nearest 100 nF: 51 2.62 C215
-INFO      V1  3V3 pin: mm to nearest 100 nF: 9 1.70 C205, 21 1.70 C206, 62 1.97 C220, 75 1.41 C226, 77 1.41 C229, 85 4.04 C229, 96 4.35 C233, 101 2.77
-                C233, 102 2.48 C233
-INFO      V3  VDD_HP pin: mm to nearest 1 uF or more: 26 5.18 C207, 54 13.52 C203, 76 6.97 C203, 91 10.35 C203
-INFO      V3  VDD_FLASH pin: mm to nearest 1 uF or more: 30 4.50 C209, 71 1.43 C222
-INFO      V3  VDD_PSRAM pin: mm to nearest 1 uF or more: 59 1.39 C218, 67 1.39 C223, 72 2.24 C223
-INFO      V3  VDD_MIPI pin: mm to nearest 1 uF or more: 41 4.97 C213, 73 3.48 C224
-INFO      V3  /p4-core/VDDO_4 pin: mm to nearest 1 uF or more: 74 4.80 C225
-INFO      V3  /p4-core/3V3_USBPHY pin: mm to nearest 1 uF or more: 51 4.04 C216
-INFO      V3  3V3 pin: mm to nearest 1 uF or more: 9 4.32 C204, 21 6.62 C204, 62 13.02 C228, 75 10.08 C228, 77 9.74 C202, 85 9.40 C202, 96 6.76 C234,
-                101 5.12 C234, 102 4.80 C234
+INFO      V1  3V3 pin: mm to nearest 100 nF: 9 10.96 C229, 21 11.68 C215, 51 2.79 C215, 62 5.15 C226, 75 2.72 C229, 77 2.02 C229, 85 3.09 C229, 96
+                6.81 C229, 101 8.54 C229, 102 8.89 C229
+INFO      V3  VDD_HP pin: mm to nearest 1 uF or more: 26 1.16 C244, 54 1.50 C245, 76 1.28 C249, 91 1.16 C251
+INFO      V3  VDD_FLASH pin: mm to nearest 1 uF or more: 30 1.16 C209, 71 1.80 C222
+INFO      V3  VDD_PSRAM pin: mm to nearest 1 uF or more: 59 1.44 C218, 67 1.47 C246, 72 1.41 C223
+INFO      V3  VDD_MIPI pin: mm to nearest 1 uF or more: 41 1.15 C213, 73 1.18 C224
+INFO      V3  /p4-core/VDDO_4 pin: mm to nearest 1 uF or more: 74 3.11 C225
+INFO      V3  3V3 pin: mm to nearest 1 uF or more: 9 1.16 C205, 21 1.37 C206, 51 3.33 C220, 62 1.52 C220, 75 1.16 C247, 77 1.36 C247, 85 1.16 C230, 96
+                1.41 C232, 101 1.18 C233, 102 1.16 C233
 INFO      V2  /p4-core/VDD_HP_SW track: 2.85 mm / 112 mil, 0 vias
-INFO      V2  /p4-core/FB_DCDC track: 7.46 mm / 294 mil, 0 vias
-INFO      V2  /p4-core/EN_DCDC track: 9.64 mm / 379 mil, 0 vias
+INFO      V2  /p4-core/FB_DCDC track: 8.71 mm / 343 mil, 2 vias
+INFO      V2  /p4-core/EN_DCDC track: 10.23 mm / 403 mil, 2 vias
 INFO      V4  U4 input loop (C202): C202 pad 1 to VIN 1.71 mm, GND pin to C202 pad 2 2.80 mm, area through the four pad centres 3.9 mm2, GND vias
-                within 1.2 mm: C202 2, U4 pin 2 1 (source tlv62569 p.13 section 10.1: input and output capacitors and the inductor as close as
+                within 1.2 mm: C202 1, U4 pin 2 1 (source tlv62569 p.13 section 10.1: input and output capacitors and the inductor as close as
                 possible to the IC)
-INFO      V4  U5 input loop (C108): C108 pad 1 to VIN 2.32 mm, GND pin to C108 pad 2 4.39 mm, area through the four pad centres 4.1 mm2, GND vias
-                within 1.2 mm: C108 1, U5 pin 2 1 (source tlv62569 p.13 section 10.1: input and output capacitors and the inductor as close as
-                possible to the IC)
+INFO      V4  U13 input loop (C108): C108 pad 1 to VIN 2.58 mm, GND pin to C108 pad 2 1.84 mm, area through the four pad centres 4.4 mm2, GND vias
+                within 1.2 mm: C108 2, U13 pin 15/16 1 (source tps62130 p.28 section 11.1: input and output capacitance as close as possible to the IC
+                pins, loops of high di/dt as small as possible)
 
-Summary: 140 PASS, 0 FAIL, 0 EXCEPTION, 0 WARN, 70 INFO
+== P4 supply pins against their own capacitors, ADC capacitors, LDO links
+PASS      V5  U1.9 (3V3): C205 1uF 1.16 mm straight, 0.56 mm of copper between the pads (1.28 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via]; C204 10uF 6.3V 1.94 mm straight, 1.57 mm of copper between the pads (2.50 mm pad centre to pad centre), 0 vias [<= 4.0 mm]
+                (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.21 (3V3): C206 1uF 1.37 mm straight, 1.06 mm of copper between the pads (1.89 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.26 (VDD_HP): C244 4.7uF 6.3V 1.16 mm straight, 0.56 mm of copper between the pads (1.16 mm pad centre to pad centre), 0 vias [<= 1.5
+                mm, no via]; C208 100nF 1.48 mm straight, 1.45 mm of copper between the pads (2.08 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+EXCEPTION V5  U1.30 (VDD_FLASH): C209 1uF 1.16 mm straight, 0.56 mm of copper between the pads (1.26 mm pad centre to pad centre), 0 vias [<= 3.5 mm,
+                no via]; C210 100nF 2.98 mm straight, 2.98 mm of copper between the pads (3.47 mm pad centre to pad centre), 2 vias [<= 3.5 mm, no
+                via] [exception: C210 (100 nF) stands behind C209 and is joined on B.Cu through two vias: on F.Cu the flash lanes pass on both sides
+                of the two capacitors. C209 (1 uF) is on the pin without a via] (limit per capacitor in [ ], source project judgement: PDN study of
+                2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.41 (VDD_MIPI): C213 1uF 1.15 mm straight, 0.56 mm of copper between the pads (1.16 mm pad centre to pad centre), 0 vias [<= 1.0 mm,
+                no via]; C212 100nF 1.48 mm straight, 1.45 mm of copper between the pads (2.08 mm pad centre to pad centre), 0 vias [<= 1.5 mm, no
+                via]; C211 10nF 1.48 mm straight, 1.45 mm of copper between the pads (2.08 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no via]
+                (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+EXCEPTION V5  U1.51 (3V3): C214 10nF 1.72 mm straight, 2.75 mm of copper between the pads (3.14 mm pad centre to pad centre), 2 vias [<= 3.0 mm]; C215
+                100nF 2.79 mm straight, 4.32 mm of copper between the pads (4.72 mm pad centre to pad centre), 2 vias [<= 3.0 mm]; C216 4.7uF 6.3V
+                3.56 mm straight, 5.37 mm of copper between the pads (5.77 mm pad centre to pad centre), 2 vias [<= 3.0 mm] [exception: no capacitor
+                fits in front of pin 51 between the two USB pairs: the pin goes down its ring via and its three capacitors hang on B.Cu links, two
+                vias each. Lead's decision of 2026-12-19: no ring change] (limit per capacitor in [ ], source project judgement: PDN study of
+                2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.54 (VDD_HP): C245 4.7uF 6.3V 1.50 mm straight, 1.28 mm of copper between the pads (2.11 mm pad centre to pad centre), 0 vias [<= 1.5
+                mm, no via]; C217 100nF 2.20 mm straight, 2.14 mm of copper between the pads (3.03 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.59 (VDD_PSRAM): C218 1uF 1.44 mm straight, 1.19 mm of copper between the pads (2.02 mm pad centre to pad centre), 0 vias [<= 1.5 mm,
+                no via]; C219 100nF 2.13 mm straight, 2.05 mm of copper between the pads (2.94 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.62 (3V3): C220 1uF 1.52 mm straight, 1.32 mm of copper between the pads (2.15 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.67 (VDD_PSRAM): C246 1uF 1.47 mm straight, 1.23 mm of copper between the pads (2.06 mm pad centre to pad centre), 0 vias [<= 1.5 mm,
+                no via]; C221 100nF 2.16 mm straight, 2.10 mm of copper between the pads (2.98 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.71 (VDD_FLASH): C222 1uF 1.80 mm straight, 1.71 mm of copper between the pads (2.54 mm pad centre to pad centre), 0 vias [<= 2.5 mm,
+                no via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.72 (VDD_PSRAM): C223 1uF 1.41 mm straight, 1.14 mm of copper between the pads (1.97 mm pad centre to pad centre), 0 vias [<= 2.0 mm,
+                no via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.73 (VDD_MIPI): C224 1uF 1.18 mm straight, 0.58 mm of copper between the pads (1.40 mm pad centre to pad centre), 0 vias [<= 2.5 mm,
+                no via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.74 (/p4-core/VDDO_4): C225 1uF 3.11 mm straight, 3.19 mm of copper between the pads (3.80 mm pad centre to pad centre), 0 vias [<=
+                3.5 mm] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+EXCEPTION V5  U1.75 (3V3): C247 1uF 1.16 mm straight, 0.56 mm of copper between the pads (1.18 mm pad centre to pad centre), 0 vias [<= 1.5 mm, no
+                via]; C226 100nF 2.99 mm straight, 3.00 mm of copper through the plane, 2 vias [<= 2.5 mm, no via]; C248 10uF 6.3V 3.32 mm straight,
+                5.04 mm of copper through the plane, 2 vias [<= 3.0 mm, no via] [exception: C247 (1 uF) is on the pin without a via; one 0402 fits in
+                front of a pin, so C226 and C248 stand in the second ring and are joined through the 3V3 plane, two vias each. Lead's decision of
+                2026-12-19] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.76 (VDD_HP): C249 4.7uF 6.3V 1.28 mm straight, 0.87 mm of copper between the pads (1.70 mm pad centre to pad centre), 0 vias [<= 1.5
+                mm, no via]; C227 100nF 2.98 mm straight, 2.87 mm of copper between the pads (3.51 mm pad centre to pad centre), 0 vias [<= 3.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.77 (3V3): C250 1uF 1.61 mm straight, 1.44 mm of copper between the pads (2.27 mm pad centre to pad centre), 0 vias [<= 1.5 mm, no
+                via]; C229 100nF 2.02 mm straight, 1.87 mm of copper between the pads (2.54 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no via];
+                C228 10uF 6.3V 2.71 mm straight, 2.65 mm of copper between the pads (3.75 mm pad centre to pad centre), 0 vias [<= 3.0 mm, no via]
+                (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.85 (3V3): C230 1uF 1.16 mm straight, 0.56 mm of copper between the pads (1.21 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+EXCEPTION V5  U1.91 (VDD_HP): C251 4.7uF 6.3V 1.16 mm straight, 0.56 mm of copper between the pads (1.16 mm pad centre to pad centre), 0 vias [<= 1.5
+                mm, no via]; C231 100nF 2.98 mm straight, 3.07 mm of copper between the pads (3.74 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via] [exception: C251 (4.7 uF) is on the pin without a via; C231 (100 nF) stands behind it on the same F.Cu line, 0.6 mm over its 2.5
+                mm. Lead's decision of 2026-12-19: no ring change] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14
+                (table D); sheet p4-core)
+PASS      V5  U1.96 (3V3): C232 1uF 1.41 mm straight, 1.13 mm of copper between the pads (1.96 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.101 (3V3): C233 1uF 1.18 mm straight, 0.58 mm of copper between the pads (1.40 mm pad centre to pad centre), 0 vias [<= 2.0 mm, no
+                via] (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V5  U1.102 (3V3): C235 1uF 1.41 mm straight, 1.14 mm of copper between the pads (1.97 mm pad centre to pad centre), 0 vias [<= 2.5 mm, no
+                via]; C234 10uF 6.3V 2.46 mm straight, 2.13 mm of copper between the pads (3.19 mm pad centre to pad centre), 0 vias [<= 4.0 mm]
+                (limit per capacitor in [ ], source project judgement: PDN study of 2026-12-14 (table D); sheet p4-core)
+PASS      V6  capacitors of a pin not in the sheet's order (mm of copper): none (limit nearest first, as the sheet lists them, source project: sheet
+                p4-core)
+PASS      V7  U1.17 (/ACC_ID_ADC) ADC capacitor: C240 3.02 mm straight, 2.55 mm of copper between the pads (3.22 mm pad centre to pad centre), 0 vias
+                (limit 3.0 mm of copper between the pads (judged), source Espressif HDG p.19 "near the pin" (no figure))
+PASS      V7  U1.18 (/VSYS_SENSE) ADC capacitor: C241 2.98 mm straight, 2.38 mm of copper between the pads (2.98 mm pad centre to pad centre), 0 vias
+                (limit 3.0 mm of copper between the pads (judged), source Espressif HDG p.19 "near the pin" (no figure))
+PASS      V7  U1.19 (/USBC_CC1_SENSE) ADC capacitor: C242 3.04 mm straight, 2.62 mm of copper between the pads (3.30 mm pad centre to pad centre), 0
+                vias (limit 3.0 mm of copper between the pads (judged), source Espressif HDG p.19 "near the pin" (no figure))
+PASS      V7  U1.20 (/USBC_CC2_SENSE) ADC capacitor: C243 1.17 mm straight, 0.56 mm of copper between the pads (1.32 mm pad centre to pad centre), 0
+                vias (limit 3.0 mm of copper between the pads (judged), source Espressif HDG p.19 "near the pin" (no figure))
+EXCEPTION V8  VDD_FLASH link pin 71 to pin 30: 17.53 mm, 2 vias, layers (mm) B 15.5 F 2.0; narrowest 0.20 mm beyond the pad entries, 9.8 mm of it 1 mm
+                wide or more [exception: pins 71 and 30 lie 10.65 mm apart in a straight line (east side to south side): the link cannot be 10 mm. It
+                runs on B.Cu under the chip, 1.0 mm wide between the exposed pad's vias, into C209's pad] (limit 10.0 mm, 2 vias; width INFO, source
+                project judgement (baseline of 2026-12-14, F7); HDG p.24 gives no width for these rails)
+EXCEPTION V8  VDD_PSRAM link pin 72 to pin 59: 10.75 mm, 2 vias, layers (mm) F 3.5 In2 6.6; narrowest 0.10 mm beyond the pad entries, 4.6 mm of it 1
+                mm wide or more [exception: each end goes through the pin's own 1 uF first (C223 at pin 72, C218 at pin 59: 3.5 mm of F.Cu in all);
+                between them 6.6 mm on In2.Cu, the band under the east pad row 1.0 mm wide] (limit 10.0 mm, 2 vias; width INFO, source project
+                judgement (baseline of 2026-12-14, F7); HDG p.24 gives no width for these rails)
+PASS      V8  VDD_PSRAM link pin 72 to pin 67: 8.03 mm, 2 vias, layers (mm) F 3.5 In2 3.9; narrowest 0.10 mm beyond the pad entries, 1.8 mm of it 1 mm
+                wide or more (limit 10.0 mm, 2 vias; width INFO, source project judgement (baseline of 2026-12-14, F7); HDG p.24 gives no width for
+                these rails)
+EXCEPTION V8  VDD_MIPI link pin 73 to pin 41: 14.39 mm, 2 vias, layers (mm) F 2.8 In2 11.5; narrowest 0.20 mm beyond the pad entries, 6.2 mm of it 1
+                mm wide or more [exception: pins 73 and 41 lie 8.67 mm apart in a straight line (east side to south side); the link runs on In2.Cu
+                under the chip between the exposed pad's vias into C211's pad] (limit 10.0 mm, 2 vias; width INFO, source project judgement (baseline
+                of 2026-12-14, F7); HDG p.24 gives no width for these rails)
+
+Summary: 170 PASS, 0 FAIL, 12 EXCEPTION, 0 WARN, 72 INFO

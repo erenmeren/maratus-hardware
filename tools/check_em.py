@@ -16,7 +16,7 @@ energy stayed 15 to 22 dB under its peak for an hour, with Mur or with PML side 
 
 First it solves a single strip of the board's 50 ohm width against Hammerstad and Jensen's formula.
 
-Since 2026-12-14 the copper of the layers that carry the tracks (THICK) has the stack-up's thickness, and the outer
+The copper of the layers that carry the tracks (THICK) has the stack-up's thickness, and the outer
 layers have a solder mask (MASK, assumed as in tools/check_impedance.py: on the laminate, over and beside the copper;
 also over the pads, which are bare on the board). Without the two the pair read about 130 ohm on the outer layer and
 105 ohm on the inner one, and that step, which the board does not have, hid what the vias do. The planes stay sheets.
@@ -58,11 +58,11 @@ THICK = {"F.Cu": 1, "In2.Cu": -1, "B.Cu": -1}
 MASK = (0.02, 3.8)          # ASSUMED solder mask on F.Cu and B.Cu, as tools/check_impedance.py: thickness mm, dielectric constant
 # name: the pair's nets (P, N), the box x0, y0, x1, y1 in board mm, the pair's layer where it crosses y0 and where it
 # crosses y1 (both lines must cross both edges straight)
-# Since 2026-12-13 (six layers) both pairs go from F.Cu down to the inner signal layer and run on between two ground
+# Both pairs go from F.Cu down to the inner signal layer and run on between two ground
 # planes; the vias go on to B.Cu as stubs. The driven edge (y0) is the one on F.Cu.
-CASES = {"dsi-d1-inner": (("DSI_D1_P", "DSI_D1_N"), (40.9, 31.2, 45.3, 35.6), ("F.Cu", "In2.Cu"),
-                          "the DSI D1 pair goes from F.Cu at the P4 down to In2.Cu through two vias, three ground vias beside them"),
-         "eth-tx-via": (("ETH_TX_P", "ETH_TX_N"), (65.4, 22.6, 70.2, 27.0), ("F.Cu", "In2.Cu"),
+CASES = {"dsi-d1-inner": (("DSI_D1_P", "DSI_D1_N"), (39.0, 31.6, 43.6, 36.487), ("F.Cu", "In2.Cu"),
+                          "the DSI D1 pair goes from F.Cu south of the P4 down to In2.Cu through two vias, a ground via on each side"),
+         "eth-tx-via": (("ETH_TX_P", "ETH_TX_N"), (65.6, 22.8, 70.2, 27.5), ("F.Cu", "In2.Cu"),
                         "the Ethernet TX pair goes from F.Cu at the PHY down to In2.Cu through two vias at the ESD array")}
 
 
@@ -126,7 +126,7 @@ def extract(path, nets, box, layers):
         for net in nets:
             hit = [(mm(t.GetStart().x), mm(t.GetWidth())) for t in b.GetTracks()
                    if t.GetClass() == "PCB_TRACK" and t.GetNetname().split("/")[-1] == net and t.GetLayerName() == layer
-                   and t.GetStart().x == t.GetEnd().x and min(mm(t.GetStart().y), mm(t.GetEnd().y)) < edge - 0.1
+                   and abs(t.GetStart().x - t.GetEnd().x) <= 1000 and min(mm(t.GetStart().y), mm(t.GetEnd().y)) < edge - 0.1
                    and max(mm(t.GetStart().y), mm(t.GetEnd().y)) > edge + 0.1]
             if len(hit) != 1:
                 sys.exit(f"check_em: {net} does not cross y = {edge} once, straight and on {layer} ({len(hit)} tracks): move the box")

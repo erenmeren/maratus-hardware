@@ -1,14 +1,16 @@
-"""Grid router for group long (after out/critdev/p4/maze2.py: negotiated congestion, PathFinder).
+"""Grid router for group long (negotiated congestion, PathFinder).
 
   python3 lmaze.py BOARD CRIT.json JOBS.json OUT.json [passes]
 
-CRIT.json: critical.ZONES / NO_B / NO_F after critical.build() (critinfo.py).
+CRIT.json: critical.ZONES / NO_B / NO_F / NO_TRACK / NO_VIA after critical.build(), and the P4's courtyard (critinfo.py).
 JOBS.json: [{"name", "net", "w", "box": [x0,y0,x1,y1], "a": TERM, "b": TERM, "via": cost_mm, "layers": ["F","B"],
              "fcost": factor of an F.Cu step}]
 TERM: {"pad": [ref, num]} | {"island": [["pad", ref, num] | ["seg", L, x0, y0, x1, y1, half] | ["via", x, y, r]]}
-Rules on top of maze2: board edge 0.5 mm (rounded corners), NPTH holes, screw holes 3 mm, 0.3 mm edge to edge from
+Rules: board edge 0.5 mm (rounded corners), NPTH holes, screw holes 3 mm, 0.3 mm edge to edge from
 the fast nets' tracks on the same layer, crossings of a fast track on the other layer only at a right angle, no via
-in the In2.Cu areas of other nets, no via under the P4, NO_B / NO_F.
+in the plane areas of other nets (critical.ZONES) or in critical.NO_VIA, no via under the P4, NO_B / NO_F / NO_TRACK.
+The tracks on In2.Cu stop vias (through vias only), 0.3 mm edge to edge
+if the track is a fast one; the routes themselves stay on F.Cu and B.Cu.
 OUT.json: {name: {"tracks": [[net, layer, width, pts]], "vias": [[net, x, y]]}} or {name: {"fail": "..."}}.
 """
 import ctypes, json, math, os, sys
@@ -23,8 +25,8 @@ VR = 0.2            # via radius (0.4 / 0.2)
 FASTSP = 0.3        # edge to edge from a fast track on the same layer (three times the gap)
 EDGE = 0.5          # copper to board edge (board setting)
 W_, H_ = 74.0, 72.0
-HOLES = [(3.5, 10.5), (70.5, 3.5), (3.5, 68.5), (70.5, 68.5), (23.0, 68.3)]   # mech.HOLES since 2026-12-13
-CHIP = (39.355, 15.855, 50.645, 27.145)     # U1 courtyard: no new via under the chip
+HOLES = [(3.5, 10.5), (70.5, 3.5), (3.5, 68.5), (70.5, 68.5), (23.0, 68.3)]   # mech.HOLES
+CHIP = None         # U1's courtyard, from CRIT.json: no new via under the chip
 MM = pcbnew.ToMM
 LIB = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), "astar.so"))
 LIB.astar.restype = ctypes.c_int64
@@ -35,7 +37,7 @@ for a in ("/USBC", "/USBC_CONN", "/ACC_USB"):
     FAST |= {a + "_DP", a + "_DN"}
 FAST |= {"/SDIO_CLK", "/SDIO_CMD", "/SDIO_D0", "/SDIO_D1", "/SDIO_D2", "/SDIO_D3"}
 FAST |= {"/wifi/" + n[1:] + "_C5" for n in list(FAST) if n.startswith("/SDIO")}
-FAST |= {"/RMII_REF_CLK", "/ETH_REFCLK_ALT", "/ethernet/PHY_CLKI", "/ethernet/PHY_CLKO"}
+FAST |= {"/RMII_REF_CLK", "/ethernet/PHY_CLKO"}      # ETH_REFCLK_ALT is one of the routes: static while R508 is unfitted
 NEAR = 6.0             # cost factor of a step closer than FASTSP to a fast track (allowed for short runs only)
 IMP = ("/DSI", "/CSI", "/RMII", "/ETH_", "/ethernet/PHY_", "/SDIO", "/wifi/SDIO", "/USBC_D", "/USBC_CONN", "/ACC_USB")
 DIRS = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]     # (dj, di); k -> angle 45k deg (y down)
@@ -49,7 +51,7 @@ def items(board):
         if t.GetClass() == "PCB_VIA":
             out.append((n, "FB", "circ", (MM(t.GetPosition().x), MM(t.GetPosition().y), MM(t.GetWidth(pcbnew.F_Cu)) / 2)))
         else:
-            lay = {pcbnew.F_Cu: "F", pcbnew.B_Cu: "B"}.get(t.GetLayer())
+            lay = {pcbnew.F_Cu: "F", pcbnew.B_Cu: "B", pcbnew.In2_Cu: "I"}.get(t.GetLayer())     # I: stops vias only
             if lay:
                 s, e = t.GetStart(), t.GetEnd()
                 out.append((n, lay, "seg", (MM(s.x), MM(s.y), MM(e.x), MM(e.y), MM(t.GetWidth()) / 2)))
@@ -183,6 +185,8 @@ class Job:
             else:                                    # other signals: the board rule, 0.09 mm
                 c, mg = job.get("clr", 0.09), job.get("margin", 0.004)
             for L in lays:
+                if L == "I":
+                    continue
                 gr.stamp(tr[L], kind, g, c + hw + mg)
                 if fast:
                     r = gr.region(kind, g, FASTSP + hw + MARGIN)
@@ -190,7 +194,7 @@ class Job:
                         j0, j1, i0, i1, m = r
                         self.pen[L][j0:j1, i0:i1][m] = NEAR
             gr.stamp(vb, kind, g, (FASTSP if fast else c) + VR + mg)
-            if fast:        # crossing on the other layer: only at a right angle
+            if fast and lays != "I":        # crossing on the other layer: only at a right angle (In2.Cu lies between two planes)
                 x0, y0, x1, y1, h = g
                 if math.hypot(x1 - x0, y1 - y0) < 1e-6:
                     continue
@@ -218,10 +222,15 @@ class Job:
             gr.stamp(vb, "rect", b, VR + 0.01)
         for b in crit["NO_F"]:
             gr.stamp(tr["F"], "rect", b, hw + 0.01)
+        for lay, b in crit.get("NO_TRACK", []):
+            if lay[0] in "FB":
+                gr.stamp(tr[lay[0]], "rect", b, hw + 0.01)
+        for b in crit.get("NO_VIA", []):
+            gr.stamp(vb, "rect", b, VR + 0.01)
         for lay, zn, b in crit["ZONES"]:
             if zn != net:
                 gr.stamp(vb, "rect", b, VR + 0.05)
-        gr.stamp(vb, "rect", CHIP, 0.0)
+        gr.stamp(vb, "rect", crit["CHIP"], 0.0)
         for b in job.get("keep", []):
             for l in (b[4] if len(b) > 4 else "FB"):
                 gr.stamp(tr[l], "rect", b[:4], hw)

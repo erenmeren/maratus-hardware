@@ -39,11 +39,13 @@ WARN_K = 10.0       # project figure
 
 # net (last part of the name), sources, {sink part: amperes}, where the current comes from.
 # A part named here stands for all its pads on that net; they share its current equally.
+# U13 is the 3.3 V converter: 0.96 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
+# 94 % at 1 A from 5 V, so it draws a little less).
 SPEC = "design-spec section 3"
 CASES = [
     ("VIN", ["P1"], {"U6": 1.75}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
     ("VBUS", ["J1"], {"U6": 1.75}, f"{SPEC}: the same budget from the USB-C port"),
-    ("5V_SYS", ["U6"], {"U5": 0.96, "U9": 0.638, "R703": 0.15},
+    ("5V_SYS", ["U6"], {"U13": 0.96, "U9": 0.638, "R703": 0.15},
      f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer"),
     ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
     ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43},
@@ -320,6 +322,7 @@ def report(geom, only, out):
     for net, sources, sinks, basis in CASES:
         if only and net not in only:
             continue
+        refs = {p["ref"] for p in geom["nets"][net]["pads"]}
         say()
         say(f"== {net}: from {', '.join(sources)} to " + ", ".join(f"{r} {a:g} A" for r, a in sinks.items()))
         say(f"   currents: {basis}")

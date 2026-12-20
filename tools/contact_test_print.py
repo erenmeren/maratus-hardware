@@ -1,5 +1,5 @@
 """Print parts to try the Core's single rear contacts against two Dock spring pins (owner, 2026-12-12; design-spec
-section 7). Separate from the Core and the Docks: nothing here is read by enclosure.py, dock.py or dock_print.py.
+section 7). Separate from the Core and the Dock: nothing here is read by enclosure.py, dock.py or dock_print.py.
   out/tools/cadenv/bin/python tools/contact_test_print.py [PRINT_DIR]
 writes mechanical/contact-test/ and, if PRINT_DIR is given, copies the STLs there.
 
@@ -23,7 +23,7 @@ Parts, from Mill-Max's data sheets in docs/reference/:
   little crooked is put straight there. Tips 1.0 mm above the guide plate's face, so a pin is pressed
   0.9 mm when the plate lies in the block; a sheet of paper (about 0.1 mm) under the plate takes 0.1 mm off. The two
   SMD pins' stroke is to be found here: if the plate does not lie flat, add paper.
-Magnets as the Core and the Docks: two 10 x 2 mm N42 discs at x = +-23.5, y = +10.5 from the field's centre, behind a
+Magnets as the Core and the Dock: two 10 x 2 mm N42 discs at x = +-23.5, y = +10.5 from the field's centre, behind a
 0.5 mm skin in the plate, 0.1 mm under the face in the block.
 """
 import pathlib

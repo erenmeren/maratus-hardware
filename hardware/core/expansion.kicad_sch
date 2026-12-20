@@ -1171,6 +1171,530 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Power_Protection:TPD4E02B04DQA"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 2.54 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TPD4E02B04DQA"
+				(at 7.62 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
+				(at 7.62 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf"
+				(at 2.54 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "ESD protection USB HDMI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USON*2.5x1.0mm*P0.5mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPD4E02B04DQA_0_0"
+				(pin passive line
+					(at 2.54 -15.24 90)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TPD4E02B04DQA_0_1"
+				(rectangle
+					(start -5.08 12.7)
+					(end 5.08 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 10.16) (xy 2.54 10.16)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 2.54 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 -7.62) (xy 2.54 -7.62)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 10.16) (xy 0 9.525) (xy 0 10.795) (xy -1.27 10.16)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 5.08) (xy 0 4.445) (xy 0 5.715) (xy -1.27 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -2.54) (xy 0 -3.175) (xy 0 -1.905) (xy -1.27 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -7.62) (xy 0 -8.255) (xy 0 -6.985) (xy -1.27 -7.62)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 10.16) (xy 2.54 -12.7)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 5.08)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -2.54)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -7.62)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "TPD4E02B04DQA_1_1"
+				(polyline
+					(pts
+						(xy -1.524 9.525) (xy -1.27 9.779) (xy -1.27 10.541) (xy -1.016 10.795)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 4.445) (xy -1.27 4.699) (xy -1.27 5.461) (xy -1.016 5.715)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -3.175) (xy -1.27 -2.921) (xy -1.27 -2.159) (xy -1.016 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 -8.255) (xy -1.27 -8.001) (xy -1.27 -7.239) (xy -1.016 -6.985)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 10.16) (xy -2.54 9.525) (xy -2.54 10.795) (xy -1.27 10.16)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 5.08) (xy -2.54 4.445) (xy -2.54 5.715) (xy -1.27 5.08)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -2.54) (xy -2.54 -3.175) (xy -2.54 -1.905) (xy -1.27 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -7.62) (xy -2.54 -8.255) (xy -2.54 -6.985) (xy -1.27 -7.62)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -7.62 10.16 0)
+					(length 2.54)
+					(name "IO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 5.08 0)
+					(length 2.54)
+					(name "IO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "IO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -7.62 0)
+					(length 2.54)
+					(name "IO4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin free line
+					(at -7.62 -10.16 0)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin free line
+					(at -7.62 -5.08 0)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -15.24 90)
+					(length 2.54)
+					(hide yes)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin free line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin free line
+					(at -7.62 7.62 0)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Power_Protection:TPD4E05U06DQA"
 			(pin_names
 				(offset 0)
@@ -2054,7 +2578,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4c776b95-dd87-5160-985e-bfb7f118592f")
+		(uuid "0acee43e-c631-58be-98bc-77c1ceff2b6d")
 	)
 	(text "10k pull-up, 10k series, clamp to the rails; the 0.1 uF sits at the ADC pin on p4-core"
 		(exclude_from_sim no)
@@ -2067,6 +2591,18 @@
 		)
 		(uuid "6da35adf-5791-5253-a47c-722b8ec4aa1b")
 	)
+	(text "Ethernet pairs"
+		(exclude_from_sim no)
+		(at 125.73 107.95 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cdde18d-f136-57ee-909a-1e5f0b61af0f")
+	)
 	(text "100R series, 10k pull-ups, ESD array on the pad side"
 		(exclude_from_sim no)
 		(at 224.79 29.21 0)
@@ -2077,6 +2613,17 @@
 			(justify left bottom)
 		)
 		(uuid "ad92abe9-8594-5eae-a3ca-a0ca70ddd242")
+	)
+	(text "ESD array at the contacts, flow-through: pins 9 and 10 (NC inside) carry each line on"
+		(exclude_from_sim no)
+		(at 20.32 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb54c2ce-e76d-5957-9a97-0e000c366232")
 	)
 	(text "Accessory IO"
 		(exclude_from_sim no)
@@ -2090,16 +2637,16 @@
 		)
 		(uuid "d53ffbc9-f29b-5e60-9168-0ab3e4e7598d")
 	)
-	(text "ESD array, optional 1M on DP"
+	(text "first ESD stage at the contacts, one TPD4E02B04 per pair, flow-through: pins 9 and 10 (NC inside) carry each line on (the second stage is D501 at the PHY)"
 		(exclude_from_sim no)
-		(at 20.32 113.03 0)
+		(at 125.73 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f91ba0ff-0477-5c6f-88da-6f665ea5251d")
+		(uuid "ec658806-f6d4-51ad-b86f-59463194e942")
 	)
 	(text "P1 rear contacts"
 		(exclude_from_sim no)
@@ -2123,6 +2670,12 @@
 			(justify left bottom)
 		)
 		(uuid "fce9953a-5a8a-56fa-bc02-164a32143f86")
+	)
+	(junction
+		(at 191.77 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4df88fa1-b58b-5048-960b-6210e3177d94")
 	)
 	(junction
 		(at 288.29 60.96)
@@ -2149,6 +2702,12 @@
 		(uuid "5888df24-5c27-5511-8348-80e68b882cfc")
 	)
 	(junction
+		(at 152.4 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58b93700-524b-5acf-9d74-e7c773b054e4")
+	)
+	(junction
 		(at 327.66 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2159,6 +2718,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "808bd9a1-1943-530e-8b93-540118686a6f")
+	)
+	(junction
+		(at 50.8 144.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a4d64605-bb4c-5088-85e7-6f7e3bb97b61")
 	)
 	(junction
 		(at 256.54 45.72)
@@ -2172,21 +2737,13 @@
 		(color 0 0 0 0)
 		(uuid "ad081432-f213-5fa5-b471-70f7840d69aa")
 	)
-	(junction
-		(at 87.63 144.78)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bc26450a-6a5c-5cbf-b655-9ecb9de146e1")
-	)
-	(junction
-		(at 43.18 129.54)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d961be9b-b5fb-5321-aea5-428e4a3e70c4")
+	(no_connect
+		(at 63.5 129.54)
+		(uuid "01a1f807-24cd-506e-9ca8-1ea9fb1e360d")
 	)
 	(no_connect
-		(at 100.33 129.54)
-		(uuid "01a1f807-24cd-506e-9ca8-1ea9fb1e360d")
+		(at 181.61 148.59)
+		(uuid "10f34d15-e217-5719-8697-d0cfdb7b6e37")
 	)
 	(no_connect
 		(at 300.99 55.88)
@@ -2197,7 +2754,7 @@
 		(uuid "2322150b-5ebe-5433-87f4-e0aaae7fefbb")
 	)
 	(no_connect
-		(at 100.33 139.7)
+		(at 63.5 139.7)
 		(uuid "28bdbd73-22fb-5326-bb90-0e70c3de69f5")
 	)
 	(no_connect
@@ -2205,24 +2762,44 @@
 		(uuid "37168ac5-9774-5a43-873e-295146652b65")
 	)
 	(no_connect
-		(at 100.33 134.62)
+		(at 63.5 134.62)
 		(uuid "42a8b775-644a-5c2d-8bcf-072d058af123")
 	)
 	(no_connect
-		(at 74.93 139.7)
-		(uuid "7dd4453b-2b9c-5ebb-90d4-65a5d38769b8")
+		(at 142.24 140.97)
+		(uuid "60c052e7-3ebe-5b84-b443-f8c88ddb1477")
 	)
 	(no_connect
-		(at 100.33 124.46)
+		(at 142.24 143.51)
+		(uuid "711189cf-68b1-5feb-b97e-6921dea76f63")
+	)
+	(no_connect
+		(at 181.61 146.05)
+		(uuid "809d1788-9d17-5afa-bdf7-a70d6dfb2f2a")
+	)
+	(no_connect
+		(at 63.5 124.46)
 		(uuid "8a70eb37-85bb-5e7c-9f52-762d373aab89")
+	)
+	(no_connect
+		(at 181.61 140.97)
+		(uuid "9207deea-33d0-5c0f-9355-59588756a7ce")
 	)
 	(no_connect
 		(at 275.59 55.88)
 		(uuid "96e15619-82ff-5b35-8253-dd90b062e9af")
 	)
 	(no_connect
-		(at 74.93 124.46)
-		(uuid "fb1ed26c-0ce9-504b-800e-b4b7b38059c6")
+		(at 142.24 146.05)
+		(uuid "9d9428ad-8bae-5012-9165-e9d2864e704e")
+	)
+	(no_connect
+		(at 181.61 143.51)
+		(uuid "c07915ba-16fe-5e0d-8eda-facfa986529c")
+	)
+	(no_connect
+		(at 142.24 148.59)
+		(uuid "e373384c-bcdf-59d9-894c-29f09941337f")
 	)
 	(wire
 		(pts
@@ -2246,13 +2823,13 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 129.54) (xy 35.56 129.54)
+			(xy 38.1 124.46) (xy 35.56 124.46)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "099461c0-b3a9-5013-b8ab-43b794960638")
+		(uuid "090cd7cf-16c8-5126-9237-f726fae0dfe3")
 	)
 	(wire
 		(pts
@@ -2286,6 +2863,16 @@
 	)
 	(wire
 		(pts
+			(xy 181.61 135.89) (xy 179.07 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11e36210-2a54-5d62-8ae3-d9b62edf465a")
+	)
+	(wire
+		(pts
 			(xy 50.8 52.07) (xy 53.34 52.07)
 		)
 		(stroke
@@ -2316,6 +2903,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 128.27) (xy 139.7 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15bf7827-3f84-5f3d-b022-c1464b83314a")
+	)
+	(wire
+		(pts
 			(xy 267.97 72.39) (xy 256.54 72.39)
 		)
 		(stroke
@@ -2336,13 +2933,13 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 129.54) (xy 54.61 129.54)
+			(xy 38.1 129.54) (xy 35.56 129.54)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "21c60555-b449-5cd6-936d-91ac18a88d20")
+		(uuid "21010fdf-360f-5ac3-b2e5-050ffa134b69")
 	)
 	(wire
 		(pts
@@ -2356,7 +2953,7 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 134.62) (xy 72.39 134.62)
+			(xy 38.1 134.62) (xy 35.56 134.62)
 		)
 		(stroke
 			(width 0)
@@ -2373,6 +2970,16 @@
 			(type default)
 		)
 		(uuid "27e8eadd-b997-5aaa-9a93-4ade7f7b1ad6")
+	)
+	(wire
+		(pts
+			(xy 191.77 153.67) (xy 191.77 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28660221-7cf7-5fd7-83e2-823b42138b63")
 	)
 	(wire
 		(pts
@@ -2403,16 +3010,6 @@
 			(type default)
 		)
 		(uuid "3026a0b6-8d26-5cef-ae09-1796609f3002")
-	)
-	(wire
-		(pts
-			(xy 54.61 129.54) (xy 43.18 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c64d509-bd34-572c-956a-d49c9a1da897")
 	)
 	(wire
 		(pts
@@ -2463,6 +3060,16 @@
 			(type default)
 		)
 		(uuid "48a08705-be01-56e0-bbfa-358bbd0ea172")
+	)
+	(wire
+		(pts
+			(xy 181.61 133.35) (xy 179.07 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4aa27bd0-2df7-569c-a4ee-207e90bda9c2")
 	)
 	(wire
 		(pts
@@ -2536,6 +3143,16 @@
 	)
 	(wire
 		(pts
+			(xy 152.4 153.67) (xy 152.4 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "762137e3-e61d-5f35-bf08-fb12a2b4f67a")
+	)
+	(wire
+		(pts
 			(xy 327.66 59.69) (xy 327.66 57.15)
 		)
 		(stroke
@@ -2556,6 +3173,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 135.89) (xy 139.7 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e8fa3f3-7907-581a-9265-74829433610f")
+	)
+	(wire
+		(pts
 			(xy 50.8 59.69) (xy 53.34 59.69)
 		)
 		(stroke
@@ -2563,6 +3190,16 @@
 			(type default)
 		)
 		(uuid "828692b0-fd3d-5c32-8415-92b89b953551")
+	)
+	(wire
+		(pts
+			(xy 142.24 130.81) (xy 139.7 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a661e99-21ce-577c-881b-2b78bc453dcd")
 	)
 	(wire
 		(pts
@@ -2583,6 +3220,16 @@
 			(type default)
 		)
 		(uuid "8e2939cc-da7a-5b9f-bf99-55343ee58b06")
+	)
+	(wire
+		(pts
+			(xy 38.1 139.7) (xy 35.56 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91254bf7-e509-544c-9649-20d60094638c")
 	)
 	(wire
 		(pts
@@ -2646,7 +3293,7 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 144.78) (xy 87.63 147.32)
+			(xy 50.8 144.78) (xy 50.8 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2686,6 +3333,16 @@
 	)
 	(wire
 		(pts
+			(xy 142.24 133.35) (xy 139.7 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c731f664-fdc8-54fe-aea2-3f1406231178")
+	)
+	(wire
+		(pts
 			(xy 322.58 67.31) (xy 327.66 67.31)
 		)
 		(stroke
@@ -2703,6 +3360,16 @@
 			(type default)
 		)
 		(uuid "ca1e3c55-4c71-5eea-a672-8eb07407ed68")
+	)
+	(wire
+		(pts
+			(xy 181.61 130.81) (xy 179.07 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d34930d9-2aab-5feb-bb90-7b1b9671c641")
 	)
 	(wire
 		(pts
@@ -2753,6 +3420,16 @@
 			(type default)
 		)
 		(uuid "e621a016-5bc9-5cc5-8ff6-289fc4370844")
+	)
+	(wire
+		(pts
+			(xy 181.61 128.27) (xy 179.07 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8c69e07-c092-5660-b058-6485ab5496d7")
 	)
 	(wire
 		(pts
@@ -3071,6 +3748,39 @@
 		)
 		(uuid "01eaa944-803c-5643-981b-ca0fa36518d1")
 	)
+	(hierarchical_label "ACC_USB_DP"
+		(shape bidirectional)
+		(at 35.56 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1235ed4c-9dc1-5b71-ad49-3fcb1485c5f6")
+	)
+	(hierarchical_label "ETH_TX_N"
+		(shape bidirectional)
+		(at 139.7 130.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "249402fd-cc32-5ca7-bc51-1bfaf7b06d9b")
+	)
+	(hierarchical_label "ETH_RX_N"
+		(shape bidirectional)
+		(at 179.07 130.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2791b18e-7a7c-5334-b733-6ce08f1a72e6")
+	)
 	(hierarchical_label "ACC_ID_ADC"
 		(shape output)
 		(at 129.54 48.26 270)
@@ -3126,6 +3836,39 @@
 		)
 		(uuid "3798abea-2dd1-59f7-859f-749bd52d2b82")
 	)
+	(hierarchical_label "ETH_TX_P"
+		(shape bidirectional)
+		(at 139.7 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "401a4595-054e-50e0-97cb-dc0f31e65407")
+	)
+	(hierarchical_label "ETH_TX_P"
+		(shape bidirectional)
+		(at 139.7 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "425dbd94-6b31-5e71-b2f4-7dfc33f2b14b")
+	)
+	(hierarchical_label "ETH_TX_N"
+		(shape bidirectional)
+		(at 139.7 128.27 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5df15696-6c09-57fc-bc8f-813f3315b5de")
+	)
 	(hierarchical_label "ACC_USB_DP"
 		(shape bidirectional)
 		(at 35.56 57.15 180)
@@ -3136,6 +3879,39 @@
 			(justify right)
 		)
 		(uuid "66f13c5a-9c44-5b4c-a8b1-ca6fb8321089")
+	)
+	(hierarchical_label "ACC_USB_DN"
+		(shape bidirectional)
+		(at 35.56 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6eae1b96-5cd8-5454-83d7-98ccf786f59e")
+	)
+	(hierarchical_label "ACC_USB_DN"
+		(shape bidirectional)
+		(at 35.56 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "82cb9c04-5b46-5d94-9c15-7b14f4990f7f")
+	)
+	(hierarchical_label "ETH_RX_P"
+		(shape bidirectional)
+		(at 179.07 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "880374c5-8cb2-5d09-9e1d-43bda7d02046")
 	)
 	(hierarchical_label "ETH_TX_N"
 		(shape bidirectional)
@@ -3159,16 +3935,16 @@
 		)
 		(uuid "c119312c-0a46-52cd-9a0d-27ace7c4bbcc")
 	)
-	(hierarchical_label "ACC_USB_DP"
+	(hierarchical_label "ETH_RX_N"
 		(shape bidirectional)
-		(at 35.56 129.54 180)
+		(at 179.07 128.27 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cee397f6-d240-50dc-995b-8025670ac0df")
+		(uuid "cdb1bfa4-961b-5f56-b9f0-126e2e4db01a")
 	)
 	(hierarchical_label "ETH_TX_P"
 		(shape bidirectional)
@@ -3181,9 +3957,20 @@
 		)
 		(uuid "d768831b-f89c-5a07-98d8-819e957d37b9")
 	)
-	(hierarchical_label "ACC_USB_DN"
+	(hierarchical_label "ETH_RX_P"
 		(shape bidirectional)
-		(at 72.39 134.62 180)
+		(at 179.07 135.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e5104de9-8c7d-5064-ae06-773ce4f280ec")
+	)
+	(hierarchical_label "ACC_USB_DP"
+		(shape bidirectional)
+		(at 35.56 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3202,6 +3989,122 @@
 			(justify left)
 		)
 		(uuid "fd5fd50e-f32f-5a36-a1ad-772016e592f8")
+	)
+	(symbol
+		(lib_id "Power_Protection:TPD4E02B04DQA")
+		(at 149.86 138.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07841b7f-07c2-5490-83b9-88b1cf9a3df6")
+		(property "Reference" "D604"
+			(at 144.78 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "TPD4E02B04DQA"
+			(at 144.78 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
+			(at 157.48 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf"
+			(at 152.4 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10"
+			(at 149.86 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "tpd4e02b04.pdf p.3 pins (1, 2, 4, 5 IO; 3, 8 GND; 6, 7, 9, 10 NC for straight-through routing), p.4 IO -3.6 to 3.6 V, p.5 VBRF 5.5 V min, 0.25 pF typ, 8.8 V at 5 A TLP, p.15 as close to the connector as possible; land pattern p.24. eth-esd.md section 7"
+			(at 149.86 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "22eb33cb-95ea-4993-b9ec-e22391dcc3ba")
+		)
+		(pin "1"
+			(uuid "88c749c0-5113-402b-8615-0db36e14b7a5")
+		)
+		(pin "2"
+			(uuid "b4a922db-84e8-49b3-b693-3a8b29f5fcb5")
+		)
+		(pin "4"
+			(uuid "4e1d2dc2-3c9b-4186-b856-74b95608874f")
+		)
+		(pin "5"
+			(uuid "d20ff3f5-4d5c-455a-9dc3-19d987d9f74c")
+		)
+		(pin "6"
+			(uuid "469851e8-fd91-4c73-93a8-55795df09fa4")
+		)
+		(pin "7"
+			(uuid "bdb6605d-6b61-4c1c-8f70-91e5e07c128b")
+		)
+		(pin "8"
+			(uuid "507107f3-42c7-4b7c-b9de-f321ed7ebad6")
+		)
+		(pin "9"
+			(uuid "bbf7b4c8-9318-4b71-abeb-073a37485c46")
+		)
+		(pin "10"
+			(uuid "231324c2-c1f4-421f-ad17-31904f36d7ac")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
+					(reference "D604")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3281,10 +4184,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "734722e1-791b-4143-b0da-8b6f52442934")
+			(uuid "0f2e166c-1af8-4add-b9b9-582c9498d2ee")
 		)
 		(pin "2"
-			(uuid "b9b976ce-e05d-4009-8750-c4eb4d450952")
+			(uuid "9f878948-06e1-489d-8478-aebefc8d68ae")
 		)
 		(instances
 			(project "maratus-core"
@@ -3328,7 +4231,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
+		(property "Footprint" "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
 			(at 290.195 60.325 0)
 			(hide yes)
 			(show_name no)
@@ -3361,7 +4264,7 @@
 				)
 			)
 		)
-		(property "Source" "tpd4e05u06.pdf p.4 Table 4-2: 1 D1+, 2 D1-, 3 GND, 4 D2+, 5 D2-, 8 GND, others NC. p.7: stand-off 5.5 V"
+		(property "Source" "tpd4e05u06.pdf p.4 Table 4-2: 1 D1+, 2 D1-, 3 GND, 4 D2+, 5 D2-, 8 GND, others NC. p.7: stand-off 5.5 V; land pattern p.29"
 			(at 288.29 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -3373,34 +4276,34 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a5a549a-cd4b-48e8-a0c3-dc2b8030585f")
+			(uuid "10b48680-524b-4def-99f8-5031f0375ec9")
 		)
 		(pin "2"
-			(uuid "5698c593-58a5-44c0-9190-079f5f6b1539")
+			(uuid "cd6248d6-eaae-42e5-8794-dd2a1363c5d1")
 		)
 		(pin "3"
-			(uuid "a62c1f1b-0cb6-4fc8-8b38-3d9db4fe6a20")
+			(uuid "3d90caab-cf40-4540-bb5f-a0e979562d6a")
 		)
 		(pin "4"
-			(uuid "d53b80ae-bad4-4181-b53c-0ec1b975bbe0")
+			(uuid "60a653d0-d2e5-45fe-aada-83b4ad97a3ca")
 		)
 		(pin "5"
-			(uuid "3c092ac1-573d-4856-ac53-f485df802b35")
+			(uuid "5376c958-ab47-43cd-9935-5ff3e2860387")
 		)
 		(pin "6"
-			(uuid "cc27ec49-f756-48e7-b16f-7e2ada5f483c")
+			(uuid "929e3f4c-938b-4ac5-a6ed-eb3716aa9a6f")
 		)
 		(pin "7"
-			(uuid "2b45f3ea-4409-4c9a-aae3-3af99b2a20b7")
+			(uuid "16159ad5-5e82-4759-9af8-e4a30f8b712b")
 		)
 		(pin "8"
-			(uuid "4599e5a3-dee6-40f5-8292-b40d5f9b6623")
+			(uuid "09f2a389-8bd4-4ada-b450-85a0f20b3c09")
 		)
 		(pin "9"
-			(uuid "59b85749-c9ee-4079-bac5-648fbcc77315")
+			(uuid "ca004e49-756d-4673-8a9e-84524d51e208")
 		)
 		(pin "10"
-			(uuid "1089189b-1bf8-4476-a6ab-5c6a636c853a")
+			(uuid "f67bd045-ae4c-4595-9ce3-a346a6db3c11")
 		)
 		(instances
 			(project "maratus-core"
@@ -3477,7 +4380,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "043723ce-e0a2-43ec-b3b0-a582cdbdeef0")
+			(uuid "82c38fdf-f6f8-403b-862d-44b6d1ca4902")
 		)
 		(instances
 			(project "maratus-core"
@@ -3566,10 +4469,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5495efda-cdb0-40fe-a001-f360c8a0d6f4")
+			(uuid "aa9eecef-a8bb-4c19-935b-60e6262525d3")
 		)
 		(pin "2"
-			(uuid "d6bc13ba-5d42-460a-bb4c-5c932a769c6b")
+			(uuid "01f36b27-305e-498c-be35-0aa591af1641")
 		)
 		(instances
 			(project "maratus-core"
@@ -3646,7 +4549,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "425569fd-2221-4892-840e-d11c7b834a8e")
+			(uuid "a012dee5-06a4-4efc-b1b7-d1eddaadd19b")
 		)
 		(instances
 			(project "maratus-core"
@@ -3659,7 +4562,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 87.63 147.32 0)
+		(at 50.8 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3669,7 +4572,7 @@
 		(dnp no)
 		(uuid "4030dc95-6742-5cd7-b4f4-2fffe3c7e9fc")
 		(property "Reference" "#PWR06010"
-			(at 87.63 153.67 0)
+			(at 50.8 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3680,7 +4583,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 87.63 151.13 0)
+			(at 50.8 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3690,7 +4593,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 87.63 147.32 0)
+			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3701,7 +4604,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 87.63 147.32 0)
+			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3712,7 +4615,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 87.63 147.32 0)
+			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3723,7 +4626,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "41b9f529-5ded-4b9b-a181-f97c4ec22d9c")
+			(uuid "37627493-a889-4bb2-98da-51907a8de850")
 		)
 		(instances
 			(project "maratus-core"
@@ -3812,92 +4715,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "54a3bfbf-862f-4394-8632-b5e1196dd040")
+			(uuid "4bd5df65-c693-452d-adbb-9fe0353b6ae0")
 		)
 		(pin "2"
-			(uuid "7a746242-4a5c-4974-8dfa-1a715ff56ab5")
+			(uuid "583d7baf-301a-4d2e-99f4-05bf83b8d911")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
 					(reference "R606")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 43.18 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "469f2383-9cef-53a1-8755-478eff5db2f2")
-		(property "Reference" "#PWR06011"
-			(at 43.18 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 43.18 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 43.18 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 43.18 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 43.18 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "de58e233-2f56-4a1f-bb02-9f1e2cecb7b7")
-		)
-		(instances
-			(project "maratus-core"
-				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
-					(reference "#PWR06011")
 					(unit 1)
 				)
 			)
@@ -3969,7 +4795,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d00e7b3-18f4-4a3d-ab52-58d319552649")
+			(uuid "211ec4d6-b097-45d3-bf0b-d245721d9460")
 		)
 		(instances
 			(project "maratus-core"
@@ -4058,10 +4884,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "efe4a44f-7bbe-4fe4-9f35-ded61024a074")
+			(uuid "dc8309b2-faac-4427-aaee-3193e36844ea")
 		)
 		(pin "2"
-			(uuid "0c8f2f5e-d954-4727-89a7-e4c3f967fe9e")
+			(uuid "c83fbf15-92fc-4167-91f5-a09f0cf79a45")
 		)
 		(instances
 			(project "maratus-core"
@@ -4074,7 +4900,7 @@
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD4E05U06DQA")
-		(at 87.63 132.08 0)
+		(at 50.8 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4084,7 +4910,7 @@
 		(dnp no)
 		(uuid "5c224d93-578a-5ed1-bd4c-f5bc710da281")
 		(property "Reference" "D603"
-			(at 81.915 121.793 0)
+			(at 45.085 121.793 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4095,7 +4921,7 @@
 			)
 		)
 		(property "Value" "TPD4E05U06DQA"
-			(at 81.915 124.333 0)
+			(at 45.085 124.333 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4105,8 +4931,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
-			(at 89.535 144.145 0)
+		(property "Footprint" "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
+			(at 52.705 144.145 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4117,7 +4943,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf"
-			(at 89.535 146.05 0)
+			(at 52.705 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4128,7 +4954,7 @@
 			)
 		)
 		(property "Description" "4-Channel ESD Protection for Super-Speed USB 3.0 Interface, USON-10"
-			(at 87.63 132.08 0)
+			(at 50.8 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4138,8 +4964,8 @@
 				)
 			)
 		)
-		(property "Source" "tpd4e05u06.pdf p.1: 0.42-0.5 pF typical per line; design-spec 7 asks for at most 1 pF"
-			(at 87.63 132.08 0)
+		(property "Source" "tpd4e05u06.pdf p.4 Table 4-2 (6, 7, 9, 10 NC for straight-through routing), p.7 VBR 6.5 V min, p.1 0.42-0.5 pF typical per line (design-spec 7 asks for at most 1 pF); land pattern p.29. No 1M pull-down on DP: chip revision v3.x does not need it (HDG p.21)"
+			(at 50.8 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4150,131 +4976,39 @@
 			)
 		)
 		(pin "1"
-			(uuid "20fa3364-1a18-495e-b6d3-546759238cbd")
+			(uuid "ef57e0f5-75bd-4670-bd49-11f481bad831")
 		)
 		(pin "2"
-			(uuid "cb59f3ec-44fc-4965-bc2c-1424eb1a4158")
+			(uuid "c39b563c-1b0b-47a0-9306-778a7ffd92a9")
 		)
 		(pin "3"
-			(uuid "21fb0c66-878a-43df-9b13-133c8d88a6fe")
+			(uuid "d7094592-28a4-4764-b6a2-6fef676913fd")
 		)
 		(pin "4"
-			(uuid "4d40371f-b7a4-459b-acfc-7a854c8169aa")
+			(uuid "606a1fcf-0bd2-4742-ae22-ec053b2d9e50")
 		)
 		(pin "5"
-			(uuid "6935480f-642a-49de-829e-59d10372ef43")
+			(uuid "15dfb989-4007-44d2-8910-fe4cfa80425e")
 		)
 		(pin "6"
-			(uuid "4f823895-5947-46e5-84b3-866f6f1d4aa7")
+			(uuid "8b2fbd54-9a5e-4c2b-a6e3-3851ac98ddfe")
 		)
 		(pin "7"
-			(uuid "cc9348ea-81f5-4ee7-b3f2-309ad32a9314")
+			(uuid "30b7a77f-6da3-4ac9-b791-ec4e07d4aa46")
 		)
 		(pin "8"
-			(uuid "f797e3d1-57bc-4c44-a2c2-b620a0a1f0da")
+			(uuid "6d595436-758f-4352-b506-934d0cf4ea8e")
 		)
 		(pin "9"
-			(uuid "40df5b04-d975-4be1-a023-6258c181f153")
+			(uuid "c83dcb1b-f2ff-48c9-910e-e3d32056eadb")
 		)
 		(pin "10"
-			(uuid "4e95be2c-b6d5-41d4-8e59-8496cd04d71e")
+			(uuid "561b7623-5e9b-43d9-816e-8e2990026a7f")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
 					(reference "D603")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 43.18 133.35 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "6543a73c-3a71-52dc-9e2a-2be03b9b307b")
-		(property "Reference" "R609"
-			(at 45.72 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1M"
-			(at 45.72 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 41.402 133.35 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 43.18 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 43.18 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "design-spec 4: optional 1M on DP"
-			(at 43.18 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "abfba76a-2dfc-4a5c-9d76-b37bfdd38d62")
-		)
-		(pin "2"
-			(uuid "b0ef756b-2afa-4a7e-a468-7c90e9aa5c25")
-		)
-		(instances
-			(project "maratus-core"
-				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
-					(reference "R609")
 					(unit 1)
 				)
 			)
@@ -4346,7 +5080,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cae0ccfe-d8aa-4ebd-a812-492c268a306a")
+			(uuid "4f63db78-7a84-4fb0-89c1-17964478fee2")
 		)
 		(instances
 			(project "maratus-core"
@@ -4435,10 +5169,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ca5c19dd-398f-4b4c-82b1-f3d834049f76")
+			(uuid "91231cd2-abd0-4af8-bcdd-ca7268f2d41b")
 		)
 		(pin "2"
-			(uuid "1b722826-5f2a-46f9-941a-0460a870dd35")
+			(uuid "e209fcfa-34af-47c5-a241-ac3aa47816a4")
 		)
 		(instances
 			(project "maratus-core"
@@ -4525,10 +5259,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "686f18d2-6c1c-4810-8d05-f14e99bda85b")
+			(uuid "0449c9c4-9c8e-43df-a45f-ccc29fbcffd3")
 		)
 		(pin "2"
-			(uuid "b82fe3ba-a674-41bd-ad4b-365e1bb15e42")
+			(uuid "31305667-d876-4bb1-a6f6-a73c1b39ef5e")
 		)
 		(instances
 			(project "maratus-core"
@@ -4605,7 +5339,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2954336d-170b-449f-8545-670242e95078")
+			(uuid "d0bddbf6-5b63-4644-8b9b-011bf3c14260")
 		)
 		(instances
 			(project "maratus-core"
@@ -4682,7 +5416,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "807437a4-3bcc-4d3f-8786-92ceeea58269")
+			(uuid "968bf316-cde2-4d2d-8dc8-d6906108c7bd")
 		)
 		(instances
 			(project "maratus-core"
@@ -4771,15 +5505,92 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ac9daf2-4666-495e-83fc-893791d9a06d")
+			(uuid "133a0713-9a0c-4686-912c-752153c86a2c")
 		)
 		(pin "2"
-			(uuid "35cb278e-850e-436d-9722-15d1939a205c")
+			(uuid "582255dd-8797-463e-9ff3-6194e3020894")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
 					(reference "R601")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 156.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a234035f-8090-56b3-84cf-123444efd46d")
+		(property "Reference" "#PWR06011"
+			(at 152.4 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 152.4 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "949a0943-038f-4d7a-8382-e24e356b6dce")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
+					(reference "#PWR06011")
 					(unit 1)
 				)
 			)
@@ -4851,12 +5662,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "3fc00d49-29e3-435a-b238-70cc1dcef42b")
+			(uuid "965c4bd7-ddc2-41a5-9023-b8004d1d693f")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
 					(reference "#PWR06008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 191.77 156.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c90b887c-51e0-57ff-9d1f-ba6b0c72ff0c")
+		(property "Reference" "#PWR06012"
+			(at 191.77 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 191.77 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 191.77 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 191.77 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9fcedce-7e9e-42fa-b089-5787ac7eb1b6")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
+					(reference "#PWR06012")
 					(unit 1)
 				)
 			)
@@ -4928,7 +5816,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "23f9bffe-ca98-4ae1-88c5-5a381d6a3e0e")
+			(uuid "ca6c6e66-3493-40e4-9019-c64e6d1a6870")
 		)
 		(instances
 			(project "maratus-core"
@@ -5017,10 +5905,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6434c89e-4904-4366-b74d-5032a1c3205a")
+			(uuid "cd5abce6-2266-46b4-a7e2-4485b3913576")
 		)
 		(pin "2"
-			(uuid "73102b7d-7811-4c23-9b95-0958e04cf762")
+			(uuid "16597ecc-9803-4b45-8589-886aeda18acd")
 		)
 		(instances
 			(project "maratus-core"
@@ -5107,13 +5995,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "1447b4a9-85e3-43c9-883a-ee70e6c396cd")
+			(uuid "22f9bbd8-115d-48f2-89c4-f7cf26b7b125")
 		)
 		(pin "2"
-			(uuid "62c76989-8966-4a9e-aae5-e98b8a24715a")
+			(uuid "ce778a36-0cbf-418a-aa56-ff095059e583")
 		)
 		(pin "3"
-			(uuid "49af6aa1-be1d-4d9b-9bb1-258d80eaa88a")
+			(uuid "da1105d9-9af0-4f75-9d64-c352e44431e9")
 		)
 		(instances
 			(project "maratus-core"
@@ -5200,69 +6088,185 @@
 			)
 		)
 		(pin "a1"
-			(uuid "dcccd360-e262-48be-9a9b-8b753226f1e7")
+			(uuid "4f53e7a8-02d2-4936-bdbc-b4d41f288173")
 		)
 		(pin "a2"
-			(uuid "ef99be2a-8c06-4e8f-98d1-86de2df1c543")
+			(uuid "c3c0f171-2acd-4a7b-aef6-5ce110e60242")
 		)
 		(pin "a3"
-			(uuid "18c4ef7e-241c-4ecc-8bc6-d7e94691a7e2")
+			(uuid "efa22016-d181-44f9-af57-395926eaa873")
 		)
 		(pin "a4"
-			(uuid "37eb810d-47fc-4dc6-937f-7da34e4249aa")
+			(uuid "c8eadca5-62fb-4e44-9249-d6623ef73246")
 		)
 		(pin "a5"
-			(uuid "66b6893a-bd9f-4402-905d-d7ea1de01e14")
+			(uuid "60876edd-98e8-444e-8424-674752585177")
 		)
 		(pin "a6"
-			(uuid "c65b85b9-16f2-4f39-ae77-deef9d4b8927")
+			(uuid "d3f8da40-9536-4076-8083-eb02cba16bea")
 		)
 		(pin "a7"
-			(uuid "cf478fc8-366a-416c-b67a-e0cac7d89bd6")
+			(uuid "0072e9ce-a318-41c8-91eb-7a59129a427f")
 		)
 		(pin "a8"
-			(uuid "72c2d7af-8f5e-490e-a9f3-0d9b31d53959")
+			(uuid "ff19c1d8-bf29-49b5-b7c3-ab0b2f9a99a0")
 		)
 		(pin "a9"
-			(uuid "d127a592-e069-4897-bbd2-24e7bd1760f5")
+			(uuid "97ec19a4-3828-4017-a62f-ef19381f711c")
 		)
 		(pin "a10"
-			(uuid "ecddfe83-5a03-4d76-bbdc-66d2b861ad91")
+			(uuid "dee44bbb-0818-44e9-aada-4b4c00cd8af2")
 		)
 		(pin "b1"
-			(uuid "8b2d5751-12b7-4003-9cf7-955df9baecc7")
+			(uuid "8a520a6e-44b2-45f2-8f41-857d40d59f29")
 		)
 		(pin "b2"
-			(uuid "be206fd1-0a87-4014-a300-3f9c97778874")
+			(uuid "8d039fd1-d389-4950-af2e-68a08a18805d")
 		)
 		(pin "b3"
-			(uuid "76135370-81d4-41c4-960b-adde512559ae")
+			(uuid "4fd09590-6b21-43f1-b2c0-b3ebdea28a6a")
 		)
 		(pin "b4"
-			(uuid "c42bfba6-19f2-458b-a782-5f6202d36efc")
+			(uuid "033ef22f-c902-4edd-aeb3-b1b2558ebeda")
 		)
 		(pin "b5"
-			(uuid "44145470-d9f4-4ab1-b2de-c5e1a5c3a667")
+			(uuid "fc59666d-6645-4374-8c01-53e7f92e9e5b")
 		)
 		(pin "b6"
-			(uuid "b8df830e-4c56-4ea7-a6a3-9187509cc3de")
+			(uuid "d66c64ef-adb6-440e-86f1-4a64f1b699e8")
 		)
 		(pin "b7"
-			(uuid "d7ae73d2-6973-4284-9d28-1116fb3d21b7")
+			(uuid "d987e1f1-b52b-475e-b13f-0a828a1565b4")
 		)
 		(pin "b8"
-			(uuid "d7fef64d-b79c-4b05-a7ee-d932d598b6fd")
+			(uuid "3e199f1c-e8bf-46a6-a38c-bc196a466b0d")
 		)
 		(pin "b9"
-			(uuid "faf5b0b1-8dd7-48ab-bb3d-f802d7c05dfc")
+			(uuid "174583d2-2be9-46c7-a08f-152266e86ab9")
 		)
 		(pin "b10"
-			(uuid "e7ed29d2-9e58-4e40-b7e2-f2e4ffc95b1b")
+			(uuid "1b5ff9f8-4553-4f4f-9e27-c854406d839f")
 		)
 		(instances
 			(project "maratus-core"
 				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
 					(reference "P1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Protection:TPD4E02B04DQA")
+		(at 189.23 138.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db051701-49a1-5920-bf66-e6f2e7b55526")
+		(property "Reference" "D605"
+			(at 184.15 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "TPD4E02B04DQA"
+			(at 184.15 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
+			(at 196.85 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf"
+			(at 191.77 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4-Channel ESD Protection Diode for USB Type-C and HDMI 2.0, USON-10"
+			(at 189.23 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "tpd4e02b04.pdf p.3 pins (1, 2, 4, 5 IO; 3, 8 GND; 6, 7, 9, 10 NC for straight-through routing), p.4 IO -3.6 to 3.6 V, p.5 VBRF 5.5 V min, 0.25 pF typ, 8.8 V at 5 A TLP, p.15 as close to the connector as possible; land pattern p.24. eth-esd.md section 7"
+			(at 189.23 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "1b858c8c-b5e5-4679-a1fa-39d2931d632f")
+		)
+		(pin "1"
+			(uuid "f199fff4-2a94-4b20-812a-278e01c76753")
+		)
+		(pin "2"
+			(uuid "5963af2e-1e83-4543-8ef8-633f3e76925e")
+		)
+		(pin "4"
+			(uuid "cac895a5-d582-4260-ab7c-f70327ab45bb")
+		)
+		(pin "5"
+			(uuid "e7e7f646-d5ab-46c5-a840-9c5b17e67d7a")
+		)
+		(pin "6"
+			(uuid "db2d9e29-b103-4ca1-a97c-65b0178f6e16")
+		)
+		(pin "7"
+			(uuid "295429f5-57a5-4386-b61b-2603d65f416b")
+		)
+		(pin "8"
+			(uuid "18481691-6bfc-4315-ac5d-bda65e5d9b5d")
+		)
+		(pin "9"
+			(uuid "8680d4fc-288b-4f4c-b0ae-adb68082d231")
+		)
+		(pin "10"
+			(uuid "2e6dbf08-18fe-49d4-9002-53f66ed77b1a")
+		)
+		(instances
+			(project "maratus-core"
+				(path "/30ed0471-c136-5e9a-87cf-1583a26edde7/8a420a10-2189-5738-a678-8a6acd5e33b1"
+					(reference "D605")
 					(unit 1)
 				)
 			)
@@ -5334,7 +6338,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0b4dd82-a7da-4971-be6c-63be614c4957")
+			(uuid "78798165-945e-4673-9fa9-aa7e05ede34e")
 		)
 		(instances
 			(project "maratus-core"

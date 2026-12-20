@@ -4,22 +4,18 @@
   out/tools/cadenv/bin/python tools/enclosure.py     -> mechanical/core/*.step, *.stl and the lens's .dxf
 
 The lens body (owner, 2026-11-14, after Apple HomeView's screen side): a square with 12 mm corners, and a 1 mm cover
-lens with a black border lies over the panel and the walls inside a 1.2 mm rim. Since 2026-12-12 it holds the Startek
-KD040WXFID017 (77.00 x 80.00 x 2.30 mm, no touch, one tail). Outline, lens and window are those drawn on 2026-11-14
-round the Newhaven panel: both panels light the same 71.86 x 70.18 mm, and the Startek panel lies where its lit area
-falls on the same place, so the lenses made to maratus-core-lens.dxf fit. The body is 1.85 mm thinner than then.
-The slim body of 2026-11-10 (the panel's touch glass flush with the rim) is no longer drawn: the Startek panel has no
-cover glass of its own, its driver and tail sit in the border under the picture, and touch, the reason it was kept,
-went on 2026-12-11. Its files are in git's history (mechanical/core/slim, until 2026-12-12).
+lens with a black border lies over the panel and the walls inside a 1.2 mm rim. It holds the Startek KD040WXFID017
+(77.00 x 80.00 x 2.30 mm, no touch, one tail); its lit area (71.86 x 70.18 mm) lies under the lens's window, so the
+lenses made to maratus-core-lens.dxf fit. The panel has no cover glass of its own, and its driver and tail sit in the
+border under the picture.
 
 Needs build123d (Python 3.12 environment in out/tools/cadenv). Dimensions come from tools/mech.py.
 CAD frame: X = PCB x (device seen from the front), Y = -PCB y, Z = 0 on the PCB's part side, +Z towards the display.
 Assembly: lock nut into its pocket (glue), the user key into its hole from the inside (key.stl, flange inwards),
 antenna onto the floor above the board, PCB lowered straight onto the five bosses (the 20 rear contacts on its back
 into their holes, the USB-C receptacle's front into its slot in the bottom wall; M2 x 4 thread-forming screws from the
-part side), the tail into J2, panel folded down onto the taped shelf, lens taped over it. Since 2026-12-12 the rear
-shows 20 gold contacts in their own holes, the lock hole and the key; before, one window for Promax's 2 x 10 part. Until 2026-12-12 the board was to be laid in towards the top and slid down into the receptacle's pocket under a
-ledge: P1's raised part, 1.5 mm deep in its window with 0.15 mm play since 2026-11-19, does not let it slide.
+part side), the tail into J2, panel folded down onto the taped shelf, lens taped over it. The rear shows 20 gold
+contacts in their own holes, the lock hole and the key.
 Not a tooling design: no draft angles, no sealing, wall strength not analysed, panel and lens are held by tape only.
 The STEP files open in FreeCAD (same OpenCascade kernel); the assembly's parts carry names.
 """
@@ -35,14 +31,11 @@ from build123d import (Align, Axis, Box, Circle, Compound, ExportDXF, FontStyle,
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mech as m  # noqa: E402
 
-if "slim" in sys.argv[1:]:
-    raise SystemExit("The slim body is no longer drawn (since 2026-12-12: the Startek panel has no cover glass of its "
-                     "own); tools/enclosure.py draws the lens body.")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = OUT = ROOT / "mechanical" / "core"
 WALL_BOTTOM, FLOOR_T, PLAY = 2.0, m.FLOOR_T, 0.25
 Z_PCB_BACK = -m.PCB_T                                   # -1.2
-Z_FLOOR = Z_PCB_BACK - m.STANDOFF                       # -3.89: inside face of the floor (-4.2 until 2026-12-12)
+Z_FLOOR = Z_PCB_BACK - m.STANDOFF                       # -3.89: inside face of the floor
 Z_REAR = Z_FLOOR - FLOOR_T                              # -5.49: rear face of the device
 Z_PANEL_BACK = m.PART_H + m.GAP_PARTS_PANEL             # 4.5: shelf the panel lies on
 Z_GLASS = Z_PANEL_BACK + m.PANEL_T                      # 6.8: the panel's glass surface
@@ -50,8 +43,7 @@ SHELF = 1.5                                             # shelf width and height
 R_OUT, RIM, LENS_T = 12.0, 1.2, 1.0                     # outline corners, rim around the lens, lens
 EDGE = (R_OUT * (math.sqrt(2) - 1) + RIM) / math.sqrt(2)          # 4.36: the least from a square corner to the outline
 Z_TOP = Z_GLASS + LENS_T                                # front face, the lens: 7.8
-# Outline as drawn on 2026-11-14 round the Newhaven panel (then at -1.93 / -11.613, 77.86 x 81.84, EDGE inside the
-# outline on every side). Kept: the lens and its window follow from it, and ten lenses are made to it.
+# Outline: fixed, because the lens and its window follow from it and ten lenses are made to it.
 OX0, OY0, OX1, OY1 = -6.293, -15.977, 80.293, 74.59
 PY0, PY1 = m.PANEL_Y0, m.PANEL_Y1                       # the panel in the PCB frame
 CX0, CX1 = m.PANEL_X0 - PLAY, m.PANEL_X0 + m.PANEL_W + PLAY
@@ -116,7 +108,7 @@ def body():
         part += cyl(x, y, 5.5, Z_FLOOR, Z_PCB_BACK)
         part -= cyl(x, y, 1.7, Z_REAR + 0.5, Z_PCB_BACK)
     # Lock point: an M4 thin nut pressed into a hexagonal pocket from the inside before the board goes in (glue it:
-    # it must not be able to drop onto the board, 0.6 mm above it). 0.8 mm of floor holds it against the pull.
+    # it must not be able to drop onto the board, 1.29 mm above it). 0.8 mm of floor holds it against the pull.
     # A bolt may reach 3.0 mm into the Core and no further.
     flats, high = m.LOCK_NUT
     for x, y in m.DOCK_LOCK:
@@ -128,7 +120,7 @@ def body():
         part -= cyl(x, y, m.MAGNET_D + 0.2, Z_REAR + MAGNET_SKIN, Z_PCB_BACK)
     ax, ay, al, aw = m.ANTENNA                                           # 0.4 mm recess that locates the antenna
     part -= block(ax - al / 2 - 0.5, ay - aw / 2 - 0.5, ax + al / 2 + 0.5, ay + aw / 2 + 0.5, Z_FLOOR - 0.4, Z_FLOOR)
-    # Rear contacts P1 (since 2026-12-12): a hole through the floor for each of the 20 targets standing on the board's
+    # Rear contacts P1: a hole through the floor for each of the 20 targets standing on the board's
     # back; their faces lie in them 0.10 mm behind the rear face, 0.16 mm play round the 1.78 mm face.
     for x, y in m.TARGETS:
         part -= cyl(x, y, m.TARGET_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
@@ -146,9 +138,8 @@ def body():
     part -= block(m.USB_X - tw / 2 - 0.3, CY1 - 0.7, m.USB_X + tw / 2 + 0.3, mouth + 0.25, Z_PCB_BACK - 0.3, Z_GLASS)
     part -= Pos(m.USB_X, -(mouth + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
         RectangleRounded(USB_W, USB_H, USB_H / 2 - 0.01), amount=(OY1 - mouth) / 2 + 0.5, both=True)
-    # Sound holes (since 2026-12-13, bottom option A): a row of round holes either side of the USB-C opening, mirrored,
-    # at its height; the buzzer stands behind the left row. (Three slots at x 23.5 before, and until 2026-12-12 a
-    # fourth for the service switch.)
+    # Sound holes (bottom option A): a row of round holes either side of the USB-C opening, mirrored, at its height;
+    # the buzzer stands behind the left row.
     n, d, pitch = m.SOUND_HOLES
     for cx in m.SOUND_ROWS:
         for k in range(n):

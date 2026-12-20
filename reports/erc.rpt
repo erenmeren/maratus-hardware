@@ -1,19 +1,23 @@
-ERC report (2026-12-14T10:24:49, Encoding UTF8)
+ERC report (2026-12-20T16:31:23, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 
 ***** Sheet /power/
+[pin_to_pin]: Pins of type Open collector and Power output are connected
+    ; error
+    @(121.92 mm, 196.85 mm): Symbol U13 Pin 4 [PG, Open collector, Line]
+    @(167.64 mm, 40.64 mm): Symbol #FLG102 Pin 1 [Power output, Line]
 
 ***** Sheet /p4-core/
 [pin_to_pin]: Pins of type Bidirectional and Power output are connected
     ; warning
     @(73.66 mm, 57.15 mm): Symbol U1 Pin 102 [VDD_BAT, Bidirectional, Line]
-    @(140.97 mm, 176.53 mm): Symbol #FLG104 Pin 1 [Power output, Line]
+    @(149.86 mm, 204.47 mm): Symbol #FLG104 Pin 1 [Power output, Line]
 [pin_to_pin]: Pins of type Bidirectional and Power output are connected
     ; warning
     @(76.20 mm, 57.15 mm): Symbol U1 Pin 101 [VDD_ANA, Bidirectional, Line]
-    @(140.97 mm, 176.53 mm): Symbol #FLG104 Pin 1 [Power output, Line]
+    @(149.86 mm, 204.47 mm): Symbol #FLG104 Pin 1 [Power output, Line]
 
 ***** Sheet /wifi/
 
@@ -25,7 +29,7 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /misc/
 
- ** ERC messages: 2  Errors 0  Warnings 2
+ ** ERC messages: 3  Errors 1  Warnings 2
 
  ** Ignored checks:
     - Global label only appears once in the schematic

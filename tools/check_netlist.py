@@ -8,7 +8,7 @@ Exports the netlist with kicad-cli, then checks:
 - every net that crosses sheets (tools/sch.py LINKS) has at least two pins on it
 
 A pad may reach its net through one two-pin series part; the pad-side net is then NAME_<suffix>
-(SDIO_CLK_C5, ACC_IO1_PAD, 3V3_USBPHY) and the check confirms that a part bridges NAME and that net.
+(SDIO_CLK_C5, ACC_IO1_PAD) and the check confirms that a part bridges NAME and that net.
 
 Run from the repo root:  python3 tools/check_netlist.py
 Exit code 0 = all checks pass, 1 = at least one failed. Parts that are not placed yet are reported

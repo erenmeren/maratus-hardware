@@ -10,17 +10,38 @@ KiCad GUI) and save before measuring an edited board.
 
 Run from the repo root:  python3 tools/check_layout.py [board.kicad_pcb] [--report FILE] [--only GROUP[,GROUP...]]
 Default board: hardware/core/maratus-core.kicad_pcb. --report also writes the report to FILE.
---only runs only the named blocks (general, dsi, usb, sdio, crystal, rmii, eth, supplies); G3, G4
+--only runs only the named blocks (general, dsi, usb, sdio, crystal, rmii, eth, supplies, decoupling); G3, G4
 and G5 then judge only the fast nets of the named groups (with none named: all). A block whose
 parts, pads or nets are not on the board prints one FAIL line saying what is missing.
 Exit code 1 if any rule is FAIL, else 0. A FAIL with an entry in EXCEPTIONS is printed as
 EXCEPTION with its reason and does not count.
+
+Rules for the six-layer board's weaknesses; limits marked judged are the
+project's, not a data sheet's:
+  G8  no part with pads on the back but SW701, D703 and P1 (owner's ruling of 2026-12-14).
+  X6  no track or via of another net (GND excepted) within 0.3 mm of the copper of Y1's and Y2's nets (judged; HDG
+      p.25 "as far away as possible"); tracks inside U1's or U7's courtyard (the neighbouring pins) are INFO.
+  E4  copper from each Ethernet contact of P1 to its first clamp (D501, D604, D605, whichever is first): at most
+      5 mm and no via before it (judged).  U4: the same figure for the accessory USB pair and D603 (INFO).
+  V5  each P4 supply pin against its own capacitors as the p4-core sheet assigns them (as tools/pcb.py decoupling()):
+      straight distance, copper path (through the plane when no track joins them: two vias) and vias, against the
+      greatest copper and the via the PDN study of 2026-12-14 allows each capacitor (table DECAP, judged). The copper
+      is counted as the study's table D counts it, "from the pin's pad to the capacitor's pad": the track outside
+      the two pads (the path from pad centre to pad centre, 0.6 mm more, is printed beside it).
+  V6  the capacitors of a pin stand in the sheet's order, nearest first.
+  V7  the ADC pins 17 to 20 against their 100 nF: at most 3.0 mm of copper between the pads (judged; HDG p.19 gives
+      no figure).
+  V8  the LDO links VDD_FLASH 71-30, VDD_PSRAM 72-59 and 72-67, VDD_MIPI 73-41: at most 10 mm and 2 vias (judged);
+      width and layers INFO (Espressif gives no width for these rails).
+A part that is not on the board is named "part not on this board"; the rule then fails where it needs the part.
 """
 import argparse
 import collections
 import heapq
+import importlib
 import math
 import pathlib
+import re
 import sys
 import textwrap
 import time
@@ -31,7 +52,39 @@ import sch  # noqa: E402
 import pcbnew  # noqa: E402
 
 # {(rule id, net or "*"): "reason"}: a FAIL listed here is printed as EXCEPTION.
-EXCEPTIONS = {}
+EXCEPTIONS = {
+    # All but ETH_REFCLK_ALT lie at the P4's ring (tools/ring.py), which is not changed for them. The figures are the
+    # board's of 2026-12-20; the rule's own line prints the measured ones.
+    ("G4", "/SDIO_D3"): "ring via under the chip at (46.40, 17.35), F.Cu to In2.Cu: C249's VDD_HP finger on In4.Cu and the "
+                        "VDD_MIPI link on In2.Cu leave no place for a ground via nearer than the one at (45.10, 17.85), "
+                        "1.39 mm",
+    ("G4", "/RMII_TXD0"): "ring via under the chip at (46.65, 21.64), F.Cu to B.Cu, nearest ground via 1.46 mm (the VDD_MIPI "
+                          "link on In2.Cu lies between). The reference changes there from GND on In1.Cu to the supply "
+                          "copper on In4.Cu: the return goes through the ring's capacitors at the pin row, a ground via "
+                          "would not carry it",
+    ("G4", "/RMII_TXD1"): "ring via under the chip at (46.65, 21.14), F.Cu to B.Cu, nearest ground via 1.49 mm: as RMII_TXD0",
+    ("G4", "/ETH_REFCLK_ALT"): "R508 is not fitted: the line is the option of a later board without the PHY's crystal and "
+                               "carries no signal in operation (at bring-up the P4's 50 MHz test output is read at R508 "
+                               "pin 1 to measure Y1). The grid router drew it with the slow lines (tools/crit/long.py, "
+                               "F.Cu and B.Cu, 4 vias); a board that uses it has to draw it as a clock line",
+    ("G5", "/RMII_TXD1"): "B.Cu at (49.37, 21.30): the line crosses the column of the ring capacitors' ground vias (x 49.56, "
+                          "0.92 mm apart) beside its own via in R214's pad, and their antipads in the 3V3 plane on In4.Cu "
+                          "join. GND on In3.Cu is whole behind the gap as far as the line's own via",
+    ("V5", "U1.30"): "C210 (100 nF) stands behind C209 and is joined on B.Cu through two vias: on F.Cu the flash lanes pass "
+                     "on both sides of the two capacitors. C209 (1 uF) is on the pin without a via",
+    ("V5", "U1.51"): "no capacitor fits in front of pin 51 between the two USB pairs: the pin goes down its ring via and its "
+                     "three capacitors hang on B.Cu links, two vias each. Lead's decision of 2026-12-19: no ring change",
+    ("V5", "U1.75"): "C247 (1 uF) is on the pin without a via; one 0402 fits in front of a pin, so C226 and C248 stand in the "
+                     "second ring and are joined through the 3V3 plane, two vias each. Lead's decision of 2026-12-19",
+    ("V5", "U1.91"): "C251 (4.7 uF) is on the pin without a via; C231 (100 nF) stands behind it on the same F.Cu line, 0.6 mm "
+                     "over its 2.5 mm. Lead's decision of 2026-12-19: no ring change",
+    ("V8", "71-30"): "pins 71 and 30 lie 10.65 mm apart in a straight line (east side to south side): the link cannot be "
+                     "10 mm. It runs on B.Cu under the chip, 1.0 mm wide between the exposed pad's vias, into C209's pad",
+    ("V8", "72-59"): "each end goes through the pin's own 1 uF first (C223 at pin 72, C218 at pin 59: 3.5 mm of F.Cu in "
+                     "all); between them 6.6 mm on In2.Cu, the band under the east pad row 1.0 mm wide",
+    ("V8", "73-41"): "pins 73 and 41 lie 8.67 mm apart in a straight line (east side to south side); the link runs on In2.Cu "
+                     "under the chip between the exposed pad's vias into C211's pad",
+}
 
 MM, MIL = 1e-6, 0.0254
 TOL = 0.002      # width and gap tolerance, mm
@@ -55,16 +108,32 @@ USB = [("/USBC_DP", "/USBC_DN"), ("/USBC_CONN_DP", "/USBC_CONN_DN"), ("/ACC_USB_
 SDIO = ["/SDIO_CLK", "/SDIO_CMD", "/SDIO_D0", "/SDIO_D1", "/SDIO_D2", "/SDIO_D3"]
 XTAL = ["/p4-core/XTAL_P", "/p4-core/XTAL_N", "/p4-core/XTAL_P_X", "/p4-core/XTAL_N_X"]
 RMII = ["/RMII_REF_CLK", "/RMII_TXD0", "/RMII_TXD1", "/RMII_TX_EN", "/RMII_RXD0", "/RMII_RXD1",
-        "/RMII_CRS_DV", "/ETH_REFCLK_ALT", "/ethernet/PHY_CLKI", "/ethernet/PHY_CLKO"]
+        "/RMII_CRS_DV", "/ETH_REFCLK_ALT", "/ethernet/PHY_CLKO"]
 ETH = [("/ETH_TX_P", "/ETH_TX_N"), ("/ETH_RX_P", "/ETH_RX_N")]
 DCDC = ["/p4-core/VDD_HP_SW", "/p4-core/FB_DCDC", "/p4-core/EN_DCDC"]
-SUPPLIES = ["VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "/p4-core/VDDO_4", "/p4-core/3V3_USBPHY", "3V3"]
+SUPPLIES = ["VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "/p4-core/VDDO_4", "3V3"]
+BACK = {"SW701", "D703", "P1"}                                     # the only parts on the back (owner, 2026-12-14)
+XTAL_Y2 = ["/ethernet/PHY_XI", "/ethernet/PHY_XO", "/ethernet/PHY_X2"]   # Y2's nets
+CLEAR = 0.3      # other-net copper from a crystal net, mm: judged (crystal study of 2026-12-14)
+CLAMP_MAX = 5.0  # mm of copper from a rear contact to its first clamp: judged (owner's item 4 of 2026-12-14)
+# Greatest copper from a P4 supply pin to each of its capacitors, in the sheet's order (nearest first), and whether a via
+# may stand in the path (1) or not (0): the PDN study of 2026-12-14, its table D with the corrections of its check.
+# Judged targets: Espressif asks for the capacitors "near" the pins (HDG p.11-12, p.24) and gives no distance.
+DECAP = {"9": ((2.5, 0), (4.0, 1)), "21": ((2.0, 0),), "26": ((1.5, 0), (2.5, 0)), "30": ((3.5, 0), (3.5, 0)),
+         "41": ((1.0, 0), (1.5, 0), (2.0, 0)), "51": ((3.0, 1), (3.0, 1), (3.0, 1)), "54": ((1.5, 0), (2.5, 0)),
+         "59": ((1.5, 0), (2.5, 0)), "62": ((2.0, 0),), "67": ((1.5, 0), (2.5, 0)), "71": ((2.5, 0),), "72": ((2.0, 0),),
+         "73": ((2.5, 0),), "74": ((3.5, 1),), "75": ((1.5, 0), (2.5, 0), (3.0, 0)), "76": ((1.5, 0), (3.0, 0)),
+         "77": ((1.5, 0), (2.5, 0), (3.0, 0)), "85": ((2.0, 0),), "91": ((1.5, 0), (2.5, 0)), "96": ((2.0, 0),),
+         "101": ((2.0, 0),), "102": ((2.5, 0), (4.0, 1))}
+ADC_PINS, ADC_MAX = ("17", "18", "19", "20"), 3.0                  # HDG p.19 "near the pin", no figure: 3.0 mm judged
+LDO_LINKS = (("VDD_FLASH", "71", "30"), ("VDD_PSRAM", "72", "59"), ("VDD_PSRAM", "72", "67"), ("VDD_MIPI", "73", "41"))
+LINK_MAX, LINK_VIAS = 10.0, 2                                      # judged (baseline of 2026-12-14, F7)
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("board", nargs="?", default=str(sch.CORE / f"{sch.PROJECT}.kicad_pcb"))
 ap.add_argument("--report")
 ap.add_argument("--only", metavar="GROUP[,GROUP...]",
-                help="general, dsi, usb, sdio, crystal, rmii, eth, supplies; default all")
+                help="general, dsi, usb, sdio, crystal, rmii, eth, supplies, decoupling; default all")
 args = ap.parse_args()
 board = pathlib.Path(args.board).resolve()
 b = pcbnew.LoadBoard(str(board))
@@ -231,7 +300,7 @@ def graph(net):
                 if l2 != l:
                     continue
                 d, t, p = pt_seg(e, a2, c2)
-                if d <= w2 / 2 + 1e-6:
+                if d <= w2 / 2 + 1e-5:     # 1e-5: the router leaves ends a nanometre off
                     if 0 < t < 1:
                         cuts[i][t] = p
                     link(key(l, e), key(l, p), d)
@@ -331,6 +400,94 @@ def geometry(r, partner, width, gap):
     return ok_w / tot, side / tot, ok_g / tot
 
 
+def between_pads(r, A, Z):
+    """mm of a path's tracks outside the copper of its end pads A and Z: the PDN study's "copper from the pin's pad to
+    the capacitor's pad" (its table D). Steps across pad or via copper have no track and count nothing."""
+    ends, tot = (PAD[A], PAD[Z]), 0.0
+    for u, v, w, info in r["steps"]:
+        if not info or w <= 0:
+            continue
+        lid, n = LID[info[0]], max(1, math.ceil(w / 0.01))
+        for k in range(n):
+            f = (k + 0.5) / n
+            p = (u[1] + f * (v[1] - u[1]), u[2] + f * (v[2] - u[2]))
+            if not any(q.IsOnLayer(lid) and q.HitTest(V(p), 0, lid) for q in ends):
+                tot += w / n
+    return tot
+
+
+def via_count(r):
+    """Vias on a path."""
+    return len({n for u, v, _, _ in r["steps"] for n in (u, v) if n[0] == "V"})
+
+
+def reach(net, A):
+    """mm of copper from pad A to every node of the net's graph (tracks, vias, pads; zones not counted)."""
+    g, best, h, n = graph(net), {("P", A): 0.0}, [(0.0, 0, ("P", A))], 0
+    while h:
+        d, _, u = heapq.heappop(h)
+        if d > best[u]:
+            continue
+        for v, w, _ in g[u]:
+            if d + w < best.get(v, 1e18):
+                best[v] = d + w
+                n += 1
+                heapq.heappush(h, (d + w, n, v))
+    return best
+
+
+crossed = {}
+
+
+def via_reach(net, A):
+    """{via index: mm of copper from pad A} for the net's vias that touch one of its zones on an inner layer. A track
+    that runs over a via without ending there joins it as well (graph() joins vias at track ends only)."""
+    if net not in crossed:
+        inner = [l for l in LID if l not in ("F.Cu", "B.Cu")]
+        on = [any(n == net and ps.Collide(V((x, y)), int(r / MM)) for l in inner for n, ps in zones[l]) for x, y, r in vias[net]]
+        crossed[net] = (on, [(i, l, a, c, q) for l, w, a, c in segs[net] for i, (x, y, r) in enumerate(vias[net])
+                             for d, t, q in [pt_seg((x, y), a, c)] if d <= w / 2 and 0 <= t <= 1])
+    on, cross = crossed[net]
+    ra = reach(net, A)
+    got = {u[1]: d for u, d in ra.items() if u[0] == "V"}
+    for i, l, a, c, q in cross:
+        for e in (a, c):
+            d0 = ra.get((l, round(e[0], 4), round(e[1], 4)))
+            if d0 is not None and d0 + dist(e, q) < got.get(i, 1e18):
+                got[i] = d0 + dist(e, q)
+    return {i: d for i, d in got.items() if on[i]}
+
+
+def plane_path(net, A, Z):
+    """mm from pad A to pad Z when only a zone of the net on an inner layer joins them: A's copper to one of its vias
+    on that zone, straight across to one of Z's, Z's copper (two vias). None if there is no such pair of vias."""
+    va, vz = via_reach(net, A), via_reach(net, Z)
+    return min((da + dist(vias[net][i][:2], vias[net][j][:2]) + dz for i, da in va.items() for j, dz in vz.items()), default=None)
+
+
+def first_clamp(rid, nets, refs, judge):
+    """E4 and U4: copper from each net's pad on P1 to the nearest pad of a clamp in refs on that net, and the vias."""
+    gone = [r for r in refs if not b.FindFootprintByReference(r)]
+    for net in nets:
+        start, best = pad_of("P1", net), None
+        for z in (n for n in pads[net] if n.split(".")[0] in refs):
+            r = route(net, start, z)
+            if r and (best is None or r["len"] < best[1]["len"]):
+                best = (z, r)
+        note = f" ({', '.join(gone)}: part not on this board)" if gone else ""
+        if best is None:
+            rule("FAIL" if judge else "INFO", rid, net, f"{net} {start} to its first clamp", "no clamp joined by tracks" + note,
+                 f"{CLAMP_MAX} mm, no via before the clamp", PRJ + " judgement")
+            continue
+        z, r = best
+        nv = via_count(r)
+        ok = r["len"] <= CLAMP_MAX + TOL and nv == 0
+        rule(("PASS" if ok else "FAIL") if judge else "INFO", rid, net, f"{net} {start} to its first clamp",
+             f"{z}, {r['len']:.2f} mm of copper, {nv} via" + "s" * (nv != 1) + note,
+             f"{CLAMP_MAX} mm, no via before the clamp" + ("" if judge else " (judged for E4; INFO here)"),
+             PRJ + " judgement: owner's item 4 of 2026-12-14, the clamps at the contacts")
+
+
 # ---- report
 out = []
 counts = collections.Counter()
@@ -418,6 +575,7 @@ def spacing_rule(nets, pairs, others, info=False):
              f"{2 * W100:.3f} mm to other pairs, {3 * W100:.3f} mm to other fast nets", ESP, info)
 
 
+RMII[:] = [n for n in RMII if n in pads]       # only the nets on the board
 # fast nets: DSI, USB, SDIO (both legs), crystal, RMII, Ethernet pairs
 SDIO_R = {n: bridge(n, "/wifi/" + n[1:] + "_C5") for n in SDIO}
 C5 = {n: "/wifi/" + n[1:] + "_C5" for n in SDIO}
@@ -457,7 +615,7 @@ def general(fast):
          ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(stray.items())) or "none", "none",
          "project: the inner signal layer between the ground planes is kept for the scripted lines")
     # G7: the router adds only the last step into a pad to a scripted fast net; a second run of the whole net
-    # (seen when a net class was kept off the layer its locked copper is on) shows here
+    # (as when a net class is kept off the layer its locked copper is on) shows here
     added = {n: sum(loose[n].values()) for n in fast if sum(loose[n].values()) > 1.0}
     rule("FAIL" if added else "PASS", "G7", "*", "the router's copper on a fast net",
          ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(added.items())) or
@@ -493,6 +651,10 @@ def general(fast):
                  "1.0 mm", ESP + ", 1.0 mm " + PRJ)
     for net in fast:
         reference(net)
+    back = sorted(f.GetReference() + (" (DNP)" if f.IsDNP() else "") for f in b.GetFootprints()
+                  if f.IsFlipped() and len(f.Pads()) and f.GetReference() not in BACK)
+    rule("FAIL" if back else "PASS", "G8", "*", "parts on the back other than " + ", ".join(sorted(BACK)),
+         ", ".join(back) or "none", "none", PRJ + ": owner's ruling of 2026-12-14")
 
 
 def own_copper(net, lay, p):
@@ -603,6 +765,7 @@ def usb():
         for n in p:
             stub = track_len(n) - (R[n]["track"] if R[n] else 0)
             rule("INFO", "U3", n, f"{n} vias and stubs", f"{len(vias[n])} vias, {stub:.2f} mm of track off the pin-to-pin path")
+    first_clamp("U4", ["/ACC_USB_DP", "/ACC_USB_DN"], ["D603"], False)
 
 
 def sdio():
@@ -737,6 +900,59 @@ def crystal():
              "3.0 mm", ESP + ' "close to the chip side", 3.0 mm ' + PRJ)
     for n in XTAL:
         rule("INFO", "X5", n, f"{n} length", (mil(R[n]["len"]) if R[n] else "no path") + f", {track_len(n):.2f} mm of track in all")
+    for ref, nets in (("Y1", XTAL), ("Y2", XTAL_Y2)):
+        clearance(ref, [n for n in nets if n in pads])
+
+
+def clearance(ref, nets):
+    """X6: tracks and vias of other nets (GND excepted) near the copper (tracks, vias, pads) of a crystal's nets."""
+    if not b.FindFootprintByReference(ref) or not nets:
+        rule("INFO", "X6", "*", f"other-net copper near {ref}'s nets", "part not on this board")
+        return
+    mine = [t for t in b.GetTracks() if t.GetNetname() in nets]
+    mine += [p for f in b.GetFootprints() for p in f.Pads() if p.GetNetname() in nets]
+    box = pcbnew.BOX2I(mine[0].GetBoundingBox().GetOrigin(), mine[0].GetBoundingBox().GetSize())
+    for x in mine:
+        box.Merge(x.GetBoundingBox())
+    box.Inflate(int(1.0 / MM))
+    yards = [f.GetCourtyard(pcbnew.F_CrtYd).BBox() for f in (b.FindFootprintByReference(r) for r in ("U1", "U7")) if f]
+    near = {}
+    for t in b.GetTracks():
+        if t.GetNetname() in nets or t.GetNetname() == "GND" or not box.Intersects(t.GetBoundingBox()):
+            continue
+        is_via = t.GetClass() == "PCB_VIA"
+        for x in mine:
+            for l in LID.values():
+                if not (t.IsOnLayer(l) and x.IsOnLayer(l)):
+                    continue
+                s1, s2 = t.GetEffectiveShape(l), x.GetEffectiveShape(l)
+                if not s1.Collide(s2, int((CLEAR - TOL) / MM)):
+                    continue
+                lo, hi = 0.0, CLEAR
+                for _ in range(16):
+                    mid = (lo + hi) / 2
+                    lo, hi = (lo, mid) if s1.Collide(s2, int(mid / MM)) else (mid, hi)
+                if is_via:
+                    at = xy(t.GetPosition())
+                elif x.GetClass() in ("PCB_VIA", "PAD"):
+                    at = pt_seg(xy(x.GetPosition()), xy(t.GetStart()), xy(t.GetEnd()))[2]
+                else:       # the point of t nearest to track x: an end of t, or an end of x projected onto t
+                    ta, tc, xa, xc = xy(t.GetStart()), xy(t.GetEnd()), xy(x.GetStart()), xy(x.GetEnd())
+                    at = min([ta, tc, pt_seg(xa, ta, tc)[2], pt_seg(xc, ta, tc)[2]], key=lambda q: pt_seg(q, xa, xc)[0])
+                fan = not is_via and any(y.Contains(V(at)) for y in yards)
+                what = ("via" if is_via else f"track on {b.GetLayerName(l)}")
+                other = x.GetNetname() if x.GetClass() != "PAD" else f"{x.GetParentFootprint().GetReference()}.{x.GetNumber()}"
+                key = (t.GetNetname(), what, x.GetNetname(), fan)
+                if key not in near or hi < near[key][0]:
+                    near[key] = (hi, fan, f"{t.GetNetname()} {what} {hi:.3f} mm from {other} at ({at[0]:.2f},{at[1]:.2f})")
+    bad = sorted(v for v in near.values() if not v[1])
+    fan = sorted(v for v in near.values() if v[1])
+    rule("FAIL" if bad else "PASS", "X6", "*", f"other-net tracks and vias near {ref}'s nets",
+         "; ".join(v[2] for v in bad) or "none", f"{CLEAR} mm, GND excepted",
+         PRJ + " judgement (crystal study of 2026-12-14); " + ESP + ' "as far away from the clock trace as possible" (HDG p.25)')
+    if fan:
+        rule("INFO", "X6", "*", f"other-net tracks near {ref}'s nets inside U1's or U7's courtyard (the neighbouring pins)",
+             "; ".join(v[2] for v in fan))
 
 
 def longest(net):
@@ -752,21 +968,20 @@ def longest(net):
 
 
 def rmii():
-    r506, r507 = bridge("/ethernet/PHY_CLKO", "/RMII_REF_CLK"), bridge("/RMII_REF_CLK", "/ethernet/PHY_CLKI")
+    r506 = bridge("/ethernet/PHY_CLKO", "/RMII_REF_CLK")
     rows = []
     for n in RMII:
         a, z, r = longest(n)
         rows.append((n, f"{a} to {z}" if r else "not joined", r))
     table(rows)
     mac = route("/RMII_REF_CLK", r506[2], "U1.93")
-    to507 = route("/RMII_REF_CLK", r506[2], r507[1])
-    phy = route("/ethernet/PHY_CLKI", r507[2], "U7.10")
-    if mac and to507 and phy:
-        lp = to507["len"] + phy["len"]
+    phy = route("/RMII_REF_CLK", r506[2], "U7.10")
+    lp = phy["len"] if phy else None
+    if mac and lp is not None:
         d = abs(lp - mac["len"]) / MIL
         rule("PASS" if d <= 200 else "FAIL", "R1", "/RMII_REF_CLK", "clock to the PHY against clock to the MAC",
-             f"{r506[2]} to U1.93 {mil(mac['len'])}, {r506[2]} to U7.10 via {r507[0]} {mil(lp)}, difference {d:.0f} mil",
-             "200 mil", PHY + ' "as long as", 200 mil ' + PRJ)
+             f"{r506[2]} to U1.93 {mil(mac['len'])}, {r506[2]} to U7.10"
+             + f" {mil(lp)}, difference {d:.0f} mil", "200 mil", PHY + ' "as long as", 200 mil ' + PRJ)
     else:
         rule("FAIL", "R1", "/RMII_REF_CLK", "clock to the PHY against clock to the MAC", "a clock path is not joined by tracks",
              "200 mil", PHY)
@@ -783,13 +998,15 @@ def eth():
                 width_rule("E1", n, R[n], p[1] if n == p[0] else p[0], W100, GAP, FAB)
     for p in ETH:
         pair_skew("E2", p[0][:-2], R[p[0]], R[p[1]], None, PHY + " (no figure)")
-    dev = [pos(n) for n in PAD if n.split(".")[0] in ("U7", "D501")]
+    clamps = [r for r in ("D501", "D604", "D605") if b.FindFootprintByReference(r)]
+    dev = [pos(n) for n in PAD if n.split(".")[0] in ["U7"] + clamps]
     for p in ETH:
         for n in p:
             far = [(x, y) for x, y, _ in vias[n] if min(dist((x, y), q) for q in dev) > 6.0]
-            rule("PASS" if not far else "FAIL", "E3", n, f"{n} vias near U7 or D501",
+            rule("PASS" if not far else "FAIL", "E3", n, f"{n} vias near {', '.join(['U7'] + clamps[:-1])} or {clamps[-1]}",
                  f"{len(far)} of {len(vias[n])} further" + (": " + " ".join(f"({x:.2f},{y:.2f})" for x, y in far) if far else ""),
                  "6.0 mm from a pad", PHY + ' "vias only close to the device", 6.0 mm ' + PRJ)
+    first_clamp("E4", [n for p in ETH for n in p], ["D501", "D604", "D605"], True)
 
 
 def supplies():
@@ -797,7 +1014,7 @@ def supplies():
     # V3: Espressif's guide p.11-12 asks for 1 uF "near" the LDO outputs and their loads, 10 uF at VDD_LDO and VDD_DCDCC
     for rid, what, caps in (("V1", "100 nF", [n for n in PAD if n.startswith("C") and val(n).startswith("100n")]),
                             ("V3", "1 uF or more", [n for n in PAD if n.startswith("C") and "uF" in val(n)])):
-        for net in SUPPLIES:
+        for net in [n for n in SUPPLIES if pads.get(n)]:
             near = []
             for u in sorted((n for n in pads[net] if n.startswith("U1.")), key=lambda n: int(n[3:]) if n[3:].isdigit() else 0):
                 c = [(dist(pos(u), pos(cp)), cp.split(".")[0]) for cp in caps if PAD[cp].GetNetname() == net]
@@ -805,16 +1022,114 @@ def supplies():
             rule("INFO", rid, net, f"{net} pin: mm to nearest {what}", ", ".join(near) or "no U1 pin")
     for n in DCDC:
         rule("INFO", "V2", n, f"{n} track", f"{track_len(n):.2f} mm / {track_len(n) / MIL:.0f} mil, {len(vias[n])} vias")
-    # V4: both TLV62569's input loop (input capacitor -> VIN pin 4 -> GND pin 2 -> capacitor), the one with the fast edges
-    for ic, cin in (("U4", "C202"), ("U5", "C108")):
-        c1, vin, gnd, c2 = pos(f"{cin}.1"), pos(f"{ic}.4"), pos(f"{ic}.2"), pos(f"{cin}.2")
+    # V4: both converters' input loop (input capacitor -> VIN pin -> GND pin -> capacitor), the one with the fast edges;
+    # the 3.3 V converter is U13 (TPS62130, PVIN 11 and 12, PGND 15 and 16)
+    loops = {"TLV62569DBVR": (("4",), ("2",), "tlv62569 p.13 section 10.1: input and output capacitors and the inductor as "
+                              "close as possible to the IC"),
+             "TPS62130RGTR": (("11", "12"), ("15", "16"), "tps62130 p.28 section 11.1: input and output capacitance as close "
+                              "as possible to the IC pins, loops of high di/dt as small as possible")}
+    for ic, cin in (("U4", "C202"), ("U13", "C108")):
+        f = b.FindFootprintByReference(ic)
+        if f is None or f.GetValue() not in loops or not b.FindFootprintByReference(cin):
+            rule("INFO", "V4", ic, f"{ic} input loop ({cin})", "part not on this board" if f is None else f"no pins known for {f.GetValue()}")
+            continue
+        vins, gnds, src = loops[f.GetValue()]
+        c1, c2 = pos(f"{cin}.1"), pos(f"{cin}.2")
+        vin = min((pos(f"{ic}.{k}") for k in vins), key=lambda q: dist(q, c1))
+        gnd = min((pos(f"{ic}.{k}") for k in gnds), key=lambda q: dist(q, c2))
         loop = [c1, vin, gnd, c2]
         area = abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(loop, loop[1:] + loop[:1]))) / 2
         near = lambda q: sum(1 for x, y, _ in vias["GND"] if dist((x, y), q) <= 1.2)
         rule("INFO", "V4", ic, f"{ic} input loop ({cin})",
              f"{cin} pad 1 to VIN {dist(c1, vin):.2f} mm, GND pin to {cin} pad 2 {dist(gnd, c2):.2f} mm, area through the four pad "
-             f"centres {area:.1f} mm2, GND vias within 1.2 mm: {cin} {near(c2)}, {ic} pin 2 {near(gnd)}",
-             source="tlv62569 p.13 section 10.1: input and output capacitors and the inductor as close as possible to the IC")
+             f"centres {area:.1f} mm2, GND vias within 1.2 mm: {cin} {near(c2)}, {ic} pin {'/'.join(gnds)} {near(gnd)}",
+             source=src)
+
+
+def decoupling():
+    """V5 to V8: the P4's supply pins against their own capacitors, the ADC capacitors, the LDO links."""
+    # the assignment of tools/pcb.py decoupling(): the p4-core sheet's rows read "... pad N: ...", nearest first
+    sheet, mine, pad = sch.Sheet("p4-core"), collections.defaultdict(list), None
+    importlib.import_module("sheets.p4_core").build(sheet)
+    for kind, item in sheet.items:
+        if kind == "group":
+            pad = None
+        elif kind == "part" and item["ref"].startswith("C"):
+            m = re.search(r"pad (\d+)", item["src"])
+            pad = m.group(1) if m else None if item["src"] else pad
+            if pad:
+                mine[pad].append(item["ref"])
+    order, skipped = [], []
+    for pin in sorted(mine, key=int):
+        u = f"U1.{pin}"
+        net, lims = PAD[u].GetNetname(), DECAP.get(pin, ())
+        parts, bad, ds = [], False, []
+        for k, c in enumerate(mine[pin]):
+            lim, via_ok = lims[k] if k < len(lims) else (None, 1)
+            limit = f" [<= {lim} mm{'' if via_ok else ', no via'}]" if lim else " [no limit]"
+            f, cp = b.FindFootprintByReference(c), pad_of(c, net)
+            if f is None or cp is None:
+                parts.append(f"{c} " + ("part not on this board" if f is None else f"{f.GetValue()} not on {net}") + limit)
+                bad, ds = True, None
+                continue
+            straight, r = dist(pos(u), pos(cp)), route(net, u, cp)
+            d, nv, how = ((between_pads(r, u, cp), via_count(r), f" between the pads ({r['len']:.2f} mm pad centre to pad centre)") if r
+                          else (plane_path(net, u, cp), 2, " through the plane"))
+            if d is None:
+                parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, not joined by copper{limit}")
+                bad = True
+                if ds is not None:
+                    ds.append((c, straight, False))
+                continue
+            bad |= (lim is not None and d > lim + TOL) or (nv > 0 and not via_ok)
+            parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, {d:.2f} mm of copper{how}, {nv} via" + "s" * (nv != 1) + limit)
+            if ds is not None:
+                ds.append((c, d, True))
+        rule("FAIL" if bad else "PASS", "V5", u, f"{u} ({net})", "; ".join(parts), "per capacitor in [ ]",     # exceptions by pin
+             PRJ + " judgement: PDN study of 2026-12-14 (table D); sheet p4-core")
+        if ds is None:
+            skipped.append(pin)
+        elif len(ds) > 1:
+            if not all(x[2] for x in ds):          # not every one joined: straight distances
+                ds = [(c, dist(pos(u), pos(pad_of(c, net))), False) for c, _, _ in ds]
+            if any(x[1] > y[1] + TOL for x, y in zip(ds, ds[1:])):
+                order.append(f"{pin}: " + ", ".join(f"{c} {d:.2f}" + ("" if j else " straight") for c, d, j in ds))
+    rule("FAIL" if order else "PASS", "V6", "*", "capacitors of a pin not in the sheet's order (mm of copper)",
+         ("; ".join(order) or "none") + (f"; not judged (a part not on this board): pins {', '.join(skipped)}" if skipped else ""),
+         "nearest first, as the sheet lists them", PRJ + ": sheet p4-core")
+
+    for pin in ADC_PINS:          # V7: HDG p.19 "place a 0.1 uF capacitor to ground near the pin" (no distance given)
+        u = f"U1.{pin}"
+        net = PAD[u].GetNetname()
+        caps = [f.GetReference() for f in b.GetFootprints() if f.GetReference().startswith("C") and len(f.Pads()) == 2
+                and {q.GetNetname() for q in f.Pads()} == {net, "GND"}]
+        if not caps:
+            rule("FAIL", "V7", net, f"{u} ({net}) ADC capacitor", "no capacitor to GND on the net", f"{ADC_MAX} mm (judged)", ESP + " HDG p.19")
+            continue
+        c = min(caps, key=lambda c: dist(pos(u), pos(pad_of(c, net))))
+        cp = pad_of(c, net)
+        r = route(net, u, cp)
+        d = between_pads(r, u, cp) if r else None
+        rule("PASS" if r and d <= ADC_MAX + TOL else "FAIL", "V7", net, f"{u} ({net}) ADC capacitor",
+             f"{c} {dist(pos(u), pos(cp)):.2f} mm straight, " + (f"{d:.2f} mm of copper between the pads ({r['len']:.2f} mm pad centre to pad "
+                                                                 f"centre), {via_count(r)} vias" if r else "not joined by tracks"),
+             f"{ADC_MAX} mm of copper between the pads (judged)", ESP + ' HDG p.19 "near the pin" (no figure)')
+
+    for net, a, z in LDO_LINKS:   # V8: the LDO outputs to the pins they feed
+        r = route(net, f"U1.{a}", f"U1.{z}")
+        what = f"{net} link pin {a} to pin {z}"
+        src = PRJ + " judgement (baseline of 2026-12-14, F7); HDG p.24 gives no width for these rails"
+        if r is None:
+            rule("FAIL", "V8", f"{a}-{z}", what, "not joined by tracks", f"{LINK_MAX} mm, {LINK_VIAS} vias", src)
+            continue
+        nv = via_count(r)
+        ws = list(samples(r))
+        narrow = min((w for _, _, w, _ in ws), default=min(r["widths"], default=0.0))
+        wide = sum(dl for _, _, w, dl in ws if w >= 1.0 - TOL)
+        lays = " ".join(f"{l.split('.')[0]} {v:.1f}" for l, v in sorted(r["layers"].items()))
+        rule("PASS" if r["len"] <= LINK_MAX + TOL and nv <= LINK_VIAS else "FAIL", "V8", f"{a}-{z}", what,          # exceptions by link
+             f"{r['len']:.2f} mm, {nv} via" + "s" * (nv != 1) + f", layers (mm) {lays}; narrowest {narrow:.2f} mm beyond the pad "
+             f"entries, {wide:.1f} mm of it 1 mm wide or more", f"{LINK_MAX} mm, {LINK_VIAS} vias; width INFO", src)
 
 
 SDIO_ON = [("U1", n) for n in SDIO] + [("U2", C5[n]) for n in SDIO]
@@ -833,10 +1148,11 @@ BLOCKS = [  # name, title, what it needs, measure
                                                   [("/p4-core/XTAL_P", "/p4-core/XTAL_P_X"), ("/p4-core/XTAL_N", "/p4-core/XTAL_N_X")]),
      crystal),
     ("rmii", "RMII", lambda: missing(["U1", "U7"], ["U1.93", "U7.10"],
-                                     parts=[("/ethernet/PHY_CLKO", "/RMII_REF_CLK"), ("/RMII_REF_CLK", "/ethernet/PHY_CLKI")]), rmii),
+                                     parts=[("/ethernet/PHY_CLKO", "/RMII_REF_CLK")]), rmii),
     ("eth", "Ethernet pairs, U7 to P1", lambda: missing(["U7", "P1", "D501"], on=[(r, n) for r in ("U7", "P1") for n in FAST_OF["eth"]]),
      eth),
     ("supplies", "P4 supplies and core DCDC (INFO)", lambda: missing(["U1"]), supplies),
+    ("decoupling", "P4 supply pins against their own capacitors, ADC capacitors, LDO links", lambda: missing(["U1"]), decoupling),
 ]
 only = args.only.split(",") if args.only else [name for name, *_ in BLOCKS]
 if set(only) - {name for name, *_ in BLOCKS}:

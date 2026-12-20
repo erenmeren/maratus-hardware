@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Maratus Dock, print prototypes for the Core as it is since 2026-12-13: the Startek panel in the lens body (13.29 mm
+"""Maratus Dock, print prototypes for the Core as it stands: the Startek panel in the lens body (13.29 mm
 thick), 20 single gold targets on the back (2 x 10 at 3.0 mm, rows 3.0 mm apart, centre (37.0, 61.5) of the board), two
 magnets 10.5 mm above the field and 23.5 mm either side, the M4 lock nut 11 mm above it (tools/mech.py). One look,
-D TILE: the Core lies on a wedge of its own outline, 25 degrees from the table. Drawn again on 2026-12-13 (owner) from
-the one of 2026-11-21 for the Newhaven Core: the same shape, placed from the new Core. The owner chose TILE on
-2026-12-13 and dropped the other looks (A BAR, B MONO; their files are in out/archive/2026-12-13-dropped-docks.tar.gz).
+D TILE (owner, 2026-12-13): the Core lies on a wedge of its own outline, 25 degrees from the table.
 
   out/tools/cadenv/bin/python tools/dock_print.py  -> mechanical/dock-lens-tile/
 
-Made to print and to try the look and the fit with a printed Core. Inside each Dock:
+Made to print and to try the look and the fit with a printed Core. Inside the Dock:
 - The contacts: 20 BAT WIRELESS BWCD-L5.0W2.0H2.5 spring pins (LCSC C2826549;
   docs/reference/batwireless_BWCD-L5.0W2.0H2.5.pdf p.5: 5.0 mm free, flange 2.00 mm and 0.50 high, barrel 1.50 mm to
   3.50 mm over its seat, plunger 0.90 mm; 75 +/- 20 g at its working height, which the sheet does not give, nor the
@@ -23,7 +21,7 @@ Made to print and to try the look and the fit with a printed Core. Inside each D
   The harness header on the board's back is not drawn: 2.4 mm stay free behind the board.
 - A printed peg on the face goes into the Core's lock hole (4.3 mm for 0.75 mm in its 4.5 mm hole, then a 3.0 mm
   nose 1.3 mm into the M4 nut's bore, under its 3.24 mm minor diameter) and puts the Core in place; the magnets pull
-  it on. Until 2026-12-12 the Promax part's guide pins did that. So there is no lock bolt any more.
+  it on. There is no lock bolt.
 - Two pockets, each for a stack of two 10 x 2 mm discs, opposite the Core's two magnets, closed at the front by
   0.5 mm of plastic and open to the inside (owner, 2026-11-21: the magnets stay inside, as in the Core).
 - The port drawer of tools/dock.py (port panel, shelf, base board with RJ45 and USB-C), unchanged.
@@ -38,12 +36,12 @@ import sys
 from build123d import Circle, Compound, Cone, Pos, RectangleRounded, Rot, export_step, export_stl, extrude, import_step
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import dock  # noqa: E402  (imports enclosure, which reads `slim` from sys.argv)
+import dock  # noqa: E402
 import enclosure as core  # noqa: E402
 import mech as m  # noqa: E402
 from dock import BIG, Drawer, above, block, box, magnets  # noqa: E402
 
-BODY = "lens"                                        # the only Core body since 2026-12-12
+BODY = "lens"                                        # the only Core body
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "mechanical"
 CORE_W, CORE_H = core.OX1 - core.OX0, core.OY1 - core.OY0
 CORE_D = core.Z_TOP - core.Z_REAR                    # rear face to the front face (lens or glass)
@@ -64,7 +62,7 @@ BOARD = (38.0, 9.0, 1.2)                             # contact board, not drawn:
 BOARD_SCREWS = (-17.0, 17.0)                         # u of its two M2 screws (on the field's centre line)
 PILLAR = 4.4                                         # their pillars on the cartridge's back
 PEG = (4.3, 0.75, 3.0, 1.3, 0.3)                     # lock-hole peg: diameter and length, nose diameter and length, chamfer
-# Recess for a self-adhesive bumper under each Dock (owner, 2026-11-21: they must not slide; little height): 3M Bumpon
+# Recess for a self-adhesive bumper under the Dock (owner, 2026-11-21: they must not slide; little height): 3M Bumpon
 # SJ5302, clear, 7.9 mm across and 2.2 mm high, so 1.0 mm stands out of a 1.2 mm deep recess.
 FOOT = (8.4, 1.2)
 PILOT = (0.85, 7.0)                                  # pilot hole of an M2 screw into a pillar: radius, depth
@@ -75,8 +73,8 @@ def inside(part, probe):
 
 
 def check_pilots(hull, places, z0):
-    """Each M2 pilot hole, with 0.6 mm of plastic round it, has to stay inside the Dock's outer shape: on the lens
-    TILE of 2026-11-18 the front two broke through its rounded front corners."""
+    """Each M2 pilot hole, with 0.6 mm of plastic round it, has to stay inside the Dock's outer shape, which is
+    rounded at its front corners."""
     for x, y in places:
         probe = Pos(x, y, z0) * extrude(Circle(PILOT[0] + 0.6), amount=PILOT[1])
         assert inside(hull, probe), f"the pilot hole at ({x:.1f}, {y:.1f}) breaks out of the Dock"
@@ -181,7 +179,7 @@ def contact_part(f):
 
 
 def base_board(d):
-    """The base board from KiCad (unchanged since 2026-11-10) with boxes for the RJ45 jack and the harness plug."""
+    """The base board from KiCad with boxes for the RJ45 jack and the harness plug."""
     src = ROOT / "dock" / "maratus-dock-base-pcb.step"
     solids = [Pos(*d.xy(0, 0), d.top - dock.BASE["t"]) * Rot(0, 0, 180) * import_step(str(src))]
     for (x0, y0, x1, y1), h in ((dock.BASE["jack"][:4], dock.BASE["jack"][4]), (dock.BASE["j3"], dock.PLUG_THT)):
@@ -193,10 +191,9 @@ def base_board(d):
 def tile():
     """D: the Core lies on a wedge of its own outline, its glass 25 degrees from the table, its bottom edge in front.
     The wedge is a 2.2 mm shell on an orange 3 mm base plate (four countersunk M2 screws from below); its rear wall
-    is upright and carries the port panel. Since 2026-12-13 a peg on the face goes into the Core's lock hole and puts
+    is upright and carries the port panel. A peg on the face goes into the Core's lock hole and puts
     the Core in place; no lock bolt."""
-    # thick 13 since 2026-11-19 (was 6): the NC9642-20PA, its board and the pins' tails reached 9.7 mm behind the face.
-    # Kept on 2026-12-13 (the spring pins and their board reach 7.6 mm behind it): the shape the owner printed
+    # thick 13: the shape the owner printed; the spring pins and their board reach 7.6 mm behind the face
     tilt, thick, plate_t, wall, rear = 25.0, 13.0, 3.0, 2.2, 5.0
     f = Frame(90 - tilt, CORE_D * math.sin(math.radians(tilt)), thick * math.cos(math.radians(tilt)))
     y_rear = f.pt(CORE_H, 0)[0]
@@ -210,8 +207,7 @@ def tile():
     add, face, cutter = front(f, hull)
     shell += add
     d = Drawer(y_rear - 1.0, plate_t)                    # the panel 1 mm inside the rear face
-    # The front pillars at y = 20 (12 until 2026-11-21: on the lens body their pilot holes broke through the rounded
-    # front corners, a hole the owner saw on the print).
+    # The front pillars at y = 20, where their pilot holes stay clear of the rounded front corners (check_pilots).
     pillars = [(sgn * (CORE_W / 2 - wall - 2.0), y, 4.0, 6.0) for sgn in (-1, 1) for y in (20.0, y_rear - rear - 8.0)]
     check_pilots(hull, [(x, y) for x, y, _, _ in pillars], plate_t)
     for x, y, px, py in pillars:

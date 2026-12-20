@@ -1,33 +1,33 @@
-Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-14 10:24): an ASSUMED SCENARIO, not a measurement
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-20 10:53): an ASSUMED SCENARIO, not a measurement
 Self-test of the method (a fin with a known answer): worst deviation 0.2 %
 Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
-Copper share of the board area: F.Cu 77 %, In1.Cu 89 %, In2.Cu 86 %, In3.Cu 89 %, In4.Cu 88 %, B.Cu 81 %
-Heat put in: 1.40 W on the board. The panel's backlight (0.74 W) and logic are not on the board and not in the map.
+Copper share of the board area: F.Cu 79 %, In1.Cu 90 %, In2.Cu 86 %, In3.Cu 90 %, In4.Cu 88 %, B.Cu 80 %
+Heat put in: 1.34 W on the board. The panel's backlight (0.74 W) and logic are not on the board and not in the map.
 The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.
 
-INFO      board: mean 24.6 K, highest 28.5 K at (45.8, 20.1)
-INFO      U1     0.50 W:  28.5 K under it   (ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V)
-INFO      U2     0.30 W:  25.9 K under it   (ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits)
-INFO      U7     0.15 W:  27.1 K under it   (IP101G data sheet p.7, about 150 mW (design-spec section 11))
-INFO      U5     0.12 W:  25.2 K under it   (design-spec section 3: 2.15 W typical through the 3.3 V converter, 90 % ASSUMED; a little over half in the chip)
-INFO      L101   0.10 W:  25.2 K under it   (as U5: the rest, in the inductor)
-INFO      U8     0.09 W:  24.8 K under it   (backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip)
-INFO      L401   0.07 W:  24.6 K under it   (as U8: inductor)
-INFO      D401   0.02 W:  24.3 K under it   (as U8: diode, about 0.45 V at 40 mA)
-INFO      U4     0.04 W:  27.0 K under it   (core converter: ASSUMED 0.4 W of core power at 90 %)
-INFO      R409   0.01 W:  24.7 K under it   (backlight sense resistor: 0.2 V at 40 mA)
-INFO      Y1     no heat of its own:  26.8 K under it
-INFO      Y2     no heat of its own:  26.3 K under it
-INFO      U3     no heat of its own:  25.4 K under it
-INFO      J2     no heat of its own:  24.2 K under it
-INFO      U6     no heat of its own:  23.9 K under it
-INFO      U9     no heat of its own:  24.9 K under it
-INFO      BZ701  no heat of its own:  22.6 K under it
+INFO      board: mean 23.5 K, highest 27.8 K at (43.3, 20.4)
+INFO      U1     0.50 W:  27.8 K under it   (ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V)
+INFO      U2     0.30 W:  25.5 K under it   (ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits)
+INFO      U7     0.15 W:  26.0 K under it   (IP101G data sheet p.7, about 150 mW (design-spec section 11))
+INFO      U13    0.14 W:  24.8 K under it   (design-spec section 3: 2.15 W typical through the 3.3 V converter at about 93 % (tps62130 p.20, ESTIMATE); all but the coil's share in the chip)
+INFO      L101   0.02 W:  24.8 K under it   (as U13: the coil's DC loss, 0.65 A in 38.7 mOhm (coilcraft_xal4020.pdf p.1); its core loss is not known)
+INFO      U8     0.09 W:  24.4 K under it   (backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip)
+INFO      L401   0.07 W:  24.3 K under it   (as U8: inductor)
+INFO      D401   0.02 W:  24.2 K under it   (as U8: diode, about 0.45 V at 40 mA)
+INFO      U4     0.04 W:  26.0 K under it   (core converter: ASSUMED 0.4 W of core power at 90 %)
+INFO      R409   0.01 W:  24.1 K under it   (backlight sense resistor: 0.2 V at 40 mA)
+INFO      Y1     no heat of its own:  26.2 K under it
+INFO      Y2     no heat of its own:  25.6 K under it
+INFO      U3     no heat of its own:  24.9 K under it
+INFO      J2     no heat of its own:  22.7 K under it
+INFO      U6     no heat of its own:  21.5 K under it
+INFO      U9     no heat of its own:  23.1 K under it
+INFO      BZ701  no heat of its own:  21.3 K under it
 
 Housing estimate, lens body in still air, heat leaving through the floor and the panel only (ASSUMED: emissivity 0.9, plastic 0.2, panel stack 0.5 W/(m K)):
-INFO      board mean 28 K over the room, its warmest spot about 32 K (the map's spread added)
-INFO      panel 20 K over the room with its own 0.84 W (KD040WXFID017.pdf p.13: backlight 18.6 V at 40 mA; p.11: logic 30 mA (IDD typical) at 3.3 V)
+INFO      board mean 27 K over the room, its warmest spot about 31 K (the map's spread added)
+INFO      panel 19 K over the room with its own 0.84 W (KD040WXFID017.pdf p.13: backlight 18.6 V at 40 mA; p.11: logic 30 mA (IDD typical) at 3.3 V)
 INFO      outside: rear face 15 K, front glass 18 K over the room
-INFO      the panel is at its 85 C limit in a room of 65 C (same page)
+INFO      the panel is at its 85 C limit in a room of 66 C (same page)
 
 Not covered: the side walls, a Dock behind the body, the parts' own junction-to-board rise, anything that changes with time. The housing figures rest on assumed material values. Measure on the prototype.

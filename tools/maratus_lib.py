@@ -107,11 +107,8 @@ def write():
     os.replace(tmp, OUT)  # atomic: a parallel reader never sees a half-written library
     PRETTY.mkdir(exist_ok=True)
     (PRETTY / f"{CONTACT}.kicad_mod").write_text(contact())
-    (PRETTY / "RearPads_2x9_P2.54mm_D2.0mm.kicad_mod").unlink(missing_ok=True)   # the field before NF6268-20PA
-    (PRETTY / "Promax_NF6268-20PA.kicad_mod").unlink(missing_ok=True)   # before the through-hole NF9642-20PA
-    (PRETTY / "Promax_NF9642-20PA.kicad_mod").unlink(missing_ok=True)   # before the single Mill-Max targets
-    (PRETTY / f"{SPRING_PIN}.kicad_mod").write_text(spring_pin())
     (PRETTY / f"{FH34}.kicad_mod").write_text(fh34srj20())
+    (PRETTY / f"{DQA}.kicad_mod").write_text(uson10_dqa())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
 
 
@@ -120,15 +117,15 @@ CONTACT = "Targets_MillMax-1942_2x10_P3.00mm"
 
 
 def contact():
-    """P1, the Core's half of the Dock connector since 2026-12-12 (owner: the 2 x 10 pairs are still a problem, buy the
-    contacts one by one and make a hole in the case for each): 20 single Mill-Max 1942-0-00-15-00-00-03-0 flat targets
+    """P1, the Core's half of the Dock connector (owner, 2026-12-12: buy the contacts one by one and make a hole in the
+    case for each): 20 single Mill-Max 1942-0-00-15-00-00-03-0 flat targets
     on the board's back, 2 rows of 10 at 3.00 mm, rows 3.00 mm apart (design-spec section 7).
     docs/reference/millmax_1942-0-00-15-00-00-03-0.pdf p.1: face 1.78 mm x 0.76, knurl 1.47, body 1.35, 4.19 mm from
     the face to the end of the body, tail 0.51 x 3.18; alternate mounting (used here) a soldertail in a 0.610 mm hole,
     note 8: the hole at least 0.004 in (0.1 mm) over the tail. Drill 0.70 mm for the board maker's tolerance; 1.80 mm
     pad, so the body's 1.35 mm end sits on copper. Each target stands on its pad with its face 4.19 mm off the board;
     its tail comes through to the other side, 1.97 mm out of the copper there (soldered by hand from that side).
-    Pads numbered as Promax's part before it: row a at -y, pad 1 at -x (on the back: right, seen from the front)."""
+    Pads numbered: row a at -y, pad 1 at -x (on the back: right, seen from the front)."""
     text = lambda prop, value, y, layer: (
         f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
         f'(effects (font (size 1 1) (thickness 0.15))))\n')
@@ -148,25 +145,6 @@ def contact():
             + '\t(attr through_hole exclude_from_pos_files)\n'
             + line(-14.9, -2.9, 14.9, 2.9, "F.CrtYd", 0.05)
             + fab + pads + ")\n")
-
-
-SPRING_PIN = "SpringPin_Harwin_P70-2300045R"
-
-
-def spring_pin():
-    """Harwin P70-2300045R, docs/reference/harwin_P70-2300045R.pdf (recommended PCB pad layout): 0.85 mm through
-    hole for the 0.7 mm peg, 1.8 mm solder pad. Body 1.5 mm, 6.2 mm free height."""
-    text = lambda prop, value, y, layer: (
-        f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
-        f'(effects (font (size 0.6 0.6) (thickness 0.1))))\n')
-    return (f'(footprint "{SPRING_PIN}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
-            '\t(descr "Harwin P70-2300045R spring-loaded contact with peg, 6.2 mm free height, 4.9 mm working height. '
-            'Pad layout from the customer information sheet")\n'
-            + text("Reference", "REF**", -1.8, "F.Fab") + text("Value", SPRING_PIN, 1.8, "F.Fab")
-            + '\t(attr through_hole)\n'
-            '\t(fp_circle (center 0 0) (end 1.15 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
-            '\t(fp_circle (center 0 0) (end 0.75 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
-            '\t(pad "1" thru_hole circle (at 0 0) (size 1.8 1.8) (drill 0.85) (layers "*.Cu" "*.Mask"))\n)\n')
 
 
 FH34 = "Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal"
@@ -200,3 +178,49 @@ def fh34srj20():
             + line(-6.0, -0.8, 6.0, 3.03, "F.Fab", 0.1)
             + '\t(fp_line (start 4.75 -0.95) (end 4.75 -1.25) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))\n'
             + pads + ")\n")
+
+
+DQA = "Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
+
+
+def uson10_dqa():
+    """TI's USON-10 DQA package of the ESD arrays TPD4E02B04DQA (D604, D605) and TPD4E05U06DQA (D501, D602, D603), drawn
+    to TI's land pattern. KiCad's USON-10_2.5x1.0mm_P0.5mm has 0.30 x 0.55 mm pads in columns 0.77 mm apart;
+    TI's has narrower pads and wider ones at the two ground pins, which leaves room for a via in pads 3 and 8.
+    docs/reference/tpd4e02b04.pdf p.24 (DQA0010A example board layout): 10 pads 0.565 x 0.2 mm, pins 3 and 8 0.565 x 0.4,
+    pitch 0.5, columns 0.835 mm apart (centre to centre), R0.05 corners, solder mask not defined by it (opening at most
+    0.07 mm all round: left to the board's setting). p.25 (stencil): apertures as the pads, 0.565 x 0.36 at pins 3 and 8
+    (90 %); KiCad's paste margin shrinks both sides, so -0.02 mm gives 0.525 x 0.36 there. p.23 (outline): body
+    0.9-1.1 x 2.4-2.6 mm, 0.55 mm high at most. docs/reference/tpd4e05u06.pdf p.29 draws the same DQA0010A land pattern
+    for the TPD4E05U06 (its p.32 DQA0010B variant joins pads 3 and 8; both are ground, so this pattern takes it too).
+    Same orientation and pad numbers as KiCad's footprint: pins 1-5 down the left column, 10-6 down the right one, so pin
+    n faces pin 11 - n (the flow-through pairs 1/10, 2/9, 4/7, 5/6). Courtyard 0.25 mm round pads and nominal body.
+    3D model: KiCad's model of the same package."""
+    text = lambda prop, value, y, layer: (
+        f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
+        f'(effects (font (size 0.5 0.5) (thickness 0.08))))\n')
+    pads = ""
+    for n in range(1, 11):
+        x, y = (-0.4175, -1.0 + 0.5 * (n - 1)) if n <= 5 else (0.4175, 1.0 - 0.5 * (n - 6))
+        h = 0.4 if n in (3, 8) else 0.2
+        pads += (f'\t(pad "{n}" smd roundrect (at {x:g} {y:g}) (size 0.565 {h:g}) (layers "F.Cu" "F.Paste" "F.Mask") '
+                 f'(roundrect_rratio {0.05 / h:g}){" (solder_paste_margin -0.02)" if h == 0.4 else ""})\n')
+    line = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_line (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
+                                             f'(stroke (width {w}) (type solid)) (layer "{layer}"))\n')
+    rect = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
+                                             f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
+    fab = (line(-0.25, -1.25, 0.5, -1.25, "F.Fab", 0.1) + line(0.5, -1.25, 0.5, 1.25, "F.Fab", 0.1)
+           + line(0.5, 1.25, -0.5, 1.25, "F.Fab", 0.1) + line(-0.5, 1.25, -0.5, -1.0, "F.Fab", 0.1)
+           + line(-0.5, -1.0, -0.25, -1.25, "F.Fab", 0.1))
+    silk = (line(-0.29, -1.41, 0.5, -1.41, "F.SilkS", 0.12) + line(-0.5, 1.41, 0.5, 1.41, "F.SilkS", 0.12)
+            + '\t(fp_poly (pts (xy -0.62 -1.41) (xy -0.9 -1.41) (xy -0.62 -1.69) (xy -0.62 -1.41)) '
+              '(stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS"))\n')
+    return (f'(footprint "{DQA}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
+            '\t(descr "TI USON-10 DQA (DQA0010A), 2.5 x 1.0 mm, 0.5 mm pitch, TI land pattern: tpd4e02b04.pdf p.24-25, '
+            'tpd4e05u06.pdf p.29. TPD4E02B04DQA, TPD4E05U06DQA")\n'
+            + text("Reference", "REF**", -2.0, "F.SilkS") + text("Value", DQA, 2.0, "F.Fab")
+            + '\t(attr smd)\n'
+            + rect(-0.95, -1.5, 0.95, 1.5, "F.CrtYd", 0.05) + fab + silk + pads
+            + '\t(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/USON-10_2.5x1.0mm_P0.5mm.step"\n'
+              '\t\t(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n'
+            + ")\n")

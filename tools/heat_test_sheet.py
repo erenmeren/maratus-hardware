@@ -18,8 +18,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_thermal  # noqa: E402
 import mech  # noqa: E402
 
-# The owner's heat test (started 2026-12-01) runs in the body printed then, with four corner bosses; since 2026-12-12
-# tools/mech.py has five holes and H2 7 mm lower.
+# The owner's heat test (started 2026-12-01) runs in a body printed with four corner bosses, not the five holes of
+# tools/mech.py.
 HOLES_0 = [(3.5, 3.5), (mech.PCB_W - 3.5, 3.5), (3.5, mech.PCB_H - 3.5), (mech.PCB_W - 3.5, mech.PCB_H - 3.5)]
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

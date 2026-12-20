@@ -1,8 +1,11 @@
 ** Drc report for maratus-core.kicad_pcb **
-** Created on 2026-12-14T10:24:53 **
+** Created on 2026-12-20T16:31:25 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 1 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(45.3500 mm, 12.6000 mm): Track [GND] on In2.Cu, length 7.8600 mm
 
 ** Found 0 unconnected pads **
 

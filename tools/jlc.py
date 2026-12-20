@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Order files for JLCPCB, from the boards as they are (nothing is placed or routed again).
 
-  python3 tools/jlc.py     -> out/fab/jlcpcb/<board>-gerber.zip for all three boards, and for the Core
+  python3 tools/jlc.py     -> out/fab/jlcpcb/<board>-gerber.zip for both boards, and for the Core
                               maratus-core-bom.csv, maratus-core-cpl.csv and maratus-core-not-fitted.txt
 
 Part numbers: hardware/inputs/jlcpcb-parts.csv, one line per value and footprint, each checked against JLCPCB's
@@ -9,7 +9,7 @@ parts library on the date in the file. A line with an empty part number is a par
 why. A part with no line at all stops the script.
 JLCPCB assembles the Core's top side only (BY_HAND): the parts on its back are listed in the not-fitted file with their
 part numbers.
-The Dock's two boards are ordered bare: their parts are few and large, and are soldered by hand
+The Dock's base board is ordered bare: its parts are few and large, and are soldered by hand
 (hardware/inputs/maratus-dock-bom-preliminary.csv).
 BOM and CPL have the column names JLCPCB asks for. Rotations are KiCad's: JLCPCB turns some packages differently,
 so look at pin 1 of every IC in their placement preview before paying.
@@ -25,7 +25,7 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out" / "fab" / "jlcpcb"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
-BOARDS = {"maratus-core": ("core", 6, True), "maratus-dock-contact": ("dock-contact", 2, False),
+BOARDS = {"maratus-core": ("core", 6, True),
           "maratus-dock-base": ("dock-base", 2, False)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
 # Owner, 2026-12-14: JLCPCB assembles the top side only; he solders the parts on the back himself (a second side costs

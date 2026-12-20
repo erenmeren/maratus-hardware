@@ -395,10 +395,6 @@
     "netclass_patterns": [
       {
         "netclass": "Power",
-        "pattern": "*3V3_USBPHY"
-      },
-      {
-        "netclass": "Power",
         "pattern": "*5V_SYS"
       },
       {
@@ -419,19 +415,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "*DCDC_SW"
-      },
-      {
-        "netclass": "Power",
         "pattern": "*LED_A"
       },
       {
         "netclass": "Power",
         "pattern": "*LED_K"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "*PHY_3V3"
       },
       {
         "netclass": "Power",
@@ -444,6 +432,10 @@
       {
         "netclass": "Power",
         "pattern": "*VDD_HP"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VDD_HP_SW"
       },
       {
         "netclass": "Power",

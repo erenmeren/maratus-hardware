@@ -6,10 +6,9 @@ from islands import Net
 
 MM = pcbnew.ToMM
 SKIP = {"GND", "3V3", "/ethernet/PHY_XI", "/ethernet/PHY_XO", "/ethernet/PHY_X1", "/ethernet/PHY_X2"}
-POWER = {"5V_SYS", "VBUS", "VIN", "VDD_MIPI", "VDD_HP", "V_ACC", "/ethernet/PHY_3V3", "/ethernet/PHY_REGOUT",
-         "/misc/CAM_3V3", "/display/LED_A", "/display/LED_K", "/display/BL_SW", "/misc/BUZZER_P", "/misc/BUZZER_N"}
-CSI = {f"/CSI_{a}_{b}" for a in ("CLK", "D0", "D1") for b in "PN"}
-ZONE = {"VDD_HP": [(40.55, 17.05, 49.45, 25.95), (47.9, 16.1, 50.8, 17.1)]}   # In2.Cu areas that join the net's vias
+POWER = {"5V_SYS", "VBUS", "VIN", "VDD_MIPI", "VDD_HP", "VDD_PSRAM", "VDD_FLASH", "V_ACC", "/ethernet/PHY_REGOUT",
+         "/p4-core/VDDO_4", "/display/LED_A", "/display/LED_K", "/display/BL_SW", "/misc/BUZZER_P", "/misc/BUZZER_N"}
+ZONE = {}           # plane areas that join a net's vias: VDD_HP's vias all stand in its area on In4.Cu (tools/crit/p4.py)
 
 
 def points(isl, board_pads):
@@ -57,7 +56,7 @@ def main():
             inn.add(b)
         if max(e[0] for e in edges) < mn:
             continue
-        w = 0.2 if name in POWER else 0.1041 if name in CSI else 0.1
+        w = 0.2 if name in POWER else 0.1
         for k, (d, a, b, p, q) in enumerate(edges):
             m = 4.0 + 0.25 * d
             box = [min(p[0], q[0]) - m, min(p[1], q[1]) - m, max(p[0], q[0]) + m, max(p[1], q[1]) + m]

@@ -4,10 +4,6 @@ pockets, box helpers) and the picture on the display in the renders.
 
   out/tools/cadenv/bin/python tools/dock.py     -> out/dock-screen.png (read by tools/dock_blend.py)
 
-Until 2026-12-13 this file also drew the two Dock bodies of 2026-11-10, BAR and FLOAT, with a saddle for a vertical
-pad field (stopped since 2026-11-14). The owner chose D TILE on 2026-12-13 (tools/dock_print.py) and dropped the
-other looks; the old code is in git history and in out/archive/2026-12-13-dropped-docks.tar.gz.
-
 Dock frame: x right (seen from the customer's side), y towards the back, z up, table at z = 0.
 RJ45: Wurth 7499010121A, docs/reference/wurth_7499010121A.pdf p.1. Harness plugs: docs/reference/jst_ePH.pdf.
 Not a tooling design: no draft angles, screw strength not analysed, nothing printed or tested.
@@ -30,9 +26,9 @@ MAG_POCKET = 2 * m.MAGNET_T + 0.1            # a stack of two discs, 0.1 mm unde
 # height (wurth_7499010121A.pdf p.1: 16.1 x 25.4 x 13.55 mm); it stands 2.3 mm over the rear edge. j3 = harness header.
 BASE = dict(size=(46.2, 25.0), t=1.6, holes=[(3.0, 12.0), (17.0, 21.0)], rj45_x=37.05, usb_x=6.6,
             jack=(29.0, 1.9, 45.1, 27.3, 13.55), j3=(22.2, 4.55, 27.7, 23.45))
-# Port panel: width, height, thickness. 1.3 mm since 2026-11-21 (was 2.0): the USB-C opening is the Core's small oval
+# Port panel: width, height, thickness. 1.3 mm: the USB-C opening is the Core's small oval
 # with no pocket for the plug's overmould (owner), so the receptacle's mouth, at the panel's inside, has to lie within
-# 1.85 mm of the outer face (as in tools/enclosure.py); the jack is now 1.0 mm proud of the panel.
+# 1.85 mm of the outer face (as in tools/enclosure.py); the jack is 1.0 mm proud of the panel.
 PANEL = (49.2, 20.0, 1.3)
 SHELF_H = 3.5                                # under the board: the jack's pins are 3.05 mm long (wurth p.1)
 RJ45_CUT = (16.6, 14.05)                     # panel cut-out of the jack, from the base board's top face

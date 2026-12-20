@@ -23,7 +23,7 @@ S = 0.02
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 DRAFT = "draft" in ARGS
 ORANGE = dict(color=(1.0, 0.13, 0.008), rough=0.4)
-PALETTE = {       # the Core and the Dock's body are printed in the same material; TILE in FLOAT's old colours
+PALETTE = {       # the Core and the Dock's body are printed in the same material; TILE black, its plate orange
     "lens-tile": {"body": dict(color=(0.028, 0.028, 0.031), rough=0.46), "accent": ORANGE},
 }
 COMMON = {"glass": dict(color=(0.004, 0.004, 0.005), rough=0.07), "dark": dict(color=(0.02, 0.05, 0.03), rough=0.6),

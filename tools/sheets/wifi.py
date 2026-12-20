@@ -18,8 +18,15 @@ SDIO = ("SDIO_CLK", "SDIO_CMD", "SDIO_D0", "SDIO_D1", "SDIO_D2", "SDIO_D3")
 
 def build(s):
     with open(ROOT / "hardware" / "inputs" / "maratus-core-c5-pin-map.csv", newline="") as f:
-        # the six SDIO pads and the wake-up pad sit behind a series resistor, so their pad-side net is NAME_C5
-        pads = {r[0]: r[2] + "_C5" if r[2] in SDIO + ("C5_WAKE",) else r[2] for r in list(csv.reader(f))[1:]}
+        # the six SDIO pads sit behind a series resistor, so their pad-side net is NAME_C5
+        pads = {r[0]: r[2] + "_C5" if r[2] in SDIO else r[2] for r in list(csv.reader(f))[1:]}
+    # R317 (0R in the host wake-up line C5 GPIO2 -> P4 GPIO0) was taken off on 2026-12-14 (out/replan/maps/blocks.md
+    # section 6): the line is unused since the P4 does not sleep (design-spec 11 item 12) and the link terminated
+    # nothing. Its copper stays: C5_WAKE runs from the module's pad 4 to the P4's pad 104 directly, as on
+    # ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf p.5 (C5_IO2, P4_WAKEUP_C5; ESP-Hosted docs/features/power-save.md:
+    # coprocessor output to an RTC-capable host input, active high). No pull fitted: MTMS is a strapping pin (C5
+    # datasheet p.16 Table 4-1). Its test pad is TP307 here; the P4 side's TP211 went.
+    s.retire("R317")
 
     s.group("U2 ESP32-C5-WROOM-1U-N8R8 - pad nets from maratus-core-c5-pin-map.csv")
     s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N8R8", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
@@ -40,12 +47,5 @@ def build(s):
     for net in ("C5_STRAP_GPIO25", "C5_STRAP_MTDI"):
         s.R("10k", "3V3", net, dnp=True, src="C5 datasheet p.18 Table 4-4: SDIO sampling/driving edge")
         s.R("10k", net, "GND", dnp=True)
-    for net in ("C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD", "C5_STRAP_GPIO27", "C5_STRAP_GPIO26", "C5_WAKE_C5"):
+    for net in ("C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD", "C5_STRAP_GPIO27", "C5_STRAP_GPIO26", "C5_WAKE"):
         s.tp(net)
-
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - host wake-up: C5 GPIO2 wakes the sleeping P4 on GPIO0 (an LP pin), active high")
-    s.R("0R", "C5_WAKE", "C5_WAKE_C5",
-        src="ESP-Hosted docs/features/power-save.md: coprocessor output to an RTC-capable host input, default level "
-            "high; its Kconfig default for the P4X-C5 board on SDIO is C5 GPIO2. Same link on the P4X-C5 EV board "
-            "p.5 (C5_IO2, P4_WAKEUP_C5) and on ESP32-P4-NANO-WIFI6-DB.pdf p.3 (R18, 0R). No pull fitted, as on both: "
-            "MTMS is listed as a strapping pin (C5 datasheet p.16 Table 4-1)")

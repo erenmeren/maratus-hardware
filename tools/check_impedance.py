@@ -2,7 +2,7 @@
 """Second opinion on the track widths of the impedance-controlled nets: a 2D field calculation of the cross-section.
 
 The widths in tools/critical.py are read off JLCPCB's impedance calculator for the stack-up JLC06121H-3313 (six
-layers since 2026-12-13; the outer layers have the prepreg of the four-layer JLC04121H-3313 before it). This
+layers; the outer layers have the prepreg of the four-layer JLC04121H-3313, whose figures the outer widths are). This
 solves Laplace's equation on the cross-section of the same track (finite differences, static, lossless) and
 prints the impedance it finds, so that a typing error or a wrong layer in the calculator would show. It is a
 calculation of a straight track far from everything else: no via, no bend, no connector, no loss, no tolerance

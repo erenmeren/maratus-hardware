@@ -2,8 +2,10 @@
 """What the Core's supply path does when a source is plugged, taken away or a load steps. A calculation.
 
 Data-sheet figures and formulas applied to the part values read from the board file: the hot-plug clamp, the
-start-up sequence, the 3.3 V window with a load step, the output capacitance of the two TLV62569, the mux's
+start-up sequence, the 3.3 V window with a load step, the output capacitance of the two converters, the mux's
 current limit against the budget, the dip when the mux changes source, the accessory switch, loss of power.
+Each converter counts with its own data sheet's figures (BUCKS), chosen by its value on the board: U4 is a
+TLV62569, the 3.3 V converter U13 a TPS62130.
 Currents are the budget of docs/design-spec.md section 3 (as in tools/check_power.py), not measured.
 
 Capacitors count with what Samsung's bias curves leave of them at the rail's voltage; the USB-C source and its
@@ -51,6 +53,30 @@ BUCK_C_SPREAD = (0.5, 1.2)              # p.9 note 2: a capacitance in Table 4 s
 proven = lambda vout: (44e-6 if vout < 1.2 else 22e-6 if vout < 1.8 else 10e-6, 44e-6)   # p.9 Table 4, the 2.2 uH rows
 BUCK_STEP = 0.2 / 1.2                   # p.12 Figure 18, read off the graph: 0.2 V under for 0.8 A -> 2 A. V per A
 BUCK_PSM = 0.02                         # p.11 Figure 10, read off the graph: up to 2 % high at light load
+# tps62130.pdf (the 3.3 V converter U13, EN on 5V_SYS)
+TPS_VFB = (0.7856, 0.800, 0.8144)       # p.5: PWM, VIN >= VOUT + 1 V (5V_SYS can be closer to 3V3: no figure for that)
+TPS_PSM = (0.7816, 0.8224)              # p.5: power save mode, COUT 22 uF
+TPS_UVLO = 2.8 + 0.2                    # p.5: falling 2.6 / 2.7 / 2.8 V, hysteresis 200 mV (typical, the only figure)
+TPS_ISS, TPS_VSS = 2.7e-6, 1.25         # p.5: SS/TR current 2.3 / 2.5 / 2.7 uA; p.16 eq. 10: t_SS = C_SS x 1.25 V / I_SS
+TPS_RDS = 0.170                         # p.5: high-side FET, max at VIN >= 6 V; at 3 V only 120 mOhm typical is given
+TPS_FSW = ((4.1, 0.5e6), (5.5, 2.2e6))  # p.21 Figure 9-20 (3.3 V out, FSW low), the 3 A curve's lower edge, read off the
+                                        # graph: lowest 5V_SYS (T11) and highest input; the frequency falls with the input
+TPS_ILIM = 4.9                          # p.5: high-side current limit 3.6 / 4.2 / 4.9 A (12 V, 25 C)
+TPS_SAT = 1.2                           # p.15: about 20 % margin on the coil's highest current
+TPS_PROVEN = (10e-6, 200e-6)            # p.14 Table 9-2, the 2.2 uH row; its note 1: -50 / +20 % (p.13: application
+                                        # information, not part of TI's specification)
+TPS_STEP = 0.17 / 2.5                   # p.23 Figure 9-32, read off the graph: 0.17 V under for 0.5 A -> 3 A with one 22 uF
+# One set per converter type, chosen by the part's value on the board. TPS62130 p.15 eq. 8 wants the least effective
+# inductance and gives no figure: the TLV62569's 30 % is kept for both. Its Table 9-2 note 1 spreads as Table 4's note 2.
+BUCKS = {"TLV62569DBVR": dict(name="TLV62569", vfb=VFB, psm=(VFB[0], VFB[2] * (1 + BUCK_PSM)), uvlo=BUCK_UVLO, rds=BUCK_RDS,
+                              fsw=((None, BUCK_FSW),), ilim=BUCK_ILIM, sat=BUCK_SAT, proven=proven, step=BUCK_STEP,
+                              window="tlv62569 p.4, p.11", step_src="tlv62569 p.12 Figure 18 scaled by the step, ASSUMED: its circuit, not ours",
+                              table="TLV62569's table covers (tlv62569 p.9 Table 4 with its note 2)", coil="tlv62569 p.5, p.10"),
+         "TPS62130RGTR": dict(name="TPS62130", vfb=TPS_VFB, psm=TPS_PSM, uvlo=TPS_UVLO, rds=TPS_RDS, fsw=TPS_FSW, ilim=TPS_ILIM,
+                              sat=TPS_SAT, proven=lambda vout: TPS_PROVEN, step=TPS_STEP, window="tps62130 p.5",
+                              step_src="tps62130 p.23 Figure 9-32 scaled by the step, read off the graph, ASSUMED: its circuit "
+                              "with one 22 uF, not ours", table="TPS62130's table covers (tps62130 p.14 Table 9-2 with its note 1)",
+                              coil="tps62130 p.5, p.15, p.21 Figure 9-20")}
 # tps2553.pdf p.16-17 eq. 1-3 (mA, kOhm); p.6 rise time 0.7 ms at 2.5 V, 1.1 ms at 6.5 V; p.16 deglitch 7.5 ms typ
 ios = lambda r: tuple(k / (r / 1e3) ** e / 1e3 for k, e in ((25230, 1.016), (23950, 0.977), (22980, 0.94)))
 ACC_TR, ACC_DEGLITCH = 0.7e-3, 7.5e-3
@@ -65,8 +91,8 @@ VIL_NRST = 0.25
 I33_PEAK = 1.31                         # design-spec section 3
 MUX_RON, ACC_RON = 0.085, 0.135         # tps2121.pdf p.7 (to 85 C), tps2553.pdf p.6 (DBV, over temperature): maximum
 TVS = (7.25, (TVS_CLAMP - 7.25) / 43.5)  # smaj5.0a p.2: highest breakdown voltage, ohm from there to the clamp point
-CONTACT_R = 0.050                       # one rear contact: Promax's figure until 2026-12-12; since then a Mill-Max
-                                        # 1942 target (no figure) under a BAT WIRELESS pin, 30 mOhm
+CONTACT_R = 0.050                       # one rear contact: a Mill-Max 1942 target (no figure) under a BAT WIRELESS
+                                        # pin, 30 mOhm
                                         # (batwireless_BWCD-L5.0W2.0H2.5.pdf p.4): 50 mOhm kept as margin
 # Coils: (highest DC resistance in ohm, saturation current in A). coilcraft_xal4020.pdf p.1, sunlord_wpn_series.pdf p.4
 COILS = {"XAL4020-222ME": (0.0387, 5.6), "WPN252010U2R2MT": (0.096, 2.60)}
@@ -79,12 +105,12 @@ C5_OWN = 3 * 10e-6 + 3 * 1e-6 + 4 * 0.1e-6 + 10e-9
 USB_V, USB_R = (4.75, 5.5), 0.75 / 3.0
 CABLE_L, CABLE_M, CABLE_R = 0.7e-6, 2.0, 0.05     # ASSUMED: H per metre (two wires 1.5 mm apart), metres, ohm of a good cable
 # Capacitance change under DC bias in % at BIAS_V volts and 25 C: Samsung's characteristic data, read 2026-11-30 from
-# https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=<the part number without its last letter>.
-# Typical curves; tolerance (K 10 %, M 20 %), temperature and age come on top.
+# https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=<the part number without its last letter>
+# (CL05A475MP5NRNC read 2026-12-14). Typical curves; tolerance (K 10 %, M 20 %), temperature and age come on top.
 BIAS_V = (1.1, 3.3, 5.0)
 BIAS = {"CL21A226MAQNNNE": (-2.1, -32.3, -51.3), "CL21A106KAYNNNE": (-3.5, -30.5, -50.3), "CL10A106KP8NNNC": (-13.0, -55.7, -71.7),
         "CL10A475KO8NNNC": (-4.7, -30.4, -49.9), "CL10A105KB8NNNC": (-1.1, -18.4, -34.4), "CL05A105KA5NQNC": (-3.4, -27.1, -44.8),
-        "CL05B104KO5NNNC": (0.1, -3.9, -9.5)}
+        "CL05B104KO5NNNC": (0.1, -3.9, -9.5), "CL05A475MP5NRNC": (-17.3, -63.2, -77.5)}
 RAIL_V = {"VBUS": 5.0, "VIN": 5.0, "5V_SYS": 5.0, "V_ACC": 5.0, "3V3": 3.3, "VDD_HP": 1.1}
 
 
@@ -124,6 +150,14 @@ def rail_c(parts, net, bias=False, top=False):
             c *= (1 + BIAS[part][BIAS_V.index(RAIL_V[net])] / 100) * (1 + ({"K": 0.1, "M": 0.2}[part[8]] if top else 0))
         total += c
     return total
+
+
+def buck(parts, fb):
+    """The converter on feedback net fb: its reference and its set of figures from BUCKS."""
+    for r, v, n, _, _ in parts:
+        if fb in n and v in BUCKS:
+            return r, BUCKS[v]
+    sys.exit(f"check_transient: no converter of a type in BUCKS on {fb}")
 
 
 def main():
@@ -168,7 +202,7 @@ def main():
         sys.exit("check_transient: the formulas do not give the data sheets' figures")
     say()
 
-    load5 = dict(next(c[2] for c in check_power.CASES if c[0] == "5V_SYS"))     # U5, U9 at its highest limit, buzzer
+    load5 = dict(next(c[2] for c in check_power.CASES if c[0] == "5V_SYS"))     # U13, U9 at its highest limit, buzzer
     alone = sum(a for part, a in load5.items() if part != "U9")
     c5v, c33 = rail("5V_SYS"), rail("3V3")
     c5v_b, c33_b, cacc_b, cin_b = rail("5V_SYS", True), rail("3V3", True), rail("V_ACC", True), min(rail("VBUS", True), rail("VIN", True))
@@ -182,7 +216,11 @@ def main():
     slew = MUX_SLEW * 1e-6 / one("C", "MUX_SS")
     pr1, cp2, ov = div("VIN", "MUX_PR1"), div("3V3", "MUX_CP2"), div("VIN", "MUX_OV1")
     r1, r2 = one("R", "3V3", "BUCK3V3_FB"), one("R", "BUCK3V3_FB")
-    v33 = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(VFB, (-0.01, 0, 0.01))]
+    ref33, b33 = buck(parts, "BUCK3V3_FB")
+    refhp, bhp = buck(parts, "FB_DCDC")
+    v33 = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["vfb"], (-0.01, 0, 0.01))]
+    psm = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["psm"], (-0.01, 0.01))]      # light load
+    need = V33[0] + I33_PEAK * (b33["rds"] + dcr5)      # the input that holds 3.0 V in 100 % mode (tps62130 p.12 eq. 3)
 
     say("== Plugging in (USB-C or the rear contacts)")
     pins = max(TVS_CLAMP * x for x in (pr1, ov))
@@ -196,43 +234,56 @@ def main():
          f"plugged into the input: {held:.1f} V with the TVS, {free:.1f} V without it, {amps:.1f} A in the cable for a few microseconds")
     rule("INFO", "T1", f"on each input before the mux: {rail('VBUS') * 1e6:.1f} uF as printed, {cin_b * 1e6:.2f} uF at 5 V (Samsung's bias "
          "curve); the rest is behind the mux's soft start")
-    t_buck, t_sup, t_5v = BUCK_UVLO / slew, (SUP_VIT + SUP_HYS) / slew, 5.0 / slew
-    i_start = c33 * BUCK_UVLO / BUCK_TSS
+    t_buck, t_sup, t_5v = b33["uvlo"] / slew, (SUP_VIT + SUP_HYS) / slew, 5.0 / slew
+    if b33["name"] == "TLV62569":
+        i_start = c33 * BUCK_UVLO / BUCK_TSS
+        how = f"charges {c33 * 1e6:.1f} uF with about {i_start:.2f} A for {BUCK_TSS * 1e3:.1f} ms"
+    else:   # EN on 5V_SYS: it starts at its UVLO, ramps with the soft start, then follows 5V_SYS in 100 % mode (p.12)
+        t_ss = one("C", "BUCK3V3_SS") * TPS_VSS / TPS_ISS
+        i_start = c33 * v33[1] / t_ss
+        how = (f"ramps {c33 * 1e6:.1f} uF towards {v33[1]:.2f} V in {t_ss * 1e3:.2f} ms at the shortest (tps62130 p.5, p.16 eq. 10) "
+               f"with about {i_start:.2f} A, then follows 5V_SYS with {c33 * slew * 1e3:.1f} mA")
     rule("PASS" if i_start < lim - MUX_TOL else "FAIL", "T2", f"start-up: 5V_SYS rises at {slew:.0f} V/s and charges {c5v * 1e6:.1f} uF with "
-         f"{c5v * slew * 1e3:.1f} mA; U5 starts at {BUCK_UVLO:.2f} V ({t_buck * 1e3:.0f} ms) and charges {c33 * 1e6:.1f} uF with about "
-         f"{i_start:.2f} A for {BUCK_TSS * 1e3:.1f} ms (mux limit at least {lim - MUX_TOL:.2f} A)")
+         f"{c5v * slew * 1e3:.1f} mA; {ref33} starts at {b33['uvlo']:.2f} V ({t_buck * 1e3:.0f} ms) and {how} (mux limit at least "
+         f"{lim - MUX_TOL:.2f} A)")
     margin = t_sup + SUP_TD - t_5v
     rule("PASS" if margin > T_STBL else "FAIL", "T2", f"reset: 3V3 passes {SUP_VIT + SUP_HYS:.3f} V at {t_sup * 1e3:.0f} ms, P4_EN is let go "
          f"{SUP_TD * 1e3:.0f} ms later at the earliest, 5V_SYS is at 5 V after {t_5v * 1e3:.0f} ms: rails stable {margin * 1e3:.0f} ms before, "
          f"{T_STBL * 1e6:.0f} us needed (tps3839 p.7-8, P4 guidelines p.14)")
     say()
 
-    say("== 3.3 V (U5) and the core converter (U4)")
-    rule("PASS" if v33[2] * (1 + BUCK_PSM) < V33[1] else "FAIL", "T3", f"3V3 is {v33[0]:.3f} / {v33[1]:.3f} / {v33[2]:.3f} V (feedback +/-2 %, "
-         f"resistors 1 %), up to {v33[2] * (1 + BUCK_PSM):.2f} V at light load: below {V33[1]} V (tlv62569 p.4, p.11; C5 p.32)")
-    low = v33[0] - BUCK_STEP * C5_STEP
+    say(f"== 3.3 V ({ref33}) and the core converter ({refhp})")
+    tol = 100 * (b33["vfb"][2] / b33["vfb"][1] - 1)
+    light = f"up to {psm[1]:.2f} V at light load" if b33["name"] == "TLV62569" else f"{psm[0]:.3f} to {psm[1]:.3f} V in power save mode"
+    rule("PASS" if psm[1] < V33[1] else "FAIL", "T3", f"3V3 is {v33[0]:.3f} / {v33[1]:.3f} / {v33[2]:.3f} V (feedback +/-{tol:.2g} %, "
+         f"resistors 1 %), {light}: below {V33[1]} V ({b33['window']}; C5 p.32)")
+    v_lo = min(v33[0], psm[0])
+    low = v_lo - b33["step"] * C5_STEP
     rule("PASS" if low > max(V33[0], SUP_VIT) else "FAIL", "T3", f"C5 starts to transmit ({C5_STEP * 1e3:.0f} mA step): 3V3 down to about {low:.3f} V, "
-         f"limit {V33[0]} V and the supervisor's {SUP_VIT} V; a step of {(v33[0] - max(V33[0], SUP_VIT)) / BUCK_STEP:.2f} A would reach it "
-         "(tlv62569 p.12 Figure 18 scaled by the step, ASSUMED: its circuit, not ours)")
-    for net, own, note in (("3V3", C5_OWN, f"and the C5 module brings {C5_OWN * 1e6:.1f} uF of its own (parts not named; half of it "
-                            "or more is left under bias, C5 data sheet p.47)"), ("VDD_HP", 0.0, "the values of Espressif's EV board")):
+         f"limit {V33[0]} V and the supervisor's {SUP_VIT} V; a step of {(v_lo - max(V33[0], SUP_VIT)) / b33['step']:.2f} A would reach it "
+         f"({b33['step_src']})")
+    for net, b, own, note in (("3V3", b33, C5_OWN, f"and the C5 module brings {C5_OWN * 1e6:.1f} uF of its own (parts not named; half "
+                               "of it or more is left under bias, C5 data sheet p.47)"), ("VDD_HP", bhp, 0.0, "the values of Espressif's EV board")):
         # 3V3: Espressif's EV board (SCH_ESP32-P4X_FUNCTION_EV_BOARD_V1.7 p.6, U11 and L4) feeds its 3.3 V rail, with the
-        # same P4 capacitors and a module, from the same converter and 2.2 uH coil, feed-forward capacitor not fitted
-        lo, hi = (k * c for k, c in zip(BUCK_C_SPREAD, proven(RAIL_V[net])))
+        # same P4 capacitors and a module, from a TLV62569 and 2.2 uH coil, feed-forward capacitor not fitted
+        lo, hi = (k * c for k, c in zip(BUCK_C_SPREAD, b["proven"](RAIL_V[net])))
         low, high = rail(net, True) + own * BUCK_C_SPREAD[0], rail(net, True, True) + own
         inside = lo <= low and high <= hi
+        ev = "; Espressif's EV board runs its 3.3 V rail from the same converter and coil (its schematic p.6)" if b["name"] == "TLV62569" else ""
         rule("PASS" if inside else "WARN", "T4", f"{net}: {rail(net) * 1e6:.1f} uF fitted is {rail(net, True) * 1e6:.1f} uF at {RAIL_V[net]} V "
              f"(Samsung's bias curves; {rail(net, True, True) * 1e6:.1f} uF with every part at the top of its tolerance), {note}: "
-             f"{low * 1e6:.0f} to {high * 1e6:.0f} uF against the {lo * 1e6:.0f} to {hi * 1e6:.0f} uF that the TLV62569's table covers "
-             "(tlv62569 p.9 Table 4 with its note 2)" + ("" if inside else ". Stability is not proven by the data sheet; Espressif's EV "
-             "board runs its 3.3 V rail from the same converter and coil (its schematic p.6). Load-step test on the prototype"))
+             f"{low * 1e6:.0f} to {high * 1e6:.0f} uF against the {lo * 1e6:.0f} to {hi * 1e6:.0f} uF that the {b['table']}"
+             + ("" if inside else f". Stability is not proven by the data sheet{ev}. Load-step test on the prototype"))
     hp = next(c[2]["U1"] for c in check_power.CASES if c[0] == "VDD_HP")
-    for ref, name, vin, vout, amps, l, sat in (("L101", "U5", USB_V[1], v33[1], I33_PEAK, l5, sat5), ("L201", "U4", v33[2], 1.3, hp, l4, sat4)):
-        peak = amps + vout * (1 - vout / vin) / (l * BUCK_L_LOW * BUCK_FSW) / 2
-        rule("PASS" if sat >= BUCK_SAT * peak else "FAIL", "T10", f"{ref} at {name}: {peak:.2f} A at the ripple's top ({amps:.2f} A out, {vin:.2f} V "
-             f"in, {vout:.2f} V out, 30 % less inductance), saturation {sat:g} A, {BUCK_SAT:g} x needed = {BUCK_SAT * peak:.2f} A"
-             + (f"; under the converter's {BUCK_ILIM:g} A limit, so the coil saturates first in a short" if sat < BUCK_ILIM else "")
-             + " (tlv62569 p.5, p.10; coil data sheets)")
+    for ref, name, vin, vout, amps, l, sat, b in (("L101", ref33, USB_V[1], v33[1], I33_PEAK, l5, sat5, b33),
+                                                  ("L201", refhp, v33[2], 1.3, hp, l4, sat4, bhp)):
+        # the frequency at each input the converter's data sheet gives (None: the converter's own input above)
+        peak, vin, fsw = max((amps + vout * (1 - vout / (v or vin)) / (l * BUCK_L_LOW * f) / 2, v or vin, f) for v, f in b["fsw"])
+        rule("PASS" if sat >= b["sat"] * peak else "FAIL", "T10", f"{ref} at {name}: {peak:.2f} A at the ripple's top ({amps:.2f} A out, {vin:.2f} V "
+             f"in, {vout:.2f} V out, " + (f"{fsw / 1e6:.1f} MHz, " if len(b["fsw"]) > 1 else "") + f"30 % less inductance), saturation "
+             f"{sat:g} A, {b['sat']:g} x needed = {b['sat'] * peak:.2f} A"
+             + (f"; under the converter's {b['ilim']:g} A limit, so the coil saturates first in a short" if sat < b["ilim"] else "")
+             + f" ({b['coil']}; coil data sheets)")
     say()
 
     say("== Power mux U6")
@@ -242,7 +293,6 @@ def main():
         rule("PASS" if m >= 0 else status or "WARN", "T5", f"current limit {lim - MUX_TOL:.2f} / {lim:.2f} / {lim + MUX_TOL:.2f} A "
              f"at {r_ilm / 1e3:g} k; {label}: {m:+.2f} A to the lowest limit (tps2121 p.8, p.13)")
     i_max = sum(load5.values())
-    need = V33[0] + I33_PEAK * (BUCK_RDS + dcr5)
     # XREF mode with hysteresis (tps2121 p.18 Table 9-3, p.27 Figure 10-12): PR1 = VIN through r_top / r_bot against a
     # fixed CP2 = cp2 x 3V3; r_h from ST to PR1, ST pulled to 3V3 through r_p on IN1 and held low on IN2.
     r_top, r_bot, r_h, r_p = one("R", "VIN", "MUX_PR1"), one("R", "MUX_PR1"), one("R", "PWR_SRC_ST", "MUX_PR1"), one("R", "3V3", "PWR_SRC_ST")
@@ -259,7 +309,7 @@ def main():
     low = [dip(v, i_max, c5v_b) for v in (fall(v33[1]), f_lo)]
     rule("PASS" if low[1] > need else "FAIL", "T6", f"rear power taken away with USB-C plugged in: the mux changes over at VIN = "
          f"{fall(v33[1]):.2f} V ({f_lo:.2f} to {f_hi:.2f} V), 5V_SYS dips to {low[0]:.2f} V ({low[1]:.2f} V worst) at {i_max:.2f} A and "
-         f"{c5v_b * 1e6:.1f} uF (what bias leaves of {c5v * 1e6:.1f} uF); U5 needs {need:.2f} V to hold {V33[0]} V with its coil's "
+         f"{c5v_b * 1e6:.1f} uF (what bias leaves of {c5v * 1e6:.1f} uF); {ref33} needs {need:.2f} V to hold {V33[0]} V with its coil's "
          f"{dcr5 * 1e3:.1f} mOhm (tps2121 p.7, p.15)")
     path = USB_R + contacts
     rule("PASS" if gap >= i_max * path else "WARN", "T7", f"both inputs live: the mux leaves the rear input under {fall(v33[1]):.2f} V and takes "
@@ -281,7 +331,7 @@ def main():
         v_in = USB_V[0] - USB_R * amps
         v_sys = v_in - MUX_RON * amps
         rule("PASS" if v_sys > need else "FAIL", "T11", f"{amps:.2f} A: {v_in:.2f} V at the receptacle, {v_sys:.2f} V on 5V_SYS behind the mux's "
-             f"{MUX_RON * 1e3:.0f} mOhm, U5 needs {need:.2f} V" + (f"; {v_sys - ACC_RON * acc[2]:.2f} V on V_ACC behind U9's "
+             f"{MUX_RON * 1e3:.0f} mOhm, {ref33} needs {need:.2f} V" + (f"; {v_sys - ACC_RON * acc[2]:.2f} V on V_ACC behind U9's "
              f"{ACC_RON * 1e3:.0f} mOhm at its highest limit" if amps == i_max else "") + " (copper of check_power not counted)")
     say()
 

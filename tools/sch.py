@@ -7,7 +7,7 @@
 The .kicad_sch files are generated output. Edit tools/sheets/<sheet>.py and regenerate;
 edits made in the KiCad GUI are lost on the next run.
 
-Style (since 2026-12-03, after Espressif found the label-only drawing hard to read): parts are drawn
+Style: parts are drawn
 wired to what they belong to. In each group an IC's left and right pins are wired out to the passives on
 that pin's net: pull-ups go up to a rail label, shunts down to GND, a series part sits in line with the
 next net's parts after it, and a rail pin carries the group's capacitors for that rail. Passives that
@@ -227,6 +227,7 @@ def snap(v):
 class Sheet:
     def __init__(self, name):
         self.name, self.items, self.count, self.single_ok = name, [], collections.Counter(), set()
+        self.used, self.retired = set(), set()
         self.base = 100 * (SHEETS.index(name) + 1)
         self.path = f"/{uid('sheet', PROJECT)}/{uid('root', 'sheet', name)}"
 
@@ -234,12 +235,24 @@ class Sheet:
     def group(self, title):
         self.items.append(("group", title))
 
+    def retire(self, *refs):
+        """References of parts taken off the board: never given again (auto() skips them, part() refuses them), so
+        that the parts after them keep their numbers and a board file or script never mistakes a new part for them."""
+        self.retired |= set(refs)
+
     def auto(self, prefix):
-        self.count[prefix] += 1
-        return f"{prefix}{self.base + self.count[prefix]}"
+        """Next free number of this prefix: skips retired references and those already given with ref=."""
+        while True:
+            self.count[prefix] += 1
+            ref = f"{prefix}{self.base + self.count[prefix]}"
+            if ref not in self.used and ref not in self.retired:
+                return ref
 
     def part(self, ref, lib_id, value, pins, fp, src="", dnp=False, note=""):
         """pins: {pin number or pin name: net}. Use NC for a deliberately open pin."""
+        if ref in self.used or ref in self.retired:
+            raise SystemExit(f"{self.name}/{ref}: reference {'retired' if ref in self.retired else 'used twice'}")
+        self.used.add(ref)
         if fp:
             pads = footprint_pads(fp)
             if pads is None:
@@ -259,14 +272,16 @@ class Sheet:
         self.items.append(("part", dict(ref=ref, lib_id=lib_id, value=value, nets=nets, fp=fp, src=src, dnp=dnp, note=note)))
         return ref
 
-    def R(self, value, a, b, fp=R0402, **kw):
-        return self.part(self.auto("R"), "Device:R", value, {"1": a, "2": b}, fp, **kw)
+    # ref=: a fixed reference (a part added after the sheet's numbers were set, or one that has to keep its number
+    # while the parts round it change); without it the part takes the next free number of its prefix.
+    def R(self, value, a, b, fp=R0402, ref=None, **kw):
+        return self.part(ref or self.auto("R"), "Device:R", value, {"1": a, "2": b}, fp, **kw)
 
-    def C(self, value, a, b="GND", fp=C0402, **kw):
-        return self.part(self.auto("C"), "Device:C", value, {"1": a, "2": b}, fp, **kw)
+    def C(self, value, a, b="GND", fp=C0402, ref=None, **kw):
+        return self.part(ref or self.auto("C"), "Device:C", value, {"1": a, "2": b}, fp, **kw)
 
-    def tp(self, net):
-        return self.part(self.auto("TP"), "Connector:TestPoint", net, {"1": net}, TP_PAD)
+    def tp(self, net, ref=None):
+        return self.part(ref or self.auto("TP"), "Connector:TestPoint", net, {"1": net}, TP_PAD)
 
     def flag(self, net):
         """PWR_FLAG: tells ERC this net is powered (source is a connector or passes through a passive)."""

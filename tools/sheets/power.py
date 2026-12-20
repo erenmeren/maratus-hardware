@@ -1,8 +1,10 @@
 """power: USB-C input, rear-pad input, power mux, 3.3 V buck, V_ACC switch, reset supervisor.
 
-Sources (docs/reference/): tps2121.pdf, tlv62569.pdf, tps2553.pdf, tps3839.pdf, GCT_USB4105_drawing.pdf,
-smaj5.0a_vishay.pdf,
+Sources (docs/reference/): tps2121.pdf, tps62130.pdf, tps2553.pdf, tps3839.pdf, GCT_USB4105_drawing.pdf,
+smaj5.0a_vishay.pdf, coilcraft_xal4020.pdf,
 design-spec.md section 3. Page numbers are PDF page indexes.
+Since 2026-12-14 (replan round, out/replan/maps/buck.md section 5 and conclusion) the 3.3 V buck is a TPS62130RGTR,
+U13: the TLV62569 that was U5 ran outside its data sheet on input voltage and output capacitance.
 """
 from sch import NC, C0603, C0805
 
@@ -10,6 +12,9 @@ SMA = "Diode_SMD:D_SMA"
 
 
 def build(s):
+    # Taken off on 2026-12-14: U5 (TLV62569DBVR, now U13 TPS62130RGTR in another package), C107 (6.8 pF feed-forward,
+    # inside the TPS62130), R109 (not fitted, the mux's XCOMP divider until 2026-11-30).
+    s.retire("U5", "C107", "R109")
     s.group("USB-C input (J1) - VBUS to mux IN2, CC pull-downs and CC sense dividers")
     s.part("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB4105-GF-A", {
         "VBUS": "VBUS", "GND": "GND", "SHIELD": "GND", "CC1": "USBC_CC1", "CC2": "USBC_CC2",
@@ -48,8 +53,6 @@ def build(s):
     # the mux then handed the load back and forth (tools/check_transient.py T7, design-spec section 11 item 16).
     s.R("8.06k 1%", "VIN", "MUX_PR1", src="tps2121.pdf p.26 eq. 13: the divider on PR1")
     s.R("4.99k 1%", "MUX_PR1", "GND")
-    # not fitted since 2026-11-30: its pad on VBUS is a joint of the VBUS sense line (tools/crit/long.py), so it stays
-    s.R("10.2k 1%", "VBUS", "MUX_CP2", dnp=True, src="the XCOMP divider until 2026-11-30, not fitted")
     s.R("4.99k 1%", "MUX_CP2", "GND")
     # OVLO = VREF x (22.1+4.99)/4.99 = 5.43 x VREF: 5.48 / 5.75 / 5.97 V for VREF 1.01 / 1.06 / 1.10 V
     s.R("22.1k 1%", "VIN", "MUX_OV1", src="tps2121.pdf p.23 eq. 6, p.8 VREF 1.01/1.06/1.10 V")
@@ -68,21 +71,34 @@ def build(s):
     s.R("100k 1%", "VSYS_SENSE", "GND")
     s.tp("5V_SYS")
 
-    s.group("3.3 V buck U5 - 5V_SYS to 3V3, 2 A class")
-    s.part("U5", "Regulator_Switching:TLV62569DBV", "TLV62569DBVR", {
-        "VIN": "5V_SYS", "EN": "5V_SYS", "GND": "GND", "SW": "BUCK3V3_SW", "FB": "BUCK3V3_FB",
-    }, "Package_TO_SOT_SMD:SOT-23-5", src="tlv62569.pdf p.3 pins, p.8 Figure 5 and Table 3")
+    s.group("3.3 V buck U13 TPS62130 - 5V_SYS to 3V3, 3 A, FSW low (2.5 MHz nominal)")
+    # The KiCad symbol names AVIN (10) and PVIN (11, 12) all VIN, and AGND (6), PGND (15, 16) and the exposed pad (17)
+    # all GND, so they share 5V_SYS and GND here; the layout keeps C116 at pin 10 and the AGND parts at pin 6.
+    s.part("U13", "Regulator_Switching:TPS62130", "TPS62130RGTR", {
+        "VIN": "5V_SYS", "EN": "5V_SYS", "GND": "GND", "SW": "BUCK3V3_SW", "VOS": "3V3", "FB": "BUCK3V3_FB",
+        "SS/TR": "BUCK3V3_SS", "FSW": "GND", "DEF": "GND", "PG": "GND",
+    }, "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias",
+        src="tps62130.pdf p.3 Table 6-1 pins (SW 1-3, PG 4, FB 5, AGND 6, FSW 7, DEF 8, SS/TR 9, AVIN 10, PVIN 11-12, "
+            "EN 13, VOS 14, PGND 15-16, exposed pad); p.4 VIN 3-17 V, 20 V absolute; p.10 DEF low = nominal output, PG "
+            "unused to GND; p.11 FSW low = 2.5 MHz, mandatory at start; p.13 Figure 9-1; layout p.28-29; land pattern "
+            "p.41. VOS by its own trace from the output capacitor")
     s.part("L101", "Device:L", "2.2uH XAL4020-222ME", {"1": "BUCK3V3_SW", "2": "3V3"},
-           "Inductor_SMD:L_Coilcraft_XAL4020-XXX", src="tlv62569.pdf p.8 Table 3, p.9 Table 4")
-    # VOUT = 0.6 V x (1 + 453k/100k) = 3.318 V
-    s.R("453k 1%", "3V3", "BUCK3V3_FB", src="tlv62569.pdf p.9 eq. 2, R2 <= 200k")
+           "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+           src="tps62130.pdf p.14: 2.2 uH at FSW low and low input voltage; coilcraft_xal4020.pdf p.1: 38.7 mOhm max, "
+               "5.6 A at 30 % drop")
+    # VOUT = 0.8 V x (1 + 316k/100k) = 3.328 V (3.219 to 3.440 V in PWM with the feedback tolerance of p.5 and 1 % parts)
+    s.R("316k 1%", "3V3", "BUCK3V3_FB", src="tps62130.pdf p.14 eq. 6: VOUT = 0.8 V x (1 + R1/R2), R2 <= 400k")
     s.R("100k 1%", "BUCK3V3_FB", "GND")
-    # fitted since 2026-12-02: in ngspice with TI's model (tools/sim_buck.py) it takes the 3V3 dip of a 1.14 A step from
-    # 112 to 86 mV and its recovery overshoot from about 40 to 23 % of the dip
-    s.C("6.8pF", "3V3", "BUCK3V3_FB", src="tlv62569.pdf p.9: feed-forward, 6.8 pF recommended for R2 = 100k")
-    s.C("10uF 10V", "5V_SYS", fp=C0805, src="tlv62569.pdf p.10: 4.7 uF or more at the input")
+    # no feed-forward capacitor: the TPS62130 has 25 pF inside (p.17); C107 (6.8 pF, for the TLV62569) went
+    s.C("22uF 25V", "5V_SYS", fp=C0805, src="tps62130.pdf p.15: 10 uF sufficient at PVIN; p.13 Table 9-1 C1 10 uF 25 V. "
+                                            "22 uF 0805 keeps about 10.7 uF at 5 V (tools/check_transient.py BIAS)")
     s.C("100nF", "5V_SYS")
-    s.C("22uF 10V", "3V3", fp=C0805, src="tlv62569.pdf p.9 Table 4: 2.2 uH with 10-44 uF proven for VOUT >= 1.8 V")
+    s.C("100nF", "5V_SYS", ref="C116", src="tps62130.pdf p.16: 0.1 uF from AVIN to AGND required. Belongs at pin 10 "
+                                           "(AVIN) and pin 6 (AGND); the symbol joins AVIN to PVIN")
+    s.C("3.3nF", "BUCK3V3_SS", ref="C117", src="tps62130.pdf p.13 Table 9-1 C5 3300 pF; p.16 eq. 10: tSS = CSS x "
+                                               "1.25 V / ISS = 1.65 ms. To AGND (pin 6)")
+    s.C("22uF 10V", "3V3", fp=C0805, src="tps62130.pdf p.15: 22 uF recommended; p.14 Table 9-2: 2.2 uH with 10 to "
+                                         "200 uF nominal")
     s.C("100nF", "3V3")
     s.flag("3V3")
     s.tp("3V3")

@@ -4,11 +4,10 @@
   python3 tools/print_set.py [dest]          (default out/print)
   -> dest/lens/*.stl, dest/README.md
 
-Since 2026-12-12 there is one Core body, the lens body with the Startek panel (the slim body is gone); its folder holds
-the Core body with its two plugs and the seven trial keys, and the Dock for it: D TILE (the owner's choice of
-2026-12-13; A BAR and B MONO were dropped), with its contact cartridge. Only parts to print; the stand-ins the
-scripts write for the interference checks (core-*, magnets, boards, pins) are left out. Run tools/enclosure.py and
-tools/dock_print.py first.
+There is one Core body, the lens body with the Startek panel; its folder holds the Core body with its two plugs and
+the seven trial keys, and the Dock for it: D TILE (the owner's choice of 2026-12-13), with its contact cartridge.
+Only parts to print; the stand-ins the scripts write for the interference checks (core-*, magnets, boards, pins) are
+left out. Run tools/enclosure.py and tools/dock_print.py first.
 """
 import pathlib
 import shutil
@@ -31,10 +30,9 @@ PARTS = {
 }
 README = """# Maratus print files
 
-`lens/`: the Core as it is since 2026-12-13 (Startek panel, lens body, 13.29 mm thick, 20 gold contacts at the
-bottom of the back, USB-C in the middle of the bottom edge), with the Dock D TILE drawn for it (the owner's choice of
-2026-12-13; A BAR and B MONO were dropped).
-The slim body is gone since 2026-12-12: a `slim/` folder left from before is not for this Core.
+`lens/`: the Core (Startek panel, lens body, 13.29 mm thick, 20 gold contacts at the bottom of the back, USB-C in
+the middle of the bottom edge) and its Dock, D TILE. `contact-test/`: the test print for the rear contacts
+(`tools/contact_test_print.py`).
 
 | File | Part | Notes |
 | --- | --- | --- |

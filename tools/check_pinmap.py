@@ -52,7 +52,7 @@ def gp(n):
     return net_of["GPIO%d" % n]
 
 
-# 2. Every GPIO on its own net, or deliberately open (NC: the touch pins since 2026-12-12)
+# 2. Every GPIO on its own net, or deliberately open (NC)
 gpio_nets = [net for _, name, net, _ in P4 if name.startswith("GPIO")]
 used = [net for net in gpio_nets if net != "NC"]
 check(len(gpio_nets) == 55 and len(used) == len(set(used)), "P4: 55 GPIOs, each on its own net or open (NC)")

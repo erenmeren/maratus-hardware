@@ -1,5 +1,6 @@
 """Copper islands of a net on a pcbnew board (pads, tracks, vias joined by touching copper) and the mapping of a
-DRC 'unconnected_items' item to its island."""
+DRC 'unconnected_items' item to its island. Tracks of every copper layer join (through vias only); island() gives
+the F.Cu and B.Cu pieces, which is where the grid router can start."""
 import math, re
 import pcbnew
 
@@ -36,9 +37,8 @@ class Net:
             if t.GetClass() == "PCB_VIA":
                 self.vias.append((MM(t.GetPosition().x), MM(t.GetPosition().y), MM(t.GetWidth(pcbnew.F_Cu)) / 2))
             else:
-                L = {pcbnew.F_Cu: "F", pcbnew.B_Cu: "B"}.get(t.GetLayer())
-                if L:
-                    self.segs.append((L, (MM(t.GetStart().x), MM(t.GetStart().y)), (MM(t.GetEnd().x), MM(t.GetEnd().y)), MM(t.GetWidth()) / 2))
+                L = {pcbnew.F_Cu: "F", pcbnew.B_Cu: "B"}.get(t.GetLayer(), board.GetLayerName(t.GetLayer()))
+                self.segs.append((L, (MM(t.GetStart().x), MM(t.GetStart().y)), (MM(t.GetEnd().x), MM(t.GetEnd().y)), MM(t.GetWidth()) / 2))
         n = len(self.pads) + len(self.segs) + len(self.vias)
         par = list(range(n))
 
@@ -60,7 +60,7 @@ class Net:
                 if seg_dist((x, y), a, b) < r + h - 1e-4:
                     join(P + i, P + S + k)
             for k, (_, _, p) in enumerate(self.pads):
-                lay = pcbnew.F_Cu if L == "F" else pcbnew.B_Cu
+                lay = pcbnew.F_Cu if L == "F" else pcbnew.B_Cu if L == "B" else board.GetLayerID(L)
                 if p.IsOnLayer(lay) and any(p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1])), 0, lay) for q in (a, b)):
                     join(P + i, k)
         for k, (x, y, r) in enumerate(self.vias):
@@ -103,7 +103,8 @@ class Net:
                 out.append(["pad", self.pads[i][0], self.pads[i][1]])
             elif i < P + S:
                 L, a, b, h = self.segs[i - P]
-                out.append(["seg", L, a[0], a[1], b[0], b[1], h])
+                if L in "FB":
+                    out.append(["seg", L, a[0], a[1], b[0], b[1], h])
             else:
                 out.append(["via"] + list(self.vias[i - P - S]))
         return out

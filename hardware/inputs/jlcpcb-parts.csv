@@ -3,15 +3,18 @@ Value,Footprint,JLCPCB part,Manufacturer,MPN,Library,Unit price USD,Checked,Note
 1uF,Capacitor_SMD:C_0402_1005Metric,C52923,Samsung,CL05A105KA5NQNC,Basic,0.0057,2026-11-13,1 uF 25 V X5R
 22uF 10V,Capacitor_SMD:C_0805_2012Metric,C45783,Samsung,CL21A226MAQNNNE,Basic,0.1056,2026-11-13,22 uF 25 V X5R 20 %
 22uF 6.3V,Capacitor_SMD:C_0805_2012Metric,C45783,Samsung,CL21A226MAQNNNE,Basic,0.1056,2026-11-13,22 uF 25 V X5R 20 %
+22uF 25V,Capacitor_SMD:C_0805_2012Metric,C45783,Samsung,CL21A226MAQNNNE,Basic,0.0731,2026-12-14,"22 uF 25 V X5R 20 %; C108 at the TPS62130's input. 4,069,283 in stock on the day"
 100nF,Capacitor_SMD:C_0402_1005Metric,C1525,Samsung,CL05B104KO5NNNC,Basic,0.0024,2026-11-13,100 nF 16 V X7R
 10uF 10V,Capacitor_SMD:C_0805_2012Metric,C15850,Samsung,CL21A106KAYNNNE,Basic,0.0315,2026-11-13,10 uF 25 V X5R
-6.8pF,Capacitor_SMD:C_0402_1005Metric,C1576,FH,0402CG6R8C500NT,Extended,0.0027,2026-12-02,6.8 pF 50 V C0G; 150755 in stock at JLCPCB that day
 22pF,Capacitor_SMD:C_0402_1005Metric,C1555,FH,0402CG220J500NT,Basic,0.0019,2026-11-13,22 pF 50 V C0G
-20pF,Capacitor_SMD:C_0402_1005Metric,C1554,FH,0402CG200J500NT,Basic,0.0021,2026-11-13,20 pF 50 V C0G
+24pF,Capacitor_SMD:C_0402_1005Metric,C285039,FH,0402CG240J500NT,Extended,0.0024,2026-12-14,"24 pF 50 V C0G: Y1's load capacitors, calculated (2026-12-14). 32,455 in stock on the day"
+33pF,Capacitor_SMD:C_0402_1005Metric,C1562,FH,0402CG330J500NT,Basic,0.0017,2026-12-14,"33 pF 50 V C0G: Y2's load capacitors, calculated (2026-12-14). 1,580,076 in stock on the day"
 4.7uF 6.3V,Capacitor_SMD:C_0603_1608Metric,C19666,Samsung,CL10A475KO8NNNC,Basic,0.015,2026-11-13,4.7 uF 16 V X5R
 4.7uF 10V,Capacitor_SMD:C_0603_1608Metric,C19666,Samsung,CL10A475KO8NNNC,Basic,0.015,2026-11-13,4.7 uF 16 V X5R
+4.7uF 6.3V,Capacitor_SMD:C_0402_1005Metric,C23733,Samsung,CL05A475MP5NRNC,Basic,0.0063,2026-12-14,"4.7 uF 10 V X5R 20 %: one at each VDD_HP pin of the P4. 3,421,034 in stock on the day"
 10uF 6.3V,Capacitor_SMD:C_0603_1608Metric,C19702,Samsung,CL10A106KP8NNNC,Basic,0.0233,2026-11-13,10 uF 10 V X5R
 10nF,Capacitor_SMD:C_0402_1005Metric,C15195,Samsung,CL05B103KB5NNNC,Basic,0.0037,2026-11-13,10 nF 50 V X7R
+3.3nF,Capacitor_SMD:C_0402_1005Metric,C26404,Samsung,CL05B332KB5NNNC,Extended,0.0172,2026-12-14,"3.3 nF 50 V X7R: U13's soft start. 113,930 in stock on the day (FH 0402B332K500NT, C1536: 90,000)"
 1uF 50V,Capacitor_SMD:C_0805_2012Metric,C28323,Samsung,CL21B105KBFNNNE,Basic,0.0303,2026-11-13,1 uF 50 V X7R
 0R,Resistor_SMD:R_0402_1005Metric,C17168,UNI-ROYAL,0402WGF0000TCE,Basic,0.0012,2026-11-13,
 22R,Resistor_SMD:R_0402_1005Metric,C25092,UNI-ROYAL,0402WGF220JTCE,Basic,0.0033,2026-11-13,
@@ -28,7 +31,6 @@ Value,Footprint,JLCPCB part,Manufacturer,MPN,Library,Unit price USD,Checked,Note
 8.06k 1%,Resistor_SMD:R_0402_1005Metric,C276278,YAGEO,RC0402FR-078K06L,Extended,0.0029,2026-11-13,
 10k,Resistor_SMD:R_0402_1005Metric,C25744,UNI-ROYAL,0402WGF1002TCE,Basic,0.001,2026-11-13,
 10k 1%,Resistor_SMD:R_0402_1005Metric,C25744,UNI-ROYAL,0402WGF1002TCE,Basic,0.001,2026-11-13,
-10.2k 1%,Resistor_SMD:R_0402_1005Metric,C11660,UNI-ROYAL,0402WGF1022TCE,Extended,0.0035,2026-11-13,
 22.1k 1%,Resistor_SMD:R_0402_1005Metric,C163478,YAGEO,RC0402FR-0722K1L,Extended,0.0012,2026-11-13,
 45.3k 1%,Resistor_SMD:R_0402_1005Metric,C26980,UNI-ROYAL,0402WGF4532TCE,Extended,0.0016,2026-11-13,
 51k 1%,Resistor_SMD:R_0402_1005Metric,C25794,UNI-ROYAL,0402WGF5102TCE,Basic,0.0019,2026-11-13,
@@ -36,12 +38,13 @@ Value,Footprint,JLCPCB part,Manufacturer,MPN,Library,Unit price USD,Checked,Note
 100k,Resistor_SMD:R_0402_1005Metric,C25741,UNI-ROYAL,0402WGF1003TCE,Basic,0.0011,2026-11-13,
 100k 1%,Resistor_SMD:R_0402_1005Metric,C25741,UNI-ROYAL,0402WGF1003TCE,Basic,0.0011,2026-11-13,
 200k 1%,Resistor_SMD:R_0402_1005Metric,C25764,UNI-ROYAL,0402WGF2003TCE,Basic,0.0013,2026-11-13,
-453k 1%,Resistor_SMD:R_0402_1005Metric,C27009,UNI-ROYAL,0402WGF4533TCE,Extended,0.0016,2026-11-13,
+316k 1%,Resistor_SMD:R_0402_1005Metric,C25777,UNI-ROYAL,0402WGF3163TCE,Extended,0.0013,2026-12-14,"U13's feedback divider. 124,344 in stock on the day"
 499k 1%,Resistor_SMD:R_0402_1005Metric,C137971,YAGEO,RC0402FR-07499KL,Extended,0.0038,2026-11-13,
 5.1R 1%,Resistor_SMD:R_0603_1608Metric,C25197,UNI-ROYAL,0603WAF510KT5E,Basic,0.003,2026-12-12,backlight sense resistor R409 since the Startek panel
 SMAJ5.0CA,Diode_SMD:D_SMA,C91198,Vishay,SMAJ5.0CA-E3/61,Extended,0.1293,2026-11-13,
 MBR0540,Diode_SMD:D_SOD-123,C21353,onsemi,MBR0540T1G,Extended,0.0576,2026-11-13,
-TPD4E05U06DQA,Package_SON:USON-10_2.5x1.0mm_P0.5mm,C138714,Texas Instruments,TPD4E05U06DQAR,Extended,0.0835,2026-11-13,26 in stock on the day
+TPD4E05U06DQA,maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm,C138714,Texas Instruments,TPD4E05U06DQAR,Extended,0.1041,2026-12-14,"D501, D602, D603; footprint drawn to TI's DQA0010A land pattern since 2026-12-14. 11,934 in stock on the day (26 on 2026-11-13)"
+TPD4E02B04DQA,maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm,C106794,Texas Instruments,TPD4E02B04DQAR,Extended,0.2858,2026-12-14,"Ethernet ESD at the rear contacts (D604, D605). 114,066 in stock on the day"
 BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,onsemi,BAT54SLT1G,Extended,0.0231,2026-11-13,
 USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,STMicroelectronics,USBLC6-2SC6,Extended,0.1568,2026-11-13,
 USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,GCT,USB4105-GF-A,Extended,1.0209,2026-11-13,
@@ -53,6 +56,7 @@ AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Alpha & Omega,AO3400A,Basic,0.0789,2026
 ESP32-P4NRW32X,PCM_Espressif:ESP32-P4,C54540373,Espressif,ESP32-P4NRW32X,Extended,6.1401,2026-12-14,"0 in stock at JLCPCB and LCSC on 2026-12-14 and on 2026-12-02 (6 on 2026-11-13); DigiKey 0 with 23 weeks' lead time, its page expects 2,000 on 2027-05-19; Mouser lists it as not stocked, minimum 2,000 (both from a web search of 2026-12-14, not opened page by page): assembled by JLCPCB through its Global Sourcing service or as a consigned part"
 W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,C97521,Winbond,W25Q128JVSIQ,Basic,2.2594,2026-11-13,
 TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,Texas Instruments,TLV62569DBVR,Extended,0.0675,2026-11-13,
+TPS62130RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias,C43590,Texas Instruments,TPS62130RGTR,Extended,1.0555,2026-12-14,"3.3 V buck U13 since 2026-12-14; until then a TLV62569DBVR (U5). 11,626 in stock on the day"
 TPS2121RUXR,Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm,C485916,Texas Instruments,TPS2121RUXR,Extended,0.8933,2026-11-13,
 IP101GRI,Package_DFN_QFN:QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm,C703537,IC Plus,IP101GRI,Extended,1.0258,2026-11-13,
 TPS61169DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,C71045,Texas Instruments,TPS61169DCKR,Extended,0.3223,2026-11-13,
@@ -61,7 +65,7 @@ SN74LVC1T45DRLR,Package_TO_SOT_SMD:SOT-563,C352970,Texas Instruments,SN74LVC1T45
 TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,C55266,Texas Instruments,TPS2553DBVR,Extended,0.553,2026-11-13,
 TPS3839K33DBZ,Package_TO_SOT_SMD:SOT-23,C96333,Texas Instruments,TPS3839K33DBZR,Extended,0.8851,2026-11-13,
 40MHz 10ppm CL15pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5444549,YXC,XL2EL89CPI-111YLC-40M,Extended,0.0809,2026-11-13,40 MHz 15 pF 10 ppm
-25MHz 10ppm 3225 (CL TBD),Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C20612972,TKD,SX32Y025000BA1T001,Extended,0.0665,2026-11-13,the reference board's crystal (-001 listing); its load is 10 pF and the load capacitors are 20 pF as on that board: measure the frequency
+25MHz 10ppm CL20pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5280577,YXC,XL2EL89CSI-111YLC-25M,Extended,0.0839,2026-12-14,"25 MHz, CL 20 pF, +/-10 ppm: Y2 since 2026-12-14. 130,008 in stock on the day. Until then TKD SX32Y025000BA1T001 (C20612972, CL 10 pF) with 20 pF capacitors"
 CMT-8504-100-SMT,Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT,C22359707,Same Sky (CUI),CMT-8504-100-SMT-TR,Extended,2.2976,2026-12-01,"781 at JLCPCB under this number; the older number C3811795 has none and is listed as no longer manufactured. DigiKey UK lists the part as active. Polarised: check its turn in JLCPCB's placement preview"
 ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32-C5-WROOM-1U-N8R8,Extended,5.9819,2026-12-01,"546 at JLCPCB, listed as ESP32-C5-WROOM-1U-N8R8-V1.2 (chip revision v1.2, Espressif PCN20251201). Chosen by the owner on 2026-12-01 because the N4 (C55169999) had none. Pad 19 (GPIO15) is the PSRAM's chip select: unconnected on the Core"
 KMR231G LFS,Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG,C99271,C&K,KMR231GLFS,Extended,0.6045,2026-12-12,"the user key, on the board's back (owner, 2026-12-12): the only SMD part there, so the assembly is two-sided. 3,898 in stock that day. KMR241G LFS (C221682, 4.0 N) fits the same pads. Until 2026-12-12 the B3U-3000P (C963349) at the bottom edge"

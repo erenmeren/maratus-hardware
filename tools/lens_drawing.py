@@ -16,8 +16,8 @@ import enclosure as e
 DXF = e.BASE / "maratus-core-lens.dxf"
 PDF = e.BASE / "maratus-core-lens-drawing.pdf"
 LX, LY = 45.0, 58.0         # the lens's top left corner on the sheet, mm
-# The mark's colour: owner, 2026-11-16, trial glass for the Yellow of out/maratus-core-colours.pdf
-# (value from out/case-colours/options.json).
+# The mark's colour: owner, 2026-11-16, trial glass for the Yellow of the colour study
+# (~/Documents/maratus/design/maratus-core-colours.pdf).
 YELLOW = "#f7c200"
 
 

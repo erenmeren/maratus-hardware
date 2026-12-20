@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""PCBs of the two Dock boards (draft). Run `python3 tools/dock_sch.py` first.
+"""PCB of the Dock's base board (draft). Run `python3 tools/dock_sch.py` first.
 
-  python3 tools/dock_pcb.py     -> hardware/dock-contact/maratus-dock-contact.kicad_pcb,
-                                   hardware/dock-base/maratus-dock-base.kicad_pcb, reports/drc-dock-*.rpt
+  python3 tools/dock_pcb.py     -> hardware/dock-base/maratus-dock-base.kicad_pcb, reports/drc-dock-base.rpt
 
 Same flow as tools/pcb.py: connectors at fixed positions, the few passives next to the pin they connect to,
 Freerouting, GND pours on both sides, DRC. Two layers, 1.6 mm. The Ethernet pairs are autorouted, not routed as
@@ -21,30 +20,10 @@ from pcb import IU, MM, P
 
 JACK_FRONT = 19.74      # RJ45 footprint: distance from its origin to the front of the jack (F.Fab extent)
 JACK_OVERHANG = 2.3     # the jack's front stands this far beyond the board edge (assumption, see docs/design-spec.md)
-FIELD = (4.4, 13.5)     # centre of the pin field on the contact board
-
-
-def contact_pins():
-    """Spring pin positions on the contact board, seen from the Core's side, with the field centre at FIELD: row a
-    at x + 1.75, pad 1 lowest. That was the Core's pad field until 2026-11-14. The Core's field now lies horizontal
-    (row a on top, pad 1 on the right, seen from the Core's front), so this board meets it only when it is mounted
-    a quarter turn anticlockwise (its right edge up). Not redrawn: the TILE Dock's contact board for the spring pins
-    (38 x 9 x 1.2 mm, tools/dock_print.py) is not drawn in KiCad yet."""
-    from sheets.dock_contact import PADS
-    out = {}
-    for pad in PADS:
-        row, n = pad[0], int(pad[1])
-        out[f"P{row.upper()}{n}"] = (FIELD[0] + (1.75 if row == "a" else -1.75), FIELD[1] + (5 - n) * 2.54, 0)
-    return out
-
 
 BOARDS = {
-    # Drawn for the Docks of 2026-11-10 (BAR and FLOAT, dropped); the TILE Dock (tools/dock_print.py) uses the base board.
-    # Contact board: its back lies on the floor of a recess in the Dock's front, a printed saddle holds it from the
-    # front, so it has no holes. The pins are through-hole; the harness header stands upright beside them on the
-    # back and goes through a window in the recess floor. The ID resistor is in the strip above the header.
-    "dock-contact": dict(size=(16.2, 27.0), holes=[], back={"J1", "R101"},
-                         fixed=lambda w, h: {**contact_pins(), "J1": (11.0, 13.5, 90), "R101": (11.5, 1.3, 0)}),
+    # Drawn for an earlier contact field; the TILE Dock (tools/dock_print.py) uses the base board's model. The contact
+    # board for TILE's 20 spring pins (38 x 9 x 1.2 mm) is not drawn in KiCad yet.
     # Base board, on the shelf of the port drawer; its rear edge lies on the inside of the port panel. Seen from the
     # Dock's rear: USB-C left, RJ45 right, the harness header between them next to the jack (short Ethernet pairs).
     # The front edge is notched: 2.5 mm where the Dock's front plate is thick, 14 mm behind the contact board's
@@ -70,7 +49,6 @@ def outline(w, h, notch):
 
 def rules(board):
     bds = board.GetDesignSettings()
-    # The contact board for the NC9642-20PA is to be 1.2 mm (2026-11-23: its 1.70 mm tails); this one is out of date.
     bds.SetBoardThickness(IU(1.6))
     bds.m_MinClearance, bds.m_TrackMinWidth = IU(0.2), IU(0.2)
     bds.m_ViasMinSize, bds.m_ViasMinAnnularWidth, bds.m_MinThroughDrill = IU(0.6), IU(0.13), IU(0.3)
@@ -170,4 +148,3 @@ def build(name):
 if __name__ == "__main__":
     for board_name in BOARDS:
         build(board_name)
-    shutil.rmtree(sch.ROOT / "out" / "pcb-dock-contact" / "__pycache__", ignore_errors=True)

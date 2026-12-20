@@ -43,14 +43,16 @@ POWER = {
     "U1": (0.50, "ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V"),
     "U2": (0.30, "ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits"),
     "U7": (0.15, "IP101G data sheet p.7, about 150 mW (design-spec section 11)"),
-    "U5": (0.12, f"{SPEC}: 2.15 W typical through the 3.3 V converter, 90 % ASSUMED; a little over half in the chip"),
-    "L101": (0.10, "as U5: the rest, in the inductor"),
+    "U13": (0.145, f"{SPEC}: 2.15 W typical through the 3.3 V converter at about 93 % (tps62130 p.20, ESTIMATE); all but the coil's share in the chip"),
+    "L101": (0.016, "as U13: the coil's DC loss, 0.65 A in 38.7 mOhm (coilcraft_xal4020.pdf p.1); its core loss is not known"),
     "U8": (0.09, "backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip"),
     "L401": (0.07, "as U8: inductor"),
     "D401": (0.02, "as U8: diode, about 0.45 V at 40 mA"),
     "U4": (0.04, "core converter: ASSUMED 0.4 W of core power at 90 %"),
     "R409": (0.01, "backlight sense resistor: 0.2 V at 40 mA"),
 }
+# The 3.3 V converter U13: 2.15 W is 0.65 A at 3.3 V; tps62130.pdf p.20 Figures 9-10 and 9-11 (read off the graphs) give
+# about 94 to 95 % at 5 V and 0.65 A, less at higher inputs: 93 % taken for 5V_SYS up to 6 V (ESTIMATE), 0.16 W lost.
 WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, panel connector, 5 V parts, buzzer
 
 # Housing estimate. Lens body, design-spec section 12: 1.6 mm floor behind the board, 1.0 mm lens on the panel.
@@ -187,15 +189,16 @@ def run(geom, report, png):
     power = np.zeros((ny, nx))
     cells = lambda box: (slice(max(0, int((box[1] - y0) / h)), min(ny, math.ceil((box[3] - y0) / h))),
                          slice(max(0, int((box[0] - x0) / h)), min(nx, math.ceil((box[2] - x0) / h))))
-    missing = [r for r in POWER if r not in geom["parts"]]
-    for ref, (watts, _) in POWER.items():
+    heat = POWER
+    missing = [r for r in heat if r not in geom["parts"]]
+    for ref, (watts, _) in heat.items():
         if ref in geom["parts"]:
             s = cells(geom["parts"][ref])
             power[s] += watts / power[s].size
     t = solve(cond, power)
     out = []
     say = lambda s="": (print(s), out.append(s))
-    total = sum(w for r, (w, _) in POWER.items() if r not in missing)
+    total = sum(w for r, (w, _) in heat.items() if r not in missing)
     say(f"Heat map of {geom['board']} (file date {geom['date']}): an ASSUMED SCENARIO, not a measurement")
     say(f"Self-test of the method (a fin with a known answer): worst deviation {geom['selftest']:.1f} %")
     say(f"Board as a plate, {STEP} mm grid; each face gives {H:g} W/(m2 K) to the air inside (ASSUMED); copper {K_CU:g}, laminate {K_FR4:g} W/(m K)")
@@ -205,7 +208,7 @@ def run(geom, report, png):
     say()
     say(f"INFO      board: mean {t[board].mean():.1f} K, highest {t.max():.1f} K at ({x0 + (np.unravel_index(t.argmax(), t.shape)[1] + 0.5) * h:.1f}, "
         f"{y0 + (np.unravel_index(t.argmax(), t.shape)[0] + 0.5) * h:.1f})")
-    for ref, (watts, why) in POWER.items():
+    for ref, (watts, why) in heat.items():
         if ref in missing:
             say(f"INFO      {ref}: not on this board")
             continue
