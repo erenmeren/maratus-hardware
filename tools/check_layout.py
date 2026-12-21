@@ -51,13 +51,9 @@ import sch  # noqa: E402
 
 import pcbnew  # noqa: E402
 
-# Limits on existing project deviations. These values are not component specifications.
-# Distances rounded outwards to 0.01 mm. An unconnected or different capacitor cannot inherit a waiver.
-CAP_REVIEW = {"U1.75": {"C248": (5.05, 2)}}
-# Pin pair -> maximum length, minimum width away from entries, minimum length at >=1 mm.
-LINK_REVIEW = {"71-30": (13.01, .32, 9.8)}
+# The 10 mm design goal still applies to every LDO. Only the physically longer
+# FLASH pin pair can be referred for review, subject to both branch checks.
 EXCEPTIONS = {
-    ("V5", "U1.75"): "C248 shared bulk via the plane. C247 and C226 must meet direct routing targets",
     ("V8", "71-30"): "10.65 mm direct distance before routing. Review FLASH at the load",
 }
 
@@ -315,7 +311,7 @@ def graph(net):
     return g
 
 
-def route(net, A, B):
+def route(net, A, B, layers=None):
     """Shortest track path from pad A to pad B: {len, steps: [(from, to, mm, (layer, width) or None)]}."""
     if A is None or B is None:
         return None
@@ -329,6 +325,8 @@ def route(net, A, B):
         if d > best[u]:
             continue
         for v, w, info in g[u]:
+            if layers is not None and v[0] not in ("P", "V") and v[0] not in layers:
+                continue
             if d + w < best.get(v, 1e18):
                 best[v], prev[v] = d + w, (u, w, info)
                 n += 1
@@ -1052,6 +1050,38 @@ def supplies():
              source=src)
 
 
+def flash_branches():
+    """Check both paths independently. A good parallel trace can hide a broken one in DRC."""
+    common = None
+    valid = True
+    for layer in ("B.Cu", "In2.Cu"):
+        r = route("VDD_FLASH", "U1.71", "U1.30", layers={"F.Cu", layer})
+        ok, note = False, "no continuous path"
+        if r:
+            pair = {p for u, v, _, _ in r["steps"] for p in (u, v) if p[0] == "V"}
+            if common is None:
+                common = pair
+            runs = [(length, info[1]) for _, _, length, info in r["steps"] if info and info[0] == layer]
+            span = sum(length for length, _ in runs)
+            wide = sum(length for length, w in runs if w >= 1.10 - TOL)
+            neck = min((w for _, w in runs), default=0)
+            entry = min((i[1] for _, _, _, i in r["steps"] if i and i[0] == "F.Cu"), default=0)
+            # Project regression limits. The previous absolute 9.8 mm of broad
+            # copper exceeds the entire new via span. Bound the narrow length,
+            # minimum widths and wide fraction separately on BOTH conductors.
+            ok = (len(pair) == 2 and pair == common and r["len"] <= 11.32
+                  and entry >= .19 - TOL and neck >= .38 - TOL and span > 0
+                  and wide >= .90 * span and span - wide <= .91)
+            note = (f'{r["len"]:.3f} mm centre to centre, {len(pair)} vias, same pair {pair == common}, '
+                    f'F.Cu min {entry:.3f} mm, branch min {neck:.3f} mm, '
+                    f'{wide:.3f} of {span:.3f} mm at least 1.10 mm wide')
+        rule("PASS" if ok else "FAIL", "V8a", layer, f"VDD_FLASH {layer}", note,
+             "both branches <=11.32 mm, same 2 vias, entries >=0.19 mm, branch >=0.38 mm, "
+             ">=90% at 1.10 mm or more, <=0.91 mm narrower", PRJ + " Rev D layout regression")
+        valid &= ok
+    return valid
+
+
 def decoupling():
     """V5 to V8: the P4's supply pins against their own capacitors, the ADC capacitors, the LDO links."""
     # the assignment of tools/pcb.py decoupling(): the p4-core sheet's rows read "... pad N: ...", nearest first
@@ -1070,14 +1100,12 @@ def decoupling():
         u = f"U1.{pin}"
         net, lims = PAD[u].GetNetname(), DECAP.get(pin, ())
         parts, bad, ds = [], False, []
-        reviewed = u in CAP_REVIEW
         for k, c in enumerate(mine[pin]):
             lim, via_ok = lims[k] if k < len(lims) else (None, 1)
             limit = f" [<= {lim} mm{'' if via_ok else ', no via'}]" if lim else " [no limit]"
             f, cp = b.FindFootprintByReference(c), pad_of(c, net)
             if f is None or cp is None:
                 parts.append(f"{c} " + ("part not on this board" if f is None else f"{f.GetValue()} not on {net}") + limit)
-                reviewed = False
                 bad, ds = True, None
                 continue
             straight, r = dist(pos(u), pos(cp)), route(net, u, cp)
@@ -1086,19 +1114,16 @@ def decoupling():
             if d is None:
                 parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, not joined by copper{limit}")
                 bad = True
-                reviewed = False
                 if ds is not None:
                     ds.append((c, straight, False))
                 continue
             if (lim is not None and d > lim + TOL) or (nv > 0 and not via_ok):
                 bad = True
-                max_length, max_vias = CAP_REVIEW.get(u, {}).get(c, (-1, -1))
-                reviewed &= d <= max_length and nv <= max_vias
             parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, {d:.2f} mm of copper{how}, {nv} via" + "s" * (nv != 1) + limit)
             if ds is not None:
                 ds.append((c, d, True))
-        rule("FAIL" if bad else "PASS", "V5", u, f"{u} ({net})", "; ".join(parts), "per capacitor in [ ]",     # exceptions by pin
-             PRJ + " decoupling targets, sheet p4-core", reviewed=reviewed)
+        rule("FAIL" if bad else "PASS", "V5", u, f"{u} ({net})", "; ".join(parts), "per capacitor in [ ]",
+             PRJ + " decoupling targets, sheet p4-core")
         if ds is None:
             skipped.append(pin)
         elif len(ds) > 1:
@@ -1139,8 +1164,8 @@ def decoupling():
         narrow = min((w for _, _, w, _ in ws), default=min(r["widths"], default=0.0))
         wide = sum(dl for _, _, w, dl in ws if w >= 1.0 - TOL)
         lays = " ".join(f"{l.split('.')[0]} {v:.1f}" for l, v in sorted(r["layers"].items()))
-        longest, neck, broad = LINK_REVIEW.get(f"{a}-{z}", (-1, 0, 0))
-        reviewed = r["len"] <= longest and nv <= LINK_VIAS and narrow >= neck - TOL and wide >= broad
+        reviewed = (net == "VDD_FLASH" and flash_branches()
+                    and dist(pos("U1.71"), pos("U1.30")) > LINK_MAX and nv == LINK_VIAS)
         rule("PASS" if r["len"] <= LINK_MAX + TOL and nv <= LINK_VIAS else "FAIL", "V8", f"{a}-{z}", what,          # exceptions by link
              f"{r['len']:.2f} mm, {nv} via" + "s" * (nv != 1) + f", layers (mm) {lays}; narrowest {narrow:.2f} mm beyond the pad "
              f"entries, {wide:.1f} mm of it 1 mm wide or more", f"{LINK_MAX} mm, {LINK_VIAS} vias; width INFO", src, reviewed=reviewed)

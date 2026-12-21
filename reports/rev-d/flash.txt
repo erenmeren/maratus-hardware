@@ -1,0 +1,7 @@
+VDD_FLASH copper at 20 C. PCB SHA256 97b13c40f41a67e2695dc75d32d354c7936a23f5e48118bc606db32e29670663
+Grid model, nominal stack, conductivity 5.8e+07 S/m, assumed wall 0.018 mm.
+Unit current is a numerical normalisation. Package, LDO, return path and transients excluded.
+U1.71 to U1.30 at 0.025 mm grid, 6.877 mOhm
+U1.71 to U1.30 at 0.0125 mm grid, 6.765 mOhm
+U1.71 to U3.8 at 0.025 mm grid, 37.276 mOhm
+U1.71 to U3.8 at 0.0125 mm grid, 37.105 mOhm

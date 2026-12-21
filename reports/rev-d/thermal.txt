@@ -3,14 +3,14 @@ fin,   20 mm from the heated end:  70.22 K, formula  70.32 K, -0.1 %
 fin,   50 mm from the heated end:  55.89 K, formula  55.91 K, -0.0 %
 check_thermal.py self-test: worst deviation 0.2 %, heat given off / heat put in = 1.000
 
-Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-21 12:26): an ASSUMED SCENARIO, not a measurement
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-21 13:10): an ASSUMED SCENARIO, not a measurement
 Self-test of the method (a fin with a known answer): worst deviation 0.2 %
 Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
 Copper share of the board area: F.Cu 79 %, In1.Cu 90 %, In2.Cu 86 %, In3.Cu 90 %, In4.Cu 88 %, In5.Cu 88 %, In6.Cu 90 %, B.Cu 80 %
 Heat put in: 1.48 W on the board. The panel's backlight (0.74 W) and logic are not on the board and not in the map.
 The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.
 
-INFO      board: mean 25.9 K, highest 29.6 K at (44.1, 20.6)
+INFO      board: mean 25.9 K, highest 29.6 K at (44.1, 20.9)
 INFO      U1     0.53 W:  29.6 K under it   (ASSUMED: P4 0.50 W plus 10 mA IO under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V)
 INFO      U2     0.30 W:  27.5 K under it   (ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits)
 INFO      U17    0.10 W:  27.5 K under it   (TPS7A20, 60 mA PHY+IO at 5 V, neglecting quiescent current)

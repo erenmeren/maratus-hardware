@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=reports/rev-d
 for item in checks handoff dfm factory pinmap fpc netlist layout negative profile power panel hotplug \
-    scope-selftest timing-selftest sections copper dock-paths impedance thermal thermal-stress housing \
+    scope-selftest timing-selftest sections copper flash dock-paths impedance thermal thermal-stress housing \
     transient pdn em buck waveforms model-inputs mechanical; do
     test -s "$out/$item.txt" && ! grep -Eq '^FAILED|^FAIL ' "$out/$item.txt" || {
         echo "Incomplete results for $item" >&2
@@ -12,6 +12,11 @@ for item in checks handoff dfm factory pinmap fpc netlist layout negative profil
     }
 done
 grep -q '^Summary: 2 cut-outs solved' "$out/em.txt"
+core_sha=$(sha256sum hardware/core/maratus-core.kicad_pcb | cut -d' ' -f1)
+grep -Fxq "VDD_FLASH copper at 20 C. PCB SHA256 $core_sha" "$out/flash.txt" || {
+    echo 'FLASH model input differs from the current Core PCB' >&2
+    exit 1
+}
 for board in core dock-base dock-contact; do
     for suffix in gerber.zip bom.csv cpl.csv not-fitted.txt; do
         test -s "out/fab/rev-d/maratus-$board-$suffix"

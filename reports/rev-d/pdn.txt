@@ -22,12 +22,12 @@ INFO      P2  via inductance x 2: highest 225 mOhm at 200 MHz, 237 % of the 95 m
 PASS      P4  VDD_HP's highest peak between capacitors 49 mOhm at 13.3 MHz (72 mOhm with the via inductance x 2) against the 95 mOhm of P2, a project limit (Espressif gives none; baseline F5). Model view 1: every capacitor at one point with its via pair, as P2; the four pins, each with its own capacitors and via, are not modelled
 
 == The P4's rails fed by tracks, from each pin: the capacitor's copper to the pin (mm, vias, nH on the nearest plane / over ground)
-INFO      P3  VDD_FLASH pin 30, nearest plane: |Z| 116 / 19 / 133 / 274 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 140 mOhm at 3.66 MHz
-INFO      P3  VDD_FLASH pin 30, over ground: |Z| 116 / 19 / 133 / 274 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 140 mOhm at 3.66 MHz
-            C209 1uF 1.2 mm 0 vias 0.4/0.4 nH, C210 100nF 3.3 mm 0 vias 1.4/1.4 nH, C238 100nF 10.6 mm 2 vias 4.0/4.0 nH, C222 1uF 15.0 mm 2 vias 5.1/5.1 nH
-INFO      P3  VDD_FLASH pin 71, nearest plane: |Z| 116 / 32 / 253 / 513 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 76 mOhm at 3.72 MHz
-INFO      P3  VDD_FLASH pin 71, over ground: |Z| 116 / 32 / 253 / 513 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 76 mOhm at 3.72 MHz
-            C222 1uF 2.3 mm 0 vias 1.1/1.1 nH, C209 1uF 13.8 mm 2 vias 4.4/4.4 nH, C210 100nF 16.0 mm 2 vias 4.8/4.8 nH, C238 100nF 23.2 mm 3 vias 6.8/6.8 nH
+INFO      P3  VDD_FLASH pin 30, nearest plane: |Z| 118 / 19 / 128 / 265 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 82 mOhm at 4.35 MHz
+INFO      P3  VDD_FLASH pin 30, over ground: |Z| 118 / 19 / 128 / 265 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 82 mOhm at 4.35 MHz
+            C209 1uF 1.2 mm 0 vias 0.4/0.4 nH, C210 100nF 3.3 mm 0 vias 1.4/1.4 nH, C222 1uF 13.6 mm 2 vias 3.4/3.4 nH, C238 100nF 10.6 mm 2 vias 4.0/4.0 nH
+INFO      P3  VDD_FLASH pin 71, nearest plane: |Z| 118 / 23 / 221 / 448 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 35 mOhm at 8.33 MHz
+INFO      P3  VDD_FLASH pin 71, over ground: |Z| 118 / 23 / 221 / 448 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 35 mOhm at 8.33 MHz
+            C222 1uF 2.3 mm 0 vias 1.1/1.1 nH, C209 1uF 12.5 mm 2 vias 2.7/2.7 nH, C210 100nF 14.6 mm 2 vias 3.7/3.7 nH, C238 100nF 21.9 mm 4 vias 6.3/6.3 nH
 INFO      P3  VDD_PSRAM pin 59, nearest plane: |Z| 68 / 55 / 111 / 229 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 57 mOhm at 9.79 MHz
 INFO      P3  VDD_PSRAM pin 59, over ground: |Z| 68 / 55 / 111 / 229 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 57 mOhm at 9.79 MHz
             C218 1uF 1.8 mm 0 vias 0.8/0.8 nH, C219 100nF 2.7 mm 0 vias 1.2/1.2 nH, C246 1uF 5.5 mm 2 vias 1.9/1.9 nH, C223 1uF 7.3 mm 2 vias 2.1/2.1 nH, C221 100nF 6.4 mm 2 vias 2.2/2.2 nH

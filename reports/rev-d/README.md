@@ -13,7 +13,7 @@
 | 1 | IP101GRI ve P4'ün RMII GPIO beslemeleri aynı düşük gürültülü regülatörde. C510 22 µF | Açılışta iki kaynak ve reset sırası, TX yüksek seviye payı, PHY pinlerinde 3,135–3,465 V |
 | 1 | C5 yayını için ana hatta 66 µF ek kapasite ve iki yerel 100 nF. 2,93 V reset gözetmenleri korundu | Tüm koşullarda P4 ve C5 uçlarında 3,0–3,6 V. Yayın ve kaynak geçişinde reset, veri hatası ve ters akım olmamalı |
 | 1 | Dock akım limiti 1,5 A ve 3 A ilanına göre donanımla değişiyor. U5 yüksek giriş gerilimine dayanıklı | Kaynak sınıfını, BC1.2 algılamasını, yük paylaşımını, tek yay kaybını, ani takmayı ve kısıtlı yazılım profilini ölçün |
-| 1 | Yedi RMII izi genişletildi. Üç dahili besleme yolu kısaltıldı. Yerleşim istisnaları yediden ikiye indi | Altı kısa besleme çıkışı ve iki proje sapması incelenmeli. Via dolgu, ince pedler, empedans ve dizgi için CAM onayı alınmalı |
+| 1 | Yedi RMII izi genişletildi. Dört dahili besleme bağlantısı kısaltıldı. Rev C'deki yedi yerleşim istisnasından altısı kapandı | Altı kısa besleme çıkışı ve bir proje sapması açık. Via dolgu, ince pedler, empedans ve dizgi için CAM onayı gerekli |
 | 1 | Sıcaklık ve güç politikası için test edilebilir C örnekleri eklendi | Uygulama yazılımına bağlanmalı. Özellikle kapalı ve Dock'a takılı halde işlemci, radyo ve yüzey sıcaklığı izlenmeli |
 | 2 | Panelin 20 bağlantısı, kablo yönü ve ışık akımı tekrar hesaplandı. Çekmece değişti | Gerçek panel, temas yüzü, arka kablo, ışık parlaklığı ve çıkış darbeleri kontrol edilmeli |
 
@@ -30,7 +30,7 @@
 | [Şema ve PCB](checks.txt) | Çalıştırılan KiCad ERC ve DRC kurallarında üç kartta sıfır bulgu, sıfır kopuk bağlantı ve sıfır şema–PCB farkı. Projede kapalı kategoriler raporda yazılı. Varsayılan uyarılar da dahil her KiCad kategorisinin çalıştığı iddia edilmiyor |
 | [Pin görevleri](../../hardware/inputs/rev-d-pin-functions.csv) | Core 834, taban 180 ve temas 30 şema/PCB pin eşleşmesi. Bunların sırasıyla 409, 114 ve 28 tanesi ayrı görev tablosuyla karşılaştırılıyor. Pasifler ve çoklu pedler ayrıca kontrol ediliyor |
 | [Pin haritası](pinmap.txt) ve [bağlantı](netlist.txt) | 36 ve 56 denetimde sıfır hata. Core 266 öğe, 210 ağ. Şemada ve haritada aynı yorum hatasının kalabilmesi nedeniyle kritik uçlar fiziksel kabul planında da var |
-| [Yerleşim](layout.txt) | 188 başarılı, 0 hata, 0 uyarı, 2 açık proje istisnası ve 76 bilgi satırı. [Kasıtlı hata deneyi](negative.txt) C231 ve C248 yokluğunu, MIPI ile FLASH kopukluğunu reddetti |
+| [Yerleşim](layout.txt) | 191 başarılı kontrol, 0 hata, 0 uyarı, 1 açık proje istisnası ve 76 bilgi satırı. [Kasıtlı hata deneyi](negative.txt) C231/C248 eksikliğini, C248'in yalnız düzlemden bağlanmasını, MIPI/FLASH kopukluğunu ve tekil FLASH kollarındaki kopma veya daralmaları reddetti |
 | [Üretim](handoff.txt) | Ön yüz otomatik dizgi kodları, miktarları, yerleştirme referansları ve 8/4/2 bakır katmanlı Gerber paketleri karşılaştırıldı. [Ek DFM taraması](dfm.txt) 0,20 mm delik–bakır kuralında ihlal bulmadı. [İnce pedler](factory.txt) için üretici görüşü yine gerekli |
 | [FPC](fpc.txt) | [Startek v1.2 s.6–7](../../docs/reference/KD040WXFID017_spec_v1.2.pdf) ve [Hirose](../../docs/reference/hirose_fh34.pdf) ön görünümüne göre 20/20 tutarlı. İki kat ve burulmasız montajda J2.1 panel 20'ye gelir. Panel 4 ve 2 sırasıyla ışık artı ve eksi uçlarıdır |
 
@@ -56,7 +56,7 @@
 
 [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) için SLVMBW3A modelinde LDRV düğümünü iki kez süren bir evirici satırı ngspice uyarlamasında kaldırıldı. [Kaynak ve yöntem](../../tools/sim_buck.py) açık. Referans devre karşılaştırmasında en büyük fark %29. P4'ün FB_DCDC ile dinamik ayarı modellenmiyor. Üç VDD_HP durumunda 0,2 A → 1,16 A ve boşaltma için 1,181–1,233 V görüldü. [Espressif v3.x](../../docs/reference/esp32-p4-chip-revision-v3.x_user_guide_en.pdf) için harici geri besleme ağı takılı. Açılış ve yazılım denetimindeki gerilimleri ayrıca ölçün.
 
-[İkinci hesap](waveforms.txt) 10 ns aralıklı kaydedilmiş geçiş pencerelerine başlangıç DC köşelerini ve [bakır kayıplarını](copper.txt) ayrıca ekler. U2'de 3V3 için 2,3 mV gidiş ve dönüş ile 3,1689–3,4410 V, U1'de HP için 15,5 mV ile 1,1189–1,2585 V. Sırasıyla 3,0–3,6 V ve 0,99–1,30 V içinde kaldı. Gerçek C5 akımı, bileşen sıcaklığı, HP düzeltmesi, paket ve tam kapasitör dağılımı birlikte modellenmedi. Tüm olası yükleri kapsayan bir alt veya üst sınır çıkarılamaz.
+[İkinci hesap](waveforms.txt) 10 ns aralıklı kaydedilmiş geçiş pencerelerine başlangıç DC köşelerini ve [bakır kayıplarını](copper.txt) ayrıca ekler. U2'de 3V3 için 2,3 mV gidiş ve dönüş ile 3,1689–3,4410 V, U1'de HP için 14,1 mV ile 1,1203–1,2585 V. Sırasıyla 3,0–3,6 V ve 0,99–1,30 V içinde kaldı. Gerçek C5 akımı, bileşen sıcaklığı, HP düzeltmesi, paket ve tam kapasitör dağılımı birlikte modellenmedi. Tüm olası yükleri kapsayan bir alt veya üst sınır çıkarılamaz.
 
 [3V3 dalgaları](buck-3v3.png) · [HP dalgaları](buck-vdd_hp.png) · [U13 referansı](buck-sheet-tps.png) · [U4 referansı](buck-sheet.png) · [Modele verilen geometrinin ve devre değerlerinin karşılaştırması](model-inputs.txt)
 
@@ -97,7 +97,24 @@ Bu nedenle U5 için [TPS70933DBVR](https://www.ti.com/lit/ds/symlink/tps709.pdf)
 
 **Yüksek hızlı geçişler.** [openEMS sonuçları](em.txt), [DSI D1](dsi-d1-inner.csv) ve [Ethernet TX](eth-tx-via.csv) yalnız iki küçük bölgeyi inceler. [Son PCB karşılaştırmasında](model-inputs.txt) yığın, via ve port verileri eşleşti. ETH bölgesinde tamsayı poligon karşılaştırmasındaki en büyük alan farkı 1,44 × 10⁻⁷ mm². [Çözücü uyarılarında](em-warnings.txt) üç küçük zaman adımı ve sekiz kullanılmamış bakır kutu bildirildi. Bunların sayısal etkisi ayrıca ayrıştırılmadı. Modelde iletken kaybı yok ve lehim maskesi varsayımsal. Tek hat empedansı referans kontrolü 58,89 Ω, analitik değer 59 Ω. 0,1–2,5 GHz taramasında en büyük diferansiyel yansıma DSI için −18,5 dB, Ethernet için −17,2 dB. 1 GHz'e kadarki yansımalar sırasıyla −25,4 ve −23,2 dB. Bunlardan tüm kanala ait göz açıklığı, EMI veya Ethernet uygunluğu çıkarılamaz.
 
-**Açık geometri.** U1.26/54/75/76/77/91 çıkışlarında 0,254 mm görülüyor. Espressif ilgili beslemeler için 0,508 mm öneriyor. 0,35 mm adım ve 0,20 mm ped ile bu genişliği tam ped merkezinden başlatmak komşuya taşar. Genişlik mümkün olan noktalarda artırıldı. Özellikle 75 ve 77 için üretici görüşü istenmeli. V5'te C248 5,04 mm ve iki via, V8'de VDD_FLASH 13,00 mm ve iki via. 3 mm ve 10 mm eşikleri proje tercihi. FLASH uçları zaten düz ölçüde 10,65 mm ayrı. PSRAM 9,64 ve MIPI 9,96 mm'ye indi. Bunlar LDO besleme yollarıdır.
+**Açık geometri.** U1.26/54/91 çıkışlarında 0,298 mm, U1.75/76/77 çıkışlarında 0,254 mm bakır var. P4 rehberi VDD_HP ana yolları ile VDD_LDO ve VDD_DCDCC için 0,508 mm öneriyor. 0,35 mm adım ve 0,20 mm ped ile bu genişliği tam ped merkezinden başlatmak komşuya taşar. Özellikle U1.75 ve U1.77 için Espressif görüşü alınmalı. [Besleme çıkışları ve komşu pinler](../../docs/layout-brief.md) ayrı incelendi.
+
+[Bakır hesabında](copper.txt) U1'in dört HP girişine eşit paylaştırılan 1,16 A senaryosunda en yüksek gidiş kaybı ilk Rev D'de 15,2 mV, son yerleşimde 13,8 mV. Ayrı GND senaryosundaki U1 dönüşü 0,3 mV. Bu iki varsayımın toplamı dalga taramasında kullanıldı. Hesap girişleri nominal bakır kalınlığı, 18 µm varsayılan delik kaplaması ve 20 °C. Hızlı değişimdeki endüktif kayıp bu DC hesabına dahil değil.
+
+**V5 kapandı.** U1.75 ile C248 arasındaki yol 5,04 mm ve iki viadan doğrudan 2,89 mm'ye indi. C247 0,55 mm, C226 2,47 mm. Proje hedefleri sırasıyla C248 için 3 mm, C247 için 1,5 mm ve C226 için 2,5 mm. Üçünde de pedler arası hat üst katmanda kalıyor. 3V3 düzlemine bağlı güç via'ları ayrıca korunuyor. Önceki C248 istisnası kaldırıldı.
+
+### FLASH beslemesi
+
+[Önce ve sonra](supply-routing.svg) görseli aynı ölçekte KiCad iz ve pedlerini gösterir. **V8 açık.** U1.71 ile U1.30 ped merkezleri arasındaki yatay ve dikey farklar 8,20 ve 6,80 mm. En kısa düz çizgi 10,65 mm. Proje hedefi 10 mm. Via derinliğini katmadan gerçek yol 13,00 mm'den 11,32 mm'ye indi. Bu sayısal uzunluk hedefini Espressif vermiyor. V8a iki viayı paylaşan B.Cu ve In2.Cu kollarını ayrı ayrı sınar. İki kolun her birinde 9,639 mm'nin 8,739 mm'si 1,10 mm genişlikte. Ortak via arızasına karşı yedeklilik yok.
+
+| [DC direnç modeli](../../tools/revd_flash.py) | [İlk Rev D, a681800](flash-a681800.txt) | [Son çizim](flash.txt) | Azalma |
+|---|---:|---:|---:|
+| U1.71 → U1.30, işlemci flash giriş beslemesi | 12,064 mΩ | 6,765 mΩ | %43,9 |
+| U1.71 → U3.8, harici bellek beslemesi | 41,889 mΩ | 37,105 mΩ | %11,4 |
+
+Her PCB'de VDD_FLASH bakırı ve via gövdeleri 20 °C'de nominal katman kalınlıkları ve 18 µm delik kaplama varsayımıyla çözüldü. Her yük tek başına incelendi. Tabloda 12,5 µm ızgara sonuçları var. 25 µm ızgarada U1.30 için 12,168 ve 6,877 mΩ çıktı. Yüzdeler yalnız besleme bakırı için geçerli. Paket, LDO, dönüş yolu ve dinamik davranış modele dahil değil. [PDN yaklaşımı](pdn.txt) da iki paralel kolun tam alan çözümünü vermiyor. C222 ve C209 uçlarıyla U3.8'de eşzamanlı gerilim ve çınlama ölçülmeli.
+
+Yeni sonuç için `python3 tools/revd_flash.py` çalıştırın. Eski kartla karşılaştırmak için `git show a681800:hardware/core/maratus-core.kicad_pcb > out/revd/core-a681800.kicad_pcb` ve ardından `python3 tools/revd_flash.py out/revd/core-a681800.kicad_pcb` kullanın. Rapor başında ilgili PCB'nin SHA256 özeti bulunur.
 
 ## 4. Ekran ve sıcaklık
 
@@ -125,7 +142,7 @@ Arka yüz çarpanları ölçülen Dock kapama oranı değildir. Dış taşınım
 ## 5. İmalat, mekanik ve tedarik
 
 - [JLCPCB genel sınırları](https://jlcpcb.com/capabilities/pcb-capabilities) 0,25 × 0,25 mm asgari SMD pedi yayımlıyor. Üretici paket desenlerindeki ince çıkışlar dahil Core'da 186 ve tabanda 16 fiziksel pedin en az bir boyutu daha küçük. P4'te pedleri körlemesine genişletmek 0,35 mm adımda açıklığı azaltır. Bu parçalara özel CAM ve dizgi onayı olmadan sipariş vermeyin.
-- [Via dolgu kılavuzuna](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) göre 0,20 mm matkapta 0,35 mm ve üzeri via pedi hedefi sağlanıyor. Merkezleri numaralı SMD bakırına düşen 215 Core ve 60 taban via'sı sayıldı. Kısmi kesişimler bu sayım dışında. Reçine dolgu, düzleme ve bakırla kapama ile son şablonu doğrulayın. [Hassas ped dökümü](factory.txt) aynı numarayı paylaşan fiziksel parçaları ayrı değerlendirdi.
+- [Via dolgu kılavuzuna](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) göre 0,20 mm matkapta 0,35 mm ve üzeri via pedi hedefi sağlanıyor. Merkezleri numaralı SMD bakırına düşen 214 Core ve 60 taban via'sı sayıldı. Kısmi kesişimler bu sayım dışında. Reçine dolgu, düzleme ve bakırla kapama ile son şablonu doğrulayın. [Hassas ped dökümü](factory.txt) aynı numarayı paylaşan fiziksel parçaları ayrı değerlendirdi.
 - [Mekanik kontrolde](mechanical.txt) modellenen parçalar arasında nominal çakışma bulunmadı. 12 Core öğesi basitleştirilmiş kutu, Dock'taki bazı bileşenler de dış hacimle temsil edildi. Eksik STEP modellerine üretici geometrisi kesinliği atfedilemez. FPC geniş alanında 0,37 mm, panel altında 0,50 mm ve taban üzerinde 0,71 mm pay var. Temas kartı arkasında gerçek tel dönüşünü, lehimi, mıknatıs kuvvetini ve yay stroğunu kontrol edin. [Rev D çekmecesi](../../mechanical/dock/maratus-rev-d-drawer.stl) bu taban içindir.
 - [Otomatik dizgi](assembly.csv) Core 227 ve taban 32 kalem. [Manuel işler](manual.csv) Core 3, taban 18, temas kartı 16 referans. P1 için **20 ayrı düz hedef**, karşısında **14 yay** var. PHR-8 gövde J3 ucunda. Diğer uçta sekiz tel J1'e lehimlenir. [JST PH](../../docs/reference/jst_ePH.pdf) için sekiz SPH-002T-P0.5S krimp seçeneği eklendi. 2 A değeri AWG24 koşulunda. Sigorta, tel, yay ve temas paylaşımı ayrıca doğrulanmalı. Panel, anten, kablo kesim boyu ve mekanik malzemeleri ayrıca satın alma planına ekleyin.
 

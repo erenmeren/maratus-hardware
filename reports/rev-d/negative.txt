@@ -1,1 +1,6 @@
-PASS negative controls. Missing C231/C248 and open MIPI/FLASH supplies were rejected.
+PASS missing C231/C248 and open MIPI/FLASH supplies were rejected.
+PASS C248 connected only through the plane was rejected.
+PASS open FLASH branch on B.Cu rejected with other branch intact.
+PASS narrow FLASH branch on B.Cu rejected with other branch intact.
+PASS open FLASH branch on In2.Cu rejected with other branch intact.
+PASS narrow FLASH branch on In2.Cu rejected with other branch intact.

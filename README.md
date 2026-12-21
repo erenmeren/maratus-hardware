@@ -26,17 +26,17 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 | Dock akımı | 1,5 A profili tam ışık ve ses birlikteyken sınıra girebilir. [Güç](hardware/firmware-reference/revd_dock.h) ve [ısı](hardware/firmware-reference/revd_thermal.h) örnekleri uygulamaya alınmalı. U5 EN açık kalır. |
 | Sinyal ve yerleşim | Altı P4 güç çıkışındaki kısa dar kesimler, RMII yüksek seviyesi, HP yüksek frekans empedansı ve üretim yığını incelenecek. |
 | Panel ve kasa | J2.1 → panel 20 eşleşmesi çizimlerde tutarlı. Geniş FPC altında nominal 0,37 mm var. [Rev D çekmecesi](mechanical/dock/maratus-rev-d-drawer.stl) ve gerçek panelle kontrol edin. |
-| İmalat | Core 215 ve taban 60 via merkezi SMD pedi içinde. Dolgu, kapama, 0,20 mm pedler, 0201, maske ve arka yüz dizgisi için üretici onayı gerekiyor. |
+| İmalat | Core 214 ve taban 60 via merkezi SMD pedi içinde. Dolgu, kapama, 0,20 mm pedler, 0201, maske ve arka yüz dizgisi için üretici onayı gerekiyor. |
 | Tedarik | Kritik P4NRW32X dahil beş kodun [katalog kaydında](reports/rev-d/sourcing.csv) stok görülmedi. Uyumlu revizyon ve miktarı teyit edin. |
 
-### Yerleşim istisnaları
+### Yerleşim ve kalan istisna
 
-[Ölçümlerde](reports/rev-d/layout.txt) 188 başarılı denetim, sıfır hata, iki açık proje sapması ve 76 bilgi satırı var. Bu iki sapmaya KiCad DRC istisnası tanımlanmadı. [Üretici önerileri ve ayrıca incelenecek altı çıkış](docs/layout-brief.md) ayrı tutuldu.
+[Yerleşim denetiminde](reports/rev-d/layout.txt) 191 kontrol geçti. Bir proje istisnası açık kaldı. Hata ve uyarı yok, 76 bilgi satırı var. KiCad DRC için bu bağlantıya muafiyet tanımlanmadı. [Altı kısa besleme çıkışı](docs/layout-brief.md) için üretici incelemesi gerekiyor.
 
-| Kural | Konum | Açık sapma |
+| Kural | Konum | Sonuç |
 |---|---|---|
-| V5 | U1.75 VDD_LDO | C248 iki via üzerinden 5,04 mm. C247 ve C226 doğrudan 0,55 ve 2,47 mm |
-| V8 | U1.71 → 30 VDD_FLASH | Hedef 10 mm. Uçlar arası 10,65 mm, bakır 13,00 mm ve iki via |
+| V5 | U1.75 VDD_LDO | **Kapandı.** C247, C226 ve C248 için pedler arası bakır sırasıyla 0,55 / 2,47 / 2,89 mm. Üçü de doğrudan F.Cu üzerinden bağlı |
+| V8 | U1.71 → 30 VDD_FLASH | **Açık.** Merkezler arası düz mesafe 10,65 mm. 10 mm proje hedefi korunuyor. Yeni yol 11,32 mm. Ortak iki via arasında B.Cu ve In2.Cu paralel. [DC modeli](reports/rev-d/flash.txt) ve [numune planı](docs/rev-d-bringup.md) |
 
 ## Yeniden üretme
 

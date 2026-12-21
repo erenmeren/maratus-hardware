@@ -63,6 +63,7 @@ run_check scope-selftest python3 tools/revd_scope.py --selftest
 run_check timing-selftest python3 tools/revd_timing.py --selftest
 run_check sections "$science" tools/revd_impedance.py
 run_check copper python3 tools/check_power.py
+run_check flash python3 tools/revd_flash.py
 run_check dock-paths python3 tools/revd_paths.py
 run_check impedance "$science" tools/check_impedance.py
 run_check thermal python3 tools/check_thermal.py --png "$reports/thermal.png"
