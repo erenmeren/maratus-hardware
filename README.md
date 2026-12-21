@@ -2,9 +2,9 @@
 [![View on BoardRepo](https://boardrepo.com/badge/github.svg?v=2)](https://boardrepo.com/b/7a2e2b86-81b3-472d-b95d-0ad83665ae97?ref=github-readme)
 <!-- /boardrepo-badge:v1 -->
 
-# Maratus hardware · Rev C
+# Maratus hardware · Rev D
 
-**Prototip adayı. Seri baskı beklesin.** [Bağımsız inceleme ve ilk açılış sırası](reports/rev-c/README.md) • [Tasarım şartnamesi](docs/design-spec.md) • [Yerleşim kuralları](docs/layout-brief.md) • [Dizgi listesi](reports/rev-c/assembly.csv)
+**Prototip adayı. Seri baskı beklesin.** [Rev D denetimi](reports/rev-d/README.md) • [Tasarım şartnamesi](docs/design-spec.md) • [Yerleşim kuralları](docs/layout-brief.md) • [Dizgi listesi](reports/rev-d/assembly.csv)
 
 ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1U-N8R8 dört bit SDIO ile bağlıdır ve harici anten ister. IP101GRI, Core üzerindedir. 10/100 Ethernet, arka yaylı kontaklar ve sekiz telli bir kabloyla Dock tabanındaki manyetikli RJ45'e ulaşır.
 
@@ -16,29 +16,27 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 
 **Dock bağlantısı** için Ethernet veri, USB-C 5 V güç taşır. Kartta PoE güç alma devresi yok. Tek uzun PoE hattı için uyumlu, izole aktif ayırıcı ve iki kısa çıkış gerekir. Pasif PoE bağlamayın. Dock, 1,5 A veya 3 A ilan eden Type-C kaynağı ve test edilmiş en az 1,5 A BC1.2 DCP/CDP adaptörünü hedefler. USB-A bilgisayar portundan veya her A–C kablosundan çalışma beklemeyin. Dock USB-C veri portu sağlamaz.
 
-## Açık riskler
+## Baskı öncesi karar
 
-| Konu | Rev C durumu | Kapatma kanıtı |
-|---|---|---|
-| Wi-Fi, reset, Ethernet | 2,93 V gözetmen. PHY besleme alt sınırı 3,135 V. Reset oluşmadan PHY sınırı aşılabilir | U2 ve U7 uçlarında yük adımı, paket ve reset kaydı |
-| Dock güç paylaşımı | Düşük girişte tam eşzamanlı yük hesabı iki kolun en düşük toplam sınırını ~38 mA aşar | [Örnek profili](hardware/firmware-reference/revc_dock.h) uygulamaya alıp iki akımı, açılışı ve tek temas arızasını ölçün |
-| PCB besleme ve sinyal | Altı P4 güç pininde dar çıkış, RMII dar kesimi, yüksek frekansta VDD_HP empedansı | Espressif yerleşim incelemesi, üretici yığını, kupon ve yük altında ölçüm |
-| FPC ve kasa | J2'de ters pin sırası varsayımı, geniş şerit altında nominal 0,37 mm | Enerji vermeden gerçek paneli ölçün. C101 için [yeni çekmeceyi](mechanical/dock/maratus-rev-c-drawer.stl) kullanın |
-| Üretim ve tedarik | Core 181, taban 58 via merkezi SMD pedi içinde. [Yedi parça için stok gözlemi](reports/rev-c/sourcing.csv) | Dolgu, bakır kapama, şablon, iki yüz dizgi, açı ve adet teyidi |
+[Denetim ve ham sonuçlar](reports/rev-d/README.md) • [İlk enerji ve kabul planı](docs/rev-d-bringup.md) • [Tedarik kaydı](reports/rev-d/sourcing.csv)
+
+| Konu | Rev D'de kalan iş |
+|---|---|
+| Besleme ve reset | U17, Ethernet PHY'sini ve P4 IO4/6'yı besler. Ana 3V3 ve PHY_3V3'ü ayrı ayrı yük ucunda izleyin. 2,93 V gözetmen 3,0 V ESP alt sınırını korumayı garanti etmez. |
+| Dock akımı | 1,5 A profili tam ışık ve ses birlikteyken sınıra girebilir. [Güç](hardware/firmware-reference/revd_dock.h) ve [ısı](hardware/firmware-reference/revd_thermal.h) örnekleri uygulamaya alınmalı. U5 EN açık kalır. |
+| Sinyal ve yerleşim | Altı P4 güç çıkışındaki kısa dar kesimler, RMII yüksek seviyesi, HP yüksek frekans empedansı ve üretim yığını incelenecek. |
+| Panel ve kasa | J2.1 → panel 20 eşleşmesi çizimlerde tutarlı. Geniş FPC altında nominal 0,37 mm var. [Rev D çekmecesi](mechanical/dock/maratus-rev-d-drawer.stl) ve gerçek panelle kontrol edin. |
+| İmalat | Core 215 ve taban 60 via merkezi SMD pedi içinde. Dolgu, kapama, 0,20 mm pedler, 0201, maske ve arka yüz dizgisi için üretici onayı gerekiyor. |
+| Tedarik | Kritik P4NRW32X dahil beş kodun [katalog kaydında](reports/rev-d/sourcing.csv) stok görülmedi. Uyumlu revizyon ve miktarı teyit edin. |
 
 ### Yerleşim istisnaları
 
-[Ölçümde](reports/rev-c/layout.txt) 181 geçen denetim, 7 açık proje sapması var. Bu yedi kalem KiCad DRC muafiyeti veya üretici onayı taşımaz. Ayrıntılar ve kaynakları [yerleşim belgesinde](docs/layout-brief.md).
+[Ölçümlerde](reports/rev-d/layout.txt) 188 başarılı denetim, sıfır hata, iki açık proje sapması ve 76 bilgi satırı var. Bu iki sapmaya KiCad DRC istisnası tanımlanmadı. [Üretici önerileri ve ayrıca incelenecek altı çıkış](docs/layout-brief.md) ayrı tutuldu.
 
-| Kural | Pin veya yol | Açık sapma |
+| Kural | Konum | Açık sapma |
 |---|---|---|
-| V5 | U1.30 FLASH | C210 iki via |
-| V5 | U1.51 USB PHY | C215 ve C216 için 4,33 ve 5,38 mm |
-| V5 | U1.75 LDO | C226 ve C248 düzlemden iki via |
-| V5 | U1.91 HP | C231 için 3,07 mm |
-| V8 | U1.71 → 30 FLASH | 17,52 mm |
-| V8 | U1.72 → 59 PSRAM | 10,75 mm |
-| V8 | U1.73 → 41 MIPI | 14,88 mm |
+| V5 | U1.75 VDD_LDO | C248 iki via üzerinden 5,04 mm. C247 ve C226 doğrudan 0,55 ve 2,47 mm |
+| V8 | U1.71 → 30 VDD_FLASH | Hedef 10 mm. Uçlar arası 10,65 mm, bakır 13,00 mm ve iki via |
 
 ## Yeniden üretme
 
@@ -47,10 +45,11 @@ KiCad 10, standart kütüphaneler, sistem Python'unda pcbnew ve NumPy gerekir. A
 ```sh
 git submodule update --init --recursive
 tools/check_all.sh digital
+tools/test_revd_rebuild.sh
 tools/check_all.sh all
 ```
 
-İlk kontrol ERC, DRC, şema–PCB, pin, kablo, dizgi, imalat geometrisi ve yerleşim içindir. Tam çalışma ayrıca bakır, ısı, PDN, geçiş, dönüştürücü, empedans, alan, örnek yazılım ve mekanik kontrollerini yürütür. Bir saatten uzun sürebilir. Raporlar `reports/rev-c`, üretim önizlemeleri `out/fab/rev-c` altındadır. Bir komutun sıfırla bitmesi açık riskleri kapatmaz.
+İlk kontrol ERC, DRC, şema–PCB, pin, kablo, dizgi, imalat geometrisi ve yerleşim içindir. [Temiz üretim testi](reports/rev-d/rebuild.txt) Git kapsamındaki kaynaklardan yeni bir klasörde şemaları, kartları ve yerel kütüphaneyi kurup dosyaları karşılaştırır. Tam çalışma ayrıca bakır, ısı, PDN, geçiş, dönüştürücü, empedans, alan, örnek yazılım ve mekanik kontrollerini yürütür. Makineye göre birkaç saat sürebilir. Raporlar `reports/rev-d`, üretim önizlemeleri `out/fab/rev-d` altındadır. Bir komutun sıfırla bitmesi açık riskleri kapatmaz. [Manuel montaj dosyasını](reports/rev-d/manual.csv) da izleyin. Gerilim, açılış sırası ve zamanlama için [ölçüm komutları](docs/rev-d-bringup.md) ayrı çalışır.
 
 ### Kaynak dosyaları değiştirme
 
@@ -64,9 +63,9 @@ python3 tools/dock_pcb.py finish
 tools/check_all.sh digital
 ```
 
-`place` bakırsız yerleşim önizlemesini `out/pcb` altına yazar. `route` ve `finish` kayıtlı yolları yeniden kurar, kartı değiştirmeden önce DRC ve şema karşılaştırması yapar. `fab` ayrıca üç kartın kontrolünü ve önizleme dışa aktarımını çağırır. Dizgi listesi oluşturulduktan sonra `tools/revc_step.sh` STEP dosyalarını, çekmeceyi ve mekanik raporu yeniler. Tasarım değişince [beklenen pin işlevlerini](hardware/inputs/rev-c-pin-functions.csv) üretici belgeleriyle tekrar karşılaştırın.
+`place` bakırsız yerleşim önizlemesini `out/pcb` altına yazar. `route` ve `finish` kayıtlı yolları yeniden kurar, kartı değiştirmeden önce DRC ve şema karşılaştırması yapar. `fab` ayrıca üç kartın kontrolünü ve önizleme dışa aktarımını çağırır. Dizgi listesi oluşturulduktan sonra `tools/revd_step.sh` STEP dosyalarını, çekmeceyi ve mekanik raporu yeniler. Tasarım değişince [beklenen pin işlevlerini](hardware/inputs/rev-d-pin-functions.csv) üretici belgeleriyle tekrar karşılaştırın.
 
-`reports/rev-b` önceki revizyona aittir. İlgili uygulama depoları erenmeren/maratus-firmware ve erenmeren/maratus-admin. Bu depoda yalnız bağımsız denenebilen bir Dock güç profili örneği bulunur.
+`reports/rev-b` ve `reports/rev-c` geçmiş sürümlere aittir. İlgili uygulama depoları erenmeren/maratus-firmware ve erenmeren/maratus-admin. Bu depo güç ve sıcaklık yönetimi için bağımsız C örnekleri içerir. Uygulama yazılımı ayrı depodadır.
 
 ## Licence
 

@@ -18,7 +18,7 @@ Made to print and to try the look and the fit with a printed Core. Inside the Do
   from the front, so the board needs no way in from behind. The tips stand 1.0 mm out of the
   Dock's face, so a target 0.10 mm behind the Core's rear face presses each pin 0.9 mm: the geometry of
   tools/contact_test_print.py's BW block. If its test shows another press, change TIP and print the cartridge again.
-  The harness header on the board's back is not drawn: 2.4 mm stay free behind the board.
+  The cable soldered on the back and its bend are not modelled. Check the 2.4 mm gap on a sample.
 - A printed peg on the face goes into the Core's lock hole (4.3 mm for 0.75 mm in its 4.5 mm hole, then a 3.0 mm
   nose 1.3 mm into the M4 nut's bore, under its 3.24 mm minor diameter) and puts the Core in place; the magnets pull
   it on. There is no lock bolt.

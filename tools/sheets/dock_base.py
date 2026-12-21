@@ -50,20 +50,20 @@ def build(s):
     }, "maratus:TI_DSG0008A", src="TI SLVSE57C sections 6, 7, 8.3, 11. dVdt open, FLT unused")
     s.R("10k", "VIN", "FUSE_EN", ref="R113", src="EN divider keeps pin below 6 V at 9.2 V TVS clamp")
     s.R("10k", "FUSE_EN", "GND", ref="R114")
-    s.R("1k", "FUSE_ILM", "GND", ref="R115", src="Backup limit only. TPS2553 pair sets USB load")
+    s.R("1.54k 1%", "FUSE_ILM", "GND", ref="R115", src="TI TPS2595 equation 4. Default total limit for 1.5 A sources.")
     s.C("100nF", "VIN", ref="C114")
     s.C("100nF", "VSAFE", ref="C115")
     s.group("3.3 V for CC detection. No MCU needed. Keep VDD below the TUSB320LAI 5 V operating ceiling.")
-    s.part("U5", "maratus:TLV75533DBV", "TLV75533PDBVR", {
-        "1": "VSAFE", "2": "GND", "3": "VSAFE", "4": NC, "5": "CC_3V3",
-    }, "Package_TO_SOT_SMD:SOT-23-5", src="TI TLV755P Table 4-1 DBV, section on input/output capacitors")
+    s.part("U5", "maratus:TPS70933DBV", "TPS70933DBVR", {
+        "1": "VSAFE", "2": "GND", "3": NC, "4": NC, "5": "CC_3V3",
+    }, "Package_TO_SOT_SMD:SOT-23-5", src="TPS709 SBVS186H DBV Table 5-1. EN open per section 7.4. C107 per section 8.1.1")
     s.C("1uF 25V", "VSAFE", fp="Capacitor_SMD:C_0603_1608Metric", ref="C106")
-    s.C("1uF 25V", "CC_3V3", fp="Capacitor_SMD:C_0603_1608Metric", ref="C107")
+    s.C("4.7uF 10V", "CC_3V3", fp="Capacitor_SMD:C_0603_1608Metric", ref="C107")
     s.C("100nF", "CC_3V3", ref="C108")
     s.group("Type-C UFP. OUT1 low for either 1.5 or 3 A, high impedance for default current or detach.")
     s.part("U1", "maratus:TUSB320LAI", "TUSB320LAIRWBR", {
         "1": "USBC_CC1", "2": "USBC_CC2", "3": "GND", "4": "VBUS_DET", "5": NC, "6": NC,
-        "7": "ALLOW_N", "8": NC, "9": NC, "10": "GND", "11": "GND", "12": "CC_3V3",
+        "7": "CC_OUT1", "8": "CC_OUT2", "9": NC, "10": "GND", "11": "GND", "12": "CC_3V3",
     }, "maratus:TI_RWB0012A", src="TI SLLSEQ8D Tables 1 and 3. PORT and EN_N low. ADDR floating.")
     s.R("499k 1%", "VIN", "DET_A", ref="R104", src="899k total, 890.01..907.99k at 1%, TI range 855..920k")
     s.R("200k 1%", "DET_A", "DET_B", ref="R109")
@@ -82,16 +82,34 @@ def build(s):
     s.part("Q1", "Transistor_FET:AO3401A", "AO3401A", {"G": "ALLOW_N", "S": "CC_3V3", "D": "PATH_EN"},
            "Package_TO_SOT_SMD:SOT-23", src="P-channel inverter. Source at 3.3 V. Both outputs default off.")
     s.R("10k", "PATH_EN", "GND", ref="R106")
-    s.group("Two active-high switches. Identical limits for Type-C 1.5 A, Type-C 3 A and qualified legacy chargers.")
+    s.group("Two independent current limits protect the individual spring contacts downstream of the adaptive eFuse.")
     for ref, side in (("U2", "A"), ("U3", "B")):
         s.part(ref, "maratus:TPS2553DBV", "TPS2553DBVR", {
             "1": "VSAFE", "2": "GND", "3": "PATH_EN", "4": NC, "5": "LIMIT_" + side, "6": "PATH_" + side,
         }, "Package_TO_SOT_SMD:SOT-23-6", src="TI TPS2553 DBV active high, equations 1-3, no QOD")
-        s.R("39.2k 1%", "LIMIT_" + side, "GND", ref="R107" if side == "A" else "R108")
+        s.R("22.1k 1%", "LIMIT_" + side, "GND", ref="R107" if side == "A" else "R108")
         s.C("100nF", "VSAFE", ref="C109" if side == "A" else "C111")
         s.C("100nF", "PATH_" + side, ref="C110" if side == "A" else "C112")
 
     s.group("J1 configuration channel protection")
     s.part("D2", "Power_Protection:TPD2E2U06DRL", "TPD2E2U06DRLR", {
         "1": NC, "2": NC, "3": "USBC_CC1", "4": "GND", "5": "USBC_CC2",
+    }, "Package_TO_SOT_SMD:SOT-553", src="TI SLLSEG9C pin functions, DRL package")
+
+    s.group("Three ampere advertisement only. Keep BC1.2 permission separate from CC decoding")
+    s.R("10k", "CC_3V3", "CC_OUT1", ref="R116")
+    s.R("10k", "CC_3V3", "CC_OUT2", ref="R117")
+    s.part("D3", "Device:D_Schottky", "BAT54WS-7-F", {"1": "CC_OUT1", "2": "ALLOW_N"},
+           "Diode_SMD:D_SOD-323", src="Diodes DS30098 SOD323. Cathode toward U1.7. Isolate Q2 so BC cannot assert CC_OUT1.")
+    s.part("U7", "maratus:SN74LVC1G02DBV", "SN74LVC1G02DBVR", {
+        "A": "CC_OUT1", "B": "CC_OUT2", "GND": "GND", "VCC": "CC_3V3", "Y": "CC_3A",
+    }, "Package_TO_SOT_SMD:SOT-23-5", src="TI TUSB320LAI Table 3, OUT1 and OUT2 both low. TI SN74LVC1G02 DBV.")
+    s.C("100nF", "CC_3V3", ref="C116")
+    s.part("Q3", "Transistor_FET:AO3400A", "AO3400A", {"G": "CC_3A", "S": "GND", "D": "ILM_BOOST"},
+           "Package_TO_SOT_SMD:SOT-23", src="Switch a parallel setting resistor only when U7 detects 3 A")
+    s.R("100k", "CC_3A", "GND", ref="R118")
+    s.R("4.02k 1%", "FUSE_ILM", "ILM_BOOST", ref="R119")
+    s.group("J1 BC1.2 signal protection")
+    s.part("D4", "Power_Protection:TPD2E2U06DRL", "TPD2E2U06DRLR", {
+        "1": NC, "2": NC, "3": "BC_DP", "4": "GND", "5": "BC_DM",
     }, "Package_TO_SOT_SMD:SOT-553", src="TI SLLSEG9C pin functions, DRL package")

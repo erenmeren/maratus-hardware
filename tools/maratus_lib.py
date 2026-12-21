@@ -1,17 +1,26 @@
 """Project symbols drawn from datasheets -> hardware/lib/maratus/maratus.kicad_sym.
 
 One entry per part that has no symbol in KiCad's or Espressif's library. Every entry names the
-datasheet file in docs/reference/ and the page the pin numbers were read from (CLAUDE.md rule 8).
+datasheet file in docs/reference/ and the source of the pin numbers.
 Pin tuples: (number, name, electrical type). Written by `python3 tools/sch.py gen`.
 The same run writes hardware/lib/maratus/maratus.pretty (footprints that are PCB features, not parts).
 """
 import os
 import pathlib
+import re
 import subprocess
+import uuid
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "hardware" / "lib" / "maratus" / "maratus.kicad_sym"
 
 SYMBOLS = {
+    "SN74LVC1G02DBV": dict(
+        description="Single two-input NOR, DBV",
+        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+        source="TI SN74LVC1G02 DBV pin functions",
+        left=[("1", "A", "input"), ("2", "B", "input")],
+        right=[("4", "Y", "output")], top=[("5", "VCC", "power_in")], bottom=[("3", "GND", "power_in")],
+    ),
     "TPS259531": dict(
         description="5.7 V clamp eFuse with active-high enable and auto retry",
         footprint="maratus:TI_DSG0008A", datasheet="https://www.ti.com/lit/ds/symlink/tps2595.pdf",
@@ -42,10 +51,18 @@ SYMBOLS = {
                ("4", "CHG_AL_N", "open_collector"), ("10", "CHG_DET", "output")],
         bottom=[("6", "GND", "power_in")],
     ),
-    "TLV75533DBV": dict(
+    "TPS70933DBV": dict(
         description="3.3 V logic supply",
-        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tlv755p.pdf",
-        source="TI TLV755P Table 4-1, DBV",
+        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tps709.pdf",
+        source="TI TPS709 SBVS186H Table 5-1, DBV. Leave EN open per section 7.4",
+        left=[("1", "IN", "power_in"), ("3", "EN", "input")],
+        right=[("5", "OUT", "power_out"), ("4", "NC", "passive")],
+        bottom=[("2", "GND", "power_in")],
+    ),
+    "TPS7A2033DBV": dict(
+        description="3.3 V PHY supply",
+        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+        source="TI TPS7A20 Fig 4-4, DBV",
         left=[("1", "IN", "power_in"), ("3", "EN", "input")],
         right=[("5", "OUT", "power_out"), ("4", "NC", "passive")],
         bottom=[("2", "GND", "power_in")],
@@ -219,6 +236,21 @@ def write():
     (PRETTY / "TI_RSE0008A.kicad_mod").write_text(ti_rse())
     (PRETTY / f"{DQA}.kicad_mod").write_text(uson10_dqa())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
+
+    # KiCad's upgrade creates random object IDs for generated drawings and pads.
+    # Limit normalisation to our own generated footprints. Imported USB and RJ45
+    # parts keep the IDs from their upstream libraries.
+    for name in (CONTACT, FH34, "BWCD_L5_Pogo", "Dock_Wires", "TI_DSG0008A",
+                 "TI_RWB0012A", "TI_RSE0008A", DQA):
+        path = PRETTY / f"{name}.kicad_mod"
+        text = path.read_text()
+        identifiers = re.findall(r'\(uuid "([0-9a-f-]{36})"\)', text)
+        if not identifiers or len(identifiers)!=len(set(identifiers)):
+            raise ValueError(f"Unexpected KiCad IDs in {path}")
+        for index, identifier in enumerate(identifiers):
+            new = uuid.uuid5(uuid.NAMESPACE_URL, f"maratus/lib/{name}/{index}")
+            text = text.replace(identifier, str(new))
+        path.write_text(text)
 
 
 PRETTY = OUT.with_name("maratus.pretty")

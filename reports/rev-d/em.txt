@@ -1,0 +1,17 @@
+Layer changes in 3D, hardware/core/maratus-core.kicad_pcb: an openEMS field calculation of cut-outs, lossless, a calculation
+method      a strip of 0.1509 mm on 0.0994 mm prepreg, no thickness, at 1 GHz: 58.89 ohm, formula 59.00 ohm, -0.2 %
+
+== dsi-d1-inner: the DSI D1 pair goes from F.Cu south of the P4 down to In2.Cu through two vias, a ground via on each side
+INFO      E1  cut-out 4.6 x 4.9 mm, 4 vias, 3.45 million cells; the pair itself reads 101 ohm at the driven end and 95 ohm at the far end (with the copper's thickness and an assumed mask; tools/check_impedance.py is the check of the width)
+INFO      E2  up to 0.5 GHz: comes back -28.8 dB (3.6 % of the wave), arrives -0.03 dB, turns into common mode -73.2 dB, 0.6 % of the power goes elsewhere
+INFO      E2  up to 1 GHz: comes back -25.4 dB (5.4 % of the wave), arrives -0.03 dB, turns into common mode -63.8 dB, 0.6 % of the power goes elsewhere
+INFO      E2  up to 2.5 GHz: comes back -18.5 dB (11.9 % of the wave), arrives -0.06 dB, turns into common mode -56.0 dB, 0.6 % of the power goes elsewhere
+INFO      E3  N arrives -0.2 ps after P inside the cut-out (median over the band; table in out/em/dsi-d1-inner.csv)
+
+== eth-tx-via: the Ethernet TX pair goes from F.Cu at the PHY down to In2.Cu through two vias at the ESD array
+INFO      E1  cut-out 4.6 x 4.7 mm, 8 vias, 2.43 million cells; the pair itself reads 105 ohm at the driven end and 95 ohm at the far end (with the copper's thickness and an assumed mask; tools/check_impedance.py is the check of the width)
+INFO      E2  up to 0.5 GHz: comes back -25.6 dB (5.2 % of the wave), arrives -0.01 dB, turns into common mode -64.9 dB, 0.1 % of the power goes elsewhere
+INFO      E2  up to 1 GHz: comes back -23.2 dB (7.0 % of the wave), arrives -0.02 dB, turns into common mode -58.5 dB, 0.1 % of the power goes elsewhere
+INFO      E2  up to 2.5 GHz: comes back -17.2 dB (13.8 % of the wave), arrives -0.08 dB, turns into common mode -49.2 dB, 0.1 % of the power goes elsewhere
+INFO      E3  N arrives +0.4 ps after P inside the cut-out (median over the band; table in out/em/eth-tx-via.csv)
+Summary: 2 cut-outs solved. Not covered: loss, the real solder mask, the board beyond the box, the parts at both ends. An eye diagram on the prototype is the proof.

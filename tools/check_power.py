@@ -38,23 +38,24 @@ WARN_K = 10.0       # project figure
 
 # net (last part of the name), sources, {sink part: amperes}, where the current comes from.
 # A part named here stands for all its pads on that net; they share its current equally.
-# U13 is the 3.3 V converter: 0.96 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
+# U13 is the 3.3 V converter: 0.91 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
 # 94 % at 1 A from 5 V, so it draws a little less).
-SPEC = "Rev C stress case at 5 V, including a separate accessory scenario"
+SPEC = "Rev D stress case at 5 V, including a separate accessory scenario"
 CASES = [
-    ("VIN", ["P1"], {"U6": 1.75}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
-    ("VBUS", ["J1"], {"U6": 1.75}, f"{SPEC}: the same budget from the USB-C port"),
-    ("5V_SYS", ["U6"], {"U13": 0.96, "U9": 0.638, "R703": 0.15},
+    ("VIN", ["P1"], {"U6": 1.78}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
+    ("VBUS", ["J1"], {"U6": 1.78}, f"{SPEC}: the same budget from the USB-C port"),
+    ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U9": 0.638, "R703": 0.15},
      f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer"),
     ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
-    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U7": 0.060, "U1": 0.050},
+    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050},
      f"{SPEC}: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; "
-     "ASSUMED: HP input 430 mA, PHY 60 mA, flash and other 50 mA lumped at U1"),
+     "ASSUMED: HP input 430 mA, flash and other 50 mA lumped at U1"),
+    ("PHY_3V3", ["U17"], {"U7": 0.060, "U1": 0.020}, "U17, assumed 60 mA with straps plus 20 mA in P4 IO4/6"),
     ("VDD_HP", ["L201"], {"U1": 1.16},
      "ASSUMED upper bound: 430 mA at 3.3 V turned into 1.1 V at 90 %, shared equally by the four VDD_HP pins"),
-    ("LED_A", ["D401"], {"J2": 0.03955}, "Rev C 5.62 ohm 1% backlight, full duty, initial tolerance"),
+    ("LED_A", ["D401"], {"J2": 0.03955}, "Rev D 5.62 ohm 1% backlight, full duty, initial tolerance"),
     ("LED_K", ["J2"], {"R409": 0.03955}, "as LED_A, the return through the sense resistor"),
-    ("GND", ["P1"], {"U1": 0.43, "U2": 0.403, "U8": 0.31, "U9": 0.638, "U7": 0.060},
+    ("GND", ["P1"], {"U1": 0.45, "U2": 0.403, "U8": 0.31, "U9": 0.638, "U7": 0.060},
      "return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only"),
 ]
 
@@ -252,9 +253,10 @@ def solve(geo, sources, sinks, h=None, cells=1.2e6):
     v = np.zeros(n_all)
     v[free] = spsolve(A[free][:, free].tocsc(), inj[free])
     for ref, amps in sinks.items():
-        got = {num: -v[n] for num, nodes in pad_nodes[ref] for n in nodes[:1] if live[n]}
+        # Preserve every split exposed-pad land when taking the worst voltage.
+        got = [-v[n] for _, nodes in pad_nodes[ref] for n in nodes[:1] if live[n]]
         if got:
-            result["sinks"][ref] = {"amps": amps, "drop_mV": max(got.values()) * 1e3, "pads": len(got)}
+            result["sinks"][ref] = {"amps": amps, "drop_mV": max(got) * 1e3, "pads": len(got)}
     result["loss_mW"] = float((inj * v).sum() * 1e3)
     # current in each track, from the fall of the potential along its middle; tracks inside a pour are left out
     hot = []

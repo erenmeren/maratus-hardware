@@ -71,7 +71,7 @@ def build(s):
             ("VDD_HP", "VDD_HP_1", 54, (("C245", C4U7, f"v3.x core supply; {hp}"),
                                         ("C217", C100N, "EV C118; EV 0R link R232 not fitted: differs"))),
             ("VDD_PSRAM", "VDD_PSRAM_0", 59, (("C218", C1U, "EV C104; HDG p.11"), ("C219", C100N, "EV C105; HDG p.11"))),
-            ("3V3", "VDD_IO_4", 62, (("C220", C100N, f"EV C97 0.1 uF; {io}"),)),
+            ("PHY_3V3", "VDD_IO_4", 62, (("C220", C100N, f"EV C97 0.1 uF; {io}"),)),
             ("VDD_PSRAM", "VDD_PSRAM_1", 67, (("C246", C1U, f"HDG p.11 pair at this pin too ({PDN}); EV shares the "
                                                              "pad 59 pair: differs"), ("C221", C100N, "HDG p.11"))),
             ("VDD_FLASH", "VDDO_FLASH", 71, (("C222", C1U, "EV C56; HDG p.12"),)),
@@ -86,7 +86,7 @@ def build(s):
                                       ("C229", C100N, "EV C96; HDG p.12"), ("C228", C10U, "EV C95; HDG p.24"))),
             ("3V3", "VDD_IO_5", 85, (("C230", C100N, f"SDIO domain on 3V3, EV feeds it from VDDO_4: differs; {io}"),)),
             ("VDD_HP", "VDD_HP_3", 91, (("C251", C4U7, hp), ("C231", C100N, "EV C94"))),
-            ("3V3", "VDD_IO_6", 96, (("C232", C100N, f"EV C90 0.1 uF; {io}"),)),
+            ("PHY_3V3", "VDD_IO_6", 96, (("C232", C100N, f"EV C90 0.1 uF; {io}"),)),
             ("3V3", "VDD_ANA", 101, (("C233", C100N, f"EV C85 0.1 uF; {io}"),)),
             ("3V3", "VDD_BAT", 102, (("C235", C100N, f"must not float (design-spec 4); EV C84 0.1 uF; {io}"),
                                      ("C234", C10U, "EV C82; HDG p.11")))):
@@ -107,7 +107,7 @@ def build(s):
                "C0 3 pF, 200 uW max (yxc_YSX321SL_series_lcsc_C5444549.pdf p.1). Load capacitors calculated "
                "(out/replan/maps/crystals.md), to be confirmed by measurement")
     s.R("0R", "XTAL_P", "XTAL_P_X", src="EV p.2 R67; HDG p.16 Fig. 8 R3")
-    s.R("0R", "XTAL_N", "XTAL_N_X", src="EV p.2 R70; HDG p.16 Fig. 8 R4")
+    s.R("0R", "XTAL_N", "XTAL_N_X", fp="Resistor_SMD:R_0201_0603Metric", src="EV p.2 R70; HDG p.16 Fig. 8 R4")
     s.C("24pF", "XTAL_P_X", src="calculated, not copied: 2 x (15 - 0.02) - 5.44 = 24.5 pF ideal (crystals.md 6.2; "
                                 "EV p.2 C28 has 22 pF); starting point, measure on the prototype")
     s.C("24pF", "XTAL_N_X", src="as C236 (EV p.2 C45 has 22 pF); starting point, measure on the prototype")
@@ -127,9 +127,9 @@ def build(s):
     s.R("10k", "3V3", "P4_EN", src="HDG p.14: R = 10k, C = 1 uF on CHIP_PU. EV fits 0.1 uF: differs")
     s.C("1uF", "P4_EN")
     s.tp("P4_EN")
-    s.R("10k", "3V3", "RMII_TXD1", src="GPIO35 BOOT: HDG p.18 pull-up, no capacitor; EV p.3")
+    s.R("10k", "PHY_3V3", "RMII_TXD1", src="GPIO35 BOOT: HDG p.18 pull-up, no capacitor; EV p.3")
     s.tp("RMII_TXD1")
-    s.R("10k", "3V3", "TP_GPIO36", src="GPIO36 floats by default and must be 1 for download boot: DS p.36-37 "
+    s.R("10k", "PHY_3V3", "TP_GPIO36", src="GPIO36 floats by default and must be 1 for download boot: DS p.36-37 "
                                        "Tables 3-1, 3-3; EV p.3. The gpio map lists a test pad only: differs")
     s.tp("TP_GPIO36")
     # C5_WAKE (GPIO0) has its test pad on the wifi sheet (TP307, module side) since 2026-12-14

@@ -88,7 +88,7 @@ V33 = (3.0, 3.6)
 C5_STEP = 0.403
 T_STBL = 50e-6
 VIL_NRST = 0.25
-I33_PEAK = 1.31                         # 1.288 A stress vector in revc_paths.py + 22 mA
+I33_PEAK = 1.31                         # 1.228 A stress vector in revd_paths.py + 82 mA
 MUX_RON, ACC_RON = 0.085, 0.135         # tps2121.pdf p.7 (to 85 C), tps2553.pdf p.6 (DBV, over temperature): maximum
 TVS = (7.25, (TVS_CLAMP - 7.25) / 43.5)  # smaj5.0a p.2: highest breakdown voltage, ohm from there to the clamp point
 CONTACT_R = 0.050                       # one rear contact: a Mill-Max 1942 target (no figure) under a BAT WIRELESS
@@ -111,7 +111,7 @@ BIAS_V = (1.1, 3.3, 5.0)
 BIAS = {"CL21A226MAQNNNE": (-2.1, -32.3, -51.3), "CL21A106KAYNNNE": (-3.5, -30.5, -50.3), "CL10A106KP8NNNC": (-13.0, -55.7, -71.7),
         "CL10A475KO8NNNC": (-4.7, -30.4, -49.9), "CL10A105KB8NNNC": (-1.1, -18.4, -34.4), "CL05A105KA5NQNC": (-3.4, -27.1, -44.8),
         "CL05B104KO5NNNC": (0.1, -3.9, -9.5), "CL05A475MP5NRNC": (-17.3, -63.2, -77.5)}
-RAIL_V = {"VBUS": 5.0, "VIN": 5.0, "5V_SYS": 5.0, "V_ACC": 5.0, "3V3": 3.3, "VDD_HP": 1.1}
+RAIL_V = {"VBUS": 5.0, "VIN": 5.0, "5V_SYS": 5.0, "V_ACC": 5.0, "PHY_3V3": 3.3, "CC_3V3": 3.3, "3V3": 3.3, "VDD_HP": 1.1}
 
 
 def plug(volts, r, l, c, tvs=TVS, dt=2e-9):
@@ -132,8 +132,8 @@ def num(value):
 def load(path):
     import pcbnew
     b = pcbnew.LoadBoard(str(path))
-    return [(f.GetReference(), f.GetValue(), frozenset(p.GetNetname().split("/")[-1] for p in f.Pads()), f.GetFPIDAsString(),
-             [p.GetNetname().split("/")[-1] for p in f.Pads()]) for f in b.GetFootprints() if not f.IsDNP()]
+    return [(f.GetReference(), f.GetValue(), frozenset(p.GetNetname().split("/")[-1] for p in f.Pads() if p.GetNumber()), f.GetFPIDAsString(),
+             [p.GetNetname().split("/")[-1] for p in f.Pads() if p.GetNumber()]) for f in b.GetFootprints() if not f.IsDNP()]
 
 
 def rail_c(parts, net, bias=False, top=False):

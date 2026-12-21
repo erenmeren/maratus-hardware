@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 -1.8 0)
 		(layer "F.Fab")
-		(uuid "972a1ed7-6029-4171-baba-e7d29dde6dbe")
+		(uuid "2e200aa2-812b-5dd2-b010-400977bc76af")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -16,7 +16,7 @@
 	(property "Value" "TI_RWB0012A"
 		(at 0 1.8 0)
 		(layer "F.Fab")
-		(uuid "d75ad2c8-869d-4f22-844a-d95218d1322c")
+		(uuid "c937e86a-b0dc-550c-bb4a-e2195e9e2abb")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a103133c-8a65-43a2-a8ec-53de3d553212")
+		(uuid "0316f5d8-0801-5985-b27b-14d40d93b5a2")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0f37cc93-b725-4b54-8a9b-e234c7d7e487")
+		(uuid "c41368f4-2af1-59f1-a3b9-5a4fb9836572")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -56,7 +56,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "9845ae98-b96d-4aa5-9540-1d61326dc462")
+		(uuid "936b51e2-5396-5818-af2d-469ee3bc0024")
 	)
 	(fp_line
 		(start -0.8 -0.3)
@@ -66,7 +66,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "9908a953-977c-4607-8e10-f21a93f8c089")
+		(uuid "d613a5aa-e49b-5719-8bf7-b673e472f91a")
 	)
 	(fp_rect
 		(start -0.8 -0.8)
@@ -77,91 +77,91 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "588dbd49-d7e7-45a1-814a-fcd6c674bcd8")
+		(uuid "f1101e4c-32ca-5574-bef6-2aeaf1e11bbb")
 	)
 	(pad "1" smd roundrect
 		(at -0.65 -0.2)
 		(size 0.7 0.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "adb7b7ad-08ad-4775-9c3a-dd533b5cc3ca")
+		(uuid "0de6099d-d9bc-5aba-8d68-934586904df0")
 	)
 	(pad "2" smd roundrect
 		(at -0.65 0.2)
 		(size 0.7 0.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "2e3d0f05-8281-4b64-85f2-9676458eccf5")
+		(uuid "3851d717-3aa2-5688-a814-b1c9e574fe2b")
 	)
 	(pad "3" smd roundrect
 		(at -0.6 0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "081bccbe-dcd7-4a75-9f24-c424f010e6cd")
+		(uuid "578db06e-3fc5-5aa5-9ae1-60b26233550a")
 	)
 	(pad "4" smd roundrect
 		(at -0.2 0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "7b458375-a4ec-46b4-96b9-67cdb807e66a")
+		(uuid "ddc750fd-744f-51af-a689-af145a0db813")
 	)
 	(pad "5" smd roundrect
 		(at 0.2 0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "85ed8d83-9398-440b-a03d-e5687dac2c63")
+		(uuid "9166ba92-33e9-5706-a152-a956d4c4453f")
 	)
 	(pad "6" smd roundrect
 		(at 0.6 0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "27258ebc-3b25-4b59-bf41-0621365cde36")
+		(uuid "ce974b24-bc14-5520-a3e6-b34846b047c5")
 	)
 	(pad "7" smd roundrect
 		(at 0.65 0.2)
 		(size 0.7 0.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "4673d217-b35a-41d5-9a46-e50712b36e3c")
+		(uuid "eaf94052-293e-50fa-ba1d-b8b875786663")
 	)
 	(pad "8" smd roundrect
 		(at 0.65 -0.2)
 		(size 0.7 0.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "596e3978-217c-455c-8ef8-382a50de75be")
+		(uuid "bef17e78-adf1-5f3e-b402-de7318596fa7")
 	)
 	(pad "9" smd roundrect
 		(at 0.6 -0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "ef4995c4-d4dc-4b8a-8bc3-c9c7d22c1b11")
+		(uuid "af439fae-e590-5cc8-84bf-2b1c938f4b6d")
 	)
 	(pad "10" smd roundrect
 		(at 0.2 -0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "00e9c19d-c3c9-453f-a6ae-2e1332eb222b")
+		(uuid "ed14b546-cd66-5c2a-bd87-edd76aa51858")
 	)
 	(pad "11" smd roundrect
 		(at -0.2 -0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "7318123f-7214-4e8b-832e-3bc53a6ef35e")
+		(uuid "1a46a57f-74ff-59d7-8e44-0ae22faff203")
 	)
 	(pad "12" smd roundrect
 		(at -0.6 -0.75)
 		(size 0.2 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-		(uuid "a8ad044f-c51c-4782-9520-186468100902")
+		(uuid "d5f2abdd-4b93-55e2-9468-7661108caa8a")
 	)
 	(embedded_fonts no)
 )

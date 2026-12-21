@@ -33,15 +33,16 @@ import check_power  # noqa: E402
 
 ROOT, OUT, SOLVER, LAYERS = check_power.ROOT, check_power.OUT, check_power.SOLVER, check_power.LAYERS
 K_CU, K_FR4 = 390.0, 0.3    # W/(m K): copper; FR-4 in the plane (typical figures, not the fabricator's)
-BOARD_T = 1.20              # mm, nominal Rev C finished board. Thin-plate approximation.
+BOARD_T = 1.20              # mm, nominal Rev D finished board. Thin-plate approximation.
 H = 5.0                     # W/(m2 K) from each face to the air inside: ASSUMED, still air in a closed housing
 STEP = 0.25                 # mm
 
 SPEC = "Illustrative 0.65 A case"
 # part -> (watts, where the figure comes from). ASSUMED marks a guess.
 POWER = {
-    "U1": (0.50, "ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V"),
+    "U1": (0.533, "ASSUMED: P4 0.50 W plus 10 mA IO under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V"),
     "U2": (0.30, "ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits"),
+    "U17": (.102, "TPS7A20, 60 mA PHY+IO at 5 V, neglecting quiescent current"),
     "U7": (0.15, "IP101G data sheet p.7, about 150 mW"),
     "U13": (0.145, f"{SPEC}: 2.15 W typical through the 3.3 V converter at about 93 % (tps62130 p.20, ESTIMATE); all but the coil's share in the chip"),
     "L101": (0.016, "as U13: the coil's DC loss, 0.65 A in 38.7 mOhm (coilcraft_xal4020.pdf p.1); its core loss is not known"),
@@ -104,9 +105,11 @@ def solve(cond, power, h=STEP):
     return t
 
 
-def housing(p_board, p_panel=None):
+def housing(p_board, p_panel=None, rear_factor=1.):
     """(board, panel, rear face, front glass) in kelvin over the room for p_board watts on the board and p_panel
     in the panel (the panel's own, PANEL_W, if not given)."""
+    if not 0 < rear_factor <= 1:
+        raise ValueError('rear heat transfer factor')
     p_panel = PANEL_W if p_panel is None else p_panel
     import mech
     a_b, a_p = mech.PCB_W * mech.PCB_H * 1e-6, mech.PANEL_W * mech.PANEL_H * 1e-6
@@ -116,12 +119,12 @@ def housing(p_board, p_panel=None):
     film = lambda dt, mm: 1.42 * (max(dt, 0.1) / (mm * 1e-3)) ** 0.25 + EPS * rad   # vertical plate in still air
     tb = tp = rear = front = 10.0
     for _ in range(50):
-        g_r = 1 / (1 / gap(mech.STANDOFF) + FLOOR_T * 1e-3 / (K_WALL * a_b) + 1 / (film(rear, mech.PCB_H) * a_b))
+        g_r = 1 / (1 / gap(mech.STANDOFF) + FLOOR_T * 1e-3 / (K_WALL * a_b) + 1 / (film(rear, mech.PCB_H) * a_b * rear_factor))
         g_f = 1 / ((mech.PANEL_T + LENS_T) * 1e-3 / (K_PANEL * a_p) + 1 / (film(front, mech.PANEL_H) * a_p))
         # board: p_board = tb g_r + (tb - tp) g_bp;  panel: (tb - tp) g_bp + p_panel = tp g_f
         det = (g_r + g_bp) * (g_bp + g_f) - g_bp ** 2
         tb, tp = (p_board * (g_bp + g_f) + g_bp * p_panel) / det, (g_bp * p_board + (g_r + g_bp) * p_panel) / det
-        rear, front = tb * g_r / (film(rear, mech.PCB_H) * a_b), tp * g_f / (film(front, mech.PANEL_H) * a_p)
+        rear, front = tb * g_r / (film(rear, mech.PCB_H) * a_b * rear_factor), tp * g_f / (film(front, mech.PANEL_H) * a_p)
     assert abs(tb * g_r + tp * g_f - p_board - p_panel) < 1e-6                 # all the heat leaves
     return tb, tp, rear, front
 
@@ -194,9 +197,10 @@ def run(geom, report, png):
         # Simultaneous sustained dissipation assumptions. A thermal sensitivity
         # case, not chip power limits or a claim about TX duty or available power.
         heat.update({
-            "U1": (.90, "ASSUMED sustained P4 dissipation at high load"),
+            "U1": (.966, "ASSUMED 0.90 W plus 20 mA of IO at 3.3 V"),
             "U2": (.75, "ASSUMED average C5 dissipation during repeated transmissions"),
             "U3": (.05, "ASSUMED external flash activity"),
+            "U17": (.156, "TPS7A20, 80 mA PHY+IO at 5.25 V"),
             "U7": (.198, "3.3 V at assumed 60 mA"),
             "U4": (.10, "0.90 W out, assumed 90% efficiency"),
             "U6": (.10, "1 A through Core TPS2121 at assumed 100 mOhm"),

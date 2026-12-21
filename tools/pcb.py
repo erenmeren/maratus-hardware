@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rev C generator. See revc_board.py and layout/ for the active build.
+"""Rev D generator. See revd_board.py and layout/ for the active build.
 place creates an unrouted preview in out/pcb, route and finish rebuild and DRC
 the boards, fab also verifies the complete set and exports CAM previews.
-The pre-Rev C placement helpers remain for compatibility with design tools.
+The pre-Rev D placement helpers remain for compatibility with design tools.
 """
 import collections
 import importlib
@@ -927,5 +927,5 @@ def cmd_fab():
 
 
 if __name__ == "__main__":
-    import revc_board
-    revc_board.main(['core'])
+    import revd_board
+    revd_board.main(['core'])

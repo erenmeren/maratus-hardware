@@ -310,10 +310,7 @@ def main():
                  f"{low['peak']:.3f} V{raw(m['peak_dip'], k_dip)}, limit {lo} V")
             rule("PASS" if rel < hi else "FAIL", "S4", f"the {c['peak']:g} A let go: up {m['peak_over'] * k_over * 1e3:.0f} mV to {rel:.3f} V"
                  f"{raw(m['peak_over'], k_over)}, limit {hi} V")
-            worst_lo, worst_hi = min(low.values()), max(rel, m["start"])
-            rule("INFO" if worst_lo >= 3.135 and worst_hi <= 3.465 else "REVIEW", "PHY",
-                 f"3V3 source envelope {worst_lo:.3f} to {worst_hi:.3f} V vs 3.135 to 3.465 V at IP101GRI "
-                 "(R01 table 10; no DC or distribution tolerances included)")
+            rule("INFO", "PHY", "U17 runs from 5V_SYS. Its separate limits are evaluated in revd_power.py.")
         else:
             rule("INFO", "S1", f"start-up at {LIGHT * 1e3:g} mA: highest {m['start']:.3f} V")
             rule("INFO", "S2", f"+{c['small']:g} A: down {m['small_dip'] * 1e3:.0f} mV to {m['small']:.3f} V (no limit taken from a data sheet)")

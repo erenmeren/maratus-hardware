@@ -5,11 +5,11 @@ IP101G_preliminary_datasheet_lcsc.pdf ("DS", a 2012 preliminary copy). Waveshare
 Differences from EV: no RJ45, transformer or LEDs on the Core. The four MDI lines leave through the
 rear pads; the accessory holds the transformer and its centre-tap capacitors (DS p.7 and p.55: centre
 taps to decoupling capacitors, not to any supply). PHY address 1.
-Since 2026-12-14 (replan round): the PHY is on 3V3 directly, the 25 MHz crystal has a CL of 20 pF with calculated load
+The PHY runs from U17, the 25 MHz crystal has a CL of 20 pF with calculated load
 capacitors (out/replan/maps/crystals.md), and the MDI pairs have their first ESD stage at the rear contacts (D604, D605 on
 the expansion sheet); D501 stays at the PHY as the second stage (out/replan/maps/eth-esd.md).
 """
-from sch import NC, C0603
+from sch import NC, C0603, C0805
 
 UP = ("PHY_COL", "PHY_CRS", "PHY_RXER", "PHY_AD0")
 DQA = "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
@@ -29,15 +29,13 @@ def build(s):
         "MDI_TP": "ETH_TX_P", "MDI_TN": "ETH_TX_N", "MDI_RP": "ETH_RX_P", "MDI_RN": "ETH_RX_N",
         "X1": "PHY_XI", "X2": "PHY_X2", "ISET": "PHY_ISET", "REGOUT": "PHY_REGOUT",
         "LED0/PHY_AD0": "PHY_AD0", "LED3/PHY_AD3": "PHY_AD3", "TEST_ON": NC,
-        "AVDD33": "3V3", "VDDIO": "3V3", "GND": "GND",
+        "AVDD33": "PHY_3V3", "VDDIO": "PHY_3V3", "GND": "GND",
     }, "Package_DFN_QFN:QFN-32-1EP_4x4mm_P0.4mm_EP2.65x2.65mm",
         src="DS p.10 pin diagram, p.16-18 pin table; EV p.5 U8. Pins 6, 7, 15, 16, 24 open as on EV")
 
-    s.group("U7 IP101GRI - Supply on 3V3, decoupling, internal regulator output, bias resistor")
-    # EV p.5 feeds the PHY through a 0R (R213); here 3V3 goes to AVDD33 and VDDIO directly (blocks.md section 6: the
-    # IP101G sheet asks for no series part; pdn.md section E: the link costs and gains nothing). differs
+    s.group("U7 IP101GRI - Supply on PHY_3V3, decoupling, internal regulator output, bias resistor")
     for value in ("100nF", "10uF 6.3V", "100nF", "10uF 6.3V"):
-        s.C(value, "3V3", fp=C0603 if value.startswith("10uF") else "Capacitor_SMD:C_0402_1005Metric",
+        s.C(value, "PHY_3V3", fp=C0603 if value.startswith("10uF") else "Capacitor_SMD:C_0402_1005Metric",
             src="EV p.5 C112, C114, C109, C108")
     s.C("10uF 6.3V", "PHY_REGOUT", fp=C0603, src="EV p.5 C113; DS p.7: REGOUT is for internal use only")
     s.C("100nF", "PHY_REGOUT", src="EV p.5 C111")
@@ -73,14 +71,14 @@ def build(s):
     s.group("U7 IP101GRI - RMII and SMI: 0R at the PHY outputs, MDIO pull-up, reset pull-down")
     for net in ("RXD0", "RXD1", "CRS_DV"):
         s.R("0R", "PHY_" + net, "RMII_" + net, src="EV p.5 R144, R143, R150")
-    s.R("1.5k", "3V3", "ETH_MDIO", src="EV p.5 R163; design-spec 6")
+    s.R("1.5k", "PHY_3V3", "ETH_MDIO", src="EV p.5 R163; design-spec 6")
     s.R("10k", "ETH_PHY_RST_N", "GND", src="assumption: keeps the PHY in reset until firmware releases it "
                                            "(design-spec 6). EV drives RESET_N directly, no pull: differs")
 
     s.group("U7 IP101GRI - Strap resistors: sampled at reset release (DS p.47, p.57: 5.1k)")
     for net, src in zip(UP, ("EV p.5 R149: COL/RMII = 1 selects RMII", "EV p.5 R155: CRS/LEDMOD = 1",
                              "EV p.5 R157: RXER/INTR_32 pull-up", "EV p.5 R141: PHY_AD0 = 1")):
-        s.R("5.1k", "3V3", net, src=src)
+        s.R("5.1k", "PHY_3V3", net, src=src)
     s.R("5.1k", "PHY_TXER", "GND", src="EV p.5 R169; DS p.16: TXER floats or goes to GND in RMII mode")
     s.R("5.1k", "PHY_AD3", "GND", src="EV p.5 R140: PHY_AD3 = 0, so the PHY address is 1")
 
@@ -95,3 +93,11 @@ def build(s):
         src="second stage at the PHY (eth-esd.md section 7). tpd4e05u06.pdf p.4 Table 4-2 pins (1 D1+, 2 D1-, 4 D2+, "
             "5 D2-, 3 and 8 GND, 6, 7, 9, 10 NC for straight-through routing), p.7 stand-off 5.5 V, p.1 0.42-0.5 pF; "
             "land pattern p.29. WS p.1 uses RClamp0524PATCT in this position")
+
+    s.group("U17 - local PHY supply from 5V_SYS, enabled by 3V3")
+    s.part("U17", "maratus:TPS7A2033DBV", "TPS7A2033PDBVR", {
+        "IN": "5V_SYS", "EN": "3V3", "OUT": "PHY_3V3", "GND": "GND", "NC": NC,
+    }, "Package_TO_SOT_SMD:SOT-23-5", src="TI TPS7A20 Fig 4-4, section 5.5. DBV 3.3 V, independent of U13 output.")
+    s.C("4.7uF 10V", "5V_SYS", fp=C0603, ref="C509", src="TPS7A20 §5.3 input bypass")
+    s.C("22uF 25V", "PHY_3V3", fp=C0805, ref="C510",
+        src="TPS7A20 §5.3 output bank. P4 HDG supply entry for IO4/6. Check effective C, ESR and startup.")

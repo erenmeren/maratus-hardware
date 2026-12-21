@@ -494,7 +494,7 @@
 		(uuid "e419952e-12cf-4e5e-a08e-c26ef39eeaac")
 	)
 	(gr_text "5V 1.5A+"
-		(at 6.6 22.42 0)
+		(at 6.6 23.75 0)
 		(layer "B.SilkS")
 		(uuid "4b7dee55-84ba-49f9-a1cb-d27275c1816e")
 		(effects

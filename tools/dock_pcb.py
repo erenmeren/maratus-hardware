@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rev C generator. See revc_board.py and layout/ for the active build.
+"""Rev D generator. See revd_board.py and layout/ for the active build.
 place creates an unrouted preview in out/pcb, route and finish rebuild and DRC
 the boards, fab also verifies the complete set and exports CAM previews.
-The pre-Rev C placement helpers remain for compatibility with design tools.
+The pre-Rev D placement helpers remain for compatibility with design tools.
 """
 import shutil
 import subprocess
@@ -19,8 +19,7 @@ JACK_FRONT = 19.74      # RJ45 footprint: distance from its origin to the front 
 JACK_OVERHANG = 2.3     # the jack's front stands this far beyond the board edge (assumption, see docs/design-spec.md)
 
 BOARDS = {
-    # Drawn for an earlier contact field; the TILE Dock (tools/dock_print.py) uses the base board's model. The contact
-    # board for TILE's 20 spring pins (38 x 9 x 1.2 mm) is not drawn in KiCad yet.
+    # Legacy placement reference. Active dimensions and fitted contacts live in tools/layout and the pin map.
     # Base board, on the shelf of the port drawer; its rear edge lies on the inside of the port panel. Seen from the
     # Dock's rear: USB-C left, RJ45 right, the harness header between them next to the jack (short Ethernet pairs).
     # The front edge is notched: 2.5 mm where the Dock's front plate is thick, 14 mm behind the contact board's
@@ -143,5 +142,5 @@ def build(name):
 
 
 if __name__ == "__main__":
-    import revc_board
-    revc_board.main(['dock-base', 'dock-contact'])
+    import revd_board
+    revd_board.main(['dock-base', 'dock-contact'])

@@ -3,7 +3,7 @@
 
 Prints a length report: per group a table of the lines and one line per rule,
 PASS / FAIL / EXCEPTION / WARN / INFO, with the measured value, the limit and where the limit comes
-from (Espressif, the PHY's data sheet, the Rev C nominal geometry, check_impedance and revc_impedance, or the project's own figure).
+from (Espressif, the PHY's data sheet, the Rev D nominal geometry, check_impedance and revd_impedance, or the project's own figure).
 Lengths are pin-to-pin paths through the tracks: pad centre to pad centre, vias add no length.
 The board is only read. Zone fills are taken as saved in the file: refill the zones (B in the
 KiCad GUI) and save before measuring an edited board.
@@ -13,10 +13,10 @@ Default board: hardware/core/maratus-core.kicad_pcb. --report also writes the re
 --only runs only the named blocks (general, dsi, usb, sdio, crystal, rmii, eth, supplies, decoupling); G3, G4
 and G5 then judge only the fast nets of the named groups (with none named: all). A block whose
 parts, pads or nets are not on the board prints one FAIL line saying what is missing.
-Exit code 1 if any rule is FAIL, else 0. Only the bounded Rev C geometry deviations below may be
+Exit code 1 if any rule is FAIL, else 0. Only the bounded Rev D geometry deviations below may be
 reported as EXCEPTION. Missing links and regressions remain failures.
 
-Additional Rev C regression checks. Limits marked judged are the
+Additional Rev D regression checks. Limits marked judged are the
 project's, not a data sheet's:
   G8  no part with pads on the back but SW701, D703 and P1 (owner's ruling of 2026-12-14).
   X6  no track or via of another net (GND excepted) within 0.3 mm of the copper of Y1's and Y2's nets (judged; HDG
@@ -53,22 +53,12 @@ import pcbnew  # noqa: E402
 
 # Limits on existing project deviations. These values are not component specifications.
 # Distances rounded outwards to 0.01 mm. An unconnected or different capacitor cannot inherit a waiver.
-CAP_REVIEW = {
-    "U1.30": {"C210": (2.99, 2)},
-    "U1.51": {"C215": (4.34, 2), "C216": (5.39, 2)},
-    "U1.75": {"C226": (3.01, 2), "C248": (5.05, 2)},
-    "U1.91": {"C231": (3.08, 0)},
-}
+CAP_REVIEW = {"U1.75": {"C248": (5.05, 2)}}
 # Pin pair -> maximum length, minimum width away from entries, minimum length at >=1 mm.
-LINK_REVIEW = {"71-30": (17.53, .20, 9.7), "72-59": (10.76, .40, 4.5), "73-41": (14.89, .20, 6.1)}
+LINK_REVIEW = {"71-30": (13.01, .32, 9.8)}
 EXCEPTIONS = {
-    ("V5", "U1.30"): "C210 via pair behind C209, next to the flash bus",
-    ("V5", "U1.51"): "C215 and C216 on the reverse between the USB pairs",
-    ("V5", "U1.75"): "C226 and C248 via the plane behind C247",
-    ("V5", "U1.91"): "C231 after C251 on F.Cu",
+    ("V5", "U1.75"): "C248 shared bulk via the plane. C247 and C226 must meet direct routing targets",
     ("V8", "71-30"): "10.65 mm direct distance before routing. Review FLASH at the load",
-    ("V8", "72-59"): "via pair and C223, C218 at the two ends. Review PSRAM at the load",
-    ("V8", "73-41"): "In2.Cu under the exposed pad. Review MIPI at the load",
 }
 
 MM, MIL = 1e-6, 0.0254
@@ -86,7 +76,7 @@ STACKUP = ("JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.C
            "In2.Cu between In1.Cu and In3.Cu (GND); "
            "50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; "
            "on In2.Cu 0.1080 mm, 0.1384/0.2080 mm, 0.1000/0.2080 mm")
-ESP, PRJ, FAB, PHY = "Espressif", "project", "Rev C nominal geometry, check_impedance and revc_impedance", "IP101G data sheet p.55"
+ESP, PRJ, FAB, PHY = "Espressif", "project", "Rev D nominal geometry, check_impedance and revd_impedance", "IP101G data sheet p.55"
 
 DSI = [("/DSI_CLK_P", "/DSI_CLK_N"), ("/DSI_D0_P", "/DSI_D0_N"), ("/DSI_D1_P", "/DSI_D1_N")]
 USB = [("/USBC_DP", "/USBC_DN"), ("/misc/USB_LINK_DP", "/misc/USB_LINK_DN"), ("/USBC_CONN_DP", "/USBC_CONN_DN"), ("/ACC_USB_DP", "/ACC_USB_DN")]
@@ -96,7 +86,7 @@ RMII = ["/RMII_REF_CLK", "/RMII_TXD0", "/RMII_TXD1", "/RMII_TX_EN", "/RMII_RXD0"
         "/RMII_CRS_DV", "/ETH_REFCLK_ALT", "/ethernet/PHY_CLKO"]
 ETH = [("/ETH_TX_P", "/ETH_TX_N"), ("/ETH_RX_P", "/ETH_RX_N")]
 DCDC = ["/p4-core/VDD_HP_SW", "/p4-core/FB_DCDC", "/p4-core/EN_DCDC"]
-SUPPLIES = ["VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "/p4-core/VDDO_4", "3V3"]
+SUPPLIES = ["VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI", "/p4-core/VDDO_4", "3V3", "PHY_3V3"]
 BACK = {"SW701", "D703", "P1"}                                     # the only parts on the back (owner, 2026-12-14)
 XTAL_Y2 = ["/ethernet/PHY_XI", "/ethernet/PHY_XO", "/ethernet/PHY_X2"]   # Y2's nets
 CLEAR = 0.3      # other-net copper from a crystal net, mm: judged (crystal study of 2026-12-14)
@@ -240,7 +230,8 @@ def pad_of(ref, net):
 def bridge(a, z):
     """The two-pad part between nets a and z: (ref, pad on a, pad on z), or None."""
     for f in b.GetFootprints():
-        ps = list(f.Pads())
+        # Solder-paste apertures on KiCad 10 passives have no copper.
+        ps = [p for p in f.Pads() if p.GetLayerSet().CuStack()]
         if len(ps) == 2 and {p.GetNetname() for p in ps} == {a, z}:
             ref = f.GetReference()
             pa = next(p for p in ps if p.GetNetname() == a)
@@ -765,6 +756,22 @@ def usb():
             stub = track_len(n) - (R[n]["track"] if R[n] else 0)
             rule("INFO", "U3", n, f"{n} vias and stubs", f"{len(vias[n])} vias, {stub:.2f} mm of track off the pin-to-pin path")
     first_clamp("U4", ["/ACC_USB_DP", "/ACC_USB_DN"], ["D603"], False)
+    # Total drawn copper also counts the unused tongue branch. Trace both plug directions.
+    for side in 'AB':
+        lengths = []
+        for suffix, switch, contact in [('P','2','6'),('N','6','7')]:
+            parts = [R['/USBC_D'+suffix], R['/misc/USB_LINK_D'+suffix],
+                     route('/USBC_CONN_D'+suffix,'U14.'+switch,'J1.'+side+contact)]
+            if all(parts):
+                lengths.append(sum(x['len'] for x in parts))
+        if len(lengths)!=2:
+            rule('FAIL','U5',side,'service USB '+side,'incomplete path')
+        else:
+            delta=abs(lengths[0]-lengths[1])
+            rule('PASS' if delta <= 50*MIL else 'FAIL','U5',side,'service USB '+side,
+                 f'pad centre paths {lengths[0]:.3f}/{lengths[1]:.3f} mm, skew {delta/MIL:.1f} mil, '
+                 'excludes package delay and series components','50 mil','project, evaluate both plug directions')
+
 
 
 def sdio():

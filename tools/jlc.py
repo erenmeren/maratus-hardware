@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare prototype previews from saved Rev C boards. Run tools/verify_revc.py first.
+"""Prepare prototype previews from saved Rev D boards. Run tools/verify_revd.py first.
 
 Copper, references and stackups are checked separately. Stock, sourcing, rotation,
 bottom-side hand assembly and the physical stencil still need approval.
@@ -13,15 +13,14 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out" / "fab" / "rev-c"
+OUT = ROOT / "out" / "fab" / "rev-d"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
 BOARDS = {"maratus-core": ("core", 8, True),
           "maratus-dock-base": ("dock-base", 4, True),
           "maratus-dock-contact": ("dock-contact", 2, True)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
-# Owner, 2026-12-14: JLCPCB assembles the top side only; he solders the parts on the back himself (a second side costs
-# USD 34 an order for two parts). They go into the not-fitted list with their part number, to be bought apart.
-BY_HAND = "on the back, soldered by hand (owner, 2026-12-14)"
+# This export covers the top side. Other mounted parts go to the manual assembly list.
+BY_HAND = "back-side assembly, see manual.csv"
 
 
 def cli(*args):
@@ -69,7 +68,7 @@ def bom(name, folder, parts, back=frozenset()):
         if key not in parts:
             unknown.append(f"{refs}: {key[0]} | {key[1]}")
         elif not parts[key]["JLCPCB part"]:
-            left.append(f"{refs}: {key[0]} - {parts[key]['Note']}")
+            left.append(f"{refs}: {key[0]}, {parts[key]['MPN']} - manual assembly, see manual.csv")
         else:
             top = [ref for ref in refs.split(",") if ref not in back]
             left += [f"{ref}: {key[0]}, {parts[key]['MPN']} ({parts[key]['JLCPCB part']}) - {BY_HAND}"

@@ -1,0 +1,1 @@
+PASS synthetic timings only. 16 limits, edge cases, uncertainty, repeated readings and missing metrics.

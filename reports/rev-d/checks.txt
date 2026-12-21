@@ -1,0 +1,47 @@
+KiCad 10.0.9
+core erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+core drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+core placement and track/via records 266 2941
+  REVIEW U1.26 VDD_HP pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+  REVIEW U1.54 VDD_HP pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+  REVIEW U1.75 3V3 pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+  REVIEW U1.76 VDD_HP pin neck mm 0.254 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+  REVIEW U1.77 3V3 pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+  REVIEW U1.91 VDD_HP pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
+core 8 1.2 layers/mm, schematic pins = PCB pins: 834 pin functions: 409 isolated NC: 56
+core 552 vias, 215 centres in SMD lands
+core DSI_D0_ copper mm P/N 39.8448 39.8448
+core DSI_D1_ copper mm P/N 39.6774 39.677
+core DSI_CLK_ copper mm P/N 39.6771 39.6773
+core ETH_TX_ copper mm P/N 64.2503 64.251
+core ETH_RX_ copper mm P/N 68.9038 68.9042
+core ACC_USB_D copper mm P/N 56.229 56.2289
+RMII 7 nets, 188.22 mm routed at 0.152 mm on F/B
+core USBC_DP+USBC_CONN_DP+USB_LINK_DP total track mm incl branches 53.76
+core USBC_DN+USBC_CONN_DN+USB_LINK_DN total track mm incl branches 53.7594
+core SDIO_CLK+SDIO_CLK_C5 total track mm incl branches 36.9623
+core SDIO_CMD+SDIO_CMD_C5 total track mm incl branches 37.686
+core SDIO_D0+SDIO_D0_C5 total track mm incl branches 37.0565
+core SDIO_D1+SDIO_D1_C5 total track mm incl branches 37.072
+core SDIO_D2+SDIO_D2_C5 total track mm incl branches 36.4139
+core SDIO_D3+SDIO_D3_C5 total track mm incl branches 37.696
+dock-base erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+dock-base drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+dock-base placement and track/via records 50 446
+dock-base 4 1.6 layers/mm, schematic pins = PCB pins: 180 pin functions: 114 isolated NC: 23
+dock-base 91 vias, 60 centres in SMD lands
+dock-base ETH_TX_ copper mm P/N 21.7364 21.7365
+dock-base ETH_RX_ copper mm P/N 15.1924 15.1925
+dock-contact erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+dock-contact drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+dock-contact placement and track/via records 22 44
+dock-contact 2 1.2 layers/mm, schematic pins = PCB pins: 30 pin functions: 28 isolated NC: 6
+dock-contact 18 vias, 0 centres in SMD lands
+dock-contact ETH_TX_ copper mm P/N 3.15 3.15
+dock-contact ETH_RX_ copper mm P/N 3.15 3.15
+Shared RMII supply verified at P4 IO4/6, IP101GRI VDDIO/AVDD and strap resistors
+Harness 8/8, contact XY 20/20, springs 14 fitted, J2 stencil 20/20, critical passives checked
+core 8 Gerber copper layers, BOM=CPL {'SMT': 227, 'manual': 3, 'DNP': 3}
+dock-base 4 Gerber copper layers, BOM=CPL {'manual': 18, 'SMT': 32}
+dock-contact 2 Gerber copper layers, BOM=CPL {'manual': 16, 'DNP': 6}
+Digital checks complete. No electrical or manufacturing sign-off.

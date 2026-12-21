@@ -106,7 +106,7 @@ for n in ["ACC_ID_ADC", "VSYS_SENSE", "USBC_CC1_SENSE", "USBC_CC2_SENSE"]:
 # 8. Supply pins on the intended rails
 RAIL = {
     "VDD_HP_0": "VDD_HP", "VDD_HP_1": "VDD_HP", "VDD_HP_2": "VDD_HP", "VDD_HP_3": "VDD_HP",
-    "VDD_LP": "3V3", "VDD_IO_0": "3V3", "VDD_IO_4": "3V3", "VDD_IO_5": "3V3", "VDD_IO_6": "3V3",
+    "VDD_LP": "3V3", "VDD_IO_0": "3V3", "VDD_IO_4": "PHY_3V3", "VDD_IO_5": "3V3", "VDD_IO_6": "PHY_3V3",
     "VDD_LDO": "3V3", "VDD_DCDCC": "3V3", "VDD_ANA": "3V3", "VDD_BAT": "3V3", "VDD_USBPHY": "3V3",
     "VDD_FLASH_IO": "VDD_FLASH", "VDDO_FLASH": "VDD_FLASH", "VDD_PSRAM_0": "VDD_PSRAM",
     "VDD_PSRAM_1": "VDD_PSRAM", "VDDO_PSRAM": "VDD_PSRAM", "VDD_MIPI_DPHY": "VDD_MIPI", "VDDO_3": "VDD_MIPI",

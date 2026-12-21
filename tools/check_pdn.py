@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Impedance of the Core's two plane rails (3V3, VDD_HP) as their capacitors make it, 100 kHz to 200 MHz. A calculation.
+"""Impedance of the Core's three plane rails (3V3, VDD_HP, PHY_3V3) as their capacitors make it, 100 kHz to 200 MHz. A calculation.
 
 Every capacitor from the rail to ground is a series R-L-C taken from Samsung's impedance curve (table MLCC), with what
 Samsung's bias curve leaves of its capacitance at the rail's voltage (table BIAS of tools/check_transient.py), plus the
@@ -16,7 +16,7 @@ figures; INFO has no limit from a data sheet.
 P3: the P4's rails fed by tracks (TRACK_FED), seen from each of their P4 pins. Each capacitor counts
 with the copper between its pad and the pin, found along the net's tracks and vias (the path of least inductance):
 a track is a strip over a plane (Hammerstad's air microstrip, L = Z0 / c), a via a wire against a return via 1 mm off.
-Both B.Cu return estimates use the adjacent In6 ground plane in Rev C.
+Both B.Cu return estimates use the adjacent In6 ground plane in Rev D.
 A track on In2.Cu counts as a strip over the nearer of its two
 ground planes, which is on the high side. The P4's own return through its exposed pad is the same for every capacitor
 and left out. INFO: Espressif gives no current step for these rails.
@@ -290,8 +290,8 @@ def main():
     cases = (("3V3", "P1", v33_low - max(ct.V33[0], ct.SUP_VIT), ct.C5_STEP,
               f"the C5 starting to transmit ({ct.C5_STEP * 1e3:.0f} mA, C5 data sheet p.33) from the lowest regulated {v33_low:.3f} V down to "
               f"{max(ct.V33[0], ct.SUP_VIT):g} V ({v33_src}, C5 p.32, TLV803EA29)", True),
-             ("3V3", "PHY", v33_low - 3.135, ct.C5_STEP,
-              "the same C5 step with IP101GRI on the shared rail. R01 table 10 requires 3.135 V at the PHY. "
+             ("PHY_3V3", "PHY", 3.3*.985 - 3.135, .080,
+              "U17 DBV minimum DC output, assumed 80 mA PHY and IO step. IP101GRI R01 table 10 requires 3.135 V. "
               "This capacitor-only budget excludes copper and ground drop", True),
              ("VDD_HP", "P2", VDD_HP[1] - VDD_HP[0], hp_amps,
               f"the whole ASSUMED {hp_amps:.2f} A of the core as one step (tools/check_power.py) from the typical {VDD_HP[1]} V down to "

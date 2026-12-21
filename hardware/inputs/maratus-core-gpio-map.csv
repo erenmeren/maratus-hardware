@@ -60,7 +60,7 @@ P4 pin,P4 pin name,Net,Group,Notes
 59,VDD_PSRAM_0,VDD_PSRAM,power,Fed from VDDO_PSRAM. 0.1 uF + 1 uF.
 60,GPIO30,RMII_RXD1,ethernet,IO MUX function 3.
 61,GPIO31,ETH_MDC,ethernet,SMI clock (GPIO matrix).
-62,VDD_IO_4,3V3,power,100 nF at pin.
+62,VDD_IO_4,PHY_3V3,power,100 nF at pin.
 63,GPIO32,TP_GPIO32,spare,Test pad.
 64,GPIO33,TP_GPIO33,spare,Test pad.
 65,GPIO34,RMII_TXD0,ethernet,"IO MUX function 3. Strapping pin: PHY input only, no pull fitted."
@@ -94,7 +94,7 @@ P4 pin,P4 pin name,Net,Group,Notes
 93,GPIO50/ADC2_CHANNEL1,RMII_REF_CLK,ethernet,"50 MHz in from PHY, IO MUX function 3. Series R at source."
 94,GPIO51/ADC2_CHANNEL2,ETH_PHY_RST_N,ethernet,PHY reset. Held low when no Ethernet accessory is attached.
 95,GPIO52/ADC2_CHANNEL3,ETH_MDIO,ethernet,"SMI data, 1.5k pull-up."
-96,VDD_IO_6,3V3,power,100 nF at pin.
+96,VDD_IO_6,PHY_3V3,power,100 nF at pin.
 97,GPIO53/ADC2_CHANNEL4,TP_GPIO53,spare,Test pad.
 98,GPIO54/ADC2_CHANNEL5,NC,spare,Open since 2026-12-14. Was TP_GPIO54: its test pad's via stood 0.10 mm from the 40 MHz crystal trace of pin 99 next to it; nothing stands beside the crystal's pin now.
 99,XTAL_N,XTAL_N,clock,"40 MHz, +/-10 ppm crystal. Load caps 24 pF, calculated (2026-12-14); a starting point, measured on the prototype."

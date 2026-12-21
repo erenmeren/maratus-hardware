@@ -1,0 +1,1 @@
+PASS negative controls. Missing C231/C248 and open MIPI/FLASH supplies were rejected.

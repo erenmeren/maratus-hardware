@@ -66,14 +66,14 @@ TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,C55266,Texas Instruments,TPS2553DBVR,Ext
 TPS3839K33DBZ,Package_TO_SOT_SMD:SOT-23,C96333,Texas Instruments,TPS3839K33DBZR,Extended,0.8851,2026-11-13,
 40MHz 10ppm CL15pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5444549,YXC,XL2EL89CPI-111YLC-40M,Extended,0.0809,2026-11-13,40 MHz 15 pF 10 ppm
 25MHz 10ppm CL20pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5280577,YXC,XL2EL89CSI-111YLC-25M,Extended,0.0839,2026-12-14,"25 MHz, CL 20 pF, +/-10 ppm: Y2 since 2026-12-14. 130,008 in stock on the day. Until then TKD SX32Y025000BA1T001 (C20612972, CL 10 pF) with 20 pF capacitors"
-CMT-8504-100-SMT,Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT,C22359707,Same Sky (CUI),CMT-8504-100-SMT-TR,Extended,2.2976,2026-12-01,"781 at JLCPCB under this number; the older number C3811795 has none and is listed as no longer manufactured. DigiKey UK lists the part as active. Polarised: check its turn in JLCPCB's placement preview"
-ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32-C5-WROOM-1U-N8R8,Extended,5.9819,2026-12-01,"546 at JLCPCB, listed as ESP32-C5-WROOM-1U-N8R8-V1.2 (chip revision v1.2, Espressif PCN20251201). Chosen by the owner on 2026-12-01 because the N4 (C55169999) had none. Pad 19 (GPIO15) is the PSRAM's chip select: unconnected on the Core"
+CMT-8504-100-SMT,Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT,C22359707,Same Sky (CUI),CMT-8504-100-SMT-TR,Extended,2.2976,2026-12-01,781 at JLCPCB under this number; the older number C3811795 has none and is listed as no longer manufactured. DigiKey UK lists the part as active. Polarised: check its turn in JLCPCB's placement preview
+ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32-C5-WROOM-1U-N8R8-V1.2,Extended,,2026-12-21,JLC listing suffix identifies C5 silicon v1.2. Espressif PCN20251201. Pad 19 reserved for onboard PSRAM.
 KMR231G LFS,Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG,C99271,C&K,KMR231GLFS,Extended,0.6045,2026-12-12,"the user key, on the board's back (owner, 2026-12-12): the only SMD part there, so the assembly is two-sided. 3,898 in stock that day. KMR241G LFS (C221682, 4.0 N) fits the same pads. Until 2026-12-12 the B3U-3000P (C963349) at the bottom edge"
 PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066,2026-12-12,"ESD diode on SERVICE_BTN_N beside the user key, on the board's back (owner, 2026-12-01). 29,858 in stock that day"
 20 x Mill-Max 1942-0-00-15-00-00-03-0,maratus:Targets_MillMax-1942_2x10_P3.00mm,,Mill-Max,1942-0-00-15-00-00-03-0,,,,"20 single flat targets, bought by the owner (Digi-Key UK, Mouser UK), soldered by hand from the part side (through-hole, on the back). Until 2026-12-12 Promax NF9642-20PA, never bought"
-470R,Resistor_SMD:R_0402_1005Metric,C966780,UNI-ROYAL,CQ02WGF4700TCE,,,2026-12-20,Verify JLC stock before release
+470R,Resistor_SMD:R_0402_1005Metric,C25117,UNI-ROYAL,0402WGF4700TCE,,,2026-12-21,"470 ohm 1%, 62.5 mW, reset series"
 22.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C20014212,Panasonic,ERA-2VEB2262X,,,2026-12-20,Verify JLC stock before release
-4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C1861689,Panasonic,ERA-2VEB4991X,,,2026-12-20,Verify JLC stock before release
+4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692734,RESI,PTFR0402B4K99P9,,,2026-12-21,"Thin film, 25 ppm/K, 60 mW"
 31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
 10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
 3.40k 0.1%,Resistor_SMD:R_0402_1005Metric,C1704777,Vishay,MCS04020D3401BE100,,,2026-12-20,Verify JLC stock before release
@@ -92,5 +92,10 @@ BWCD-L5.0W2.0H2.5,maratus:BWCD_L5_Pogo,,BAT Wireless,BWCD-L5.0W2.0H2.5,,,,Fit 14
 8 wire tail,maratus:Dock_Wires,,JST,PHR-8,,,,Hand fit eight wires and crimp housing. See wiring table
 TUSB320LAIRWBR,maratus:TI_RWB0012A,C132554,Texas Instruments,TUSB320LAIRWBR,,,2026-12-21,GPIO OUT1 low for 1.5 A and 3 A
 BQ24392RSER,Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm,C128408,Texas Instruments,BQ24392RSER,,,2026-12-21,BC1.2 detection
-TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,C404027,Texas Instruments,TLV75533PDBVR,,,2026-12-21,Logic supply
+TPS70933DBVR,Package_TO_SOT_SMD:SOT-23-5,C89347,Texas Instruments,TPS70933DBVR,,,2026-12-21,30 V input logic supply with internal EN bias
 TPS259531DSGR,maratus:TI_DSG0008A,C2155674,Texas Instruments,TPS259531DSGR,,,2026-12-21,Check stock and stencil before purchase
+TPS7A2033PDBVR,Package_TO_SOT_SMD:SOT-23-5,C2862740,Texas Instruments,TPS7A2033PDBVR,,,2026-12-21,Independent PHY supply
+SN74LVC1G02DBVR,Package_TO_SOT_SMD:SOT-23-5,C16360,Texas Instruments,SN74LVC1G02DBVR,,,2026-12-21,Dock CC decode
+1.54k 1%,Resistor_SMD:R_0402_1005Metric,C122549,UNI-ROYAL,0402WGF1541TCE,,,2026-12-21,Dock low range current limit
+0R,Resistor_SMD:R_0201_0603Metric,C106228,YAGEO,RC0201JR-070RL,,,2026-12-21,R205 oscillator adjustment
+BAT54WS-7-F,Diode_SMD:D_SOD-323,C124205,Diodes Incorporated,BAT54WS-7-F,,,2026-12-21,BC permission isolation

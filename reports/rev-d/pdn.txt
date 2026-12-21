@@ -1,0 +1,47 @@
+Rail impedance, hardware/core/maratus-core.kicad_pcb: the capacitors of the plane rails, 100 kHz to 200 MHz, a calculation
+method      every part alone against Samsung's resonance and resistance, a 22 uF with a 100 nF against the formula: worst deviation 0.3 %
+            a capacitor reaches the plane 0.65 mm down (In4.Cu) through two vias of 0.2 mm at its pads
+
+== 3V3
+INFO      P1  35 capacitors, 18 x 100nF, 4 x 22uF 25V, 4 x 10uF 6.3V, 3 x 1uF, 2 x 4.7uF 6.3V, 2 x 4.7uF 10V, 1 x 10nF, 1 x 10uF 10V: 71.7 uF for a small signal at 3.3 V (Samsung's impedance and bias curves; the printed values add up to 161.6 uF); via pairs 0.59 to 0.77 nH
+PASS      P1  as calculated: highest 37 mOhm at 200 MHz, 7 % of the 543 mOhm that 219 mV / 0.40 A allow; peaks between capacitors: 2 mOhm at 1.59 MHz, 2 mOhm at 1.93 MHz, 1 mOhm at 2.81 MHz, 6 mOhm at 5.7 MHz, 17 mOhm at 12.2 MHz
+PASS      P1  via inductance x 2: highest 60 mOhm at 200 MHz, 11 % of the 543 mOhm that 219 mV / 0.40 A allow; peaks between capacitors: 3 mOhm at 1.29 MHz, 3 mOhm at 1.59 MHz, 1 mOhm at 2.24 MHz, 7 mOhm at 4.55 MHz, 26 mOhm at 9.67 MHz, 12 mOhm at 42 MHz
+            the limit: the C5 starting to transmit (403 mA, C5 data sheet p.33) from the lowest regulated 3.219 V down to 3 V (tps62130 p.5, C5 p.32, TLV803EA29)
+
+== PHY_3V3
+INFO      PHY 7 capacitors, 4 x 100nF, 2 x 10uF 6.3V, 1 x 22uF 25V: 17.0 uF for a small signal at 3.3 V (Samsung's impedance and bias curves; the printed values add up to 42.4 uF); via pairs 0.59 to 0.77 nH
+PASS      PHY as calculated: highest 190 mOhm at 200 MHz, 13 % of the 1444 mOhm that 115 mV / 0.08 A allow; peaks between capacitors: 13 mOhm at 1.67 MHz, 143 mOhm at 10.9 MHz
+PASS      PHY via inductance x 2: highest 306 mOhm at 200 MHz, 21 % of the 1444 mOhm that 115 mV / 0.08 A allow; peaks between capacitors: 18 mOhm at 1.37 MHz, 207 mOhm at 8.72 MHz
+            the limit: U17 DBV minimum DC output, assumed 80 mA PHY and IO step. IP101GRI R01 table 10 requires 3.135 V. This capacitor-only budget excludes copper and ground drop
+
+== VDD_HP
+INFO      P2  9 capacitors, 4 x 100nF, 4 x 4.7uF 6.3V, 1 x 22uF 25V: 24.6 uF for a small signal at 1.1 V (Samsung's impedance and bias curves; the printed values add up to 41.2 uF); via pairs 0.59 to 0.77 nH
+INFO      P2  as calculated: highest 140 mOhm at 200 MHz, 147 % of the 95 mOhm that 110 mV / 1.16 A allow; peaks between capacitors: 17 mOhm at 1.55 MHz, 49 mOhm at 13.3 MHz
+INFO      P2  via inductance x 2: highest 225 mOhm at 200 MHz, 237 % of the 95 mOhm that 110 mV / 1.16 A allow; peaks between capacitors: 24 mOhm at 1.27 MHz, 72 mOhm at 10.5 MHz
+            the limit: the whole ASSUMED 1.16 A of the core as one step (tools/check_power.py) from the typical 1.1 V down to 0.99 V; the converter's own error is not counted
+PASS      P4  VDD_HP's highest peak between capacitors 49 mOhm at 13.3 MHz (72 mOhm with the via inductance x 2) against the 95 mOhm of P2, a project limit (Espressif gives none; baseline F5). Model view 1: every capacitor at one point with its via pair, as P2; the four pins, each with its own capacitors and via, are not modelled
+
+== The P4's rails fed by tracks, from each pin: the capacitor's copper to the pin (mm, vias, nH on the nearest plane / over ground)
+INFO      P3  VDD_FLASH pin 30, nearest plane: |Z| 116 / 19 / 133 / 274 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 140 mOhm at 3.66 MHz
+INFO      P3  VDD_FLASH pin 30, over ground: |Z| 116 / 19 / 133 / 274 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 140 mOhm at 3.66 MHz
+            C209 1uF 1.2 mm 0 vias 0.4/0.4 nH, C210 100nF 3.3 mm 0 vias 1.4/1.4 nH, C238 100nF 10.6 mm 2 vias 4.0/4.0 nH, C222 1uF 15.0 mm 2 vias 5.1/5.1 nH
+INFO      P3  VDD_FLASH pin 71, nearest plane: |Z| 116 / 32 / 253 / 513 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 76 mOhm at 3.72 MHz
+INFO      P3  VDD_FLASH pin 71, over ground: |Z| 116 / 32 / 253 / 513 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 76 mOhm at 3.72 MHz
+            C222 1uF 2.3 mm 0 vias 1.1/1.1 nH, C209 1uF 13.8 mm 2 vias 4.4/4.4 nH, C210 100nF 16.0 mm 2 vias 4.8/4.8 nH, C238 100nF 23.2 mm 3 vias 6.8/6.8 nH
+INFO      P3  VDD_PSRAM pin 59, nearest plane: |Z| 68 / 55 / 111 / 229 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 57 mOhm at 9.79 MHz
+INFO      P3  VDD_PSRAM pin 59, over ground: |Z| 68 / 55 / 111 / 229 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 57 mOhm at 9.79 MHz
+            C218 1uF 1.8 mm 0 vias 0.8/0.8 nH, C219 100nF 2.7 mm 0 vias 1.2/1.2 nH, C246 1uF 5.5 mm 2 vias 1.9/1.9 nH, C223 1uF 7.3 mm 2 vias 2.1/2.1 nH, C221 100nF 6.4 mm 2 vias 2.2/2.2 nH
+INFO      P3  VDD_PSRAM pin 67, nearest plane: |Z| 68 / 52 / 109 / 225 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 54 mOhm at 9.84 MHz
+INFO      P3  VDD_PSRAM pin 67, over ground: |Z| 68 / 52 / 109 / 225 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 54 mOhm at 9.84 MHz
+            C246 1uF 1.8 mm 0 vias 0.9/0.9 nH, C221 100nF 2.7 mm 0 vias 1.2/1.2 nH, C223 1uF 3.6 mm 2 vias 1.7/1.7 nH, C218 1uF 5.6 mm 2 vias 1.9/1.9 nH, C219 100nF 6.5 mm 2 vias 2.3/2.3 nH
+INFO      P3  VDD_PSRAM pin 72, nearest plane: |Z| 68 / 36 / 121 / 247 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 49 mOhm at 9.45 MHz
+INFO      P3  VDD_PSRAM pin 72, over ground: |Z| 68 / 36 / 121 / 247 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 49 mOhm at 9.45 MHz
+            C223 1uF 1.7 mm 0 vias 0.8/0.8 nH, C246 1uF 3.5 mm 2 vias 1.7/1.7 nH, C221 100nF 4.4 mm 2 vias 2.0/2.0 nH, C218 1uF 7.2 mm 2 vias 2.1/2.1 nH, C219 100nF 8.1 mm 2 vias 2.4/2.4 nH
+INFO      P3  VDD_MIPI pin 41, nearest plane: |Z| 217 / 31 / 84 / 175 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 181 mOhm at 42.7 MHz
+INFO      P3  VDD_MIPI pin 41, over ground: |Z| 217 / 31 / 84 / 175 mOhm at 1 / 10 / 50 / 100 MHz, highest peak 181 mOhm at 42.7 MHz
+            C213 1uF 1.2 mm 0 vias 0.4/0.4 nH, C211 10nF 2.1 mm 0 vias 0.7/0.7 nH, C212 100nF 2.1 mm 0 vias 0.7/0.7 nH
+INFO      P3  VDD_MIPI pin 73, nearest plane: |Z| 246 / 35 / 287 / 583 mOhm at 1 / 10 / 50 / 100 MHz
+INFO      P3  VDD_MIPI pin 73, over ground: |Z| 246 / 35 / 287 / 583 mOhm at 1 / 10 / 50 / 100 MHz
+            C224 1uF 1.2 mm 0 vias 0.6/0.6 nH
+
+Summary: 5 PASS, 0 FAIL, 19 INFO. Not covered: under 100 kHz (the converter's loop), tracks between pad, via and pin on the plane rails, the planes themselves, the C5 module's own capacitors, tolerance, temperature, the P4's own capacitance on its rails. Measure the rails with a scope on the prototype.

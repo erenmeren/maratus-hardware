@@ -56,3 +56,9 @@ def build(s):
     }, "Package_TO_SOT_SMD:SOT-23", src="TI TLV803E Table 6-1 DBZ. Independent clamp during 3V3 ramp.")
     s.R("470R", "C5_SUP_RESET_N", "C5_EN", ref="R319")
     s.C("100nF", "3V3", ref="C305")
+
+    s.group("3V3 bulk at the module and regulator for TX load steps")
+    for ref in ("C306", "C307", "C308"):
+        s.C("22uF 25V", "3V3", ref=ref, fp=C0805, src="TPS62130 Table 9-2. Verify total biased capacitance and inrush.")
+    for ref in ("C309", "C310"):
+        s.C("100nF", "3V3", ref=ref, src="High-frequency local bypass beside the C5 bulk branches C306 and C307")
