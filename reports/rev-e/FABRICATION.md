@@ -1,6 +1,6 @@
 # Maratus • PCB revision E • Assembly E1 • Prototype RFQ and CAM instructions
 
-Please quote three separate jobs. Each Gerber ZIP describes one board. Return the panel drawing, stack-up, solder mask and stencil previews, impedance proposal and placement preview for approval before fabrication. No part substitutions or changes to the finished outline, pad geometry or controlled traces without review.
+Please quote **five finished single boards per job**. These are three separate jobs, five complete sets in total. Confirm the finished quantity and any supplier minimum before panel setup. Each Gerber ZIP describes one board. Return the panel drawing, stack-up, solder mask and stencil previews, impedance proposal and placement preview for approval before fabrication. No part substitutions or changes to the finished outline, pad geometry or controlled traces without review.
 
 | Job | Finished profile envelope (mm) | FR-4 | Assembly per board |
 |---|---|---|---|
@@ -10,7 +10,13 @@ Please quote three separate jobs. Each Gerber ZIP describes one board. Return th
 
 - Route on the centre of Edge.Cuts. The 0.10 mm profile line adds 0.10 mm to KiCad job bounding boxes. Keep all cutouts and tabs. Use separate PTH and NPTH files. Confirm finished dimensions and the two asymmetric Ø2.20 mm NPTH holes on dock-contact. Use ENIG for this quote. KiCad's unspecified finish field is not a request for bare copper. Electrical net testing on all boards.
 - For core and dock-base, specify **epoxy-filled, planarized and copper-capped vias in pad**. Check all pad overlaps, including off-centre ones. Confirm mask dams, 0.20 mm wide lands, 0.35 mm IC pitch, 0201 assembly, stencil release, thin traces and clearance. Report any proposed changes.
-- For both PCBA jobs please add breakaway process rails at least 5 mm wide, tooling holes and fiducials. Use fiducials on both assembled faces of dock-base. Panelize dock-base to meet the 70 × 70 mm minimum, e.g. a 2 × 3 array before rails. Confirm connector clearance, tab placement, routing and depanelization. Keep rails and tabs clear of connector overhangs, cutouts, copper and antenna/board extensions. Supply separated boards. BOM and placement files are per single PCB in mm, with Y positive up. Replicate placements with the panel. Confirm pin 1, rotation, polarity and bottom orientation.
+- For both PCBA jobs please add breakaway process rails at least 5 mm wide, tooling holes and fiducials. Use fiducials on both assembled faces of dock-base. Use enlarged breakaway rails or a supplier working panel to meet the 70 × 70 mm Standard PCBA handling minimum for dock-base. Confirm the carrier design without changing the finished order quantity. Confirm connector clearance, tab placement, routing and depanelization. Keep rails and tabs clear of connector overhangs, cutouts, copper and antenna/board extensions. Supply separated boards. BOM and placement files are per single PCB in mm, with Y positive up. Replicate placements with the panel. Confirm pin 1, rotation, polarity and bottom orientation.
+
+## Electrical test and first article
+
+- Please compare the CAM netlist with the matching IPC-D-356A .d356 file in each job folder. Use the board outline and drill coordinates to register the files. Report any discrepancies and test all 15 bare PCBs for opens and shorts before assembly. Return the test results with the board lot IDs. Keep the test files separate from the Gerber layers.
+- The five-set manufacturing archive includes pin-reference.csv for inspection. X and Y use the unmirrored top-view coordinates of the single-board CPL, in mm. Check PCB pad 1 (A1 for USB-C), pin markings, diode polarity and bottom-side mirroring against your actual library. Use the matching BOM and CPL for placement.
+- Please confirm whether you can provide first-article photos, AOI and X-ray of hidden joints including the exposed P4 pad and power ICs before placing the remaining boards. Quote any additional fee or minimum first. No powered testing without the agreed fixture, loads and procedure.
 
 ## Impedance control for core and dock-base
 

@@ -6,6 +6,8 @@
 
 **E1 sipariş dosyaları.** [Arşiv doğrulama kaydı](release.txt) `5ddf2f8` ile E1 arasında üç kartın bakır, maske, delik ve profil çıktılarının değişmediğini gösterir. R709 yeni dizgi listesindedir. [İngilizce üretici talimatı](FABRICATION.md) ve [Türkçe sipariş notları](CAM.md) aynı setle kullanılmalı. Panel tasarımını ve üretici onayını bekleyin. [Baskı kontrolü](print.txt) 14 STL dosyasını kapsar. Yedi tuş deneme kopyasının her birinden çakışan iki köşesi olan sıfır alanlı tek üçgen çıkarıldı. CAD katıları değişmedi.
 
+[Beş takımın kabul tablosu](pilot-5.md) ve [Gerber bağlantı doğrulaması](cam-5.txt) sipariş öncesi son kontroldür. 1.046 şema ucu ve buzzer'ın iki mekanik pedi eşleştirildi. Üç kartın toplam 731 delik ve 1.025 SMD noktası incelendi. Kart başına tekil dosyalar kullanıldı.
+
 ## 1. Ters montaj
 
 ![Temas kartının yaylı yüzü ve besleme kolları](contact-map.svg)

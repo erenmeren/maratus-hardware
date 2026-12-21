@@ -25,6 +25,12 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 - [Prototip imalat paketi](reports/rev-e/CAM.md) için doğrulama ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e1.zip` içinde üç ayrı Gerber, dizgi, şema PDF, STEP ve baskı seti var. Core Gerber'i boş bırakılacak üç parçanın açıklıkları çıkarılmış üst şablonu içerir. Sipariş için yalnız `out/fab/rev-e1/` altındaki kart arşivlerini kullanın.
 - [Değişiklikler ve testler](reports/rev-e/README.md) · [Üretim çıktısı kontrolü](reports/rev-e/revision.txt) · [Ters takma deneyi](reports/rev-e/keying.txt)
 
+## Beş takımlık ilk sipariş
+
+[Üretim ve kabul kontrolü](reports/rev-e/pilot-5.md) • [Gerber bağlantı doğrulaması](reports/rev-e/cam-5.txt) • [Üretici talimatı](reports/rev-e/FABRICATION.md)
+
+E1 paketi üzerinden `tools/reve_cam.py` yeni IPC-D-356A dosyaları üretir. Kontroller geçerse `out/fab/maratus-rev-e1-5sets.zip` oluşturulur. Üç ayrı iş için yalnız üreticiye gereken dosyalar, elektrik testi listeleri ve pin yönleri bulunur. Gerber arşivlerini ayrı ayrı yükleyin. Her karttan beş bitmiş adet isteyin.
+
 ## Baskı öncesi karar
 
 [Denetim ve ham sonuçlar](reports/rev-e/README.md) • [İlk enerji ve kabul planı](docs/rev-e-bringup.md) • [Tedarik kaydı](reports/rev-e/sourcing.csv)
