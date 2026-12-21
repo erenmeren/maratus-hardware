@@ -1,0 +1,18 @@
+PASS E1 kit. All 47 files with matching SHA256 and local copies.
+PASS vs 5ddf2f8 local assembly export. Only Core R709 changed, manual parts identical.
+PASS core 8 copper layers. Matching Rev E copper, mask, silk, outline and PTH/NPTH tool paths after date removal.
+PASS populated Core stencil embedded, 799 flashes, R314/R315/R508 omitted, same artwork as the previous separate fitted stencil.
+PASS core BOM, MPN, LCSC and CPL. Front 227 back 0. Placement files unchanged.
+PASS dock-base 4 copper layers. Matching Rev E copper, mask, silk, outline and PTH/NPTH tool paths after date removal.
+PASS dock-base BOM, MPN, LCSC and CPL. Front 32 back 16. Placement files unchanged.
+PASS dock-contact 2 copper layers. Matching Rev E copper, mask, silk, outline and PTH/NPTH tool paths after date removal.
+PASS 14 fitted spring positions, no automated contact-board placements.
+PASS PDF text extraction, three schematics, Core R709 value.
+PASS 14 released STL files. Positive signed volume, no repeated triangle vertices, closed oriented edges.
+Local digital checks only. Fabricator CAM review and physical prototype tests pending.
+
+SHA256 of the local E1 handoff, 2026-12-21. Regeneration can change KiCad timestamps.
+4783a4bb5a4f70ffc5d470e36ae81b3421195333baced938f4903d579693b499  out/fab/maratus-rev-e1.zip
+3f45ac998925c48dc9bdda3b1e407a70ee2f3a1f8e218367101bb15e30db74d6  out/fab/rev-e1/core/maratus-core-gerber.zip
+bb38aa760c1cf2d25e3414db4888b343911e8c5f8cf723d6591d42f4f65b0003  out/fab/rev-e1/dock-base/maratus-dock-base-gerber.zip
+5cd0b5df94cdc657828bbcc8a93846c1b95ce2cf3257fd2f3a3f377601b440cc  out/fab/rev-e1/dock-contact/maratus-dock-contact-gerber.zip

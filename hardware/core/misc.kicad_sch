@@ -4214,7 +4214,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.01k 0.1%"
+		(property "Value" "3.92k 0.1%"
 			(at 238.76 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5350,7 +5350,7 @@
 				)
 			)
 		)
-		(property "Source" "TI TPS3700 DDC pinout. Comparator B sinks OE when J1 exceeds 4.60 V nominal."
+		(property "Source" "TI TPS3700 DDC pinout. Comparator B sinks OE when J1 exceeds 3.62 V nominal."
 			(at 293.37 106.68 0)
 			(hide yes)
 			(show_name no)

@@ -21,8 +21,8 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 [Temas kartını](hardware/dock-contact/maratus-dock-contact.kicad_pcb), [14 delikli kartuşu](mechanical/dock/maratus-rev-e-contacts-print.stl), [gövdeyi](mechanical/dock/maratus-rev-e-shell.stl), [çekmeceyi](mechanical/dock/maratus-rev-e-drawer.stl) ve [taban plakasını](mechanical/dock/maratus-rev-e-plate.stl) birlikte kullanın. Eski simetrik parçalar, güç ucunu USB hattına getirebilecek ters montaja izin verebilir. Önce [yön ve süreklilik denetimini](docs/rev-e-bringup.md) enerjisiz yapın.
 
 - Dock tabanı iki yüz otomatik dizgi ister. Ön yüzde 32, arka yüzde 16 yerleşim var. J2 ve J3 elle takılır.
-- Core'da TP501, U17'nin PHY_3V3 çıkışıdır. 2,20 mm yanındaki TP502 topraktır. Servis VBUS bölücüsü R708/R709 için 31,6 / 3,01 kΩ, her ikisi %0,1.
-- [Üretim önizlemesi](reports/rev-e/CAM.md) için denetim ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e-prototype.zip` kartlara ait Gerber, dizgi, şema PDF, ayrı Core üst şablonu, STEP ve dört STL içerir.
+- Core'da TP501, U17'nin PHY_3V3 çıkışıdır. 2,20 mm yanındaki TP502 topraktır. **E1 dizgisinde** R708 31,6 kΩ, R709 3,92 kΩ, her ikisi %0,1 ve 25 ppm/K. R709 için Vishay TNPW04023K92BEED / C4000048 kullanın. PCB Rev E kaldı. Eski `5ddf2f8` malzeme listesini kullanmayın.
+- [Prototip imalat paketi](reports/rev-e/CAM.md) için doğrulama ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e1.zip` içinde üç ayrı Gerber, dizgi, şema PDF, STEP ve baskı seti var. Core Gerber'i boş bırakılacak üç parçanın açıklıkları çıkarılmış üst şablonu içerir. Sipariş için yalnız `out/fab/rev-e1/` altındaki kart arşivlerini kullanın.
 - [Değişiklikler ve testler](reports/rev-e/README.md) · [Üretim çıktısı kontrolü](reports/rev-e/revision.txt) · [Ters takma deneyi](reports/rev-e/keying.txt)
 
 ## Baskı öncesi karar

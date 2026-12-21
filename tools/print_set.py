@@ -12,6 +12,7 @@ left out. Run tools/enclosure.py and tools/dock_print.py first.
 import pathlib
 import shutil
 import sys
+from reve_mesh import check
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MECH = ROOT / "mechanical"
@@ -31,15 +32,15 @@ PARTS = {
 README = """# Maratus print files
 
 `lens/`: the Core (Startek panel, lens body, 13.29 mm thick, 20 gold contacts at the bottom of the back, USB-C in
-the middle of the bottom edge) and its Dock, D TILE. `contact-test/`: the test print for the rear contacts
-(`tools/contact_test_print.py`).
+the middle of the bottom edge) and its Dock, D TILE. The optional rear-contact test fixture is generated separately
+by `tools/contact_test_print.py`.
 
 | File | Part | Notes |
 | --- | --- | --- |
 | `core-body.stl` | Core body | Two 10 x 2 mm magnets glued into its floor from the inside. |
 | `core-plug-lock.stl`, `core-plug-usb.stl` | Plugs | Soft material (TPU). |
 | `core-key-175.stl` ... `core-key-205.stl` | Rear key, seven trials | The first that does not rattle on the switch (the number is the switch height it is made for, in 1/100 mm). |
-| `dock-contacts.stl` | Contact cartridge | Print face down (as the file lies). 20 BWCD spring pins on their board, screwed on from the board's back (two M2 x 4 self-tapping); then into the Dock's pocket with two countersunk M2 x 6 from the front. |
+| `dock-contacts.stl` | Contact cartridge | Print face down (as the file lies). Fit 14 BWCD spring pins. Leave P108, P109, P205, P206, P207 and P209 empty. Looking at the springs, H1 is on the left. Secure the board from behind with two M2 x 4 self-tapping screws and the keyed cartridge from the front with two countersunk M2 x 6 screws. |
 | `tile-shell.stl` | D TILE shell | Print standing on its open bottom; supports inside the sloped top. |
 | `tile-plate.stl` | D TILE base plate | Orange. Four countersunk M2 screws into the shell, two into the drawer. |
 | `tile-drawer.stl` | D TILE port drawer | |
@@ -65,7 +66,8 @@ def main():
             src = sources[kind] / file
             assert src.exists(), f"missing {src}: run the generator first"
             shutil.copy2(src, out / name)
-        print(f"{out}: {len(PARTS)} files")
+            check(out / name, clean_key=name.startswith("core-key-"))
+        print(f"{body}: {len(PARTS)} print files")
     (DEST / "README.md").write_text(README)
 
 

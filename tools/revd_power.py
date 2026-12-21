@@ -26,8 +26,8 @@ def corners():
     print('Static corners at initial resistor tolerance, unspecified effects omitted')
     divider('U6 OVP rising ', 22600,4990,1.01,1.10,100)
     divider('U6 OVP falling', 22600,4990,.99,1.09,100)
-    divider('U15 isolate release',31600,3010,.396,.404,15)
-    divider('U15 disconnect     ',31600,3010,.387,.400,15)
+    divider('U15 isolate release',31600,3920,.396,.404,15)
+    divider('U15 disconnect     ',31600,3920,.387,.400,15)
     divider('U13 PWM, Vin >= Vo+1V',31600,10100,.7856,.8144,100)
     low, high = divider('U13 PSM spec, C=22uF ',31600,10100,.7816,.8224,100)
     divider('U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor',31600,10100,

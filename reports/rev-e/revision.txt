@@ -3,11 +3,16 @@ PASS Dock back paste Gerber references match 16 placements.
 PASS Dock front paste Gerber references match 32 placements.
 PASS Rev E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.
 PASS R708, R709, R103 and L401 fitted MPNs and codes.
-PASS U15 attach, |dT| 0 K, 4.5446 to 4.6543 V.
-PASS U15 detach, |dT| 0 K, 4.4413 to 4.6082 V.
-PASS U15 attach, |dT| 100 K, 4.5239 to 4.6756 V.
-PASS U15 detach, |dT| 100 K, 4.4210 to 4.6293 V.
-Static scenario. 0.1%, 25 ppm/K, ±15 nA. No guarantee for transients or host enumeration.
+PASS J1, D701, U15 comparator B, U14 active-low OE, USB D+/D- and P4 IO4 supply.
+PASS U15 |dT| 0 K, attach 3.58139..3.66773 V, detach 3.49999..3.63142 V.
+PASS U15 |dT| 65 K, attach 3.57106..3.67835 V, detach 3.48989..3.64194 V.
+PASS U15 |dT| 100 K, attach 3.56550..3.68409 V, detach 3.48446..3.64762 V.
+Worst static headroom in mV: session 315.9, detach 22.4, D701 135.0.
+PASS J1 gate, 4.75 V source, 1.338 A, VBUS 4.415 V, 5V_SYS 4.302 V.
+PASS J1 gate, 5.00 V source, 1.272 A, VBUS 4.682 V, 5V_SYS 4.574 V.
+PASS negative cases: 3010 and 3400 ohms rejected on both USB windows, 4990 on D701 guard.
+Static sensitivity only. 0.1%, 25 ppm/K, ±15 nA. Check actual current permission, rail dynamics,
+USB enumeration, reverse current and Type-C state transitions with a prototype.
 PASS U17.5 to TP501 2.480 mm, TP501 to GND TP502 2.200 mm.
 PASS shield to other copper F.Cu 0.512000 mm. Project minimum 0.500 mm.
 PASS shield to other copper In1.Cu 0.500499 mm. Project minimum 0.500 mm.

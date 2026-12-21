@@ -1,8 +1,8 @@
 Static corners at initial resistor tolerance, unspecified effects omitted
 U6 OVP rising   5.5730..6.0942 V
 U6 OVP falling  5.4626..6.0388 V
-U15 isolate release  4.5446..4.6543 V
-U15 disconnect       4.4413..4.6082 V
+U15 isolate release  3.5814..3.6677 V
+U15 disconnect       3.5000..3.6314 V
 U13 PWM, Vin >= Vo+1V  3.2354..3.3707 V
 U13 PSM spec, C=22uF   3.2190..3.4038 V
 U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor  3.2110..3.4122 V

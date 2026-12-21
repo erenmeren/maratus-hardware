@@ -4,6 +4,8 @@
 
 [Şartname](../../docs/design-spec.md) · [Yerleşim](../../docs/layout-brief.md) · [Numune planı](../../docs/rev-e-bringup.md) · [PCB özetleri](boards.sha256) · [Mekanik dosya özetleri](mechanical.sha256)
 
+**E1 sipariş dosyaları.** [Arşiv doğrulama kaydı](release.txt) `5ddf2f8` ile E1 arasında üç kartın bakır, maske, delik ve profil çıktılarının değişmediğini gösterir. R709 yeni dizgi listesindedir. [İngilizce üretici talimatı](FABRICATION.md) ve [Türkçe sipariş notları](CAM.md) aynı setle kullanılmalı. Panel tasarımını ve üretici onayını bekleyin. [Baskı kontrolü](print.txt) 14 STL dosyasını kapsar. Yedi tuş deneme kopyasının her birinden çakışan iki köşesi olan sıfır alanlı tek üçgen çıkarıldı. CAD katıları değişmedi.
+
 ## 1. Ters montaj
 
 ![Temas kartının yaylı yüzü ve besleme kolları](contact-map.svg)
@@ -16,16 +18,20 @@ P202 ters takıldığında 5 V kolu Core P1.a9 üzerinden ACC_USB_DN hattına ul
 
 ## 2. Servis portunun VBUS algılaması
 
-R708 31,6 kΩ olarak kaldı. R709 için 3,01 kΩ seçildi. İkisi de [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 0402, %0,1 ve 25 ppm/K. [TPS3700 s.6](../../docs/reference/tps3700.pdf#page=6) B karşılaştırıcısı yükselirken 396–404 mV, düşerken 387–400 mV sınırlarına sahip. U14 [TS3USB31E](../../docs/reference/ts3usb31e.pdf) veri yolunu OE düşükken bağlar.
+**E1 dizgisi.** R708 [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 31,6 kΩ, R709 [Vishay TNPW04023K92BEED](../../docs/reference/vishay_tnpw_e3.pdf) 3,92 kΩ (C4000048). İkisi de 0402, %0,1 ve 25 ppm/K. [TPS3700 s.6](../../docs/reference/tps3700.pdf#page=6) B karşılaştırıcısı yükselirken 396–404 mV, düşerken 387–400 mV sınırlarına sahip. [TS3USB31E](../../docs/reference/ts3usb31e.pdf) U14 veri yolunu OE düşükken bağlar. Bakır ve katman yapısı Rev E ile aynı.
 
-Hesap `VBUS = VIT × (1 + R708/R709) + IIN × R708`. [Sonuçlar](revision.txt) iki direncin tolerans ve sıcaklık sapmalarının ters yönlü olmasına izin verir. ±15 nA değeri veri sayfasında 0,1 V girişte verildiği için eşikte bir duyarlılık varsayımıdır.
+Hesap `VBUS = VIT × (1 + R708/R709) + IIN × R708`. [Testler](revision.txt) iki direncin başlangıç toleransı ve sıcaklık sapmalarını bağımsız ele alır. ±15 nA giriş akımı 0,1 V'ta belirtildiği için eşikte duyarlılık varsayımıdır. 100 K sapma bir sınır hesabıdır.
 
 | Koşul | Veri bağlanır | Veri ayrılır |
 |---|---|---|
-| Başlangıç toleransı ve giriş akımı | 4,545–4,654 V | 4,441–4,608 V |
-| Ek olarak 100 K sıcaklık farkı | 4,524–4,676 V | 4,421–4,629 V |
+| Başlangıç toleransı ve giriş akımı | 3,581–3,668 V | 3,500–3,631 V |
+| Ek olarak 100 K sıcaklık farkı | 3,566–3,684 V | 3,484–3,648 V |
 
-[Espressif'in kendinden beslemeli USB cihazı kılavuzundan](https://docs.espressif.com/projects/esp-usb/en/latest/esp32p4/usb_device.html) 4,35–4,75 V aralığını proje hedefi aldık. Bu kılavuz TinyUSB içindir. GPIO24/25 Serial/JTAG anahtarının çalışmasını ayrıca doğrulamak gerekiyor. 4,99 kΩ ile yaklaşık 2,93 V'a inen nominal eşik, Dock beslemesinde VBUS kaybolurken veriyi gereğinden uzun süre bağlı tutar. Düşük gerilimli kabloyla servis erişimi garanti edilmez. Numunede iki yönlü gerilim taraması ve programlama yapılmalı.
+1. [USB 2.0 Connect Timing ECN](https://www.usb.org/document-library/usb-20-specification) Tablo 7-7 oturum eşiği 0,8–4,0 V. Yükselişte üst sınıra 316 mV kalır. Önceki 3,01 kΩ ve 3,40 kΩ bu hedefi kaçırır. [Espressif'in TinyUSB açıklamasındaki](https://docs.espressif.com/projects/esp-usb/en/latest/esp32p4/usb_device.html) 4,35–4,75 V aralığını Serial/JTAG anahtarına zorunlu tutan eski kabul testi kaldırıldı.
+2. [USB Type-C 2.5](https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25) Tablo 4-3 ve §4.5.2.2.5.2 uyarınca 5 V alıcısının 0,8–3,67 V ayrılma aralığı veri anahtarı için de proje hedefi seçildi. En dar pay **22 mV**. U15'in tek görevi veri anahtarını sürmek. Type-C durum geçişleri ve zamanlama ayrıca ölçülmeli.
+3. Dock beslemesinde [P4 GPIO25](../../docs/reference/esp32-p4_datasheet_en.pdf) D+ üzerinden [D701.5](../../docs/reference/usblc6-2.pdf) VBUS'a akım verebilir. Diyot düşümü sıfır varsayıldığında bile ayrılma alt sınırı U17'nin 3,3495 V statik üst sınırını 135 mV geçer. 4,99 kΩ bu payı sağlamaz. Bu hesap başka kaçakları, çınlamayı veya [TPS2121](../../docs/reference/tps2121.pdf) geçişlerini sınırlamaz. USB 2.0 §7.2.1 için geri akım ayrıca ölçülmeli.
+
+Yalnız J1 ile tam ışık ve ses örneği, 4,75 V kaynak, 0,25 Ω kablo, 85 mΩ seçici ve %85 verim varsayımıyla 1,338 A, J1'de 4,415 V, 5V_SYS üzerinde 4,302 V verir. Bu akım ancak kaynak izin veriyorsa kullanılabilir. [Numune planı](../../docs/rev-e-bringup.md) bağlantı ve kablo çıkarma testlerini kapsar.
 
 ## 3. Kılıf, ölçüm ve sipariş
 
@@ -39,7 +45,7 @@ Hesap `VBUS = VIT × (1 + R708/R709) + IIN × R708`. [Sonuçlar](revision.txt) i
 
 [Stok taramasında](sourcing.csv) 85 kodun 82'si stokta göründü. R709, R103 ve L401 buna dahil. **ESP32-P4NRW32X C54540373, R111/R113 C20014212 ve R120 C4306675** stokta görünmedi. Bu durum kamuya açık katalog sayfasından alındı. Satın alınabilir adet ve teslim tarihi teyit edilmedi. İşlemci revizyonu, direnç toleransı veya sıcaklık katsayısını doğrulamadan muadil kullanmayın.
 
-Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu üç ayak izine açıklık var. [Ek üst yüz şablonu](revision.txt) yalnız bu altı açıklığı çıkarır. Dizilecek 227 parça için 799 açıklık standart çıktıyla karşılaştırıldı. [CAM notları](CAM.md) iki dosyanın kullanımını açıklar.
+Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu üç ayak izine açıklık var. [Ek üst yüz şablonu](revision.txt) yalnız bu altı açıklığı çıkarır. Dizilecek 227 parça için 799 açıklık standart çıktıyla karşılaştırıldı. E1 sipariş arşivinde [doğrulanan şablon](CAM.md) doğrudan standart katmanın yerini alır.
 
 [Üretici incelemesi](factory.txt) için Core 215 ve tabanda 60 via merkezi SMD bakırı içinde. Düzlemsel dolgu ve kapama, gerçek yığın, empedans kuponları, maske ve dar pedler için CAM onayı alın. [Ek delik taraması](dfm.txt) üç kartta temiz. [KiCad çıkışıyla](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) konumlar, açılar ve yüzler eşleştirildi. Üreticinin fiziksel pin 1 ve polarite önizlemesini ayrıca kontrol edin.
 

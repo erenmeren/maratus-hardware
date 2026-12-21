@@ -76,7 +76,7 @@ PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066
 4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692734,RESI,PTFR0402B4K99P9,,,2026-12-21,"Thin film, 25 ppm/K, 60 mW"
 31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
 10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
-3.01k 0.1%,Resistor_SMD:R_0402_1005Metric,C852757,YAGEO,RT0402BRD073K01L,,,2026-12-21,25 ppm/K thin film. Verify JLC stock before release
+3.92k 0.1%,Resistor_SMD:R_0402_1005Metric,C4000048,Vishay,TNPW04023K92BEED,,,2026-12-21,25 ppm/K thin film. Verify JLC stock before release
 TLV803EA29DBZR,Package_TO_SOT_SMD:SOT-23,C1852114,Texas Instruments,TLV803EA29DBZR,,,2026-12-20,Verify JLC stock before release
 TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,C33002,Texas Instruments,TPS3700DDCR,,,2026-12-20,Verify JLC stock before release
 TS3USB31ERSER,maratus:TI_RSE0008A,C967436,Texas Instruments,TS3USB31ERSER,,,2026-12-20,Verify JLC stock before release

@@ -52,7 +52,7 @@ def build(s):
     s.R("10k", "3V3", "USB_ISOLATE", ref="R707")
     s.part("U15", "maratus:TPS3700DDC", "TPS3700DDCR", {
         "1": NC, "2": "GND", "3": "GND", "4": "VBUS_DIV", "5": "3V3", "6": "USB_ISOLATE",
-    }, "Package_TO_SOT_SMD:SOT-23-6", src="TI TPS3700 DDC pinout. Comparator B sinks OE when J1 exceeds 4.60 V nominal.")
+    }, "Package_TO_SOT_SMD:SOT-23-6", src="TI TPS3700 DDC pinout. Comparator B sinks OE when J1 exceeds 3.62 V nominal.")
     s.C("100nF", "3V3", ref="C704")
     s.R("31.6k 0.1%", "VBUS", "VBUS_DIV", ref="R708")
-    s.R("3.01k 0.1%", "VBUS_DIV", "GND", ref="R709")
+    s.R("3.92k 0.1%", "VBUS_DIV", "GND", ref="R709")

@@ -65,18 +65,82 @@ def separation(b):
         print(f'PASS shield to other copper {b.GetLayerName(layer)} {low / 1e6:.6f} mm. Project minimum 0.500 mm.')
 
 
-def service(upper, lower):
-    # TI TPS3700 electrical characteristics, INB-. Include a sensitivity case
-    # for the input current (specified at 0.1 V) and independent resistor TCRs.
-    for dt in (0, 100):
-        def extremes(r):
-            return [r * (1 + e * .001) * (1 + s * 25e-6 * dt) for e, s in product((-1, 1), repeat=2)]
-        for slope, trip in [('attach', (.396, .404)), ('detach', (.387, .400))]:
-            voltages = [v * (1 + a/b) + i*a for v, a, b, i in
-                        product(trip, extremes(upper), extremes(lower), (-15e-9, 15e-9))]
-            require(4.35 < min(voltages) <= max(voltages) < 4.75, (slope, min(voltages), max(voltages)))
-            print(f'PASS U15 {slope}, |dT| {dt} K, {min(voltages):.4f} to {max(voltages):.4f} V.')
-    print('Static scenario. 0.1%, 25 ppm/K, ±15 nA. No guarantee for transients or host enumeration.')
+def thresholds(upper, lower, dt):
+    # TPS3700 p.6, INB-. +/-15 nA at VI=0.1 V is a sensitivity case at trip.
+    def extremes(r):
+        return [r * (1 + e * .001) * (1 + s * 25e-6 * dt) for e, s in product((-1, 1), repeat=2)]
+
+    def band(trip):
+        vs = [v * (1 + a/b) + i*a for v, a, b, i in
+              product(trip, extremes(upper), extremes(lower), (-15e-9, 15e-9))]
+        return min(vs), max(vs)
+
+    return band((.396, .404)), band((.387, .400))
+
+
+def violations(rise, fall):
+    # USB 2.0 Connect Timing ECN, Table 7-7: peripheral session valid.
+    # Type-C 2.5 Table 4-3: adopt the 5 V sink detach window for the data switch.
+    # U15 does not implement the Type-C state machine. The last bound is a
+    # local guard against a D+ pull-up feeding D701.5 with the Dock powered.
+    return {name for name, ok in [
+        ('session', .8 <= rise[0] <= rise[1] <= 4.0),
+        ('detach', .8 <= fall[0] <= fall[1] <= 3.67),
+        ('D701', fall[0] > 3.30 * 1.015),
+    ] if not ok}
+
+
+def service(core, upper, lower):
+    # Verify the specific circuit that the threshold calculation assumes.
+    for ref, value in [('U15','TPS3700DDCR'), ('U14','TS3USB31ERSER'), ('D701','USBLC6-2SC6'),
+                       ('U17','TPS7A2033PDBVR'), ('R707','10k'), ('R701','22R'), ('R702','22R')]:
+        fp = core.FindFootprintByReference(ref)
+        require(fp and not fp.IsDNP() and fp.GetValue() == value, (ref, value))
+    paths = {
+        'VBUS': 'J1.A4 J1.A9 J1.B4 J1.B9 D701.5 R708.1 R113.1 U6.2 C101.1',
+        '/misc/VBUS_DIV': 'R708.2 R709.1 U15.4',
+        'GND': 'R709.2 D701.2 U15.2 U15.3 U14.4',
+        '3V3': 'R707.1 U15.5 U14.8',
+        '/misc/USB_ISOLATE': 'U15.6 U14.1 R707.2',
+        '/USBC_CONN_DP': 'D701.1 D701.6 J1.A6 J1.B6 U14.2',
+        '/USBC_CONN_DN': 'D701.3 D701.4 J1.A7 J1.B7 U14.6',
+        '/misc/USB_LINK_DP': 'U14.3 R701.1',
+        '/misc/USB_LINK_DN': 'U14.5 R702.1',
+        '/USBC_DP': 'R701.2 U1.53',
+        '/USBC_DN': 'R702.2 U1.52',
+        'PHY_3V3': 'U1.62 U17.5 TP501.1',
+    }
+    for net, pins in paths.items():
+        for key in pins.split():
+            ref, number = key.split('.')
+            pad = core.FindFootprintByReference(ref).FindPadByNumber(number)
+            require(pad and pad.GetNetname() == net, (key, net))
+    print('PASS J1, D701, U15 comparator B, U14 active-low OE, USB D+/D- and P4 IO4 supply.')
+    for dt in (0, 65, 100):
+        rise, fall = thresholds(upper, lower, dt)
+        bad = violations(rise, fall)
+        require(not bad, (bad, dt, rise, fall))
+        print(f'PASS U15 |dT| {dt} K, attach {rise[0]:.5f}..{rise[1]:.5f} V, '
+              f'detach {fall[0]:.5f}..{fall[1]:.5f} V.')
+    print(f'Worst static headroom in mV: session {(4-rise[1])*1000:.1f}, '
+          f'detach {(3.67-fall[1])*1000:.1f}, D701 {(fall[0]-3.3495)*1000:.1f}.')
+    # Direct J1 power with a suitably rated data source. Cable IR sensitivity
+    # per Type-C 2.5 section 4.4.1. Exclude Dock control current and accessory.
+    from revd_limits import load
+    for source in (4.75, 5.0):
+        vsys = source
+        for _ in range(30):
+            amps = load(vsys, .85, 1., True)
+            vbus = source - .25 * amps
+            vsys = vbus - .085 * amps
+        require(abs(amps-load(vsys, .85, 1., True)) < 1e-6 and amps < 1.5 and
+                vbus > max(rise[1], fall[1]), (source, amps, vbus))
+        print(f'PASS J1 gate, {source:.2f} V source, {amps:.3f} A, VBUS {vbus:.3f} V, 5V_SYS {vsys:.3f} V.')
+    for wrong, expected in [(3010, {'session','detach'}), (3400, {'session','detach'}), (4990, {'D701'})]:
+        require(violations(*thresholds(upper, wrong, 100)) == expected, ('negative case', wrong))
+    print('PASS negative cases: 3010 and 3400 ohms rejected on both USB windows, 4990 on D701 guard.')
+    print('Static sensitivity only. 0.1%, 25 ppm/K, ±15 nA. Check actual current permission, rail dynamics,')
+    print('USB enumeration, reverse current and Type-C state transitions with a prototype.')
 
 
 def stencil(data):
@@ -139,14 +203,14 @@ def check():
     cam(rows)
     for name, ref, value, mpn, code in [
         ('core','R708','31.6k 0.1%','RT0402BRD0731K6L','C852720'),
-        ('core','R709','3.01k 0.1%','RT0402BRD073K01L','C852757'),
+        ('core','R709','3.92k 0.1%','TNPW04023K92BEED','C4000048'),
         ('core','L401','4.7uH LPS4018-472MRC','LPS4018-472MRC','C4153163'),
         ('dock-base','R103','1M 1% HV','RV1206FR-071ML','C706459')]:
         row = rows[name, ref]
         fp = (core if name == 'core' else base).FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
     print('PASS R708, R709, R103 and L401 fitted MPNs and codes.')
-    service(*(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
+    service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:
         fp = core.FindFootprintByReference(ref)

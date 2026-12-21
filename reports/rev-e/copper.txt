@@ -7,7 +7,7 @@ two layers and a via       17.083 mOhm, formula   16.939 mOhm (via 1.914),  +0.8
 check_power.py self-test: worst deviation 6.7 %
 
 Supply check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-21 17:32; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
+File date 2026-12-21 20:51; a calculation at 20 C with nominal copper, hole wall 0.018 mm (assumed); zone fills as saved
 Self-test of the method, worst deviation from the formula: 6.7 %
 
 == VIN: from P1 to U6 1.78 A

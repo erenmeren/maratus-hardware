@@ -250,7 +250,7 @@ def interfaces(core, base, contact):
         ('R120','10.1k 0.1%','BUCK3V3_FB','GND'), ('R409','5.62R 1%','LED_K','GND'),
         ('R506','0R','PHY_CLKO','RMII_REF_CLK'), ('R508','0R','ETH_REFCLK_ALT','RMII_REF_CLK',True),
         ('R513','10k','ETH_PHY_RST_N','GND'), ('R707','10k','3V3','USB_ISOLATE'),
-        ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.01k 0.1%','VBUS_DIV','GND'),
+        ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.92k 0.1%','VBUS_DIV','GND'),
         ('C301','10uF 10V','3V3','GND'), ('C302','100nF','3V3','GND'),
         ('C118','1uF','VIN','GND'), ('C104','22uF 25V','5V_SYS','GND'),
         ('C105','22uF 25V','5V_SYS','GND'), ('C108','22uF 25V','5V_SYS','GND')]:

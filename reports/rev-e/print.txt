@@ -1,0 +1,22 @@
+PASS core-body.stl 18744 facets, every edge has exactly one reversed mate.
+PASS core-plug-lock.stl 1508 facets, every edge has exactly one reversed mate.
+PASS core-plug-usb.stl 1580 facets, every edge has exactly one reversed mate.
+core-key-175.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-175.stl 3738 facets, every edge has exactly one reversed mate.
+core-key-180.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-180.stl 8350 facets, every edge has exactly one reversed mate.
+core-key-185.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-185.stl 7334 facets, every edge has exactly one reversed mate.
+core-key-190.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-190.stl 7098 facets, every edge has exactly one reversed mate.
+core-key-195.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-195.stl 6082 facets, every edge has exactly one reversed mate.
+core-key-200.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-200.stl 7982 facets, every edge has exactly one reversed mate.
+core-key-205.stl omitted 1 zero-area triangle(s) with repeated vertices.
+PASS core-key-205.stl 6966 facets, every edge has exactly one reversed mate.
+PASS dock-contacts.stl 12432 facets, every edge has exactly one reversed mate.
+PASS tile-shell.stl 5130 facets, every edge has exactly one reversed mate.
+PASS tile-plate.stl 4224 facets, every edge has exactly one reversed mate.
+PASS tile-drawer.stl 1456 facets, every edge has exactly one reversed mate.
+lens: 14 print files
