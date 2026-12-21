@@ -1,0 +1,20 @@
+(version 1)
+(rule "Outer layer SMD to track"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Type == 'Track'")
+  (constraint clearance (min 0.10mm)))
+(rule "Different net SMD pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint clearance (min 0.15mm)))
+(rule "Drill to track"
+  (condition "(A.Type == 'Via' || A.Type == 'Pad') && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.20mm)))
+(rule "Plated hole to track"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))
+(rule "Through via drill to other copper"
+  (condition "A.Type == 'Via'")
+  (constraint hole_clearance (min 0.20mm)))
+(rule "Plated component hole to internal copper"
+  (layer inner)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.30mm)))

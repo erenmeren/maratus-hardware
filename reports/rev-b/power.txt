@@ -1,0 +1,42 @@
+Static corners at initial resistor tolerance, unspecified effects omitted
+U6 OVP rising   5.5730..6.0942 V
+U6 OVP falling  5.4626..6.0388 V
+U15 isolate release  4.0686..4.1668 V
+U15 disconnect       3.9762..4.1256 V
+U13 PWM, Vin >= Vo+1V  3.2354..3.3707 V
+U13 PSM spec, C=22uF   3.2190..3.4038 V
+U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor  3.2110..3.4122 V
+U10/U16 falling 3.0184..3.1416 V, max release 3.1887 V
+U6 IN2 -> IN1 nominal 4.604 V, ideal ST, assumed ±40mV comparison 4.277..4.973 V
+U6 IN1 -> IN2 nominal 3.995 V, ideal ST, assumed ±40mV comparison 3.692..4.336 V
+LED current at full duty 36.50..43.57 mA (TA >= 25 C)
+Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
+Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating
+U6 TPS2121 1 A ohmic 0.100 W  +7.2 K
+U6 TPS2121 1.8 A ohmic 0.324 W  +23.5 K
+U6 TPS2121 2 A ohmic 0.400 W  +29.0 K
+Dock U2 or U3 TPS2552 0.9 A ohmic 0.109 W  +20.0 K
+Dock U2 or U3 TPS2552 1.2 A ohmic 0.194 W  +35.5 K
+Dock U2 or U3 TPS2552 1.375 A ohmic 0.255 W  +46.6 K
+U13 3V3 @2A 85% efficiency scenario 1.165 W  +52.4 K
+U13 3V3 @2A 90% efficiency scenario 0.733 W  +33.0 K
+U13 3V3 @2A 95% efficiency scenario 0.347 W  +15.6 K
+U8 BL @40mA 85% efficiency scenario 0.131 W  +34.6 K
+U8 BL @40mA 90% efficiency scenario 0.083 W  +21.8 K
+U8 BL @40mA 95% efficiency scenario 0.039 W  +10.3 K
+Power-path example: 5V at dock, 150mOhm common loss incl Q1, cables/return & PCB,
+50mOhm per harness/contact in addition to switches, balanced paths, U6 100mOhm.
+1 A  VIN 4.758 V  5V_SYS 4.658 V, I3V3 if 90% efficient and no direct loads 1.270 A
+1.8 A  VIN 4.564 V  5V_SYS 4.384 V, I3V3 if 90% efficient and no direct loads 2.152 A
+2 A  VIN 4.515 V  5V_SYS 4.315 V, I3V3 if 90% efficient and no direct loads 2.354 A
+ngspice switch-off scenario. Vmin at 5V_SYS, pre-step 4.60 V, ESR=20mOhm
+Ceff(uF)  I(A)   gap5us    gap10us   gap20us
+      22   1.0   4.3527   4.1254   3.6709
+      22   1.8   4.1548   3.7457   2.9276
+      22   2.0   4.1054   3.6508   2.7417
+      33   1.0   4.4285   4.2769   3.9739
+      33   1.8   4.2912   4.0185   3.4730
+      33   2.0   4.2569   3.9539   3.3478
+      66   1.0   4.5042   4.4285   4.2770
+      66   1.8   4.4276   4.2912   4.0185
+      66   2.0   4.4085   4.2569   3.9539

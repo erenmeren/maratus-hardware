@@ -31,8 +31,8 @@ def build(s):
     s.retire("C207", "R203", "TP221", "TP211")
 
     s.group("U1 ESP32-P4NRW32X (chip revision v3.x) - pad nets from maratus-core-gpio-map.csv")
-    s.part("U1", "PCM_Espressif:ESP32-P4X", "ESP32-P4NRW32X", pads, "PCM_Espressif:ESP32-P4",
-           src="Espressif KiCad library symbol; pin map checked by tools/check_pinmap.py")
+    s.part("U1", "maratus:ESP32-P4X", "ESP32-P4NRW32X", pads, "PCM_Espressif:ESP32-P4",
+           src="Espressif P4X. VDD_ANA and VDD_BAT typed as power inputs per P4 datasheet.")
 
     s.group("Core DCDC U4 - 3V3 to VDD_HP, feedback trimmed by the chip through FB_DCDC")
     s.part("U4", "Regulator_Switching:TLV62569DBV", "TLV62569DBVR", {
@@ -44,7 +44,7 @@ def build(s):
     s.C("22pF", "VDD_HP", "FB_DCDC", src="EV p.2 C53: in parallel with R128")
     s.R("499k 1%", "FB_DCDC", "GND", src="EV p.2 R138: FB node to GND")
     s.C("4.7uF 6.3V", "3V3", fp=C0603, src="EV p.2 C54 at U7 VIN (EV 0R link R127 not fitted here: differs)")
-    s.C("22uF 6.3V", "VDD_HP", fp=C0805, src="EV p.2 C61 at the DCDC output")
+    s.C("22uF 25V", "VDD_HP", fp=C0805, src="EV p.2 C61 at the DCDC output")
     s.flag("VDD_HP")
     s.tp("VDD_HP")
 
@@ -54,13 +54,13 @@ def build(s):
     # value changes; the new ones are C244 to C251. Espressif's values stay on the rails of the P4's own LDOs
     # (VDD_FLASH, VDD_PSRAM, VDD_MIPI, VDDO_4: HDG p.11-12). "differs" marks a departure from the EV board or the HDG.
     PDN = "pdn.md D"
-    io = f"1 uF in place of Espressif's 100 nF: a lone 100 nF resonates with the plane behind the pin's via ({PDN})"
+    io = "Espressif P4 HDG supply bypass, 100 nF"
     hp = (f"4.7 uF at the pin, then Espressif's 100 nF, before the pin's via to the VDD_HP area; C207 (10 uF) gone "
           f"({PDN}, variant A9b): differs")
     s.group("Decoupling - one row per supply pad, nearest first (out/replan/maps/pdn.md section D, 2026-12-14)")
     for net, name, pad, caps in (
-            ("3V3", "VDD_LP", 9, (("C205", C1U, f"EV C83 0.1 uF; {io}"), ("C204", C10U, "EV C87; HDG p.24"))),
-            ("3V3", "VDD_IO_0", 21, (("C206", C1U, f"EV C88 0.1 uF; {io}"),)),
+            ("3V3", "VDD_LP", 9, (("C205", C100N, f"EV C83 0.1 uF; {io}"), ("C204", C10U, "EV C87; HDG p.24"))),
+            ("3V3", "VDD_IO_0", 21, (("C206", C100N, f"EV C88 0.1 uF; {io}"),)),
             ("VDD_HP", "VDD_HP_0", 26, (("C244", C4U7, hp), ("C208", C100N, "EV C86"))),
             ("VDD_FLASH", "VDD_FLASH_IO", 30, (("C209", C1U, "EV C20; HDG p.11"), ("C210", C100N, "EV C25; HDG p.11"))),
             ("VDD_MIPI", "VDD_MIPI_DPHY", 41, (("C213", C1U, f"EV C91; HDG p.11 values, the 1 uF nearest ({PDN})"),
@@ -71,7 +71,7 @@ def build(s):
             ("VDD_HP", "VDD_HP_1", 54, (("C245", C4U7, f"v3.x core supply; {hp}"),
                                         ("C217", C100N, "EV C118; EV 0R link R232 not fitted: differs"))),
             ("VDD_PSRAM", "VDD_PSRAM_0", 59, (("C218", C1U, "EV C104; HDG p.11"), ("C219", C100N, "EV C105; HDG p.11"))),
-            ("3V3", "VDD_IO_4", 62, (("C220", C1U, f"EV C97 0.1 uF; {io}"),)),
+            ("3V3", "VDD_IO_4", 62, (("C220", C100N, f"EV C97 0.1 uF; {io}"),)),
             ("VDD_PSRAM", "VDD_PSRAM_1", 67, (("C246", C1U, f"HDG p.11 pair at this pin too ({PDN}); EV shares the "
                                                              "pad 59 pair: differs"), ("C221", C100N, "HDG p.11"))),
             ("VDD_FLASH", "VDDO_FLASH", 71, (("C222", C1U, "EV C56; HDG p.12"),)),
@@ -84,11 +84,11 @@ def build(s):
             ("VDD_HP", "VDD_HP_2", 76, (("C249", C4U7, hp), ("C227", C100N, "EV C89"))),
             ("3V3", "VDD_DCDCC", 77, (("C250", C1U, f"as pad 75 ({PDN} CORRECTION): differs"),
                                       ("C229", C100N, "EV C96; HDG p.12"), ("C228", C10U, "EV C95; HDG p.24"))),
-            ("3V3", "VDD_IO_5", 85, (("C230", C1U, f"SDIO domain on 3V3, EV feeds it from VDDO_4: differs; {io}"),)),
+            ("3V3", "VDD_IO_5", 85, (("C230", C100N, f"SDIO domain on 3V3, EV feeds it from VDDO_4: differs; {io}"),)),
             ("VDD_HP", "VDD_HP_3", 91, (("C251", C4U7, hp), ("C231", C100N, "EV C94"))),
-            ("3V3", "VDD_IO_6", 96, (("C232", C1U, f"EV C90 0.1 uF; {io}"),)),
-            ("3V3", "VDD_ANA", 101, (("C233", C1U, f"EV C85 0.1 uF; {io}"),)),
-            ("3V3", "VDD_BAT", 102, (("C235", C1U, f"must not float (design-spec 4); EV C84 0.1 uF; {io}"),
+            ("3V3", "VDD_IO_6", 96, (("C232", C100N, f"EV C90 0.1 uF; {io}"),)),
+            ("3V3", "VDD_ANA", 101, (("C233", C100N, f"EV C85 0.1 uF; {io}"),)),
+            ("3V3", "VDD_BAT", 102, (("C235", C100N, f"must not float (design-spec 4); EV C84 0.1 uF; {io}"),
                                      ("C234", C10U, "EV C82; HDG p.11")))):
         for ref, (value, fp), why in caps:
             s.C(value, net, fp=fp, ref=ref, src=f"{name} pad {pad}: {why}", note=f"{name} pad {pad}")
@@ -138,6 +138,6 @@ def build(s):
 
     s.group("MIPI reference resistors and ADC input filters")
     s.R("4.02k 1%", "DSI_REXT", "GND", src="EV p.2; design-spec 4")
-    s.R("4.02k 1%", "CSI_REXT", "GND", dnp=True, src="CSI unused in V1 (HDG p.23: may float). EV fits it: differs")
+    s.R("4.02k 1%", "CSI_REXT", "GND", src="P4 EV board and HDG MIPI reference, fitted even with CSI idle")
     for net in ("ACC_ID_ADC", "VSYS_SENSE", "USBC_CC1_SENSE", "USBC_CC2_SENSE"):
         s.C("100nF", net, src="design-spec 4: 0.1 uF at each ADC pin")

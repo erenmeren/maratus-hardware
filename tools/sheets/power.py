@@ -1,6 +1,6 @@
 """power: USB-C input, rear-pad input, power mux, 3.3 V buck, V_ACC switch, reset supervisor.
 
-Sources (docs/reference/): tps2121.pdf, tps62130.pdf, tps2553.pdf, tps3839.pdf, GCT_USB4105_drawing.pdf,
+Sources (docs/reference/): tps2121.pdf, tps62130.pdf, tps2553.pdf, tlv803e.pdf, GCT_USB4105_drawing.pdf,
 smaj5.0a_vishay.pdf, coilcraft_xal4020.pdf,
 design-spec.md section 3. Page numbers are PDF page indexes.
 Since 2026-12-14 (replan round, out/replan/maps/buck.md section 5 and conclusion) the 3.3 V buck is a TPS62130RGTR,
@@ -54,18 +54,18 @@ def build(s):
     s.R("8.06k 1%", "VIN", "MUX_PR1", src="tps2121.pdf p.26 eq. 13: the divider on PR1")
     s.R("4.99k 1%", "MUX_PR1", "GND")
     s.R("4.99k 1%", "MUX_CP2", "GND")
-    # OVLO = VREF x (22.1+4.99)/4.99 = 5.43 x VREF: 5.48 / 5.75 / 5.97 V for VREF 1.01 / 1.06 / 1.10 V
-    s.R("22.1k 1%", "VIN", "MUX_OV1", src="tps2121.pdf p.23 eq. 6, p.8 VREF 1.01/1.06/1.10 V")
-    s.R("4.99k 1%", "MUX_OV1", "GND")
-    s.R("22.1k 1%", "VBUS", "MUX_OV2")
-    s.R("4.99k 1%", "MUX_OV2", "GND")
+    # OVLO = VREF x (1 + 22.6/4.99). Use 25 ppm/K precision parts for both channels.
+    s.R("22.6k 0.1%", "VIN", "MUX_OV1", src="tps2121.pdf p.23 eq. 6, p.8 VREF 1.01/1.06/1.10 V")
+    s.R("4.99k 0.1%", "MUX_OV1", "GND")
+    s.R("22.6k 0.1%", "VBUS", "MUX_OV2")
+    s.R("4.99k 0.1%", "MUX_OV2", "GND")
     # ILM = 65.2 / R^0.861 (R in kOhm) = 2.50 A typ at 44.2k, 2.0 A at least and 3.0 A at most (p.8). The budget
     # is 1.85 A with the accessory switch at its highest limit; 51.1k (1.7 A at least) was under it until 2026-11-30
     s.R("44.2k 1%", "MUX_ILM", "GND", src="tps2121.pdf p.13 eq. 2, p.8 the 44.2k row; tools/check_transient.py T5")
     s.C("1uF", "MUX_SS", src="tps2121.pdf p.13 Table 9-1: 88 V/s at 5 V; p.25 Figure 10-9 uses 1 uF")
     s.R("10k", "3V3", "PWR_SRC_ST", src="tps2121.pdf p.6: ST pull-up 6-20k. High = IN1 (rear pads) or off, low = USB-C")
-    s.C("22uF 10V", "5V_SYS", fp=C0805)
-    s.C("22uF 10V", "5V_SYS", fp=C0805)
+    s.C("22uF 25V", "5V_SYS", fp=C0805)
+    s.C("22uF 25V", "5V_SYS", fp=C0805)
     s.C("100nF", "5V_SYS")
     s.R("200k 1%", "5V_SYS", "VSYS_SENSE", src="assumption: ratio 1/3, 1.83 V at 5.5 V")
     s.R("100k 1%", "VSYS_SENSE", "GND")
@@ -76,19 +76,19 @@ def build(s):
     # all GND, so they share 5V_SYS and GND here; the layout keeps C116 at pin 10 and the AGND parts at pin 6.
     s.part("U13", "Regulator_Switching:TPS62130", "TPS62130RGTR", {
         "VIN": "5V_SYS", "EN": "5V_SYS", "GND": "GND", "SW": "BUCK3V3_SW", "VOS": "3V3", "FB": "BUCK3V3_FB",
-        "SS/TR": "BUCK3V3_SS", "FSW": "GND", "DEF": "GND", "PG": "GND",
+        "SS/TR": "BUCK3V3_SS", "FSW": "GND", "DEF": "GND", "PG": NC,
     }, "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias",
         src="tps62130.pdf p.3 Table 6-1 pins (SW 1-3, PG 4, FB 5, AGND 6, FSW 7, DEF 8, SS/TR 9, AVIN 10, PVIN 11-12, "
             "EN 13, VOS 14, PGND 15-16, exposed pad); p.4 VIN 3-17 V, 20 V absolute; p.10 DEF low = nominal output, PG "
-            "unused to GND; p.11 FSW low = 2.5 MHz, mandatory at start; p.13 Figure 9-1; layout p.28-29; land pattern "
+            "unused open; p.11 FSW low = 2.5 MHz, mandatory at start; p.13 Figure 9-1; layout p.28-29; land pattern "
             "p.41. VOS by its own trace from the output capacitor")
     s.part("L101", "Device:L", "2.2uH XAL4020-222ME", {"1": "BUCK3V3_SW", "2": "3V3"},
            "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
            src="tps62130.pdf p.14: 2.2 uH at FSW low and low input voltage; coilcraft_xal4020.pdf p.1: 38.7 mOhm max, "
                "5.6 A at 30 % drop")
-    # VOUT = 0.8 V x (1 + 316k/100k) = 3.328 V (3.219 to 3.440 V in PWM with the feedback tolerance of p.5 and 1 % parts)
-    s.R("316k 1%", "3V3", "BUCK3V3_FB", src="tps62130.pdf p.14 eq. 6: VOUT = 0.8 V x (1 + R1/R2), R2 <= 400k")
-    s.R("100k 1%", "BUCK3V3_FB", "GND")
+    # VOUT = 0.8 V x (1 + 31.6/10.1) = 3.303 V nominal
+    s.R("31.6k 0.1%", "3V3", "BUCK3V3_FB", src="tps62130.pdf p.14 eq. 6: VOUT = 0.8 V x (1 + R1/R2), R2 <= 400k")
+    s.R("10.1k 0.1%", "BUCK3V3_FB", "GND")
     # no feed-forward capacitor: the TPS62130 has 25 pF inside (p.17); C107 (6.8 pF, for the TLV62569) went
     s.C("22uF 25V", "5V_SYS", fp=C0805, src="tps62130.pdf p.15: 10 uF sufficient at PVIN; p.13 Table 9-1 C1 10 uF 25 V. "
                                             "22 uF 0805 keeps about 10.7 uF at 5 V (tools/check_transient.py BIAS)")
@@ -97,7 +97,7 @@ def build(s):
                                            "(AVIN) and pin 6 (AGND); the symbol joins AVIN to PVIN")
     s.C("3.3nF", "BUCK3V3_SS", ref="C117", src="tps62130.pdf p.13 Table 9-1 C5 3300 pF; p.16 eq. 10: tSS = CSS x "
                                                "1.25 V / ISS = 1.65 ms. To AGND (pin 6)")
-    s.C("22uF 10V", "3V3", fp=C0805, src="tps62130.pdf p.15: 22 uF recommended; p.14 Table 9-2: 2.2 uH with 10 to "
+    s.C("22uF 25V", "3V3", fp=C0805, src="tps62130.pdf p.15: 22 uF recommended; p.14 Table 9-2: 2.2 uH with 10 to "
                                          "200 uF nominal")
     s.C("100nF", "3V3")
     s.flag("3V3")
@@ -118,12 +118,12 @@ def build(s):
     s.tp("V_ACC")
     s.tp("GND")     # ground for a probe or a programming jig (design-spec section 11 item 8)
 
-    s.group("Reset supervisor U10 - holds P4_EN low until 3V3 is above 2.93 V, then 200 ms")
-    s.part("U10", "Power_Supervisor:TPS3839DBZ", "TPS3839K33DBZ", {
+    s.group("Reset supervisor U10 - holds P4_EN low until 3V3 is above 3.08 V nominal plus hysteresis, then 200 ms nominal")
+    s.part("U10", "maratus:TLV803EA30DBZ", "TLV803EA30DBZR", {
         "VDD": "3V3", "GND": "GND", "~{RESET}": "SUP_RESET_N",
-    }, "Package_TO_SOT_SMD:SOT-23", src="tps3839.pdf p.1 (push-pull, 200 ms), p.4 (K33 = 2.93 V)")
-    # push-pull output: the 1k lets a test jig or the RC on P4_EN pull the line without fighting the supervisor
-    s.R("1k", "SUP_RESET_N", "P4_EN", src="assumption")
+    }, "Package_TO_SOT_SMD:SOT-23", src="TI SLVSES2J Table 6-1 and ordering guide, 3.08 V open drain")
+    # Open drain. R213 and C239 set the release time. Series resistance limits C239 discharge current.
+    s.R("470R", "SUP_RESET_N", "P4_EN", src="470 ohm series into 10k pull-up")
     s.C("100nF", "3V3")
 
     # At the end of the sheet so that the parts above keep their numbers.
@@ -135,3 +135,9 @@ def build(s):
     s.R("5.1k 1%", "3V3", "MUX_CP2", src="tps2121.pdf p.27-28: a fixed reference on CP2 (XREF); 3V3 is the reference here")
     s.R("39.2k 1%", "PWR_SRC_ST", "MUX_PR1", src="tps2121.pdf p.27 Figure 10-12: hysteresis resistor from ST to PR1; "
                                                  "value: tools/check_transient.py T7")
+
+    s.group("J1 configuration channel protection")
+    s.part("D103", "Power_Protection:TPD2E2U06DRL", "TPD2E2U06DRLR", {
+        "1": NC, "2": NC, "3": "USBC_CC1", "4": "GND", "5": "USBC_CC2",
+    }, "Package_TO_SOT_SMD:SOT-553", src="TI SLLSEG9C pin functions, DRL package")
+    s.C("1uF", "VIN", ref="C118", src="U6 IN1 ceramic bypass on the input trace")

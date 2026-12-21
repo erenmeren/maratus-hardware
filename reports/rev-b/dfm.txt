@@ -1,0 +1,11 @@
+core 0.20 mm drill-to-copper probe: 4 findings, unconnected: 0
+  CAM REVIEW Pad A1 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad B12 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad A12 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad B1 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+dock-base 0.20 mm drill-to-copper probe: 4 findings, unconnected: 0
+  CAM REVIEW Pad A1 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad B12 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad A12 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+  CAM REVIEW Pad B1 [GND] of J1 on F.Cu NPTH pad of J1 Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1944 mm)
+dock-contact 0.20 mm drill-to-copper probe: 0 findings, unconnected: 0

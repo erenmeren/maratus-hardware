@@ -71,3 +71,24 @@ ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32
 KMR231G LFS,Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG,C99271,C&K,KMR231GLFS,Extended,0.6045,2026-12-12,"the user key, on the board's back (owner, 2026-12-12): the only SMD part there, so the assembly is two-sided. 3,898 in stock that day. KMR241G LFS (C221682, 4.0 N) fits the same pads. Until 2026-12-12 the B3U-3000P (C963349) at the bottom edge"
 PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066,2026-12-12,"ESD diode on SERVICE_BTN_N beside the user key, on the board's back (owner, 2026-12-01). 29,858 in stock that day"
 20 x Mill-Max 1942-0-00-15-00-00-03-0,maratus:Targets_MillMax-1942_2x10_P3.00mm,,Mill-Max,1942-0-00-15-00-00-03-0,,,,"20 single flat targets, bought by the owner (Digi-Key UK, Mouser UK), soldered by hand from the part side (through-hole, on the back). Until 2026-12-12 Promax NF9642-20PA, never bought"
+470R,Resistor_SMD:R_0402_1005Metric,C966780,UNI-ROYAL,CQ02WGF4700TCE,,,2026-12-20,Verify JLC stock before release
+22.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C20014212,Panasonic,ERA-2VEB2262X,,,2026-12-20,Verify JLC stock before release
+4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C1861689,Panasonic,ERA-2VEB4991X,,,2026-12-20,Verify JLC stock before release
+31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
+10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
+3.40k 0.1%,Resistor_SMD:R_0402_1005Metric,C1704777,Vishay,MCS04020D3401BE100,,,2026-12-20,Verify JLC stock before release
+TLV803EA30DBZR,Package_TO_SOT_SMD:SOT-23,C5218924,Texas Instruments,TLV803EA30DBZR,,,2026-12-20,Verify JLC stock before release
+TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,C33002,Texas Instruments,TPS3700DDCR,,,2026-12-20,Verify JLC stock before release
+TS3USB31ERSER,maratus:TI_RSE0008A,C967436,Texas Instruments,TS3USB31ERSER,,,2026-12-20,Verify JLC stock before release
+4.7uF 16V,Capacitor_SMD:C_0805_2012Metric,C1746,Samsung,CL21A475KOFNNNE,,,2026-12-20,Dock input
+TPD2E2U06DRLR,Package_TO_SOT_SMD:SOT-553,C1972959,Texas Instruments,TPD2E2U06DRLR,,,2026-12-20,CC protection
+1M,Resistor_SMD:R_0402_1005Metric,C26083,UNI-ROYAL,0402WGF1004TCE,,,2026-12-20,Chassis bleed
+1nF 2kV,Capacitor_SMD:C_1206_3216Metric,C23631,Yageo,CC1206KKX7RDBB102,,,2026-12-20,Shield coupling
+STUSB4500LQTR,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm,C506650,STMicroelectronics,STUSB4500LQTR,,,2026-12-20,5 V L variant. Verify supply before release
+TPS2552DBVR,Package_TO_SOT_SMD:SOT-23-6,C46506,Texas Instruments,TPS2552DBVR,,,2026-12-20,Active-low auto-retry without QOD
+20k 1%,Resistor_SMD:R_0402_1005Metric,C25765,UNI-ROYAL,0402WGF2002TCE,,,2026-12-20,Current limit
+AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Alpha and Omega,AO3401A,,,2026-12-20,P-channel
+7499010121A,maratus:RJ45_Wuerth_7499010121A_Edge,,Wurth Elektronik,7499010121A,,,,Hand-fit shielded non-PoE jack
+B8B-PH-K-S,Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,,JST,B8B-PH-K-S(LF)(SN),,,,Hand-fit vertical PH header
+BWCD-L5.0W2.0H2.5,maratus:BWCD_L5_Pogo,,BAT Wireless,BWCD-L5.0W2.0H2.5,,,,Fit 14 contacts in alignment jig. C2826549
+8 wire tail,maratus:Dock_Wires,,JST,PHR-8,,,,Hand fit eight wires and crimp housing. See wiring table

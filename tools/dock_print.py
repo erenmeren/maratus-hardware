@@ -7,13 +7,13 @@ D TILE (owner, 2026-12-13): the Core lies on a wedge of its own outline, 25 degr
   out/tools/cadenv/bin/python tools/dock_print.py  -> mechanical/dock-lens-tile/
 
 Made to print and to try the look and the fit with a printed Core. Inside the Dock:
-- The contacts: 20 BAT WIRELESS BWCD-L5.0W2.0H2.5 spring pins (LCSC C2826549;
+- The contacts: 14 BAT WIRELESS BWCD-L5.0W2.0H2.5 spring pins (LCSC C2826549;
   docs/reference/batwireless_BWCD-L5.0W2.0H2.5.pdf p.5: 5.0 mm free, flange 2.00 mm and 0.50 high, barrel 1.50 mm to
   3.50 mm over its seat, plunger 0.90 mm; 75 +/- 20 g at its working height, which the sheet does not give, nor the
-  stroke) soldered on a contact board 38 x 9 x 1.2 mm (not drawn in KiCad yet), opposite the Core's targets.
+  stroke) soldered on a contact board 38 x 9 x 1.2 mm, opposite the Core's targets.
   Board and pins sit in a printed contact cartridge (`contacts`): a 1.5 mm plate
   with a 1.7 mm hole per pin that holds its barrel upright, and two pillars behind it, onto which the board is
-  screwed on the bench (two M2 x 4 self-tapping screws from its back; 20 pins push it back with about 15 N). The
+  screwed on the bench (two M2 x 4 self-tapping screws from its back; 14 pins nominally exert about 10.3 N). The
   cartridge lies in a pocket of the Dock's face, its face 0.1 mm under the Dock's, held by two countersunk M2 x 6
   from the front, so the board needs no way in from behind. The tips stand 1.0 mm out of the
   Dock's face, so a target 0.10 mm behind the Core's rear face presses each pin 0.9 mm: the geometry of
@@ -58,7 +58,7 @@ GUIDE_T, GUIDE_HOLE = 1.5, 1.7                       # the cartridge's plate ove
 CART_FACE = -0.1                                     # the cartridge's face under the Dock's face
 CART_MAIN, CART_EARS = (39.0, 11.0, 2.0), (49.0, 5.5, 2.7)   # its outline, two rounded rectangles: width, height, r
 CART_SCREWS = (-22.0, 22.0)                          # u of the two countersunk M2 x 6 in its ears
-BOARD = (38.0, 9.0, 1.2)                             # contact board, not drawn: width, height, thickness
+BOARD = (38.0, 9.0, 1.2)                             # contact board: width, height, thickness
 BOARD_SCREWS = (-17.0, 17.0)                         # u of its two M2 screws (on the field's centre line)
 PILLAR = 4.4                                         # their pillars on the cartridge's back
 PEG = (4.3, 0.75, 3.0, 1.3, 0.3)                     # lock-hole peg: diameter and length, nose diameter and length, chamfer
@@ -167,11 +167,14 @@ def front(f, hull):
 
 
 def contact_part(f):
-    """The contact board and its 20 pins, pressed as when the Core is on the Dock (tips on the targets, 0.10 mm
+    """The contact board and its 14 pins, pressed as when the Core is on the Dock (tips on the targets, 0.10 mm
     behind the Core's rear face), for the overlap check."""
     bw, bh, bt = BOARD
     part = box(-bw / 2, CV - bh / 2, SEAT - bt, bw / 2, CV + bh / 2, SEAT)
     for u, v in FIELD:
+        index = round((13.5 - u) / 3) + 1
+        if index in ({8, 9} if v > CV else {5, 6, 7, 9}):
+            continue
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_FLANGE / 2), amount=PIN_FLANGE_H)
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_BARREL / 2), amount=PIN_BARREL_H)
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_PLUNGER / 2), amount=m.TARGET_RECESS - SEAT)

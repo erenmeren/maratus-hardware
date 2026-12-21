@@ -1,20 +1,10 @@
 #!/usr/bin/env python3
-"""Order files for JLCPCB, from the boards as they are (nothing is placed or routed again).
+"""Prepare prototype previews from saved Rev B boards. Run tools/verify_revb.py first.
 
-  python3 tools/jlc.py     -> out/fab/jlcpcb/<board>-gerber.zip for both boards, and for the Core
-                              maratus-core-bom.csv, maratus-core-cpl.csv and maratus-core-not-fitted.txt
-
-Part numbers: hardware/inputs/jlcpcb-parts.csv, one line per value and footprint, each checked against JLCPCB's
-parts library on the date in the file. A line with an empty part number is a part JLCPCB does not fit; its note says
-why. A part with no line at all stops the script.
-JLCPCB assembles the Core's top side only (BY_HAND): the parts on its back are listed in the not-fitted file with their
-part numbers.
-The Dock's base board is ordered bare: its parts are few and large, and are soldered by hand
-(hardware/inputs/maratus-dock-bom-preliminary.csv).
-BOM and CPL have the column names JLCPCB asks for. Rotations are KiCad's: JLCPCB turns some packages differently,
-so look at pin 1 of every IC in their placement preview before paying.
-Draft boards: read docs/design-spec.md section 10 before ordering anything.
+Copper, references and stackups are checked separately. Stock, sourcing, rotation,
+bottom-side hand assembly and the physical stencil still need approval.
 """
+import math
 import csv
 import pathlib
 import subprocess
@@ -23,10 +13,11 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out" / "fab" / "jlcpcb"
+OUT = ROOT / "out" / "fab" / "rev-b"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
-BOARDS = {"maratus-core": ("core", 6, True),
-          "maratus-dock-base": ("dock-base", 2, False)}       # folder, copper layers, assembled by JLCPCB
+BOARDS = {"maratus-core": ("core", 8, True),
+          "maratus-dock-base": ("dock-base", 4, True),
+          "maratus-dock-contact": ("dock-contact", 2, True)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
 # Owner, 2026-12-14: JLCPCB assembles the top side only; he solders the parts on the back himself (a second side costs
 # USD 34 an order for two parts). They go into the not-fitted list with their part number, to be bought apart.
@@ -39,6 +30,9 @@ def cli(*args):
 
 def gerbers(name, folder, layers):
     board = ROOT / "hardware" / folder / f"{name}.kicad_pcb"
+    section = board.read_text().split("(layers", 1)[1].split("(setup", 1)[0]
+    if section.count('.Cu"') != layers:
+        raise ValueError(f"{folder} layer count changed. Recheck the stack before export.")
     copper = ",".join(["F.Cu", *(f"In{k}.Cu" for k in range(1, layers - 1)), "B.Cu"])
     with tempfile.TemporaryDirectory() as tmp:
         cli("pcb", "export", "gerbers", "-o", tmp, "--subtract-soldermask", "-l",
@@ -99,6 +93,13 @@ def cpl(name, folder, fitted):
         cli("pcb", "export", "pos", "-o", raw, "--format", "csv", "--units", "mm", "--side", "both", "--exclude-dnp",
             ROOT / "hardware" / folder / f"{name}.kicad_pcb")
         rows = [r for r in csv.DictReader(raw.open()) if r["Ref"] in fitted]
+    # The FH34SRJ library origin is at the contact row. Its F.Fab body
+    # spans local y=-0.80..3.03, centre y=1.115. KiCad POS uses +Y up.
+    for r in rows:
+        if r["Package"].startswith("Hirose_FH34SRJ-20S-"):
+            a = math.radians(float(r["Rot"]))
+            r["PosX"] = f'{float(r["PosX"]) + 1.115 * math.sin(a):.6f}'
+            r["PosY"] = f'{float(r["PosY"]) - 1.115 * math.cos(a):.6f}'
     missing = fitted - {r["Ref"] for r in rows}
     assert not missing, f"{name}: in the BOM but not on the board: {sorted(missing)}"
     with (OUT / f"{name}-cpl.csv").open("w", newline="") as f:
@@ -115,6 +116,6 @@ if __name__ == "__main__":
         if assembled:
             fitted, left, kinds = bom(name, folder, parts, on_back(name, folder))
             sides = cpl(name, folder, fitted)
-            print(f"; BOM {len(fitted)} parts of {kinds} kinds on the {' and '.join(sorted(sides))} side; "
-                  f"{len(left)} lines not fitted", end="")
+            location = ' and '.join(sorted(sides)) or 'manual assembly only'
+            print(f'; {len(fitted)} placements, {kinds} kinds ({location}), {len(left)} manual lines', end='')
         print()

@@ -940,7 +940,5 @@ def cmd_fab():
 
 
 if __name__ == "__main__":
-    cmd = {"place": cmd_place, "route": cmd_route, "finish": cmd_finish, "import": cmd_import, "fab": cmd_fab}.get(sys.argv[1] if len(sys.argv) > 1 else "")
-    if not cmd:
-        sys.exit(__doc__)
-    cmd(*sys.argv[2:])
+    raise SystemExit("Legacy layout generator for 5c089de. Rev B copper lives in hardware/. "
+                     "Use KiCad to edit and tools/jlc.py to preview fabrication files.")

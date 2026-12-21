@@ -12,8 +12,8 @@ def build(s):
     s.part("D701", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", {
         "I/O1": "USBC_CONN_DP", "I/O2": "USBC_CONN_DN", "VBUS": "VBUS", "GND": "GND",
     }, "Package_TO_SOT_SMD:SOT-23-6", src="usblc6-2.pdf p.1: 1 and 6 I/O1, 2 GND, 3 and 4 I/O2, 5 VBUS. p.2: 3.5 pF max")
-    s.R("22R", "USBC_CONN_DP", "USBC_DP", src="design-spec 4: series 22R on GPIO25 (D+)")
-    s.R("22R", "USBC_CONN_DN", "USBC_DN", src="design-spec 4: series 22R on GPIO24 (D-)")
+    s.R("22R", "USB_LINK_DP", "USBC_DP", src="design-spec 4: series 22R on GPIO25 (D+)")
+    s.R("22R", "USB_LINK_DN", "USBC_DN", src="design-spec 4: series 22R on GPIO24 (D-)")
 
     s.group("Buzzer - 5 V magnetic transducer on 5V_SYS, low-side N-MOSFET, flyback diode, gate pull-down")
     s.part("BZ701", "Device:Buzzer", "CMT-8504-100-SMT", {"+": "BUZZER_P", "-": "BUZZER_N"},
@@ -42,3 +42,17 @@ def build(s):
     s.part("D703", "Device:D_TVS", "PESD5V0S1BA", {"1": "SERVICE_BTN_N", "2": "GND"}, "Diode_SMD:D_SOD-323",
            src="pesd5v0s1ba.pdf p.2 (pins K1, K2, bidirectional), p.3 (30 kV contact, IEC 61000-4-2), p.4 (5 V "
                "standoff, 35 pF), p.8 (SOD323 footprint). Beside SW701 (owner, 2026-12-01; design-spec 11 item 13)")
+
+    s.group("USB service port - hardware disconnect when J1 VBUS is absent")
+    s.part("U14", "maratus:TS3USB31ERSE", "TS3USB31ERSER", {
+        "1": "USB_ISOLATE", "2": "USBC_CONN_DP", "3": "USB_LINK_DP", "4": "GND",
+        "5": "USB_LINK_DN", "6": "USBC_CONN_DN", "7": NC, "8": "3V3",
+    }, "maratus:TI_RSE0008A", src="TI TS3USB31E sections 6, 11 and 12. OE high opens both paths.")
+    s.C("100nF", "3V3", ref="C703")
+    s.R("10k", "3V3", "USB_ISOLATE", ref="R707")
+    s.part("U15", "maratus:TPS3700DDC", "TPS3700DDCR", {
+        "1": NC, "2": "GND", "3": "GND", "4": "VBUS_DIV", "5": "3V3", "6": "USB_ISOLATE",
+    }, "Package_TO_SOT_SMD:SOT-23-6", src="TI TPS3700 DDC pinout. Comparator B sinks OE when J1 exceeds 4.12 V nominal.")
+    s.C("100nF", "3V3", ref="C704")
+    s.R("31.6k 0.1%", "VBUS", "VBUS_DIV", ref="R708")
+    s.R("3.40k 0.1%", "VBUS_DIV", "GND", ref="R709")

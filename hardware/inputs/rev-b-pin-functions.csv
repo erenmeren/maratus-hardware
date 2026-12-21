@@ -1,0 +1,518 @@
+board,reference,pin,function,net,reference_table
+core,U1,1,GPIO1,TP_GPIO1,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,2,GPIO2,LCD_BL_PWM,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,3,GPIO3,LCD_RST_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,4,GPIO4,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,5,GPIO5,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,6,GPIO6,BUZZER_PWM,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,7,GPIO7,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,8,GPIO8,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,9,VDD_LP,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,10,GPIO9,SERVICE_BTN_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,11,GPIO10,ACC_IO1,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,12,GPIO11,ACC_IO2,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,13,GPIO12,ACC_INT_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,14,GPIO13,ACC_PWR_EN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,15,GPIO14,ACC_PWR_FLT_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,16,GPIO15,PWR_SRC_ST,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,17,ADC1_CH0/G16,ACC_ID_ADC,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,18,ADC1_CH1/G17,VSYS_SENSE,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,19,ADC1_CH2/G18,USBC_CC1_SENSE,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,20,ADC1_CH3/G19,USBC_CC2_SENSE,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,21,VDD_IO_0,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,22,GPIO20,TP_GPIO20,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,23,GPIO21,TP_GPIO21,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,24,GPIO22,TP_GPIO22,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,25,GPIO23,ETH_REFCLK_ALT,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,26,VDD_HP_0,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,27,FLASH_CS,FLASH_CS,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,28,FLASH_Q,FLASH_Q,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,29,FLASH_WP,FLASH_WP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,30,VDD_FLASHIO,VDD_FLASH,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,31,FLASH_HOLD,FLASH_HOLD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,32,FLASH_CK,FLASH_CK,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,33,FLASH_D,FLASH_D,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,34,DSI_REXT,DSI_REXT,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,35,DSI_DATAP1,DSI_D1_P,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,36,DSI_DATAN1,DSI_D1_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,37,DSI_CLKN,DSI_CLK_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,38,DSI_CLKP,DSI_CLK_P,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,39,DSI_DATAP0,DSI_D0_P,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,40,DSI_DATAN0,DSI_D0_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,41,VDD_MIPI_DPHY,VDD_MIPI,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,42,CSI_DATAN0,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,43,CSI_DATAP0,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,44,CSI_CLKP,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,45,CSI_CLKN,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,46,CSI_DATAN1,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,47,CSI_DATAP1,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,48,CSI_REXT,CSI_REXT,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,49,USB_DM,ACC_USB_DN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,50,USB_DP,ACC_USB_DP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,51,VDD_USBPHY,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,52,GPIO24/DM,USBC_DN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,53,GPIO25/DP,USBC_DP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,54,VDD_HP_1,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,55,GPIO26,TP_GPIO26,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,56,GPIO27,TP_GPIO27,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,57,GPIO28/RXDV,RMII_CRS_DV,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,58,GPIO29/RXD0,RMII_RXD0,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,59,VDD_PSRAM_0,VDD_PSRAM,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,60,GPIO30/RXD1,RMII_RXD1,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,61,GPIO31,ETH_MDC,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,62,VDD_IO_4,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,63,GPIO32,TP_GPIO32,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,64,GPIO33,TP_GPIO33,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,65,GPIO34/TXD0,RMII_TXD0,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,66,GPIO35/TXD1,RMII_TXD1,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,67,VDD_PSRAM_1,VDD_PSRAM,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,68,GPIO36,TP_GPIO36,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,69,GPIO37/U0TXD,UART0_TXD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,70,GPIO38/U0RXD,UART0_RXD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,71,VDDO_FLASH,VDD_FLASH,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,72,VDDO_PSRAM,VDD_PSRAM,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,73,VDDO_3,VDD_MIPI,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,74,VDDO_4,VDDO_4,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,75,VDD_LDO,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,76,VDD_HP_2,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,77,VDD_DCDCC,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,78,FB_DCDC,FB_DCDC,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,79,EN_DCDC,EN_DCDC,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,80,GPIO39,SDIO_D2,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,81,GPIO40,SDIO_D3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,82,GPIO41,SDIO_CMD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,83,GPIO42,SDIO_CLK,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,84,GPIO43,SDIO_D0,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,85,VDD_IO_5,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,86,GPIO44,SDIO_D1,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,87,GPIO45,C5_EN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,88,GPIO46,C5_BOOT,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,89,GPIO47,C5_U0RXD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,90,GPIO48,C5_U0TXD,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,91,VDD_HP_3,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,92,GPIO49/TXEN,RMII_TX_EN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,93,GPIO50/RMII_CLK,RMII_REF_CLK,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,94,GPIO51,ETH_PHY_RST_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,95,GPIO52,ETH_MDIO,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,96,VDD_IO_6,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,97,GPIO53,TP_GPIO53,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,98,GPIO54,-,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,99,XTAL_N,XTAL_N,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,100,XTAL_P,XTAL_P,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,101,VDD_ANA,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,102,VDD_BAT,3V3,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,103,CHIP_PU,P4_EN,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,104,GPIO0,C5_WAKE,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,105,GND,GND,"P4 §2, Tab. 2-3 / 2-8"
+core,U2,1,GND,GND,"C5-1U Tab. 3-2, 4-4"
+core,U2,2,3V3,3V3,"C5-1U Tab. 3-2, 4-4"
+core,U2,3,EN,C5_EN,"C5-1U Tab. 3-2, 4-4"
+core,U2,4,IO2/MTMS,C5_WAKE,"C5-1U Tab. 3-2, 4-4"
+core,U2,5,IO3/MTDI,C5_STRAP_MTDI,"C5-1U Tab. 3-2, 4-4"
+core,U2,6,IO0,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,7,IO1,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,8,IO6,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,9,IO7/D1,SDIO_D1_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,10,IO8/D0,SDIO_D0_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,11,IO9/CLK,SDIO_CLK_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,12,IO10/CMD,SDIO_CMD_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,13,IO13/D3,SDIO_D3_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,14,IO14/D2,SDIO_D2_C5,"C5-1U Tab. 3-2, 4-4"
+core,U2,15,IO28,C5_BOOT,"C5-1U Tab. 3-2, 4-4"
+core,U2,16,IO5,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,17,IO4,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,18,IO27,C5_STRAP_GPIO27,"C5-1U Tab. 3-2, 4-4"
+core,U2,19,SPICS1,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,20,NC,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,21,IO23,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,22,NC,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,23,IO24,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,24,U0RXD,C5_U0RXD,"C5-1U Tab. 3-2, 4-4"
+core,U2,25,U0TXD,C5_U0TXD,"C5-1U Tab. 3-2, 4-4"
+core,U2,26,IO25,C5_STRAP_GPIO25,"C5-1U Tab. 3-2, 4-4"
+core,U2,27,IO26,C5_STRAP_GPIO26,"C5-1U Tab. 3-2, 4-4"
+core,U2,28,GND,GND,"C5-1U Tab. 3-2, 4-4"
+core,U2,29,EPAD,GND,"C5-1U Tab. 3-2, 4-4"
+core,U2,30,GND,GND,"C5-1U Tab. 3-2, 4-4"
+core,U2,31,ANT2,-,"C5-1U Tab. 3-2, 4-4"
+core,U2,32,GND,GND,"C5-1U Tab. 3-2, 4-4"
+core,U3,1,CS#,FLASH_CS_F,Winbond JV §3
+core,U3,2,DO/IO1,FLASH_Q_F,Winbond JV §3
+core,U3,3,WP#/IO2,FLASH_WP_F,Winbond JV §3
+core,U3,4,GND,GND,Winbond JV §3
+core,U3,5,DI/IO0,FLASH_D_F,Winbond JV §3
+core,U3,6,CLK,FLASH_CK_F,Winbond JV §3
+core,U3,7,HOLD#/IO3,FLASH_HOLD_F,Winbond JV §3
+core,U3,8,VCC,VDD_FLASH,Winbond JV §3
+core,U4,1,EN,EN_DCDC,TLV62569 DBV §5
+core,U4,2,GND,GND,TLV62569 DBV §5
+core,U4,3,SW,VDD_HP_SW,TLV62569 DBV §5
+core,U4,4,VIN,3V3,TLV62569 DBV §5
+core,U4,5,FB,FB_DCDC,TLV62569 DBV §5
+core,U6,1,OUT,5V_SYS,TPS2121 RUX §6
+core,U6,2,IN2,VBUS,TPS2121 RUX §6
+core,U6,3,CP2,MUX_CP2,TPS2121 RUX §6
+core,U6,4,OV2,MUX_OV2,TPS2121 RUX §6
+core,U6,5,OV1,MUX_OV1,TPS2121 RUX §6
+core,U6,6,PR1,MUX_PR1,TPS2121 RUX §6
+core,U6,7,IN1,VIN,TPS2121 RUX §6
+core,U6,8,OUT,5V_SYS,TPS2121 RUX §6
+core,U6,9,ST,PWR_SRC_ST,TPS2121 RUX §6
+core,U6,10,ILIM,MUX_ILM,TPS2121 RUX §6
+core,U6,11,SS,MUX_SS,TPS2121 RUX §6
+core,U6,12,GND,GND,TPS2121 RUX §6
+core,U7,1,TXER,PHY_TXER,IC Plus R01 s.16–18
+core,U7,2,X1,PHY_XI,IC Plus R01 s.16–18
+core,U7,3,X2,PHY_X2,IC Plus R01 s.16–18
+core,U7,4,COL/RMII,PHY_COL,IC Plus R01 s.16–18
+core,U7,5,TXEN,RMII_TX_EN,IC Plus R01 s.16–18
+core,U7,6,TXD3,-,IC Plus R01 s.16–18
+core,U7,7,TXD2,-,IC Plus R01 s.16–18
+core,U7,8,TXD1,RMII_TXD1,IC Plus R01 s.16–18
+core,U7,9,TXD0,RMII_TXD0,IC Plus R01 s.16–18
+core,U7,10,CLK_IN,RMII_REF_CLK,IC Plus R01 s.16–18
+core,U7,11,LED0/AD0,PHY_AD0,IC Plus R01 s.16–18
+core,U7,12,LED3/AD3,PHY_AD3,IC Plus R01 s.16–18
+core,U7,13,VDDIO,3V3,IC Plus R01 s.16–18
+core,U7,14,CLK_OUT,PHY_CLKO,IC Plus R01 s.16–18
+core,U7,15,RXD3,-,IC Plus R01 s.16–18
+core,U7,16,RXD2,-,IC Plus R01 s.16–18
+core,U7,17,RXD1,PHY_RXD1,IC Plus R01 s.16–18
+core,U7,18,RXD0,PHY_RXD0,IC Plus R01 s.16–18
+core,U7,19,CRS_DV/FX_HEN,PHY_CRS_DV,IC Plus R01 s.16–18
+core,U7,20,CRS/LEDMOD,PHY_CRS,IC Plus R01 s.16–18
+core,U7,21,RXER/INTR,PHY_RXER,IC Plus R01 s.16–18
+core,U7,22,MDC,ETH_MDC,IC Plus R01 s.16–18
+core,U7,23,MDIO,ETH_MDIO,IC Plus R01 s.16–18
+core,U7,24,TEST_ON,-,IC Plus R01 s.16–18
+core,U7,25,ISET,PHY_ISET,IC Plus R01 s.16–18
+core,U7,26,MDI_RN,ETH_RX_N,IC Plus R01 s.16–18
+core,U7,27,MDI_RP,ETH_RX_P,IC Plus R01 s.16–18
+core,U7,28,REGOUT,PHY_REGOUT,IC Plus R01 s.16–18
+core,U7,29,MDI_TN,ETH_TX_N,IC Plus R01 s.16–18
+core,U7,30,MDI_TP,ETH_TX_P,IC Plus R01 s.16–18
+core,U7,31,AVDD33,3V3,IC Plus R01 s.16–18
+core,U7,32,RESET_N,ETH_PHY_RST_N,IC Plus R01 s.16–18
+core,U7,33,PAD,GND,IC Plus R01 s.16–18
+core,U8,1,SW,BL_SW,TPS61169 Tab. 4-1
+core,U8,2,GND,GND,TPS61169 Tab. 4-1
+core,U8,3,FB,LED_K,TPS61169 Tab. 4-1
+core,U8,4,CTRL,LCD_BL_PWM,TPS61169 Tab. 4-1
+core,U8,5,VIN,3V3,TPS61169 Tab. 4-1
+core,U9,1,IN,5V_SYS,TPS2553 Tab. 5-1
+core,U9,2,GND,GND,TPS2553 Tab. 5-1
+core,U9,3,EN,ACC_PWR_EN,TPS2553 Tab. 5-1
+core,U9,4,FAULT#,ACC_PWR_FLT_N,TPS2553 Tab. 5-1
+core,U9,5,ILIM,ACC_ILIM,TPS2553 Tab. 5-1
+core,U9,6,OUT,V_ACC,TPS2553 Tab. 5-1
+core,U10,1,GND,GND,TI TLV803E Table 6-1
+core,U10,2,RESET#,SUP_RESET_N,TI TLV803E Table 6-1
+core,U10,3,VDD,3V3,TI TLV803E Table 6-1
+core,U11,1,OUT,LCD_IOVCC,TLV755P DRV Tab. 4-1
+core,U11,2,NC,-,TLV755P DRV Tab. 4-1
+core,U11,3,GND,GND,TLV755P DRV Tab. 4-1
+core,U11,4,EN,3V3,TLV755P DRV Tab. 4-1
+core,U11,5,NC,-,TLV755P DRV Tab. 4-1
+core,U11,6,IN,3V3,TLV755P DRV Tab. 4-1
+core,U11,7,EP,GND,TLV755P DRV Tab. 4-1
+core,U12,1,VCCA,3V3,SN74LVC1T45 Tab. 4-1
+core,U12,2,GND,GND,SN74LVC1T45 Tab. 4-1
+core,U12,3,A,LCD_RST_N,SN74LVC1T45 Tab. 4-1
+core,U12,4,B,LCD_RESX,SN74LVC1T45 Tab. 4-1
+core,U12,5,DIR,3V3,SN74LVC1T45 Tab. 4-1
+core,U12,6,VCCB,LCD_IOVCC,SN74LVC1T45 Tab. 4-1
+core,U13,1,SW,BUCK3V3_SW,TPS62130 Tab. 6-1
+core,U13,2,SW,BUCK3V3_SW,TPS62130 Tab. 6-1
+core,U13,3,SW,BUCK3V3_SW,TPS62130 Tab. 6-1
+core,U13,4,PG,-,TPS62130 Tab. 6-1
+core,U13,5,FB,BUCK3V3_FB,TPS62130 Tab. 6-1
+core,U13,6,AGND,GND,TPS62130 Tab. 6-1
+core,U13,7,FSW,GND,TPS62130 Tab. 6-1
+core,U13,8,DEF,GND,TPS62130 Tab. 6-1
+core,U13,9,SS/TR,BUCK3V3_SS,TPS62130 Tab. 6-1
+core,U13,10,AVIN,5V_SYS,TPS62130 Tab. 6-1
+core,U13,11,PVIN,5V_SYS,TPS62130 Tab. 6-1
+core,U13,12,PVIN,5V_SYS,TPS62130 Tab. 6-1
+core,U13,13,EN,5V_SYS,TPS62130 Tab. 6-1
+core,U13,14,VOS,3V3,TPS62130 Tab. 6-1
+core,U13,15,PGND,GND,TPS62130 Tab. 6-1
+core,U13,16,PGND,GND,TPS62130 Tab. 6-1
+core,U13,17,EP,GND,TPS62130 Tab. 6-1
+core,J1,A1,GND,GND,GCT USB4105 / USB Type-C
+core,J1,A4,VBUS,VBUS,GCT USB4105 / USB Type-C
+core,J1,A5,CC1,USBC_CC1,GCT USB4105 / USB Type-C
+core,J1,A6,D+,USBC_CONN_DP,GCT USB4105 / USB Type-C
+core,J1,A7,D-,USBC_CONN_DN,GCT USB4105 / USB Type-C
+core,J1,A8,SBU1,-,GCT USB4105 / USB Type-C
+core,J1,A9,VBUS,VBUS,GCT USB4105 / USB Type-C
+core,J1,A12,GND,GND,GCT USB4105 / USB Type-C
+core,J1,B1,GND,GND,GCT USB4105 / USB Type-C
+core,J1,B4,VBUS,VBUS,GCT USB4105 / USB Type-C
+core,J1,B5,CC2,USBC_CC2,GCT USB4105 / USB Type-C
+core,J1,B6,D+,USBC_CONN_DP,GCT USB4105 / USB Type-C
+core,J1,B7,D-,USBC_CONN_DN,GCT USB4105 / USB Type-C
+core,J1,B8,SBU2,-,GCT USB4105 / USB Type-C
+core,J1,B9,VBUS,VBUS,GCT USB4105 / USB Type-C
+core,J1,B12,GND,GND,GCT USB4105 / USB Type-C
+core,J1,SH,Shield,GND,GCT USB4105 / USB Type-C
+core,J2,1,FPC20,GND,Startek v1.2 §3
+core,J2,2,FPC19,GND,Startek v1.2 §3
+core,J2,3,FPC18,DSI_D0_N,Startek v1.2 §3
+core,J2,4,FPC17,DSI_D0_P,Startek v1.2 §3
+core,J2,5,FPC16,GND,Startek v1.2 §3
+core,J2,6,FPC15,DSI_CLK_N,Startek v1.2 §3
+core,J2,7,FPC14,DSI_CLK_P,Startek v1.2 §3
+core,J2,8,FPC13,GND,Startek v1.2 §3
+core,J2,9,FPC12,DSI_D1_N,Startek v1.2 §3
+core,J2,10,FPC11,DSI_D1_P,Startek v1.2 §3
+core,J2,11,FPC10,GND,Startek v1.2 §3
+core,J2,12,FPC9,LCD_RESX,Startek v1.2 §3
+core,J2,13,FPC8,LCD_TE,Startek v1.2 §3
+core,J2,14,FPC7,LCD_IOVCC,Startek v1.2 §3
+core,J2,15,FPC6,3V3,Startek v1.2 §3
+core,J2,16,FPC5,-,Startek v1.2 §3
+core,J2,17,FPC4,LED_A,Startek v1.2 §3
+core,J2,18,FPC3,-,Startek v1.2 §3
+core,J2,19,FPC2,LED_K,Startek v1.2 §3
+core,J2,20,FPC1,-,Startek v1.2 §3
+core,J2,MP,MP,GND,Startek v1.2 §3
+core,P1,a1,GND,GND,Core to Dock interface
+core,P1,a2,TX+,ETH_TX_P,Core to Dock interface
+core,P1,a3,TX-,ETH_TX_N,Core to Dock interface
+core,P1,a4,GND,GND,Core to Dock interface
+core,P1,a5,RX+,ETH_RX_P,Core to Dock interface
+core,P1,a6,RX-,ETH_RX_N,Core to Dock interface
+core,P1,a7,GND,GND,Core to Dock interface
+core,P1,a8,D+,ACC_USB_DP,Core to Dock interface
+core,P1,a9,D-,ACC_USB_DN,Core to Dock interface
+core,P1,a10,GND,GND,Core to Dock interface
+core,P1,b1,VIN,VIN,Core to Dock interface
+core,P1,b2,VIN,VIN,Core to Dock interface
+core,P1,b3,GND,GND,Core to Dock interface
+core,P1,b4,ID,ACC_ID,Core to Dock interface
+core,P1,b5,IO1,ACC_IO1_PAD,Core to Dock interface
+core,P1,b6,IO2,ACC_IO2_PAD,Core to Dock interface
+core,P1,b7,INT,ACC_INT_N_PAD,Core to Dock interface
+core,P1,b8,GND,GND,Core to Dock interface
+core,P1,b9,V_ACC,V_ACC,Core to Dock interface
+core,P1,b10,GND,GND,Core to Dock interface
+core,D701,1,IO1,USBC_CONN_DP,ST USBLC6-2SC6
+core,D701,2,GND,GND,ST USBLC6-2SC6
+core,D701,3,IO2,USBC_CONN_DN,ST USBLC6-2SC6
+core,D701,4,IO2,USBC_CONN_DN,ST USBLC6-2SC6
+core,D701,5,VBUS,VBUS,ST USBLC6-2SC6
+core,D701,6,IO1,USBC_CONN_DP,ST USBLC6-2SC6
+core,D501,1,IO1,ETH_TX_P,TI TPD4E05U06 DQA
+core,D501,2,IO2,ETH_TX_N,TI TPD4E05U06 DQA
+core,D501,3,GND,GND,TI TPD4E05U06 DQA
+core,D501,4,IO3,ETH_RX_P,TI TPD4E05U06 DQA
+core,D501,5,IO4,ETH_RX_N,TI TPD4E05U06 DQA
+core,D501,6,NC,ETH_RX_N,TI TPD4E05U06 DQA
+core,D501,7,NC,ETH_RX_P,TI TPD4E05U06 DQA
+core,D501,8,GND,GND,TI TPD4E05U06 DQA
+core,D501,9,NC,ETH_TX_N,TI TPD4E05U06 DQA
+core,D501,10,NC,ETH_TX_P,TI TPD4E05U06 DQA
+core,D602,1,IO1,ACC_IO1_PAD,TI TPD4E05U06 DQA
+core,D602,2,IO2,ACC_IO2_PAD,TI TPD4E05U06 DQA
+core,D602,3,GND,GND,TI TPD4E05U06 DQA
+core,D602,4,IO3,ACC_INT_N_PAD,TI TPD4E05U06 DQA
+core,D602,5,IO4,ACC_ID,TI TPD4E05U06 DQA
+core,D602,6,NC,-,TI TPD4E05U06 DQA
+core,D602,7,NC,-,TI TPD4E05U06 DQA
+core,D602,8,GND,GND,TI TPD4E05U06 DQA
+core,D602,9,NC,-,TI TPD4E05U06 DQA
+core,D602,10,NC,-,TI TPD4E05U06 DQA
+core,D603,1,IO1,ACC_USB_DN,TI TPD4E05U06 DQA
+core,D603,2,IO2,ACC_USB_DP,TI TPD4E05U06 DQA
+core,D603,3,GND,GND,TI TPD4E05U06 DQA
+core,D603,4,IO3,-,TI TPD4E05U06 DQA
+core,D603,5,IO4,-,TI TPD4E05U06 DQA
+core,D603,6,NC,-,TI TPD4E05U06 DQA
+core,D603,7,NC,-,TI TPD4E05U06 DQA
+core,D603,8,GND,GND,TI TPD4E05U06 DQA
+core,D603,9,NC,ACC_USB_DP,TI TPD4E05U06 DQA
+core,D603,10,NC,ACC_USB_DN,TI TPD4E05U06 DQA
+core,D604,1,IO1,ETH_TX_N,TI TPD4E02B04 DQA
+core,D604,2,IO2,ETH_TX_P,TI TPD4E02B04 DQA
+core,D604,3,GND,GND,TI TPD4E02B04 DQA
+core,D604,4,IO3,-,TI TPD4E02B04 DQA
+core,D604,5,IO4,-,TI TPD4E02B04 DQA
+core,D604,6,NC,-,TI TPD4E02B04 DQA
+core,D604,7,NC,-,TI TPD4E02B04 DQA
+core,D604,8,GND,GND,TI TPD4E02B04 DQA
+core,D604,9,NC,ETH_TX_P,TI TPD4E02B04 DQA
+core,D604,10,NC,ETH_TX_N,TI TPD4E02B04 DQA
+core,D605,1,IO1,ETH_RX_N,TI TPD4E02B04 DQA
+core,D605,2,IO2,ETH_RX_P,TI TPD4E02B04 DQA
+core,D605,3,GND,GND,TI TPD4E02B04 DQA
+core,D605,4,IO3,-,TI TPD4E02B04 DQA
+core,D605,5,IO4,-,TI TPD4E02B04 DQA
+core,D605,6,NC,-,TI TPD4E02B04 DQA
+core,D605,7,NC,-,TI TPD4E02B04 DQA
+core,D605,8,GND,GND,TI TPD4E02B04 DQA
+core,D605,9,NC,ETH_RX_P,TI TPD4E02B04 DQA
+core,D605,10,NC,ETH_RX_N,TI TPD4E02B04 DQA
+core,Q701,1,G,BUZZER_GATE,AOS AO3400A
+core,Q701,2,S,GND,AOS AO3400A
+core,Q701,3,D,BUZZER_N,AOS AO3400A
+core,D601,1,A1,GND,onsemi BAT54S
+core,D601,2,K2,3V3,onsemi BAT54S
+core,D601,3,K1/A2,ACC_ID_ADC,onsemi BAT54S
+core,D401,1,K,LED_A,onsemi MBR0540
+core,D401,2,A,BL_SW,onsemi MBR0540
+core,D702,1,K,BUZZER_P,onsemi MBR0540
+core,D702,2,A,BUZZER_N,onsemi MBR0540
+core,Y1,1,XTAL,XTAL_P_X,YXC 3225
+core,Y1,2,GND,GND,YXC 3225
+core,Y1,3,XTAL,XTAL_N_X,YXC 3225
+core,Y1,4,GND,GND,YXC 3225
+core,Y2,1,XTAL,PHY_XI,YXC 3225
+core,Y2,2,GND,GND,YXC 3225
+core,Y2,3,XTAL,PHY_XO,YXC 3225
+core,Y2,4,GND,GND,YXC 3225
+core,BZ701,1,+,BUZZER_P,Same Sky s.2
+core,BZ701,2,-,BUZZER_N,Same Sky s.2
+core,SW701,1,SW-A,SERVICE_BTN_N,KMR2
+core,SW701,2,SW-B,GND,KMR2
+core,SW701,SH,SH,GND,KMR2
+core,D101,1,TVS-A,VBUS,Vishay SMAJ CA
+core,D101,2,TVS-B,GND,Vishay SMAJ CA
+core,D102,1,TVS-A,VIN,Vishay SMAJ CA
+core,D102,2,TVS-B,GND,Vishay SMAJ CA
+core,D703,1,TVS-A,SERVICE_BTN_N,Nexperia PESD BA
+core,D703,2,TVS-B,GND,Nexperia PESD BA
+core,U14,1,OE,USB_ISOLATE,TI TS3USB31E RSE Pin Functions
+core,U14,2,HSD+,USBC_CONN_DP,TI TS3USB31E RSE Pin Functions
+core,U14,3,D+,USB_LINK_DP,TI TS3USB31E RSE Pin Functions
+core,U14,4,GND,GND,TI TS3USB31E RSE Pin Functions
+core,U14,5,D-,USB_LINK_DN,TI TS3USB31E RSE Pin Functions
+core,U14,6,HSD-,USBC_CONN_DN,TI TS3USB31E RSE Pin Functions
+core,U14,7,NC,-,TI TS3USB31E RSE Pin Functions
+core,U14,8,VCC,3V3,TI TS3USB31E RSE Pin Functions
+core,U15,1,OUTA,-,TI TPS3700 DDC Pin Functions
+core,U15,2,GND,GND,TI TPS3700 DDC Pin Functions
+core,U15,3,INA+,GND,TI TPS3700 DDC Pin Functions
+core,U15,4,INB-,VBUS_DIV,TI TPS3700 DDC Pin Functions
+core,U15,5,VDD,3V3,TI TPS3700 DDC Pin Functions
+core,U15,6,OUTB,USB_ISOLATE,TI TPS3700 DDC Pin Functions
+core,U16,1,GND,GND,TI TLV803E Table 6-1
+core,U16,2,RESET#,C5_SUP_RESET_N,TI TLV803E Table 6-1
+core,U16,3,VDD,3V3,TI TLV803E Table 6-1
+core,D103,1,NC,-,TI TPD2E2U06 DRL Pin Functions
+core,D103,2,NC,-,TI TPD2E2U06 DRL Pin Functions
+core,D103,3,IO1,USBC_CC1,TI TPD2E2U06 DRL Pin Functions
+core,D103,4,GND,GND,TI TPD2E2U06 DRL Pin Functions
+core,D103,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
+dock-base,J1,A1,GND,GND,GCT USB4105 / USB Type-C
+dock-base,J1,A4,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,A5,CC1,USBC_CC1,GCT USB4105 / USB Type-C
+dock-base,J1,A6,D+,-,GCT USB4105 / USB Type-C
+dock-base,J1,A7,D-,-,GCT USB4105 / USB Type-C
+dock-base,J1,A8,SBU1,-,GCT USB4105 / USB Type-C
+dock-base,J1,A9,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,A12,GND,GND,GCT USB4105 / USB Type-C
+dock-base,J1,B1,GND,GND,GCT USB4105 / USB Type-C
+dock-base,J1,B4,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,B5,CC2,USBC_CC2,GCT USB4105 / USB Type-C
+dock-base,J1,B6,D+,-,GCT USB4105 / USB Type-C
+dock-base,J1,B7,D-,-,GCT USB4105 / USB Type-C
+dock-base,J1,B8,SBU2,-,GCT USB4105 / USB Type-C
+dock-base,J1,B9,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,B12,GND,GND,GCT USB4105 / USB Type-C
+dock-base,J1,SH,Shield,GND,GCT USB4105 / USB Type-C
+dock-base,J2,1,TD+,ETH_TX_P,Würth 7499010121A s.2
+dock-base,J2,2,CTD,ETH_TCT,Würth 7499010121A s.2
+dock-base,J2,3,TD-,ETH_TX_N,Würth 7499010121A s.2
+dock-base,J2,4,RD+,ETH_RX_P,Würth 7499010121A s.2
+dock-base,J2,5,CRD,ETH_RCT,Würth 7499010121A s.2
+dock-base,J2,6,RD-,ETH_RX_N,Würth 7499010121A s.2
+dock-base,J2,7,NC,-,Würth 7499010121A s.2
+dock-base,J2,8,CHASSIS,CHASSIS,Würth 7499010121A s.2
+dock-base,J2,9,LED,-,Würth 7499010121A s.2
+dock-base,J2,10,LED,-,Würth 7499010121A s.2
+dock-base,J2,11,LED,-,Würth 7499010121A s.2
+dock-base,J2,12,LED,-,Würth 7499010121A s.2
+dock-base,J2,SH,SH,CHASSIS,Würth 7499010121A s.2
+dock-base,J3,1,VIN,PATH_A,JST PH / bağlantı amacı
+dock-base,J3,2,VIN,PATH_B,JST PH / bağlantı amacı
+dock-base,J3,3,GND,GND,JST PH / bağlantı amacı
+dock-base,J3,4,TD+,ETH_TX_P,JST PH / bağlantı amacı
+dock-base,J3,5,TD-,ETH_TX_N,JST PH / bağlantı amacı
+dock-base,J3,6,GND,GND,JST PH / bağlantı amacı
+dock-base,J3,7,RD+,ETH_RX_P,JST PH / bağlantı amacı
+dock-base,J3,8,RD-,ETH_RX_N,JST PH / bağlantı amacı
+dock-base,D1,1,TVS-A,VIN,Vishay SMAJ CA
+dock-base,D1,2,TVS-B,GND,Vishay SMAJ CA
+dock-base,U1,1,CC1DB,USBC_CC1,ST DS13102 Table 1 QFN
+dock-base,U1,2,CC1,USBC_CC1,ST DS13102 Table 1 QFN
+dock-base,U1,3,NU,GND,ST DS13102 Table 1 QFN
+dock-base,U1,4,CC2,USBC_CC2,ST DS13102 Table 1 QFN
+dock-base,U1,5,CC2DB,USBC_CC2,ST DS13102 Table 1 QFN
+dock-base,U1,6,RESET,GND,ST DS13102 Table 1 QFN
+dock-base,U1,7,SCL,-,ST DS13102 Table 1 QFN
+dock-base,U1,8,SDA,-,ST DS13102 Table 1 QFN
+dock-base,U1,9,DISCH,-,ST DS13102 Table 1 QFN
+dock-base,U1,10,GND,GND,ST DS13102 Table 1 QFN
+dock-base,U1,11,ATTACH,-,ST DS13102 Table 1 QFN
+dock-base,U1,12,ADDR0,GND,ST DS13102 Table 1 QFN
+dock-base,U1,13,ADDR1,GND,ST DS13102 Table 1 QFN
+dock-base,U1,14,RP_1A5,-,ST DS13102 Table 1 QFN
+dock-base,U1,15,GPIO,-,ST DS13102 Table 1 QFN
+dock-base,U1,16,VBUS_EN_SNK,SNK_EN_N,ST DS13102 Table 1 QFN
+dock-base,U1,17,A_B_SIDE,-,ST DS13102 Table 1 QFN
+dock-base,U1,18,VBUS_VS_DISCH,VS_DISCH,ST DS13102 Table 1 QFN
+dock-base,U1,19,ALERT,-,ST DS13102 Table 1 QFN
+dock-base,U1,20,RP_3A,RP_3A_N,ST DS13102 Table 1 QFN
+dock-base,U1,21,VREG_1V2,VREG_1V2,ST DS13102 Table 1 QFN
+dock-base,U1,22,VSYS,GND,ST DS13102 Table 1 QFN
+dock-base,U1,23,VREG_2V7,VREG_2V7,ST DS13102 Table 1 QFN
+dock-base,U1,24,VDD,VIN,ST DS13102 Table 1 QFN
+dock-base,U1,25,EP,GND,ST DS13102 Table 1 QFN
+dock-base,U2,1,IN,GATED_5V,TI TPS2552 Table 5-1 DBV
+dock-base,U2,2,GND,GND,TI TPS2552 Table 5-1 DBV
+dock-base,U2,3,EN#,RP_3A_N,TI TPS2552 Table 5-1 DBV
+dock-base,U2,4,FAULT#,-,TI TPS2552 Table 5-1 DBV
+dock-base,U2,5,ILIM,LIMIT_A,TI TPS2552 Table 5-1 DBV
+dock-base,U2,6,OUT,PATH_A,TI TPS2552 Table 5-1 DBV
+dock-base,U3,1,IN,GATED_5V,TI TPS2552 Table 5-1 DBV
+dock-base,U3,2,GND,GND,TI TPS2552 Table 5-1 DBV
+dock-base,U3,3,EN#,RP_3A_N,TI TPS2552 Table 5-1 DBV
+dock-base,U3,4,FAULT#,-,TI TPS2552 Table 5-1 DBV
+dock-base,U3,5,ILIM,LIMIT_B,TI TPS2552 Table 5-1 DBV
+dock-base,U3,6,OUT,PATH_B,TI TPS2552 Table 5-1 DBV
+dock-base,Q1,1,G,SNK_EN_N,AOS AO3401A
+dock-base,Q1,2,S,VIN,AOS AO3401A
+dock-base,Q1,3,D,GATED_5V,AOS AO3401A
+dock-base,D2,1,NC,-,TI TPD2E2U06 DRL Pin Functions
+dock-base,D2,2,NC,-,TI TPD2E2U06 DRL Pin Functions
+dock-base,D2,3,IO1,USBC_CC1,TI TPD2E2U06 DRL Pin Functions
+dock-base,D2,4,GND,GND,TI TPD2E2U06 DRL Pin Functions
+dock-base,D2,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
+dock-contact,J1,1,A,PATH_A,Dock base J3
+dock-contact,J1,2,B,PATH_B,Dock base J3
+dock-contact,J1,3,GND,GND,Dock base J3
+dock-contact,J1,4,TD+,ETH_TX_P,Dock base J3
+dock-contact,J1,5,TD-,ETH_TX_N,Dock base J3
+dock-contact,J1,6,GND,GND,Dock base J3
+dock-contact,J1,7,RD+,ETH_RX_P,Dock base J3
+dock-contact,J1,8,RD-,ETH_RX_N,Dock base J3
+dock-contact,P101,1,a1,GND,Core P1 physical map
+dock-contact,P102,1,a2,ETH_TX_P,Core P1 physical map
+dock-contact,P103,1,a3,ETH_TX_N,Core P1 physical map
+dock-contact,P104,1,a4,GND,Core P1 physical map
+dock-contact,P105,1,a5,ETH_RX_P,Core P1 physical map
+dock-contact,P106,1,a6,ETH_RX_N,Core P1 physical map
+dock-contact,P107,1,a7,GND,Core P1 physical map
+dock-contact,P108,1,a8,-,Core P1 physical map
+dock-contact,P109,1,a9,-,Core P1 physical map
+dock-contact,P110,1,a10,GND,Core P1 physical map
+dock-contact,P201,1,b1,PATH_A,Core P1 physical map
+dock-contact,P202,1,b2,PATH_B,Core P1 physical map
+dock-contact,P203,1,b3,GND,Core P1 physical map
+dock-contact,P204,1,b4,DOCK_ID,Core P1 physical map
+dock-contact,P205,1,b5,-,Core P1 physical map
+dock-contact,P206,1,b6,-,Core P1 physical map
+dock-contact,P207,1,b7,-,Core P1 physical map
+dock-contact,P208,1,b8,GND,Core P1 physical map
+dock-contact,P209,1,b9,-,Core P1 physical map
+dock-contact,P210,1,b10,GND,Core P1 physical map

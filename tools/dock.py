@@ -24,8 +24,8 @@ MAG_POCKET = 2 * m.MAGNET_T + 0.1            # a stack of two discs, 0.1 mm unde
 # Base board (KiCad x, y; Dock x = 23.1 - x, y from the front edge to the rear edge on the port panel's inside):
 # 46.2 x 25 mm, parts up. The jack has no 3D model on this machine: a box from its footprint's F.Fab outline and its
 # height (wurth_7499010121A.pdf p.1: 16.1 x 25.4 x 13.55 mm); it stands 2.3 mm over the rear edge. j3 = harness header.
-BASE = dict(size=(46.2, 25.0), t=1.6, holes=[(3.0, 12.0), (17.0, 21.0)], rj45_x=37.05, usb_x=6.6,
-            jack=(29.0, 1.9, 45.1, 27.3, 13.55), j3=(22.2, 4.55, 27.7, 23.45))
+BASE = dict(size=(46.2, 25.0), t=1.6, holes=[(3.0, 12.0), (17.0, 21.0)], rj45_x=36.91, usb_x=6.6,
+            jack=(28.86, 1.9, 44.96, 27.3, 13.55), j3=(22.0, 4.55, 27.5, 23.45))
 # Port panel: width, height, thickness. 1.3 mm: the USB-C opening is the Core's small oval
 # with no pocket for the plug's overmould (owner), so the receptacle's mouth, at the panel's inside, has to lie within
 # 1.85 mm of the outer face (as in tools/enclosure.py); the jack is 1.0 mm proud of the panel.
@@ -35,7 +35,7 @@ RJ45_CUT = (16.6, 14.05)                     # panel cut-out of the jack, from t
 # Shelf under the base board (KiCad x0, y0, x1; to the rear edge): not under the jack's pins and pegs, not under the
 # front edge's notch. Pockets (x0, y0, x1, y1, depth) for the USB-C shell's legs and the harness header's pins.
 SHELF = [(0.3, 9.0, 5.5), (5.5, 14.2, 28.6), (28.6, 18.5, 45.9)]
-SHELF_POCKETS = [(1.2, 16.6, 12.0, 23.6, 1.5), (23.2, 14.2, 25.6, 22.4, 2.6)]
+SHELF_POCKETS = [(1.2, 16.6, 12.0, 23.6, 1.5), (23.0, 14.2, 25.4, 22.4, 2.6)]
 DRAWER_SCREWS = [(14.5, 16.0), (37.0, 21.75)]    # from below into the shelf (KiCad x, y)
 
 

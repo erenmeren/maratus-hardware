@@ -146,5 +146,5 @@ def build(name):
 
 
 if __name__ == "__main__":
-    for board_name in BOARDS:
-        build(board_name)
+    raise SystemExit("Legacy layout generator for 5c089de. Rev B copper lives in hardware/. "
+                     "Use KiCad to edit and tools/jlc.py to preview fabrication files.")

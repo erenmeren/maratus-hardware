@@ -1,0 +1,36 @@
+KiCad 10.0.9
+core erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+core drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+core 8 1.2 layers/mm, schematic pins = PCB pins: 815 pin functions: 404 isolated NC: 55
+core 536 vias, 181 centres in SMD lands
+core DSI_D0_ copper mm P/N 39.6765 39.6771
+core DSI_D1_ copper mm P/N 39.6774 39.677
+core DSI_CLK_ copper mm P/N 39.6771 39.6773
+core ETH_TX_ copper mm P/N 64.2503 64.251
+core ETH_RX_ copper mm P/N 68.9038 68.9042
+core ACC_USB_D copper mm P/N 56.229 56.2289
+core USBC_DP+USBC_CONN_DP+USB_LINK_DP total track mm incl branches 54.9077
+core USBC_DN+USBC_CONN_DN+USB_LINK_DN total track mm incl branches 54.9079
+core SDIO_CLK+SDIO_CLK_C5 total track mm incl branches 36.9623
+core SDIO_CMD+SDIO_CMD_C5 total track mm incl branches 37.686
+core SDIO_D0+SDIO_D0_C5 total track mm incl branches 37.0565
+core SDIO_D1+SDIO_D1_C5 total track mm incl branches 37.072
+core SDIO_D2+SDIO_D2_C5 total track mm incl branches 36.4139
+core SDIO_D3+SDIO_D3_C5 total track mm incl branches 37.696
+dock-base erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+dock-base drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+dock-base 4 1.6 layers/mm, schematic pins = PCB pins: 121 pin functions: 85 isolated NC: 23
+dock-base 60 vias, 54 centres in SMD lands
+dock-base ETH_TX_ copper mm P/N 21.7364 21.7365
+dock-base ETH_RX_ copper mm P/N 15.1924 15.1925
+dock-contact erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
+dock-contact drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
+dock-contact 2 1.2 layers/mm, schematic pins = PCB pins: 30 pin functions: 28 isolated NC: 6
+dock-contact 18 vias, 0 centres in SMD lands
+dock-contact ETH_TX_ copper mm P/N 3.15 3.15
+dock-contact ETH_RX_ copper mm P/N 3.15 3.15
+Harness 8/8, contact XY 20/20, springs 14 fitted, J2 stencil 20/20, critical passives checked
+core 8 Gerber copper layers, BOM=CPL {'SMT': 219, 'manual': 3, 'DNP': 3}
+dock-base 4 Gerber copper layers, BOM=CPL {'SMT': 21, 'manual': 6}
+dock-contact 2 Gerber copper layers, BOM=CPL {'manual': 16, 'DNP': 6}
+Digital checks complete. No electrical or manufacturing sign-off.

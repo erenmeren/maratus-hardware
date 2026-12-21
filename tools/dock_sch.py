@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-"""Schematic of the Dock's base board, with the same generator as the Core: python3 tools/dock_sch.py
-
-Writes hardware/dock-base/ (one root sheet and one sheet) from tools/sheets/dock_base.py,
-runs ERC into reports/erc-dock-base.rpt. Run `python3 tools/sch.py gen` afterwards if the Core is also needed:
-both write hardware/lib/maratus.
+"""Regenerate the Dock base and contact schematics from tools/sheets.
+Run tools/sch.py gen afterwards for the Core. They share hardware/lib/maratus.
 """
 import json
 import shutil
@@ -11,7 +8,7 @@ import subprocess
 
 import sch
 
-BOARDS = {"dock-base": "Maratus Dock base board"}
+BOARDS = {"dock-base": "Maratus Dock base board", "dock-contact": "Maratus Dock contact board"}
 
 
 def use(name):

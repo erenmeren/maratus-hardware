@@ -26,7 +26,7 @@ def build(s):
     # ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf p.5 (C5_IO2, P4_WAKEUP_C5; ESP-Hosted docs/features/power-save.md:
     # coprocessor output to an RTC-capable host input, active high). No pull fitted: MTMS is a strapping pin (C5
     # datasheet p.16 Table 4-1). Its test pad is TP307 here; the P4 side's TP211 went.
-    s.retire("R317")
+    s.retire("R317", "C304")
 
     s.group("U2 ESP32-C5-WROOM-1U-N8R8 - pad nets from maratus-core-c5-pin-map.csv")
     s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N8R8", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
@@ -36,16 +36,23 @@ def build(s):
     s.R("10k", "3V3", "C5_EN", src="P4X-C5 EV board p.5 R4")
     s.C("1uF", "C5_EN", src="P4X-C5 EV board p.5 C8")
 
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO: series footprints (0R, tune on the prototype), 51k pull-ups at the module, DNP cap on CLK")
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO: series footprints (0R, tune on the prototype), 51k pull-ups on all six lines")
     for net in SDIO:
         s.R("0R", net, net + "_C5", src="design-spec 5: series resistor footprint on all six lines")
     for net in SDIO[1:]:
-        s.R("51k 1%", "3V3", net + "_C5", src="P4X-C5 EV board p.5 R1/R3/R5/R6/R11; no pull-up on CLK")
-    s.C("TBD", "SDIO_CLK_C5", dnp=True, src="design-spec 5: DNP capacitor footprint on CLK, value from measurement")
+        s.R("51k 1%", "3V3", net + "_C5", src="P4X-C5 EV board p.5 R1/R3/R5/R6/R11; CLK fitted separately per C5 HDG")
+    s.R("51k 1%", "SDIO_CLK_C5", "3V3", ref="R318", src="C5 HDG SDIO pull-up on CLK")
 
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - strap footprints all DNP: GPIO25 and MTDI float, as on the Espressif board")
+    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO standard timing, GPIO25=1 and MTDI=0")
     for net in ("C5_STRAP_GPIO25", "C5_STRAP_MTDI"):
-        s.R("10k", "3V3", net, dnp=True, src="C5 datasheet p.18 Table 4-4: SDIO sampling/driving edge")
-        s.R("10k", net, "GND", dnp=True)
+        s.R("10k", "3V3", net, dnp=net.endswith("MTDI"), src="C5 datasheet p.18 Table 4-4: SDIO sampling/driving edge")
+        s.R("10k", net, "GND", dnp=net.endswith("GPIO25"))
     for net in ("C5_EN", "C5_BOOT", "C5_U0RXD", "C5_U0TXD", "C5_STRAP_GPIO27", "C5_STRAP_GPIO26", "C5_WAKE"):
         s.tp(net)
+
+    s.group("C5 brownout and delayed release. P4 GPIO45 must operate open-drain.")
+    s.part("U16", "maratus:TLV803EA30DBZ", "TLV803EA30DBZR", {
+        "VDD": "3V3", "GND": "GND", "~{RESET}": "C5_SUP_RESET_N",
+    }, "Package_TO_SOT_SMD:SOT-23", src="TI TLV803E Table 6-1 DBZ. Independent clamp during 3V3 ramp.")
+    s.R("470R", "C5_SUP_RESET_N", "C5_EN", ref="R319")
+    s.C("100nF", "3V3", ref="C305")

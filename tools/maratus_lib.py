@@ -12,6 +12,55 @@ import subprocess
 OUT = pathlib.Path(__file__).resolve().parent.parent / "hardware" / "lib" / "maratus" / "maratus.kicad_sym"
 
 SYMBOLS = {
+    "STUSB4500L": dict(
+        description="5 V Type-C sink controller, internal Rd, factory configuration",
+        footprint="Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm",
+        datasheet="https://www.st.com/resource/en/datasheet/stusb4500l.pdf",
+        source="ST DS13102 Rev 6 Table 1, Figure 9, QFN package",
+        left=[("24", "VDD", "power_in"), ("22", "VSYS", "power_in"), ("1", "CC1DB", "passive"),
+              ("2", "CC1", "bidirectional"), ("4", "CC2", "bidirectional"), ("5", "CC2DB", "passive"),
+              ("6", "RESET", "input"), ("7", "SCL", "passive"), ("8", "SDA", "bidirectional"),
+              ("12", "ADDR0", "input"), ("13", "ADDR1", "input"), ("18", "VBUS_VS_DISCH", "passive")],
+        right=[("9", "DISCH", "passive"), ("11", "ATTACH", "open_collector"), ("14", "RP_1A5", "open_collector"),
+               ("15", "GPIO", "open_collector"), ("16", "VBUS_EN_SNK", "open_collector"),
+               ("17", "A_B_SIDE", "open_collector"), ("19", "ALERT", "open_collector"),
+               ("20", "RP_3A", "open_collector"), ("21", "VREG_1V2", "power_out"), ("23", "VREG_2V7", "power_out")],
+        bottom=[("3", "NU", "passive"), ("10", "GND", "power_in"), ("25", "EP", "power_in")],
+    ),
+    "TPS2552DBV": dict(
+        description="Active-low current-limited load switch, auto retry",
+        footprint="Package_TO_SOT_SMD:SOT-23-6", datasheet="https://www.ti.com/lit/ds/symlink/tps2552.pdf",
+        source="TI Table 5-1 TPS2552 DBV",
+        left=[("1", "IN", "power_in"), ("3", "~{EN}", "input")],
+        right=[("6", "OUT", "power_out"), ("4", "~{FAULT}", "open_collector"), ("5", "ILIM", "passive")],
+        bottom=[("2", "GND", "power_in")],
+    ),
+    "TPS3700DDC": dict(
+        description="400 mV window comparator with two open drain outputs",
+        footprint="Package_TO_SOT_SMD:SOT-23-6",
+        datasheet="https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+        source="TI TPS3700, Pin Functions, DDC",
+        left=[("5", "VDD", "power_in"), ("3", "INA+", "input"), ("4", "INB-", "input")],
+        right=[("1", "OUTA", "open_collector"), ("6", "OUTB", "open_collector")],
+        bottom=[("2", "GND", "power_in")],
+    ),
+    "TS3USB31ERSE": dict(
+        description="USB 2.0 bus switch with power-off isolation",
+        footprint="maratus:TI_RSE0008A",
+        datasheet="https://www.ti.com/lit/ds/symlink/ts3usb31e.pdf",
+        source="TI TS3USB31E, Pin Functions, RSE",
+        left=[("8", "VCC", "power_in"), ("1", "OE", "input"), ("2", "HSD+", "passive"), ("6", "HSD-", "passive")],
+        right=[("3", "D+", "passive"), ("5", "D-", "passive"), ("7", "NC", "passive")],
+        bottom=[("4", "GND", "power_in")],
+    ),
+    "TLV803EA30DBZ": dict(
+        description="3.08 V supervisor, 200 ms, open drain, active low, standard DBZ pinout",
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        datasheet="https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
+        source="TI SLVSES2J Table 6-1 DBZ (standard pinout)",
+        left=[("3", "VDD", "power_in")], right=[("2", "~{RESET}", "open_collector")],
+        bottom=[("1", "GND", "power_in")],
+    ),
     "TPS2121RUX": dict(
         description="2.8-22 V priority power mux, seamless switchover, VQFN-HR-12 (RUX)",
         footprint="Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm",
@@ -98,9 +147,28 @@ def symbol(name, description, footprint, datasheet, source, left=(), right=(), b
 """
 
 
+def p4x_symbol():
+    """Espressif KiCad library, CC BY-SA 4.0 with KiCad exception. See hardware/lib/espressif/LICENSE.md."""
+    from copy import deepcopy
+    from sch import dump, kids, load_lib, uq
+    sym = deepcopy(load_lib("PCM_Espressif")["ESP32-P4X"])
+    # ESP32-P4 datasheet, Power Supply Pins. Check names AND numbers before updating electrical types.
+    expected = {"101": "VDD_ANA", "102": "VDD_BAT"}
+    for unit in kids(sym, "symbol"):
+        for pin in kids(unit, "pin"):
+            number = uq(kids(pin, "number")[0][1])
+            if number in expected:
+                if uq(kids(pin, "name")[0][1]) != expected.pop(number):
+                    raise ValueError("Recheck P4X power pin mapping after library update")
+                pin[1] = "power_in"
+    if expected:
+        raise ValueError("Missing P4X power pins")
+    return dump(sym)
+
+
 def write():
     text = ('(kicad_symbol_lib (version 20241209) (generator "maratus_tools") (generator_version "9.0")\n'
-            + "".join(symbol(n, **d) for n, d in SYMBOLS.items()) + ")\n")
+            + p4x_symbol() + "".join(symbol(n, **d) for n, d in SYMBOLS.items()) + ")\n")
     tmp = OUT.with_suffix(".tmp.kicad_sym")
     tmp.write_text(text)
     subprocess.run(["kicad-cli", "sym", "upgrade", "--force", str(tmp)], check=True, stdout=subprocess.DEVNULL)
@@ -108,6 +176,16 @@ def write():
     PRETTY.mkdir(exist_ok=True)
     (PRETTY / f"{CONTACT}.kicad_mod").write_text(contact())
     (PRETTY / f"{FH34}.kicad_mod").write_text(fh34srj20())
+    # KiCad Connector_RJ, CC BY-SA 4.0 with KiCad exception. Stop the silk at the panel edge.
+    from sch import KICAD_FP
+    jack = (KICAD_FP / "Connector_RJ.pretty" / "RJ45_Wuerth_7499010121A_Horizontal.kicad_mod").read_text()
+    jack = jack.replace("RJ45_Wuerth_7499010121A_Horizontal", "RJ45_Wuerth_7499010121A_Edge", 1)
+    for side in ("12.655", "-3.765"):
+        jack = jack.replace(f"19.8 {side})", f"17.02 {side})")
+    (PRETTY / "RJ45_Wuerth_7499010121A_Edge.kicad_mod").write_text(jack)
+    (PRETTY / "BWCD_L5_Pogo.kicad_mod").write_text(spring())
+    (PRETTY / "Dock_Wires.kicad_mod").write_text(wires())
+    (PRETTY / "TI_RSE0008A.kicad_mod").write_text(ti_rse())
     (PRETTY / f"{DQA}.kicad_mod").write_text(uson10_dqa())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
 
@@ -155,7 +233,7 @@ def fh34srj20():
     high, back-flip actuator. docs/reference/hirose_fh34.pdf (FH34 series, Mar 2021): p.3 connector dimensions
     (20 contacts: A 12, B 9.5, C 10.57, D 11.38; side view 3.8 deep), p.5 recommended PCB pattern: contacts
     0.3 x 0.8 mm at 0.5 mm, B = 9.5; mounting pads 0.4 x 0.8 mm with E = 11.1 inside and F = 11.9 outside, their far
-    edge 3.3 mm from the contacts' near edge; stencil 0.25 mm wide for the contacts.
+    edge 3.3 mm from the contacts' near edge; 0.10 mm stencil, 0.25 x 0.65 mm lead apertures flush at y=-0.4.
     Origin at the middle of the contact row; the contacts at the rear (-y here is behind the leads, where the
     actuator is), the opening at +y. Contact No.1 at +x, as p.5 draws it seen from above with the opening down.
     Body outline (F.Fab) from p.5's underside image: 0.4 mm behind the contacts' rear edge to 3.43 mm in front of it."""
@@ -163,8 +241,10 @@ def fh34srj20():
         f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
         f'(effects (font (size 0.8 0.8) (thickness 0.12))))\n')
     pads = "".join(
-        f'\t(pad "{n}" smd roundrect (at {4.75 - 0.5 * (n - 1):g} 0) (size 0.3 0.8) (layers "F.Cu" "F.Paste" "F.Mask") '
-        f'(roundrect_rratio 0.25) (solder_paste_margin -0.025))\n' for n in range(1, 21))
+        f'\t(pad "{n}" smd roundrect (at {4.75 - 0.5 * (n - 1):g} 0) (size 0.3 0.8) (layers "F.Cu" "F.Mask") '
+        f'(roundrect_rratio 0.25))\n'
+        f'\t(pad "" smd rect (at {4.75 - 0.5 * (n - 1):g} -0.075) (size 0.25 0.65) (layers "F.Paste"))\n'
+        for n in range(1, 21))
     pads += "".join(f'\t(pad "MP" smd roundrect (at {x:g} 2.5) (size 0.4 0.8) (layers "F.Cu" "F.Paste" "F.Mask") '
                     f'(roundrect_rratio 0.25))\n' for x in (-5.75, 5.75))
     line = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
@@ -224,3 +304,41 @@ def uson10_dqa():
             + '\t(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/USON-10_2.5x1.0mm_P0.5mm.step"\n'
               '\t\t(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n'
             + ")\n")
+
+def ti_rse():
+    """TI TS3USB31E RSE0008A, land pattern and stencil examples, mm."""
+    pads = [(-.675, -.5, .55, .25), (-.675, 0, .55, .20), (-.675, .5, .55, .25),
+            (0, .65, .30, .60), (.675, .5, .55, .25), (.675, 0, .55, .20),
+            (.675, -.5, .55, .25), (0, -.65, .30, .60)]
+    return ('(footprint "TI_RSE0008A" (version 20241229) (generator "maratus_tools") (layer "F.Cu") (attr smd)\n'
+            '(property "Reference" "REF**" (at 0 -1.8) (layer "F.Fab") (effects (font (size 0.6 0.6))))\n'
+            '(property "Value" "TI_RSE0008A" (at 0 1.8) (layer "F.Fab") (effects (font (size 0.6 0.6))))\n'
+            '(fp_rect (start -1.15 -1.15) (end 1.15 1.15) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+            '(fp_rect (start -.75 -.75) (end .75 .75) (stroke (width .08) (type solid)) (fill no) (layer "F.Fab"))\n'
+            '(fp_line (start -.75 -.28) (end -.28 -.75) (stroke (width .08) (type solid)) (layer "F.Fab"))\n'
+            + "".join(f'(pad "{i}" smd roundrect (at {x} {y}) (size {w} {h}) '
+                      f'(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio {0.05/min(w,h):.6f}))\n'
+                      for i, (x, y, w, h) in enumerate(pads, 1)) + ")\n")
+
+def _dock_fp(name, pattern):
+    return (f'(footprint "{name}" (version 20241229) (generator "maratus_tools") (layer "F.Cu") (attr smd)\n'
+            '(property "Reference" "REF**" (at 0 -1.8) (layer "F.Fab") (effects (font (size 0.6 0.6))))\n'
+            f'(property "Value" "{name}" (at 0 1.8) (layer "F.Fab") (effects (font (size 0.6 0.6))))\n'
+            + pattern + ')\n')
+
+
+def spring():
+    """BWCD-L5, 2 mm foot. Assembly jig controls tilt. Validate wetting on the first article."""
+    return _dock_fp("BWCD_L5_Pogo",
+                    '(fp_circle (center 0 0) (end 1 0) (stroke (width 0.07) (type solid)) (fill no) (layer "F.Fab"))\n'
+                    '(fp_circle (center 0 0) (end 1.25 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+                    '(pad "1" smd circle (at 0 0) (size 2.2 2.2) (layers "F.Cu" "F.Mask"))\n')
+
+
+def wires():
+    """Mirror on B.Cu. Coordinates relative to the centre of the 38 mm contact board."""
+    centers = [(32.5, 6.45), (29.5, 6.45), (26.5, 6.45), (29.5, 2.55),
+               (26.5, 2.55), (23.5, 2.55), (20.5, 2.55), (17.5, 2.55)]
+    return _dock_fp("Dock_Wires", "".join(
+        f'(pad "{i}" smd roundrect (at {19-x} {y-4.5}) (size 1.65 2.25) (layers "F.Cu" "F.Mask") '
+        f'(roundrect_rratio 0.18))\n' for i, (x, y) in enumerate(centers, 1)))
