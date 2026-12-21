@@ -34,7 +34,8 @@ def build(s):
         src="wurth_7499010121A.pdf p.1 schematic. Transmit pair of the Core's PHY on TD, receive pair on RD")
     s.C("100nF", "ETH_TCT", src="IP101G datasheet p.7, p.55: centre tap to a capacitor, no supply")
     s.C("100nF", "ETH_RCT")
-    s.R("1M", "CHASSIS", "GND", src="assumption: shield and jack chassis bleed to GND; review for EMC")
+    s.R("1M 1% HV", "CHASSIS", "GND", fp="Resistor_SMD:R_1206_3216Metric",
+        src="Yageo RV1206 500 V max. Shield bleed only. No isolation rating implied.")
     s.C("1nF 2kV", "CHASSIS", fp="Capacitor_SMD:C_1206_3216Metric", src="assumption, same reason")
     s.flag("CHASSIS")
 

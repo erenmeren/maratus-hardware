@@ -1,0 +1,18 @@
+Steady states, room 25 C. Rear factor scales exterior heat rejection, including radiation.
+0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added.
+Dim uses half LED power and half boost loss. Limited also assumes U1/U2 return to 0.533/0.30 W.
+Other board losses held at stress values. Temperatures are estimates, board means are not junctions.
+rear   case    boardW panelW  meanPCB  panel  rear  glass   C
+1.00  nominal   1.48   0.84    54.0  45.4  40.7  43.9
+1.00   stress   2.88   0.84    74.1  54.3  50.8  52.1
+1.00      dim   2.78   0.47    70.5  50.0  49.0  48.2
+1.00  limited   1.90   0.47    57.7  44.3  42.6  42.9
+0.50  nominal   1.48   0.84    59.6  47.9  48.9  46.2
+0.50   stress   2.88   0.84    83.5  58.4  64.6  55.9
+0.50      dim   2.78   0.47    79.2  53.8  61.8  51.7
+0.50  limited   1.90   0.47    64.1  47.2  51.9  45.6
+0.25  nominal   1.48   0.84    66.0  50.7  58.2  48.8
+0.25   stress   2.88   0.84    94.2  63.0  80.4  60.1
+0.25      dim   2.78   0.47    89.1  58.2  76.4  55.7
+0.25  limited   1.90   0.47    71.3  50.4  62.4  48.5
+Repeat on the finished assembly, in free air and docked. At 40 C ambient add about 15 K in this linearized model.

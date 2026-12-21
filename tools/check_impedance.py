@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Second opinion on the track widths of the impedance-controlled nets: a 2D field calculation of the cross-section.
 
-The nominal widths come from the Rev D routing plan (tools/layout/core.routes).
+The nominal widths come from the Rev E routing plan (tools/layout/core.routes).
 This solves Laplace's equation on the cross-section of the same track (finite differences, static, lossless) and
 prints the impedance it finds, so that a typing error or a wrong layer in the calculator would show. It is a
 calculation of a straight track far from everything else: no via, no bend, no connector, no loss, no tolerance

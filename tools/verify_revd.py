@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent, read-only checks of Rev D KiCad sources. Requires KiCad 10 CLI and pcbnew."""
+"""Independent, read-only checks of Rev E KiCad sources. Requires KiCad 10 CLI and pcbnew."""
 import csv
 import json
 from collections import Counter, defaultdict
@@ -14,8 +14,8 @@ import pcbnew as k
 ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / 'hardware'
 OUT = ROOT / 'out' / 'revd' / 'verify'
-FAB = ROOT / 'out' / 'fab' / 'rev-d'
-REPORT = ROOT / 'reports' / 'rev-d'
+FAB = ROOT / 'out' / 'fab' / 'rev-e'
+REPORT = ROOT / 'reports' / 'rev-e'
 BOARDS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.2)}
 MECHANICAL = {('BZ701', '3'), ('BZ701', '4')}
 
@@ -250,7 +250,7 @@ def interfaces(core, base, contact):
         ('R120','10.1k 0.1%','BUCK3V3_FB','GND'), ('R409','5.62R 1%','LED_K','GND'),
         ('R506','0R','PHY_CLKO','RMII_REF_CLK'), ('R508','0R','ETH_REFCLK_ALT','RMII_REF_CLK',True),
         ('R513','10k','ETH_PHY_RST_N','GND'), ('R707','10k','3V3','USB_ISOLATE'),
-        ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.40k 0.1%','VBUS_DIV','GND'),
+        ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.01k 0.1%','VBUS_DIV','GND'),
         ('C301','10uF 10V','3V3','GND'), ('C302','100nF','3V3','GND'),
         ('C118','1uF','VIN','GND'), ('C104','22uF 25V','5V_SYS','GND'),
         ('C105','22uF 25V','5V_SYS','GND'), ('C108','22uF 25V','5V_SYS','GND')]:
@@ -321,13 +321,23 @@ def assembly(all_results):
             part = parts.get((f.GetValue(), footprint))
             require(part or f.IsDNP(), (board, ref, f.GetValue(), footprint))
             code = (part or {}).get('JLCPCB part', '')
-            how = 'DNP' if f.IsDNP() else 'manual' if f.IsFlipped() or not code else 'SMT'
+            how = 'DNP' if f.IsDNP() else 'manual' if (f.IsFlipped() and board != "dock-base") or not code else 'SMT'
             if how == 'SMT':
                 expected[ref] = code
             count[how] += 1
             manual.append([board, ref, how, 'back' if f.IsFlipped() else 'front',
                            f.GetValue(), (part or {}).get('MPN', ''), code, footprint])
         require(expected == bom, (board, expected.items() ^ bom.items()))
+        if board == 'dock-base':
+            bottom = set('C101 C103 C104 C105 C107 C116 D1 D3 Q3 R103 R112 R116 R117 R118 R119 U7'.split())
+            require({r['Designator'] for r in pos if r['Layer']=='bottom'} == bottom, 'dock back population')
+            for row in pos:
+                f = fps[row['Designator']]
+                x,y = k.ToMM(f.GetPosition())
+                require(row['Layer'] == ('bottom' if f.IsFlipped() else 'top') and
+                        abs(float(row['Mid X'])-x)<1e-6 and abs(float(row['Mid Y'])+y)<1e-6 and
+                        (float(row['Rotation'])-f.GetOrientationDegrees())%360==0, row)
+            print('Dock base both sides, including 16 back placements. Coordinates and angles match KiCad.')
         if board == 'core':
             j2 = next(r for r in pos if r['Designator'] == 'J2')
             require([float(j2[x]) for x in ('Mid X','Mid Y','Rotation')] == [37.31,-48.915,180], j2)

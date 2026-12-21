@@ -1,0 +1,40 @@
+fin,    5 mm from the heated end:  84.97 K, formula  85.12 K, -0.2 %
+fin,   20 mm from the heated end:  70.22 K, formula  70.32 K, -0.1 %
+fin,   50 mm from the heated end:  55.89 K, formula  55.91 K, -0.0 %
+check_thermal.py self-test: worst deviation 0.2 %, heat given off / heat put in = 1.000
+
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-21 17:40): an ASSUMED SCENARIO, not a measurement
+Self-test of the method (a fin with a known answer): worst deviation 0.2 %
+Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
+Copper share of the board area: F.Cu 79 %, In1.Cu 90 %, In2.Cu 86 %, In3.Cu 90 %, In4.Cu 88 %, In5.Cu 88 %, In6.Cu 90 %, B.Cu 80 %
+Heat put in: 2.88 W on the board. The panel's backlight (0.74 W) and logic are not on the board and not in the map.
+The map's figures are kelvin ABOVE THE AIR INSIDE THE HOUSING; the housing estimate at the end is over the room.
+
+INFO      board: mean 50.5 K, highest 57.2 K at (43.6, 20.6)
+INFO      U1     0.97 W:  57.2 K under it   (ASSUMED 0.90 W plus 20 mA of IO at 3.3 V)
+INFO      U2     0.75 W:  54.1 K under it   (ASSUMED average C5 dissipation during repeated transmissions)
+INFO      U17    0.16 W:  53.2 K under it   (TPS7A20, 80 mA PHY+IO at 5.25 V)
+INFO      U7     0.20 W:  54.1 K under it   (3.3 V at assumed 60 mA)
+INFO      U13    0.33 W:  53.6 K under it   (1 A at 3.3 V and assumed 90% efficiency, excluding L101)
+INFO      L101   0.04 W:  53.5 K under it   (DCR at 1 A, core loss omitted)
+INFO      U8     0.09 W:  50.6 K under it   (backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip)
+INFO      L401   0.07 W:  50.8 K under it   (as U8: inductor)
+INFO      D401   0.02 W:  50.3 K under it   (as U8: diode, about 0.45 V at 40 mA)
+INFO      U4     0.10 W:  54.4 K under it   (0.90 W out, assumed 90% efficiency)
+INFO      R409   0.01 W:  50.1 K under it   (backlight sense resistor: 0.2 V at 40 mA)
+INFO      U3     0.05 W:  52.5 K under it   (ASSUMED external flash activity)
+INFO      U6     0.10 W:  48.8 K under it   (1 A through Core TPS2121 at assumed 100 mOhm)
+INFO      Y1     no heat of its own:  54.8 K under it
+INFO      Y2     no heat of its own:  53.4 K under it
+INFO      J2     no heat of its own:  49.4 K under it
+INFO      U9     no heat of its own:  50.8 K under it
+INFO      BZ701  no heat of its own:  46.2 K under it
+
+Housing estimate, lens body in still air, heat leaving through the floor and the panel only (ASSUMED: emissivity 0.9, plastic 0.2, panel stack 0.5 W/(m K)):
+INFO      board mean 49 K over the room, its warmest spot about 56 K (the map's spread added)
+INFO      panel 29 K over the room with its own 0.84 W (KD040WXFID017.pdf p.13: backlight 18.6 V at 40 mA; p.11: logic 30 mA (IDD typical) at 3.3 V)
+INFO      outside: rear face 26 K, front glass 27 K over the room
+INFO      the panel is at its 85 C limit in a room of 56 C (same page)
+
+Not covered: the side walls, a Dock behind the body, the parts' own junction-to-board rise, anything that changes with time. The housing figures rest on assumed material values. Measure on the prototype.
+picture: reports/rev-e/thermal-stress.png (blue = the air's temperature, red = 57.2 K above it)

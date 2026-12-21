@@ -56,7 +56,7 @@ def build(s):
     }, "Package_TO_SOT_SMD:SOT-353_SC-70-5",
         src="tps61169.pdf p.3 pins, p.5 limits, PWM 5-100 kHz on CTRL. p.9 section 6.3.3: the LED array's minimum "
             "forward voltage above the maximum input voltage (KD040WXFID017.pdf p.13: 18.6 V against 3.3 V)")
-    s.part("L401", "Device:L", "4.7uH LPS4018-472ML", {"1": "3V3", "2": "BL_SW"},
+    s.part("L401", "Device:L", "4.7uH LPS4018-472MRC", {"1": "3V3", "2": "BL_SW"},
            "Inductor_SMD:L_Coilcraft_LPS4018", src="tps61169.pdf p.12 Table 7-2: 1.9 A saturation. Peak about "
                                                    "0.8 A at 3.2 V in, 19.1 V out, 43 mA, 3.76 uH, 0.75 MHz")
     s.part("D401", "Diode:MBR0540", "MBR0540", {"A": "BL_SW", "K": "LED_A"}, "Diode_SMD:D_SOD-123",

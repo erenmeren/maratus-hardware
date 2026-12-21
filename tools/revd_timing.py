@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review measured timing intervals. See docs/rev-d-bringup.md for endpoints.
+"""Review measured timing intervals. See docs/rev-e-bringup.md for endpoints.
 Each input file is one unit and operating corner. No timing data is inferred.
 """
 import argparse

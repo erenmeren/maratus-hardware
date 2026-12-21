@@ -14,7 +14,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'out/revd/hotplug'
-REPORTS = ROOT / 'reports/rev-d'
+REPORTS = ROOT / 'reports/rev-e'
 
 
 def case(l_uh, r_ohm, c_uf, rise_us):

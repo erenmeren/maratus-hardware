@@ -1,0 +1,4 @@
+PASS drawer.stl 1456 facets, every edge has exactly one reversed mate.
+PASS contacts-print.stl 12432 facets, every edge has exactly one reversed mate.
+PASS shell.stl 5130 facets, every edge has exactly one reversed mate.
+PASS plate.stl 4224 facets, every edge has exactly one reversed mate.

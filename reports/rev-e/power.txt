@@ -1,0 +1,132 @@
+Static corners at initial resistor tolerance, unspecified effects omitted
+U6 OVP rising   5.5730..6.0942 V
+U6 OVP falling  5.4626..6.0388 V
+U15 isolate release  4.5446..4.6543 V
+U15 disconnect       4.4413..4.6082 V
+U13 PWM, Vin >= Vo+1V  3.2354..3.3707 V
+U13 PSM spec, C=22uF   3.2190..3.4038 V
+U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor  3.2110..3.4122 V
+U10/U16 falling 2.8714..2.9886 V, max release 3.0334 V
+U6 IN2 -> IN1 nominal 4.604 V, ideal ST, assumed ±40mV comparison 4.277..4.973 V
+U6 IN1 -> IN2 nominal 3.995 V, ideal ST, assumed ±40mV comparison 3.692..4.336 V
+R409 initial nominal at 100% duty 36.30 mA. Previous 5.1 ohm would allow 43.57 mA.
+Stress at +60 K and -200ppm/K TCR, ignoring other errors 40.02 mA. Measure at temperature.
+LED current at full duty 33.12..39.54 mA (TA >= 25 C)
+Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
+Dock TPS2553 IOS curve per path in A 1.07553 1.16368 1.26393
+Dock source 1.5 A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. 1.2198..1.3387..1.4600 A, headroom to source 40.0 mA
+Full BL+tone 4.10 V, 85% efficiency 1.3978 A, margin to low estimate -178.0 mA
+Full BL+tone 4.40 V, 85% efficiency 1.3185 A, margin to low estimate -98.8 mA
+Full BL+tone 4.60 V, 85% efficiency 1.2714 A, margin to low estimate -51.6 mA
+Full BL+tone 4.80 V, 85% efficiency 1.2282 A, margin to low estimate -8.5 mA
+Full BL+tone 5.00 V, 85% efficiency 1.1885 A, margin to low estimate +31.3 mA
+Dock source 3 A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. 1.6729..1.8362..2.0027 A, headroom to source 997.3 mA
+Full BL+tone 4.10 V, 85% efficiency 1.3978 A, margin to low estimate +275.1 mA
+Full BL+tone 4.40 V, 85% efficiency 1.3185 A, margin to low estimate +354.4 mA
+Full BL+tone 4.60 V, 85% efficiency 1.2714 A, margin to low estimate +401.5 mA
+Full BL+tone 4.80 V, 85% efficiency 1.2282 A, margin to low estimate +444.7 mA
+Full BL+tone 5.00 V, 85% efficiency 1.1885 A, margin to low estimate +484.4 mA
+Steady states only. Response to detach, CC changes, thermal cycling and overload requires measurement.
+Table 3 TI SLLSEQ8D, SLIS146G Tables 1 and 2. Q2 may pull ALLOW_N down, D3 isolates CC_OUT1.
+3A         BC_AL_N=0 BC_HIGH=0 enabled=1 boost=1
+3A         BC_AL_N=0 BC_HIGH=1 enabled=1 boost=1
+3A         BC_AL_N=1 BC_HIGH=0 enabled=1 boost=1
+3A         BC_AL_N=1 BC_HIGH=1 enabled=1 boost=1
+1.5A       BC_AL_N=0 BC_HIGH=0 enabled=1 boost=0
+1.5A       BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
+1.5A       BC_AL_N=1 BC_HIGH=0 enabled=1 boost=0
+1.5A       BC_AL_N=1 BC_HIGH=1 enabled=1 boost=0
+default    BC_AL_N=0 BC_HIGH=0 enabled=0 boost=0
+default    BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
+default    BC_AL_N=1 BC_HIGH=0 enabled=0 boost=0
+default    BC_AL_N=1 BC_HIGH=1 enabled=0 boost=0
+unattached BC_AL_N=0 BC_HIGH=0 enabled=0 boost=0
+unattached BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
+unattached BC_AL_N=1 BC_HIGH=0 enabled=0 boost=0
+unattached BC_AL_N=1 BC_HIGH=1 enabled=0 boost=0
+BC permission is independent of CC. A legacy DCP can have default Rp. Do not infer available power from a proprietary charger signature alone.
+Dock U5 SBVS186H §8.1.1. C107 estimated at 3.3 V 3.271 uF, stress 2.502 uF. Total nominal 4.90 uF. Verify effective 1.5..47 uF and ESR 0..0.2 ohm.
+U5 EN left open, SBVS186H §7.4. IN 2.7..30 V. TPS2553 now limits VSAFE to 6.5 V recommended and 7 V absolute.
+Check VSAFE >=4.3 V for line regulation test range. TPS70933 dropout 650 mV max at 50 mA. Test CC_3V3 startup with C107, GOOD_BAT sampling, attach and fast unplug.
+U17 TPS7A20 DBV. 3.6..6 V, 1..300 mA accuracy screen 3.2505..3.3495 V. IP101GRI R01 Table 10 DC margin 115.5 mV before copper and GND drop.
+U17 estimated capacitance under bias, C509 2.35 uF, all output 24.14 uF.
+Total nominal PHY 42.40 uF. At 120% 50.88 uF. Bias x0.80 x0.85 16.41 uF. SBVS338H effective 0.47..200 uF, ESR <=100 mOhm.
+Independent rails, worst specified P4 VOH - PHY VIH -104.4 mV.
+Shared U17 IO4/6. P4 VOHmin and PHY VIHmin both 0.8 VDD, ideal static high margin 0 mV.
+PHY VOH to P4 VIH 487.6 mV, P4 VOL to PHY VIL 325.1 mV.
+Verify actual high levels, GND shift, drive and timing with traffic. No positive guaranteed forward margin.
+U17 SBVS338H DBV θJA 187.1 K/W on JEDEC board, 5.25 V input, minimum output corner.
+U17 0.060 A, 0.120 W, estimated standalone rise 22.4 K
+U17 0.080 A, 0.160 W, estimated standalone rise 29.9 K
+U17 0.160 A, 0.320 W, estimated standalone rise 59.9 K
+U17 0.260 A, 0.520 W, estimated standalone rise 97.3 K
+260 mA is an envelope with 100 mA on each bank. Do not use exposed GPIOs as additional power outputs.
+PHY deficit from U17 low DC corner at 80 mA, assumed ESR 25 mOhm. LDO frozen during delay.
+2 us 3.2419 V, reduced C 3.2388 V
+5 us 3.2319 V, reduced C 3.2241 V
+10 us 3.2154 V, reduced C 3.1998 V
+20 us 3.1822 V, reduced C 3.1510 V
+40 us 3.1159 V, reduced C 3.0535 V
+U17 estimated charging current at 1 ms with 120% nominal C, 170 mA plus load. Measure startup at pins. The 1 uF TI timing test excludes this load.
+3V3 radio sensitivity. ΔI=403 mA hypothetical rectangular deficit. TI models are in buck.txt.
+Effective µF  ESR mΩ  delay µs  Vmin  mV above reset / ESP at worst initial PSM voltage
+Last two C values use fitted biased parts and then add 50% of module nominal.
+          33      25         2  3.1845 195.85 184.45
+          33      25         5  3.1478 159.22 147.82
+          33      25        10  3.0868 98.16 86.76
+          33      25        15  3.0257 37.1 25.7
+          33      25        20  2.9646 -23.96 -35.36
+          50      25         2  3.1928 204.16 192.76
+          50      25         5  3.1686 179.98 168.58
+          50      25        10  3.1283 139.68 128.28
+          50      25        15  3.0880 99.38 87.98
+          50      25        20  3.0477 59.08 47.68
+          66      25         2  3.1967 208.07 196.67
+          66      25         5  3.1784 189.75 178.35
+          66      25        10  3.1478 159.22 147.82
+          66      25        15  3.1173 128.69 117.29
+          66      25        20  3.0868 98.16 86.76
+     101.258      25         2  3.2009 212.32 200.92
+     101.258      25         5  3.1890 200.38 188.98
+     101.258      25        10  3.1691 180.48 169.08
+     101.258      25        15  3.1492 160.58 149.18
+     101.258      25        20  3.1293 140.68 129.28
+     117.963      25         2  3.2020 213.45 202.05
+     117.963      25         5  3.1918 203.2 191.8
+     117.963      25        10  3.1747 186.12 174.72
+     117.963      25        15  3.1576 169.04 157.64
+     117.963      25        20  3.1406 151.96 140.56
+Stress points below respective limits, not probabilities 3 3
+Voltage at a device can be lower due to copper, GND bounce, ESL and simultaneous loads.
+Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating
+U6 TPS2121 1 A ohmic 0.100 W  +7.2 K
+U6 TPS2121 1.8 A ohmic 0.324 W  +23.5 K
+U6 TPS2121 2 A ohmic 0.400 W  +29.0 K
+Dock U6 TPS259531 1 A ohmic 0.053 W  +3.5 K
+Dock U6 TPS259531 1.46 A ohmic 0.113 W  +7.4 K
+Dock U6 TPS259531 2.003 A ohmic 0.213 W  +13.9 K
+Dock U2 or U3 TPS2553 0.555 A ohmic 0.042 W  +7.6 K
+Dock U2 or U3 TPS2553 0.75 A ohmic 0.076 W  +13.9 K
+Dock U2 or U3 TPS2553 1.264 A ohmic 0.216 W  +39.4 K
+U13 3V3 @2A 85% efficiency scenario 1.165 W  +52.4 K
+U13 3V3 @2A 90% efficiency scenario 0.733 W  +33.0 K
+U13 3V3 @2A 95% efficiency scenario 0.347 W  +15.6 K
+U8 BL @40mA 85% efficiency scenario 0.131 W  +34.6 K
+U8 BL @40mA 90% efficiency scenario 0.083 W  +21.8 K
+U8 BL @40mA 95% efficiency scenario 0.039 W  +10.3 K
+Power-path example: 5V at dock, 150mOhm common loss incl cables/return & PCB,
+50mOhm per harness/contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.
+1 A  VIN 4.705 V  5V_SYS 4.605 V, I3V3 if 90% efficient and no direct loads 1.256 A
+1.11 A  VIN 4.672 V  5V_SYS 4.561 V, I3V3 if 90% efficient and no direct loads 1.381 A
+1.2 A  VIN 4.645 V  5V_SYS 4.525 V, I3V3 if 90% efficient and no direct loads 1.481 A
+ngspice switch-off scenario. Vmin at 5V_SYS, pre-step 4.60 V, ESR=20mOhm
+Ceff(uF)  I(A)   gap5us    gap10us   gap20us
+      22   1.0   4.3527   4.1254   3.6709
+      22   1.8   4.1548   3.7457   2.9276
+      22   2.0   4.1054   3.6508   2.7417
+      33   1.0   4.4285   4.2769   3.9739
+      33   1.8   4.2912   4.0185   3.4730
+      33   2.0   4.2569   3.9539   3.3478
+      66   1.0   4.5042   4.4285   4.2770
+      66   1.8   4.4276   4.2912   4.0185
+      66   2.0   4.4085   4.2569   3.9539

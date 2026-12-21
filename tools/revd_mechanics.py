@@ -1,4 +1,4 @@
-"""Check the enclosure and Dock with STEP exported from the saved Rev D boards (build123d)."""
+"""Check the enclosure and Dock with STEP exported from the saved Rev E boards (build123d)."""
 from pathlib import Path
 import csv
 import json
@@ -18,7 +18,7 @@ if __name__ == '__main__':
     enclosure.OUT = OUT / 'core-check'
     enclosure.OUT.mkdir(parents=True, exist_ok=True)
     enclosure.PLACEHOLDERS = OUT / 'boxes.json'
-    with (ROOT / 'out/fab/rev-d/maratus-core-cpl.csv').open() as f:
+    with (ROOT / 'out/fab/rev-e/maratus-core-cpl.csv').open() as f:
         coords = {r['Designator']: (float(r['Mid X']), -float(r['Mid Y']), float(r['Rotation']))
                   for r in csv.DictReader(f)}
     enclosure.PLACEHOLDERS.write_text(json.dumps({r: (*coords[r], *dims) for r,dims in BOX.items()}))

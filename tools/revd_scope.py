@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screen a steady-state scope export in SI units. See reports/rev-d/README.md."""
+"""Screen a steady-state scope export in SI units. See reports/rev-e/README.md."""
 import argparse
 import csv
 import io
@@ -10,7 +10,7 @@ from pathlib import Path
 # TPS70933 and TPS2553 see VSAFE. VSAFE min is a 1 V line-regulation headroom screen.
 # CC_3V3 range is a project target of ±5%. TPS2553 IN recommended max 6.5 V. EN thresholds refer to U10/U16 VDD, not the EN output.
 # ESP32-P4 Table 5-2. IO4 and IO6 can operate down to 1.65 V in isolation.
-# On Rev D they share the IP101GRI supply. Screen both ends of that rail
+# On Rev E they share the IP101GRI supply. Screen both ends of that rail
 # to the project's tighter 3.135..3.465 V range (IP101G R01, Table 10).
 RAILS = {'p4_v': (3., 3.6), 'c5_v': (3., 3.6), 'phy13_v': (3.135, 3.465),
          'phy31_v': (3.135, 3.465), 'dock_vin_v': (4.75, 5.25), 'vsafe_v': (4.3, 6.5), 'cc3_v': (3.135, 3.465),

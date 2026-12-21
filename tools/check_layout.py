@@ -3,7 +3,7 @@
 
 Prints a length report: per group a table of the lines and one line per rule,
 PASS / FAIL / EXCEPTION / WARN / INFO, with the measured value, the limit and where the limit comes
-from (Espressif, the PHY's data sheet, the Rev D nominal geometry, check_impedance and revd_impedance, or the project's own figure).
+from (Espressif, the PHY's data sheet, the Rev E nominal geometry, check_impedance and revd_impedance, or the project's own figure).
 Lengths are pin-to-pin paths through the tracks: pad centre to pad centre, vias add no length.
 The board is only read. Zone fills are taken as saved in the file: refill the zones (B in the
 KiCad GUI) and save before measuring an edited board.
@@ -13,10 +13,10 @@ Default board: hardware/core/maratus-core.kicad_pcb. --report also writes the re
 --only runs only the named blocks (general, dsi, usb, sdio, crystal, rmii, eth, supplies, decoupling); G3, G4
 and G5 then judge only the fast nets of the named groups (with none named: all). A block whose
 parts, pads or nets are not on the board prints one FAIL line saying what is missing.
-Exit code 1 if any rule is FAIL, else 0. Only the bounded Rev D geometry deviations below may be
+Exit code 1 if any rule is FAIL, else 0. Only the bounded Rev E geometry deviations below may be
 reported as EXCEPTION. Missing links and regressions remain failures.
 
-Additional Rev D regression checks. Limits marked judged are the
+Additional Rev E regression checks. Limits marked judged are the
 project's, not a data sheet's:
   G8  no part with pads on the back but SW701, D703 and P1 (owner's ruling of 2026-12-14).
   X6  no track or via of another net (GND excepted) within 0.3 mm of the copper of Y1's and Y2's nets (judged; HDG
@@ -72,7 +72,7 @@ STACKUP = ("JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.C
            "In2.Cu between In1.Cu and In3.Cu (GND); "
            "50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; "
            "on In2.Cu 0.1080 mm, 0.1384/0.2080 mm, 0.1000/0.2080 mm")
-ESP, PRJ, FAB, PHY = "Espressif", "project", "Rev D nominal geometry, check_impedance and revd_impedance", "IP101G data sheet p.55"
+ESP, PRJ, FAB, PHY = "Espressif", "project", "Rev E nominal geometry, check_impedance and revd_impedance", "IP101G data sheet p.55"
 
 DSI = [("/DSI_CLK_P", "/DSI_CLK_N"), ("/DSI_D0_P", "/DSI_D0_N"), ("/DSI_D1_P", "/DSI_D1_N")]
 USB = [("/USBC_DP", "/USBC_DN"), ("/misc/USB_LINK_DP", "/misc/USB_LINK_DN"), ("/USBC_CONN_DP", "/USBC_CONN_DN"), ("/ACC_USB_DP", "/ACC_USB_DN")]
@@ -1077,7 +1077,7 @@ def flash_branches():
                     f'{wide:.3f} of {span:.3f} mm at least 1.10 mm wide')
         rule("PASS" if ok else "FAIL", "V8a", layer, f"VDD_FLASH {layer}", note,
              "both branches <=11.32 mm, same 2 vias, entries >=0.19 mm, branch >=0.38 mm, "
-             ">=90% at 1.10 mm or more, <=0.91 mm narrower", PRJ + " Rev D layout regression")
+             ">=90% at 1.10 mm or more, <=0.91 mm narrower", PRJ + " Rev E layout regression")
         valid &= ok
     return valid
 

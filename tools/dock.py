@@ -35,11 +35,11 @@ RJ45_CUT = (16.6, 14.05)                     # panel cut-out of the jack, from t
 # Shelf under the base board (KiCad x0, y0, x1; to the rear edge): not under the jack's pins and pegs, not under the
 # front edge's notch. Pockets (x0, y0, x1, y1, depth) for the USB-C shell's legs and the harness header's pins.
 SHELF = [(0.3, 9.0, 5.5), (5.5, 14.2, 28.6), (28.6, 18.5, 45.9)]
-# C101 is hand-fitted on the back of the Rev D PCB at (6.35, 15.31).
-# Provide room for its solder fillets, height tolerance and lateral play.
+# Back-side SMT. Provide room for C101 (5.91,15.20), R103 (28,17.60)
+# and other components including solder, height tolerance and lateral play.
 SHELF_POCKETS = [(1.2, 16.6, 12.0, 23.6, 1.8), (23.0, 14.2, 25.4, 22.4, 2.6),
                  (3.9, 13.6, 8.5, 16.9, 1.9), (11.0, 18.55, 13.7, 20.6, 1.2),
-                 (4.9, 9.15, 7.55, 11.65, 1.2)]
+                 (4.9, 9.15, 7.55, 11.65, 1.2), (26.35, 14.0, 29.65, 20.45, 1.4)]
 DRAWER_SCREWS = [(14.5, 16.0), (37.0, 21.75)]    # from below into the shelf (KiCad x, y)
 
 

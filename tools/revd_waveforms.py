@@ -6,7 +6,7 @@ import re
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT/'reports/rev-d'
+REPORT = ROOT/'reports/rev-e'
 
 
 def run():

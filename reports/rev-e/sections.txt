@@ -1,0 +1,8 @@
+Section | mesh 5um | mesh 2.5um | stress low Z | stress high Z
+Core USB | 93.49 | 93.75 | 84.29 | 102.94
+Core SDIO outside | 51.76 | 51.87 | 46.24 | 57.47
+Core SDIO In2 | 49.54 | 49.71 | 43.91 | 55.51
+Core DSI and MDI In2 | 96.67 | 97.05 | 86.41 | 107.49
+Core RMII outside | 51.58 | 51.69 | 46.08 | 57.27
+Reference only, removed RMII neck | 61.79 | 61.96 | 55.21 | 68.65
+Dock MDI outside | 94.86 | 95.11 | 85.52 | 104.44

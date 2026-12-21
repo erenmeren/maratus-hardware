@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Count fitted parts and resolve manual assemblies that the top-side BOM omits."""
+"""Count fitted parts and resolve manual assemblies that the automated BOM omits."""
 from collections import Counter
 import csv
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT/'reports/rev-d'
-FAB = ROOT/'out/fab/rev-d'
+REPORT = ROOT/'reports/rev-e'
+FAB = ROOT/'out/fab/rev-e'
 
 
 def build():

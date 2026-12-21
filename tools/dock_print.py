@@ -49,7 +49,10 @@ CV = core.OY1 - m.REAR_PADS[1]                       # v of the pad field's cent
 V_LOCK = core.OY1 - m.DOCK_LOCK[0][1]                # v of the Core's M4 nut
 MAG_UV = [(x - m.PCB_W / 2, core.OY1 - y) for x, y in m.DOCK_MAGNETS]
 MAG_SKIN = core.MAGNET_SKIN                         # plastic in front of the Dock's magnets, as in the Core
-FIELD = [(x - m.PCB_W / 2, core.OY1 - y) for x, y in m.TARGETS]   # (u, v) of the 20 targets
+# Guide only populated springs. The other six Core targets must face solid plastic.
+TARGETS = [(x - m.PCB_W / 2, core.OY1 - y) for x, y in m.TARGETS]
+FIELD = [(u, v) for u, v in TARGETS
+         if round((13.5 - u) / 3) + 1 not in ({8, 9} if v > CV else {5, 6, 7, 9})]
 # BWCD-L5.0W2.0H2.5 (p.5): free length, flange diameter and height, barrel diameter and its top over the seat, plunger
 PIN_FREE, PIN_FLANGE, PIN_FLANGE_H, PIN_BARREL, PIN_BARREL_H, PIN_PLUNGER = 5.0, 2.0, 0.5, 1.5, 3.5, 0.9
 TIP = 1.0                                            # tips in front of the face: pressed TIP - TARGET_RECESS = 0.9 mm
@@ -57,10 +60,11 @@ SEAT = TIP - PIN_FREE                                # the board's front face be
 GUIDE_T, GUIDE_HOLE = 1.5, 1.7                       # the cartridge's plate over the field, a hole per pin
 CART_FACE = -0.1                                     # the cartridge's face under the Dock's face
 CART_MAIN, CART_EARS = (39.0, 11.0, 2.0), (49.0, 5.5, 2.7)   # its outline, two rounded rectangles: width, height, r
+EAR_V = CV + 1.15                                   # eccentric flange and matching recess key the whole cartridge
 CART_SCREWS = (-22.0, 22.0)                          # u of the two countersunk M2 x 6 in its ears
 BOARD = (38.0, 9.0, 1.2)                             # contact board: width, height, thickness
-BOARD_SCREWS = (-17.0, 17.0)                         # u of its two M2 screws (on the field's centre line)
-PILLAR = 4.4                                         # their pillars on the cartridge's back
+BOARD_SCREWS = ((-17.25, CV + 0.90), (17.0, CV))    # H1 at 1.75, 3.60 and H2 at 36, 4.50 on the PCB
+PILLAR = 4.0                                         # their pillars on the cartridge's back
 PEG = (4.3, 0.75, 3.0, 1.3, 0.3)                     # lock-hole peg: diameter and length, nose diameter and length, chamfer
 # Recess for a self-adhesive bumper under the Dock (owner, 2026-11-21: they must not slide; little height): 3M Bumpon
 # SJ5302, clear, 7.9 mm across and 2.2 mm high, so 1.0 mm stands out of a 1.2 mm deep recess.
@@ -130,7 +134,7 @@ def outline(grow, w0, w1):
     """The cartridge's outline grown by `grow`, from w0 to w1 (Core-local)."""
     (mw, mh, mr), (ew, eh, er) = CART_MAIN, CART_EARS
     return (Pos(0, CV, w0) * extrude(RectangleRounded(mw + 2 * grow, mh + 2 * grow, mr + grow), amount=w1 - w0)
-            + Pos(0, CV, w0) * extrude(RectangleRounded(ew + 2 * grow, eh + 2 * grow, er + grow), amount=w1 - w0))
+            + Pos(0, EAR_V, w0) * extrude(RectangleRounded(ew + 2 * grow, eh + 2 * grow, er + grow), amount=w1 - w0))
 
 
 def cartridge():
@@ -138,14 +142,14 @@ def cartridge():
     countersunk holes for the two screws into the Dock. Print it face down."""
     back = CART_FACE - GUIDE_T
     part = outline(0, back, CART_FACE)
-    for u in BOARD_SCREWS:
-        part += Pos(u, CV, SEAT) * extrude(Circle(PILLAR / 2), amount=back - SEAT)
-        part -= Pos(u, CV, SEAT - 0.01) * extrude(Circle(0.85), amount=3.0)     # pilot hole, 3 mm from the board
+    for u, v in BOARD_SCREWS:
+        part += Pos(u, v, SEAT) * extrude(Circle(PILLAR / 2), amount=back - SEAT)
+        part -= Pos(u, v, SEAT - 0.01) * extrude(Circle(0.85), amount=3.0)     # pilot hole, 3 mm from the board
     for u, v in FIELD:
         part -= Pos(u, v, back - 0.01) * extrude(Circle(GUIDE_HOLE / 2), amount=GUIDE_T + 0.02)
     for u in CART_SCREWS:
-        part -= Pos(u, CV, back - 0.01) * extrude(Circle(1.2), amount=GUIDE_T + 0.02)
-        part -= Pos(u, CV, CART_FACE - 0.4) * Cone(1.2, 2.0, 0.8)                # 90 degree head, 4.0 mm, flush
+        part -= Pos(u, EAR_V, back - 0.01) * extrude(Circle(1.2), amount=GUIDE_T + 0.02)
+        part -= Pos(u, EAR_V, CART_FACE - 0.4) * Cone(1.2, 2.0, 0.8)                # 90 degree head, 4.0 mm, flush
     return part
 
 
@@ -155,12 +159,12 @@ def front(f, hull):
     add = magnets(f, MAG_UV, MAG_SKIN)[0] & hull
     add += f.place(outline(3.0, back - 2.0, 0)) & hull                # floor round the cartridge's pocket
     for u in CART_SCREWS:                                               # bosses for its two screws
-        add += f.place(Pos(u, CV, back - 5.0) * extrude(Circle(3.0), amount=5.0 - back)) & hull
+        add += f.place(Pos(u, EAR_V, back - 5.0) * extrude(Circle(3.0), amount=5.0 - back)) & hull
     bw, bh, bt = BOARD
     cut = f.place(outline(0.2, back, 1.0))                              # the cartridge's pocket
-    cut += f.place(box(-bw / 2 - 0.4, CV - bh / 2 - 0.2, SEAT - bt - 2.4, bw / 2 + 0.4, CV + bh / 2 + 0.2, back + 0.01))
+    cut += f.place(box(-bw / 2 - 0.6, CV - bh / 2 - 0.2, SEAT - bt - 2.4, bw / 2 + 0.4, CV + bh / 2 + 0.2, back + 0.01))
     for u in CART_SCREWS:                                               # pilot holes, 5 mm deep
-        cut += f.place(Pos(u, CV, back - 5.0) * extrude(Circle(0.85), amount=5.01))
+        cut += f.place(Pos(u, EAR_V, back - 5.0) * extrude(Circle(0.85), amount=5.01))
     cut += magnets(f, MAG_UV, MAG_SKIN)[1]
     face = f.place(peg())
     return add, face, cut
@@ -171,10 +175,11 @@ def contact_part(f):
     behind the Core's rear face), for the overlap check."""
     bw, bh, bt = BOARD
     part = box(-bw / 2, CV - bh / 2, SEAT - bt, bw / 2, CV + bh / 2, SEAT)
+    for u, v in BOARD_SCREWS:
+        part -= Pos(u, v, SEAT - bt - .01) * extrude(Circle(1.1), amount=bt + .02)
+    # Envelope for R101 and solder on the back at KiCad (20.25, 6.35).
+    part += box(.50, CV - 2.25, SEAT - bt - .55, 2., CV - 1.45, SEAT - bt)
     for u, v in FIELD:
-        index = round((13.5 - u) / 3) + 1
-        if index in ({8, 9} if v > CV else {5, 6, 7, 9}):
-            continue
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_FLANGE / 2), amount=PIN_FLANGE_H)
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_BARREL / 2), amount=PIN_BARREL_H)
         part += Pos(u, v, SEAT) * extrude(Circle(PIN_PLUNGER / 2), amount=m.TARGET_RECESS - SEAT)

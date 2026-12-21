@@ -49,9 +49,9 @@ BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,onsemi,BAT54SLT1G,Extended,0.0231,2026-1
 USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,STMicroelectronics,USBLC6-2SC6,Extended,0.1568,2026-11-13,
 USB4105-GF-A,maratus:USB4105_GF_A_R024,C3020560,GCT,USB4105-GF-A,Extended,1.0209,2026-11-13,
 FH34SRJ-20S-0.5SH(50),maratus:Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal,C2802370,Hirose,FH34SRJ-20S-0.5SH(50),Extended,0.2833,2026-12-12,1711 in stock on the day; top and bottom contact
-2.2uH XAL4020-222ME,Inductor_SMD:L_Coilcraft_XAL4020-XXX,C3151182,Coilcraft,XAL4020-222MEC,Extended,2.2103,2026-11-13,the same part with another packaging suffix
+2.2uH XAL4020-222ME,Inductor_SMD:L_Coilcraft_XAL4020-XXX,C3151182,Coilcraft,XAL4020-222MEC,Extended,2.2103,2026-11-13,MRC termination and tape orientation per Coilcraft
 2.2uH WPN252010U2R2MT,Inductor_SMD:L_1008_2520Metric,C279871,Sunlord,WPN252010U2R2MT,Extended,0.056,2026-11-13,
-4.7uH LPS4018-472ML,Inductor_SMD:L_Coilcraft_LPS4018,C4153163,Coilcraft,LPS4018-472MRC,Extended,1.2221,2026-11-13,the same part with another packaging suffix
+4.7uH LPS4018-472MRC,Inductor_SMD:L_Coilcraft_LPS4018,C4153163,Coilcraft,LPS4018-472MRC,Extended,1.2221,2026-11-13,MRC termination and tape orientation per Coilcraft
 AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Alpha & Omega,AO3400A,Basic,0.0789,2026-11-13,
 ESP32-P4NRW32X,PCM_Espressif:ESP32-P4,C54540373,Espressif,ESP32-P4NRW32X,Extended,6.1401,2026-12-14,"0 in stock at JLCPCB and LCSC on 2026-12-14 and on 2026-12-02 (6 on 2026-11-13); DigiKey 0 with 23 weeks' lead time, its page expects 2,000 on 2027-05-19; Mouser lists it as not stocked, minimum 2,000 (both from a web search of 2026-12-14, not opened page by page): assembled by JLCPCB through its Global Sourcing service or as a consigned part"
 W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,C97521,Winbond,W25Q128JVSIQ,Basic,2.2594,2026-11-13,
@@ -76,13 +76,13 @@ PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066
 4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692734,RESI,PTFR0402B4K99P9,,,2026-12-21,"Thin film, 25 ppm/K, 60 mW"
 31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
 10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
-3.40k 0.1%,Resistor_SMD:R_0402_1005Metric,C1704777,Vishay,MCS04020D3401BE100,,,2026-12-20,Verify JLC stock before release
+3.01k 0.1%,Resistor_SMD:R_0402_1005Metric,C852757,YAGEO,RT0402BRD073K01L,,,2026-12-21,25 ppm/K thin film. Verify JLC stock before release
 TLV803EA29DBZR,Package_TO_SOT_SMD:SOT-23,C1852114,Texas Instruments,TLV803EA29DBZR,,,2026-12-20,Verify JLC stock before release
 TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,C33002,Texas Instruments,TPS3700DDCR,,,2026-12-20,Verify JLC stock before release
 TS3USB31ERSER,maratus:TI_RSE0008A,C967436,Texas Instruments,TS3USB31ERSER,,,2026-12-20,Verify JLC stock before release
 4.7uF 16V,Capacitor_SMD:C_0805_2012Metric,C1746,Samsung,CL21A475KOFNNNE,,,2026-12-20,Dock input
 TPD2E2U06DRLR,Package_TO_SOT_SMD:SOT-553,C1972959,Texas Instruments,TPD2E2U06DRLR,,,2026-12-20,CC protection
-1M,Resistor_SMD:R_0402_1005Metric,C26083,UNI-ROYAL,0402WGF1004TCE,,,2026-12-20,Chassis bleed
+1M 1% HV,Resistor_SMD:R_1206_3216Metric,C706459,YAGEO,RV1206FR-071ML,,,2026-12-21,500 V max working voltage. Chassis bleed only
 1nF 2kV,Capacitor_SMD:C_1206_3216Metric,C23631,Yageo,CC1206KKX7RDBB102,,,2026-12-20,Shield coupling
 20k 1%,Resistor_SMD:R_0402_1005Metric,C25765,UNI-ROYAL,0402WGF2002TCE,,,2026-12-20,Current limit
 AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Alpha and Omega,AO3401A,,,2026-12-20,P-channel

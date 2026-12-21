@@ -16,7 +16,7 @@ figures; INFO has no limit from a data sheet.
 P3: the P4's rails fed by tracks (TRACK_FED), seen from each of their P4 pins. Each capacitor counts
 with the copper between its pad and the pin, found along the net's tracks and vias (the path of least inductance):
 a track is a strip over a plane (Hammerstad's air microstrip, L = Z0 / c), a via a wire against a return via 1 mm off.
-Both B.Cu return estimates use the adjacent In6 ground plane in Rev D.
+Both B.Cu return estimates use the adjacent In6 ground plane in Rev E.
 A track on In2.Cu counts as a strip over the nearer of its two
 ground planes, which is on the high side. The P4's own return through its exposed pad is the same for every capacitor
 and left out. INFO: Espressif gives no current step for these rails.

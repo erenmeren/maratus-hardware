@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev D component tolerance and load scenarios. Sources and assumptions in reports/rev-d/README.md.
+"""Rev E component tolerance and load scenarios. Sources and assumptions in reports/rev-e/README.md.
 Run after verify_revd.py. This is an analytical screen, not vendor switch models or a thermal field solution.
 """
 from itertools import product
@@ -26,8 +26,8 @@ def corners():
     print('Static corners at initial resistor tolerance, unspecified effects omitted')
     divider('U6 OVP rising ', 22600,4990,1.01,1.10,100)
     divider('U6 OVP falling', 22600,4990,.99,1.09,100)
-    divider('U15 isolate release',31600,3400,.396,.404,15)
-    divider('U15 disconnect     ',31600,3400,.387,.400,15)
+    divider('U15 isolate release',31600,3010,.396,.404,15)
+    divider('U15 disconnect     ',31600,3010,.387,.400,15)
     divider('U13 PWM, Vin >= Vo+1V',31600,10100,.7856,.8144,100)
     low, high = divider('U13 PSM spec, C=22uF ',31600,10100,.7816,.8224,100)
     divider('U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor',31600,10100,
@@ -179,7 +179,7 @@ Istep rail 0 pulse(0 {step} 1u 1n 1n {dt}u 100u)
         rows.append([c, round(esr*1000),dt,round(vstart,6),minimum,*margins])
         if esr == .025:
             print(f'{c:12} {esr*1e3:7.0f} {dt:9} {minimum:7.4f}', *margins)
-    with (ROOT/'reports/rev-d/radio.csv').open('w') as file:
+    with (ROOT/'reports/rev-e/radio.csv').open('w') as file:
         w=csv.writer(file,lineterminator='\n')
         w.writerow(['ceff_uF','esr_mOhm','deficit_us','vstart_V','vmin_V','reset_mV','esp_mV'])
         w.writerows(rows)
@@ -250,12 +250,12 @@ def plot():
         graph.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="4" fill="{color}"/>')
         graph.append(f'<text fill="{color}" font-weight="bold" x="{85+index*265}" y="386">{gap} µs kesinti • {vmin:.3f} V</text>')
     graph.append('</g></svg>')
-    (ROOT/'reports/rev-d/transfer.svg').write_text('\n'.join(graph)+'\n')
+    (ROOT/'reports/rev-e/transfer.svg').write_text('\n'.join(graph)+'\n')
 
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    (ROOT/"reports/rev-d").mkdir(parents=True, exist_ok=True)
+    (ROOT/"reports/rev-e").mkdir(parents=True, exist_ok=True)
     vstart = corners()
     dock()
     radio(vstart)

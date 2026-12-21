@@ -1,12 +1,12 @@
-# Maratus Rev D · Tasarım şartnamesi
+# Maratus Rev E · Tasarım şartnamesi
 
 21 Aralık 2026 · KiCad 10 · Prototip için elektriksel ve mekanik hedefler
 
-Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev haritasına](../hardware/inputs/rev-d-pin-functions.csv) ve [yerleşim ölçülerine](layout-brief.md) aittir. Sayısal varsayımlar [denetim raporunda](../reports/rev-d/README.md) ayrılmıştır. Rev B, Rev C ve altı katmanlı sürüm belgeleri geçmiş revizyonlara aittir.
+Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev haritasına](../hardware/inputs/rev-d-pin-functions.csv) ve [yerleşim ölçülerine](layout-brief.md) aittir. Sayısal varsayımlar [denetim raporunda](../reports/rev-e/README.md) ayrılmıştır. Rev B, Rev C, Rev D ve altı katmanlı sürüm belgeleri geçmiş revizyonlara aittir.
 
 ## Ürün ve bağlantılar
 
-| İşlev | Rev D |
+| İşlev | Rev E |
 |---|---|
 | Ana işlemci | Core U1 ESP32-P4NRW32X, v3.x için tasarım, paket içinde 32 MB PSRAM, U3 W25Q128JVSIQ 16 MB harici flash |
 | Telsiz | U2 ESP32-C5-WROOM-1U-N8R8, C54951858 siparişinde [v1.2](reference/espressif_PCN20251201_C5.pdf), 3,3 V SDIO, harici 2,4/5 GHz anten. Anten boşluğunu, kablo bükümünü ve son kasa içi performansı doğrulayın |
@@ -14,7 +14,7 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 | Kablolu ağ | Core U7 IP101GRI RMII, P1 → temas kartı → sekiz telli takım → Dock J2 Würth 7499010121A, 10/100 Mbit/s. RJ45 LED uçları kullanılmıyor |
 | USB-C | Core J1 servis ve güç. Dock J1 yalnız güç ve kaynak algılama. Her ikisinde GCT USB4105-GF-A |
 | Arka yüz | Core P1 yirmi düz hedef, Dock'ta on dört yay. Alternatif aksesuar için USB ve V_ACC, Dock ile birlikte kullanılmaz |
-| Mekanik | Core 8 katman 1,2 mm, taban 4 katman 1,6 mm, temas kartı 2 katman 1,2 mm. [Rev D çekmecesinde](../mechanical/dock/maratus-rev-d-drawer.stl) C101, USB gövdesi ve alt yüz elemanları için cepler var |
+| Mekanik | Core 8 katman 1,2 mm, taban 4 katman 1,6 mm, temas kartı 2 katman 1,2 mm. [Rev E çekmecesinde](../mechanical/dock/maratus-rev-e-drawer.stl) C101, R103, USB gövdesi ve alt yüz elemanları için cepler var |
 
 ### Kaynak seçimi
 
@@ -22,6 +22,9 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 - **Dock tabanında** VIN → U6 TPS259531DSGR → VSAFE → U2/U3 TPS2553DBVR → PATH_A/B → iki ayrı yay → Core VIN. Yollar yalnız Core üzerinde birleşir. R107/R108 22,1 kΩ ±%1 ile her kolun DC sınırlama eğrisi 1,076–1,264 A. U6 akım ayarı normalde R115 1,54 kΩ ile 1,339 A nominal. U7 ve Q3 yalnız iki CC çıkışı da düşükken 4,02 kΩ R119'u paralel bağlar. Bu durumda nominal sınır 1,836 A. Bunlar yük talebi veya garantili asgari akım değildir.
 - U5 [TPS70933DBVR](reference/tps709.pdf) VSAFE üzerinden CC_3V3 üretir. **U5.3 EN açık kalır**. TI §7.4 dahili akım kaynağı öngörüyor ve EN'in IN'e bağlanmamasını istiyor. C106 1 µF, C107 4,7 µF. Kartı yalnız 5 V kaynaktan besleyin. U5'in kendi 30 V giriş aralığı sistem için geçerli değildir. U1 TUSB320LAIRWBR alıcı modunda. OUT1 düşükse D3 üzerinden ALLOW_N düşer. U4 BQ24392RSER doğrudan VIN'dedir. CHG_AL_N düşük ve CHG_DET yüksek olduğunda Q2 de izni verebilir. Q1 iki kolu birlikte açar. D3, BC1.2 izninin CC_OUT1'i aşağı çekmesini önler. D2 CC uçlarını, D4 şarj algılama D± uçlarını korur. J1'de yüksek voltajlı PD desteği bulunmaz.
 - **Core** üzerinde U6 TPS2121RUXR IN1 arka VIN, IN2 J1 VBUS. Çıkış 5V_SYS. XREF ve ST geri beslemesiyle yeterli VIN tercih edilir. Kaynak değişiminde reset ve ana bilgisayara ters akım prototipte incelenecek. U15 TPS3700 ve U14 TS3USB31E servis D± yolunu VBUS'a göre ayırır. Doğrudan Core için giriş akım iznini uygulama belirler.
+- Servis J1 VBUS için R708 31,6 kΩ, R709 3,01 kΩ. [RT serisi](reference/yageo_rt_series.pdf) %0,1 ve 25 ppm/K. U15 B nominalde 4,60 V yükselişte U14 OE'yi aşağı çeker. [Espressif harici besleme kılavuzundaki](https://docs.espressif.com/projects/esp-usb/en/latest/esp32p4/usb_device.html) 4,35–4,75 V bandını proje hedefi olarak kullanıyoruz. GPIO24/25 USB Serial/JTAG davranışı gerçek ana bilgisayarda sınanmalı.
+- Dock J2 kılıfı ve 8 numaralı uç CHASSIS hattında. GND'ye C105 1 nF ve paralel R103 1 MΩ %1 [RV1206](reference/yageo_rv_series.pdf) üzerinden bağlı. Direncin 500 V çalışma sınırı, sistemin darbe dayanımını belirlemez. Dokunulabilir gövde ve kablo ile ESD testi gerekir.
+- Core L401 sipariş kodu [LPS4018-472MRC](reference/coilcraft_lps4018.pdf), 4,7 µH. U17.5 ve C510.1 için ön yüzde TP501, yerel dönüş için TP502 bulunur.
 - U13 TPS62130RGTR ve L101 5V_SYS'den 3V3 üretir. R119 31,6 kΩ ve R120 10,1 kΩ, her ikisi ±%0,1. Nominal çıkış 3,303 V. U4 TLV62569DBVR VDD_HP üretir. P4'ün dahili LDO çıkışları FLASH, PSRAM ve MIPI yüklerine gider. Panel IOVCC 1,8 V. U8 TPS61169 arka ışığı, U9 TPS2553 aksesuar beslemesini sürer. R409 5,62 Ω ±%1 ile tam parlaklıkta nominal LED akımı 36,30 mA.
 - U1.75 VDD_LDO girişinde C247, C226 ve C248 doğrudan üst katmandan bağlı. U1.71 VDDO_FLASH çıkışından U1.30 VDD_FLASH_IO'ya giden bağlantı iki via arasında In2.Cu ve B.Cu üzerinden paralel ilerler. U3.8 de VDD_FLASH üzerindedir. [Geometri hedefleri ve açık kalan mesafe](layout-brief.md) ayrı izleniyor.
 - U17 [TPS7A2033PDBVR](reference/tps7a20.pdf), 5V_SYS girişinden PHY_3V3 üretir. EN ana 3V3'ü izler. C509 4,7 µF, C510 22 µF. IP101GRI U7.13 ve U7.31 ile C501–504, R512 ve R514–517 bu kaynağa bağlı. RMII'nin iki ucundaki tolerans farkını azaltmak için P4 VDD_IO_4 (U1.62), VDD_IO_6 (U1.96), C220, C232 ve GPIO35/36 dirençleri R214/215 de PHY_3V3 üzerinde. Bu besleme her zaman gereklidir. Ethernet kullanılmasa bile U17 takılır. U1.51 VDD_USBPHY ana 3V3 üzerinde. Ana 3V3'e C306–308 toplam 66 µF, C309–310 ise toplam 200 nF ekler. Başlangıçta PHY reseti düşük tutulur. Her iki 3,3 V kaynağı kararlı olmadan P4 RMII sürücüleri ve MDIO çekmesi arasında kaçak beslemeyi ölçün.
@@ -31,7 +34,7 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 
 [P4 tasarım rehberinin](reference/esp-hardware-design-guidelines-en-master-esp32p4.pdf) 2 ve 5 numaralı tablolarına göre CHIP_PU yükselmeden en az 50 µs önce dış 3,3 V beslemeler kararlı olmalı. Sıfırlamada en az 1 ms düşük seviye ve açılışta 3 ms strap tutma süresi sağlanır. [C5 modülü](reference/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf) için değerler 50 µs, 50 µs ve 3 ms. U17'nin veri sayfasındaki açılış süresi 1 µF ve 1 mA için. Gerçek yükle U10 ve U16 serbest bırakılmadan önce iki kaynağın kararlılığını ölçün. Bu gözetmenler yalnız ana 3V3'ü görür. Harici UART veya GPIO sürücüleri enerjisiz kartı beslememeli.
 
-[IP101G ön veri sayfasının](reference/IP101G_preliminary_datasheet_lcsc.pdf) 14, 17 ve 18 numaralı tabloları [test sırasına](rev-d-bringup.md) aktarılmıştır. R513, GPIO51'i aşağı çeker. PHY'nin tüm kaynakları ve 25 MHz kararlı olana kadar reseti düşük tutun. Uygulama ilk açılışta ve yeniden başlatmada PHY adresini, saati ve linki doğrulasın. 50 MHz clock gelmeden RMII başlatılmamalı. GPIO35 hem P4 strap hem TXD1 işlevindedir. Programlayıcı bu pini Ethernet çalışırken serbest bırakmalı.
+[IP101G ön veri sayfasının](reference/IP101G_preliminary_datasheet_lcsc.pdf) 14, 17 ve 18 numaralı tabloları [test sırasına](rev-e-bringup.md) aktarılmıştır. R513, GPIO51'i aşağı çeker. PHY'nin tüm kaynakları ve 25 MHz kararlı olana kadar reseti düşük tutun. Uygulama ilk açılışta ve yeniden başlatmada PHY adresini, saati ve linki doğrulasın. 50 MHz clock gelmeden RMII başlatılmamalı. GPIO35 hem P4 strap hem TXD1 işlevindedir. Programlayıcı bu pini Ethernet çalışırken serbest bırakmalı.
 
 ## P4 yazılım bağlantıları
 
@@ -65,6 +68,6 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 
 ## Bağlantı ve kabul belgeleri
 
-[İlk enerji verme, kablo dizilimi ve kabul ölçümleri](rev-d-bringup.md) • [Montaj satırları](../reports/rev-d/assembly.csv) • [KiCad doğrulamaları](../reports/rev-d/checks.txt) • [Yerel üretici belgeleri](reference)
+[İlk enerji verme, kablo dizilimi ve kabul ölçümleri](rev-e-bringup.md) • [Montaj satırları](../reports/rev-e/assembly.csv) • [KiCad doğrulamaları](../reports/rev-e/checks.txt) • [Yerel üretici belgeleri](reference)
 
 [P4 v3.x geçiş kılavuzu](reference/esp32-p4-chip-revision-v3.x_user_guide_en.pdf) ve [P4 veri sayfası](reference/esp32-p4_datasheet_en.pdf) parça seçimi ve strap kontrolleri için kullanılır. [C5 modül belgesi](reference/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf), [C5 SDIO rehberi](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c5/schematic-checklist.html#sdio) ve [SDMMC host belgesi](https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/peripherals/sdmmc_host.html) sürücü ayarlarına temel oluşturur.

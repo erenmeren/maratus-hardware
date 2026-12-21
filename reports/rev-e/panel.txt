@@ -1,0 +1,17 @@
+Startek 35 mA minimum at rated brightness. 40 mA typical, used as lifetime target.
+TI full duty VREF 188..220 mV, TA >=25 C, FB bias allowance 2.5 uA.
+REVIEW R409 would need >= 5.556 ohm for the 40 mA target and <= 5.318 ohm for 35 mA.
+5.62 ohm +/-1%, temperature change 0 K at +/-200 ppm/K. 33.118..39.544 mA.
+5.62 ohm +/-1%, temperature change 60 K at +/-200 ppm/K. 32.726..40.024 mA.
+Check LED current and luminance on real parts across temperature. No extrapolation of VREF below 25 C.
+Estimate only. Vin endpoints 3.0/3.6 V, L at -20%, f=750 kHz, forward LED voltage 18.6 V typical.
+21 V LED drop, 75/85% efficiency and effective C are sensitivity cases, not panel limits.
+VF V  efficiency   peak A  ripple mV at Ceff = 1 / 0.5 / 0.25 uF
+18.6   0.75        0.796       45.1 / 90.1 / 180.3
+18.6   0.85        0.764       45.1 / 90.1 / 180.3
+21.0   0.75        0.846       46.1 / 92.1 / 184.3
+21.0   0.85        0.809       46.1 / 92.1 / 184.3
+L401 Isat 1.8 A at 10% L reduction, 25 C. U8 current limit min 1.2 A at DMAX up to TA 85 C.
+REVIEW D401 1 A repetitive rating specified with 20 kHz square wave at TC 115 C. No MHz diode qualification or burst, startup and open-load simulation.
+REVIEW D401 40 V rating leaves 1 V above maximum SW overvoltage trip. Check ringing and reverse stress during open LED fault on a fixture.
+Panel connection is fixed before applying power. Measure C404 residual charge after shutdown.

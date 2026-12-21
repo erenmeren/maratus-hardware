@@ -101,3 +101,5 @@ def build(s):
     s.C("4.7uF 10V", "5V_SYS", fp=C0603, ref="C509", src="TPS7A20 §5.3 input bypass")
     s.C("22uF 25V", "PHY_3V3", fp=C0805, ref="C510",
         src="TPS7A20 §5.3 output bank. P4 HDG supply entry for IO4/6. Check effective C, ESR and startup.")
+    s.tp("PHY_3V3", ref="TP501")
+    s.tp("GND", ref="TP502")

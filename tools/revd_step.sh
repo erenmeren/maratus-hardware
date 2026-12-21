@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 cad=${SCIENCE_PYTHON:-out/tools/cadenv/bin/python}
 if [ ! -x "$cad" ]; then cad=python3; fi
-mkdir -p out/revd/third-party/3dmodels reports/rev-d
+mkdir -p out/revd/third-party/3dmodels reports/rev-e
 ln -sfn "$PWD/hardware/lib/espressif/3dmodels" out/revd/third-party/3dmodels/com_github_espressif_kicad-libraries
 for board in core dock-base dock-contact; do
     folder=dock
@@ -15,6 +15,17 @@ for board in core dock-base dock-contact; do
     sed -i 's/[[:blank:]]*$//' "$dest"
 done
 "$cad" tools/revd_mechanics.py > out/revd/mechlog
-cp out/revd/mechanical/dock-lens-tile/drawer.stl mechanical/dock/maratus-rev-d-drawer.stl
-grep -E 'board model|parts reach|no overlap|docked:' out/revd/mechlog > reports/rev-d/mechanical.txt
-cat reports/rev-d/mechanical.txt
+"$cad" tools/reve_keying.py > reports/rev-e/keying.txt
+cat reports/rev-e/keying.txt
+# Keep the unversioned CAD viewing directory in sync with the printable kit.
+tile=out/revd/mechanical/dock-lens-tile
+python3 tools/reve_mesh.py "$tile" > reports/rev-e/mesh.txt
+cat reports/rev-e/mesh.txt
+mkdir -p mechanical/dock-lens-tile
+for step in "$tile"/*.step; do sed -i 's/[[:blank:]]*$//' "$step"; done
+cp "$tile"/*.step "$tile"/*.stl "$tile"/scene.json mechanical/dock-lens-tile/
+for part in drawer contacts-print shell plate; do
+    cp "out/revd/mechanical/dock-lens-tile/$part.stl" "mechanical/dock/maratus-rev-e-$part.stl"
+done
+grep -E 'board model|parts reach|no overlap|docked:' out/revd/mechlog > reports/rev-e/mechanical.txt
+cat reports/rev-e/mechanical.txt

@@ -18,3 +18,6 @@
   (layer inner)
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
   (constraint hole_clearance (min 0.30mm)))
+(rule "RJ45 shield separation"
+  (condition "A.NetName == '/dock-base/CHASSIS' || B.NetName == '/dock-base/CHASSIS'")
+  (constraint clearance (min 0.50mm)))

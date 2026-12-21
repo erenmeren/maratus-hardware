@@ -1,0 +1,3 @@
+PASS automated BOM quantity, codes and MPN versus populated assembly.
+Review manual.csv. 20 flat targets, 14 spring pins, one PH housing and eight crimps per system.
+Not a purchase list. Verify wire, antenna, panel, magnets, hardware and assembly tolerances.

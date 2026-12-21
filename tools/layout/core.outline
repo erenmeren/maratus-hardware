@@ -10,7 +10,7 @@
 	(title_block
 		(title "Maratus core")
 		(date "2026-12-21")
-		(rev "C")
+		(rev "E")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -1371,7 +1371,7 @@
 		(layer "Edge.Cuts")
 		(uuid "333fab2b-3ba6-48c2-b305-95e15608a787")
 	)
-	(gr_text "MARATUS CORE C"
+	(gr_text "MARATUS CORE E"
 		(at 55 47 0)
 		(layer "B.SilkS")
 		(uuid "bccb4ce1-bcc3-4176-ad92-0322d74235b1")

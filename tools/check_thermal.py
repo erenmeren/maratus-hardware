@@ -33,7 +33,7 @@ import check_power  # noqa: E402
 
 ROOT, OUT, SOLVER, LAYERS = check_power.ROOT, check_power.OUT, check_power.SOLVER, check_power.LAYERS
 K_CU, K_FR4 = 390.0, 0.3    # W/(m K): copper; FR-4 in the plane (typical figures, not the fabricator's)
-BOARD_T = 1.20              # mm, nominal Rev D finished board. Thin-plate approximation.
+BOARD_T = 1.20              # mm, nominal Rev E finished board. Thin-plate approximation.
 H = 5.0                     # W/(m2 K) from each face to the air inside: ASSUMED, still air in a closed housing
 STEP = 0.25                 # mm
 

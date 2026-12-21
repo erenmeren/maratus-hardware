@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from check_thermal import housing
 
-REPORTS = Path(__file__).resolve().parents[1]/'reports/rev-d'
+REPORTS = Path(__file__).resolve().parents[1]/'reports/rev-e'
 
 
 def load(label):

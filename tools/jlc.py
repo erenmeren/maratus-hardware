@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare prototype previews from saved Rev D boards. Run tools/verify_revd.py first.
+"""Prepare prototype previews from saved Rev E boards. Run tools/verify_revd.py first.
 
 Copper, references and stackups are checked separately. Stock, sourcing, rotation,
-bottom-side hand assembly and the physical stencil still need approval.
+manual operations and the physical stencil still need approval.
 """
 import math
 import csv
@@ -13,13 +13,13 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out" / "fab" / "rev-d"
+OUT = ROOT / "out" / "fab" / "rev-e"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
 BOARDS = {"maratus-core": ("core", 8, True),
           "maratus-dock-base": ("dock-base", 4, True),
           "maratus-dock-contact": ("dock-contact", 2, True)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
-# This export covers the top side. Other mounted parts go to the manual assembly list.
+# Dock base uses both sides. Core and contact board still have manual operations.
 BY_HAND = "back-side assembly, see manual.csv"
 
 
@@ -42,6 +42,25 @@ def gerbers(name, folder, layers):
             for f in files:
                 z.write(f, f.name)
     return len(files)
+
+
+def core_stencil():
+    """Additional top stencil from a temporary board. Keep the original CAM archive intact."""
+    import pcbnew as k
+    src = ROOT / 'hardware/core/maratus-core.kicad_pcb'
+    b = k.LoadBoard(str(src))
+    for f in b.GetFootprints():
+        if f.IsDNP():
+            for pad in f.Pads():
+                layers = pad.GetLayerSet()
+                layers.RemoveLayer(k.F_Paste)
+                pad.SetLayerSet(layers)
+    with tempfile.TemporaryDirectory() as temp:
+        path = pathlib.Path(temp) / src.name
+        k.SaveBoard(str(path), b)
+        cli('pcb', 'export', 'gerbers', '-o', temp, '--subtract-soldermask', '-l', 'F.Paste', path)
+        paste = path.with_name('maratus-core-F_Paste.gtp')
+        (OUT / 'maratus-core-fitted-F_Paste.gtp').write_bytes(paste.read_bytes())
 
 
 def on_back(name, folder):
@@ -70,13 +89,14 @@ def bom(name, folder, parts, back=frozenset()):
         elif not parts[key]["JLCPCB part"]:
             left.append(f"{refs}: {key[0]}, {parts[key]['MPN']} - manual assembly, see manual.csv")
         else:
-            top = [ref for ref in refs.split(",") if ref not in back]
+            manual = set() if folder == 'dock-base' else back
+            automated = [ref for ref in refs.split(",") if ref not in manual]
             left += [f"{ref}: {key[0]}, {parts[key]['MPN']} ({parts[key]['JLCPCB part']}) - {BY_HAND}"
-                     for ref in refs.split(",") if ref in back]
-            if top:
+                     for ref in refs.split(",") if ref in manual]
+            if automated:
                 line = lines.setdefault(parts[key]["JLCPCB part"], [parts[key]["MPN"], [], key[1].split(":")[-1]])
-                line[1] += top
-                fitted.update(top)
+                line[1] += automated
+                fitted.update(automated)
     if unknown:
         sys.exit(f"{name}: no line in {PARTS.name} for:\n  " + "\n  ".join(unknown))
     with (OUT / f"{name}-bom.csv").open("w", newline="") as f:
@@ -112,6 +132,8 @@ if __name__ == "__main__":
     parts = {(r["Value"], r["Footprint"]): r for r in csv.DictReader(PARTS.open())}
     for name, (folder, layers, assembled) in BOARDS.items():
         print(f"{name}: {gerbers(name, folder, layers)} Gerber and drill files", end="")
+        if folder == "core":
+            core_stencil()
         if assembled:
             fitted, left, kinds = bom(name, folder, parts, on_back(name, folder))
             sides = cpl(name, folder, fitted)

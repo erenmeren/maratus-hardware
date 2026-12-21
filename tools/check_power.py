@@ -40,7 +40,7 @@ WARN_K = 10.0       # project figure
 # A part named here stands for all its pads on that net; they share its current equally.
 # U13 is the 3.3 V converter: 0.91 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
 # 94 % at 1 A from 5 V, so it draws a little less).
-SPEC = "Rev D stress case at 5 V, including a separate accessory scenario"
+SPEC = "Rev E stress case at 5 V, including a separate accessory scenario"
 CASES = [
     ("VIN", ["P1"], {"U6": 1.78}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
     ("VBUS", ["J1"], {"U6": 1.78}, f"{SPEC}: the same budget from the USB-C port"),
@@ -53,7 +53,7 @@ CASES = [
     ("PHY_3V3", ["U17"], {"U7": 0.060, "U1": 0.020}, "U17, assumed 60 mA with straps plus 20 mA in P4 IO4/6"),
     ("VDD_HP", ["L201"], {"U1": 1.16},
      "ASSUMED upper bound: 430 mA at 3.3 V turned into 1.1 V at 90 %, shared equally by the four VDD_HP pins"),
-    ("LED_A", ["D401"], {"J2": 0.03955}, "Rev D 5.62 ohm 1% backlight, full duty, initial tolerance"),
+    ("LED_A", ["D401"], {"J2": 0.03955}, "Rev E 5.62 ohm 1% backlight, full duty, initial tolerance"),
     ("LED_K", ["J2"], {"R409": 0.03955}, "as LED_A, the return through the sense resistor"),
     ("GND", ["P1"], {"U1": 0.45, "U2": 0.403, "U8": 0.31, "U9": 0.638, "U7": 0.060},
      "return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only"),

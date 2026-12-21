@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full-duty backlight budget. Inputs are listed in reports/rev-d/README.md."""
+"""Full-duty backlight budget. Inputs are listed in reports/rev-e/README.md."""
 import csv
 from itertools import product
 from pathlib import Path
@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def analyse():
-    with (ROOT/'reports/rev-d/assembly.csv').open() as f:
+    with (ROOT/'reports/rev-e/assembly.csv').open() as f:
         parts = {r['ref']:r for r in csv.DictReader(f) if r['board']=='core' and r['fit']=='SMT'}
     for ref,mpn in {'D401':'MBR0540T1G','L401':'LPS4018-472MRC','C404':'CL21B105KBFNNNE',
                     'U8':'TPS61169DCKR','R409':'0603WAF562KT5E'}.items():

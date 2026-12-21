@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject faults into disposable Rev D boards. Never edit the release board."""
+"""Inject faults into disposable Rev E boards. Never edit the release board."""
 from pathlib import Path
 import subprocess
 import sys

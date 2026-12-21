@@ -1,0 +1,37 @@
+36 checks, 0 failed
+  ok   P4: all 105 pads (104 + EP) assigned
+  ok   P4: every pin number/name matches symbol ESP32-P4X
+  ok   C5: all 32 module pads assigned
+  ok   C5: every pin number/name matches symbol ESP32-C5-WROOM-1U
+  ok   P4: 55 GPIOs, each on its own net or open (NC)
+  ok   RMII: RMII_REF_CLK on a valid IO MUX pin [32, 44, 50]
+  ok   RMII: RMII_TX_EN on a valid IO MUX pin [33, 40, 49]
+  ok   RMII: RMII_TXD0 on a valid IO MUX pin [34, 41]
+  ok   RMII: RMII_TXD1 on a valid IO MUX pin [35, 42]
+  ok   RMII: RMII_CRS_DV on a valid IO MUX pin [28, 45, 51]
+  ok   RMII: RMII_RXD0 on a valid IO MUX pin [29, 46, 52]
+  ok   RMII: RMII_RXD1 on a valid IO MUX pin [30, 47, 53]
+  ok   RMII: GPIO23 kept as REF_50M_CLK output option
+  ok   SDIO: P4 side on GPIO39-44 in the module's pad order (slot 1)
+  ok   SDIO: C5 side on its fixed SDIO slave pins
+  ok   SDIO: C5 pin functions confirmed by symbol alternates
+  ok   Link: SDIO_D2 present on both P4 and C5
+  ok   Link: SDIO_D3 present on both P4 and C5
+  ok   Link: SDIO_CMD present on both P4 and C5
+  ok   Link: SDIO_CLK present on both P4 and C5
+  ok   Link: SDIO_D0 present on both P4 and C5
+  ok   Link: SDIO_D1 present on both P4 and C5
+  ok   Link: C5_EN present on both P4 and C5
+  ok   Link: C5_BOOT present on both P4 and C5
+  ok   Link: C5_U0RXD present on both P4 and C5
+  ok   Link: C5_U0TXD present on both P4 and C5
+  ok   USB-C: D-/D+ on GPIO24/25 (USB-Serial-JTAG)
+  ok   Accessory USB on the HS PHY pins
+  ok   Strap: GPIO35 (BOOT) only drives a PHY input
+  ok   Strap/UART0: GPIO37/38 on test pads only
+  ok   Strap: GPIO36 has no load
+  ok   ADC: ACC_ID_ADC on an ADC1 pin
+  ok   ADC: VSYS_SENSE on an ADC1 pin
+  ok   ADC: USBC_CC1_SENSE on an ADC1 pin
+  ok   ADC: USBC_CC2_SENSE on an ADC1 pin
+  ok   Power: all 21 supply pins on the intended rail

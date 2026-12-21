@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rev D. Full run includes the ten original engineering checks with the current
+# Rev E. Full run includes the ten original engineering checks with the current
 # board inputs. A fast KiCad-only run is explicitly marked as partial.
 set -eu
 cd "$(dirname "$0")/.."
@@ -8,7 +8,7 @@ case ${1:-all} in
     *) echo 'Usage: tools/check_all.sh [all|digital]' >&2; exit 2 ;;
 esac
 logs=out/revd/check
-reports=reports/rev-d
+reports=reports/rev-e
 mkdir -p "$logs" "$reports"
 science=${SCIENCE_PYTHON:-out/tools/cadenv/bin/python}
 if [ ! -x "$science" ]; then science=python3; fi
@@ -31,6 +31,7 @@ run_check() {
 }
 run_check checks python3 tools/verify_revd.py
 run_check handoff python3 tools/revd_handoff.py
+run_check revision python3 tools/reve_checks.py
 run_check dfm python3 tools/revd_dfm.py
 run_check factory python3 tools/revd_factory.py
 for board in core dock-base dock-contact; do

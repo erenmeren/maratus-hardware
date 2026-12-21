@@ -1,6 +1,6 @@
-# Rev D · PCB yerleşim ve imalat incelemesi
+# Rev E · PCB yerleşim ve imalat incelemesi
 
-21 Aralık 2026 · [Doğrulanan PCB özetleri](../reports/rev-d/boards.sha256) · [Pim ve yol ölçümleri](../reports/rev-d/checks.txt) · [Yerleşim raporu](../reports/rev-d/layout.txt)
+21 Aralık 2026 · [Doğrulanan PCB özetleri](../reports/rev-e/boards.sha256) · [Pim ve yol ölçümleri](../reports/rev-e/checks.txt) · [Yerleşim raporu](../reports/rev-e/layout.txt)
 
 ## Kartlar ve kaynak dosyaları
 
@@ -18,19 +18,19 @@ Core dış yüzleri ile komşu GND arasındaki nominal dielektrik 0,0994 mm. Alt
 
 Bağlayıcı belge ve sürümü her satırın amacıyla birlikte okuyun. [Espressif P4 PCB rehberi](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/pcb-layout-design-esp32p4.html) ile [yerel kopyası](reference/esp-hardware-design-guidelines-en-master-esp32p4.pdf), [C5 modülü](reference/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf), [IP101G R01 §6](reference/IP101G_preliminary_datasheet_lcsc.pdf) ve [Würth iç şeması](reference/wurth_7499010121A.pdf) temel alınır. IP101G belgesinin ön sürüm olduğu göz önünde tutulmalı. Bir mil 0,0254 mm'dir.
 
-| Grup | Hedef ve kaynağı | Rev D bulgusu |
+| Grup | Hedef ve kaynağı | Rev E bulgusu |
 |---|---|---|
 | MIPI DSI | Espressif 100 Ω ±%10, çift içinde 10 mil, çiftler arası 30 mil | Altı hattın bakır toplamları 39,6770–39,8448 mm. Katman geçişi ve farklı dış katman payları nedeniyle gecikme ayrıca sınanmalı |
 | SDIO | Espressif 50 Ω ±%10, saate göre ±50 mil, tercihen 2000 mil içinde | CLK 1430 mil, en büyük fark +29 mil ve −22 mil. Seri pedler dahil karşılaştırılan uçlar için rapora bakın |
 | USB | Espressif 90 Ω ±%10, eş uzunluk ve kesintisiz dönüş | ACC_USB farkı yaklaşık sıfır. Servis D± toplam bakırı 53,7600 / 53,7594 mm. Ayrı kesimlerde en fazla 27 mil fark var. U5 kuralı A ve B fiş yönleri için ayrı ayrı 25,8 mil fark buluyor. 50 mil tarama sınırı projeye ait. İki fiş yönünde gerçek uçtan uca yollar ve anahtar ölçülmeli |
 | Kristal | Espressif P4 için en az 4,5 mm, saat izinde via yok, altı GND | Y1 ile U1.99/100 arasında 4,55 mm, saat izi via sayısı sıfır. R205, [Yageo 0201 köprü](reference/yageo_rc0201jr-070rl.pdf) oldu. 0,30 mm çevre taraması proje hedefi |
 | RMII | IC Plus saat yollarını eşleme, saati koruma | R506 çıkışından MAC ve PHY'ye 40,71 ve 40,75 mm. Yedi hattın 188,48 mm toplam bakırı F/B üzerinde 0,152 mm genişlikte. U7 çıkışı ile U1 girişinde zamanlama ve çınlama ölçülmeli |
-| Ethernet MDI | IC Plus yakın sonlandırma, ayrım ve az katman geçişi. Sistem hedefi 100 Ω diferansiyel | Core TX/RX yaklaşık 64,25 / 68,90 mm. Temas kartı 3,15 mm. Taban 21,74 / 15,19 mm. Kablo, yaylar ve pedler bu toplamlara dahil değil |
+| Ethernet MDI | IC Plus yakın sonlandırma, ayrım ve az katman geçişi. Sistem hedefi 100 Ω diferansiyel | Core TX/RX yaklaşık 64,25 / 68,90 mm. Temas kartı 3,15 mm. Taban 21,985 / 15,19 mm. Kablo, yaylar ve pedler bu toplamlara dahil değil |
 | P4 besleme | Espressif 3V3 ana yol 25 mil. VDD_HP ana yolları, VDD_LDO ve VDD_DCDCC 20 mil. Belirtilen LP, IO, BAT ve ANA yolları 10 mil | **Açık inceleme** sürüyor. Aşağıdaki çıkışlarda üretici önerisinin tam karşılandığı söylenemez |
 
 ### Besleme izlerinde daralma
 
-[Ölçüme](../reports/rev-d/checks.txt) göre U1.26, 54 ve 91 pedlerinin çıkışındaki bakır 0,254 mm'den 0,298 mm'ye genişledi. U1.75, 76 ve 77 çıkışları 0,254 mm. 20 mil = 0,508 mm. Pedler 0,20 mm, adım 0,35 mm. Merkezden çıkan 0,508 mm iz komşu pedin kenarına kadar 0,350 − 0,100 − 0,254 = −0,004 mm bırakır. Ek katman bu açıklığı değiştirmez.
+[Ölçüme](../reports/rev-e/checks.txt) göre U1.26, 54 ve 91 pedlerinin çıkışındaki bakır 0,254 mm'den 0,298 mm'ye genişledi. U1.75, 76 ve 77 çıkışları 0,254 mm. 20 mil = 0,508 mm. Pedler 0,20 mm, adım 0,35 mm. Merkezden çıkan 0,508 mm iz komşu pedin kenarına kadar 0,350 − 0,100 − 0,254 = −0,004 mm bırakır. Ek katman bu açıklığı değiştirmez.
 
 U1.26, 54 ve 91 çıkışları yer açılınca 0,508 mm'ye ulaşıyor. U1.76 hem içerideki via hem dışarıdaki C249 üzerinden besleniyor. C249 dalının en dar yeri 0,170 mm'den 0,215 mm'ye çıktı. VDD_HP'nin B.Cu ve In2.Cu üzerindeki ana yatay kısımları 0,64 mm. C249 ile U1.76 via'ları arasında B.Cu üzerinde 0,46 ve 0,56 mm'lik ek bağlantı var. U1.75 çıkışı C247 yakınında 0,30 ve 0,508 mm'ye, U1.77 çıkışı dönüşten sonra 0,33 ve 0,508 mm'ye genişliyor. Bu altı çıkışın ve özellikle VDD_LDO ile VDD_DCDCC girişlerinin üretici incelemesi açık.
 
@@ -38,7 +38,7 @@ PHY_3V3 için U17 çıkışında 22 µF C510 bulunur. In4 üzerinden U7'ye ve In
 
 ### Kapanan V5 ve açık kalan V8
 
-[Kaynak betik](../tools/check_layout.py) ve [ölçümler](../reports/rev-d/layout.txt) her hedefin kaynağını belirtir. V5 ve V8 sayısal mesafeleri proje hedefidir. Eksik veya kopuk hatlar istisna sayılmaz. [Bozuk kopya testi](../reports/rev-d/negative.txt) C231, C248, VDD_MIPI ve VDD_FLASH için bunu sınar.
+[Kaynak betik](../tools/check_layout.py) ve [ölçümler](../reports/rev-e/layout.txt) her hedefin kaynağını belirtir. V5 ve V8 sayısal mesafeleri proje hedefidir. Eksik veya kopuk hatlar istisna sayılmaz. [Bozuk kopya testi](../reports/rev-e/negative.txt) C231, C248, VDD_MIPI ve VDD_FLASH için bunu sınar.
 
 | Kural | Konum | Bakır mesafesi ve sapma | Prototipte bakılacak |
 |---|---|---|---|
@@ -51,11 +51,11 @@ C248 taşınınca U1.85'e en yakın ≥1 µF elemanın düz mesafesi 1,83 mm'den
 
 V8a her FLASH kolunu diğerini dışlayarak kontrol eder. Önceki 9,8 mm geniş bakır koşulu, iki via arasındaki yeni toplam 9,639 mm'yi aşardı. Yeni kontrol her kolda en az %90 oranında 1,10 mm genişlik, en çok 0,91 mm daha dar bölüm, en az 0,38 mm dal ve 0,19 mm ped çıkışı arar. Her kolda 8,739 mm geniş bölüm var. İki yol da aynı iki viayı kullanmalı ve 11,32 mm'yi aşmamalı. Bu sınırlar son çizimin gerilemesini yakalamak için kondu. V8'deki 10 mm proje hedefi ve açık sonuç korunuyor.
 
-Rev C'deki yedi istisnadan altısı kapandı. PSRAM 72→59 ve MIPI 73→41 besleme yolları 9,65 ve 9,96 mm. [DC karşılaştırması](../reports/rev-d/README.md#flash-beslemesi) ve [numune planı](rev-d-bringup.md) test kapsamını verir.
+Rev C'deki yedi istisnadan altısı kapandı. PSRAM 72→59 ve MIPI 73→41 besleme yolları 9,65 ve 9,96 mm. [DC karşılaştırması](../reports/rev-e/README.md#flash-beslemesi) ve [numune planı](rev-e-bringup.md) test kapsamını verir.
 
 ## Empedans ve imalat
 
-[Bağımsız iki boyutlu çözüm](../reports/rev-d/sections.txt) düz kesitte alanı 5 ve 2,5 µm adımlarla çözer. [İkinci hesap](../reports/rev-d/impedance.txt) farklı ağ ve maske yaklaşımı kullanır. Aşağıdaki aralıklar, dielektrik ±%10, Dk ±%5 ve iz eni ±10 µm birlikte değiştiğinde elde edilen hassasiyet örnekleridir. Tedarikçi toleransı olarak kullanılmamalı.
+[Bağımsız iki boyutlu çözüm](../reports/rev-e/sections.txt) düz kesitte alanı 5 ve 2,5 µm adımlarla çözer. [İkinci hesap](../reports/rev-e/impedance.txt) farklı ağ ve maske yaklaşımı kullanır. Aşağıdaki aralıklar, dielektrik ±%10, Dk ±%5 ve iz eni ±10 µm birlikte değiştiğinde elde edilen hassasiyet örnekleridir. Tedarikçi toleransı olarak kullanılmamalı.
 
 | Kesit | En / boşluk mm | Nominal Ω | Örnek aralık Ω |
 |---|---|---|---|
@@ -66,9 +66,15 @@ Rev C'deki yedi istisnadan altısı kapandı. PSRAM 72→59 ve MIPI 73→41 besl
 | RMII dış | 0,152 | 51,69 | 46,08–57,27 |
 | Dock MDI dış | 0,136 / 0,164 | 95,11 | 85,52–104,44 |
 
-Bazı koşullarda hedef aşılıyor. [openEMS çözümü](../reports/rev-d/em.txt) iki küçük geçişi kapsıyor. Gerçek via, kablo, ESD bileşenleri, lehim maskesi ve soketlerle tüm kanal için kupon, TDR ve göz diyagramı isteyin.
+Bazı koşullarda hedef aşılıyor. [Rev D openEMS çözümü](../reports/rev-d/em.txt), [Rev E giriş karşılaştırmasıyla](../reports/rev-e/model-inputs.txt) iki küçük geçişi kapsıyor. Gerçek via, kablo, ESD bileşenleri, lehim maskesi ve soketlerle tüm kanal için kupon, TDR ve göz diyagramı isteyin.
 
-- [GCT USB4105](reference/GCT_USB4105_drawing.pdf) konum delikleri Ø0,65 mm. A1, A12, B1 ve B12 toprak pedlerinin merkezleri ile 0,60 × 1,15 mm boyutları korunarak köşelere 0,24 mm yarıçap verildi. Önceki 0,1944 mm açıklık için [0,20 mm ek tarama](../reports/rev-d/dfm.txt) üç kartta temiz. Deliğin bitmiş çapını, maskeyi ve lehimlenebilirliği üreticiye teyit ettirin.
-- Core 214, Dock tabanı 60 via merkezi SMD pedi içinde. Düzlemsel reçine dolgu ve bakır kapama, via çapı, şablon ve yüzey bitişi [üreticiyle](https://jlcpcb.com/capabilities/pcb-capabilities) kararlaştırılmalı. Açık via lehim çekebilir. Taban U6 DSG0008A için EP 0,9 × 1,6 mm, iki 0,9 × 0,7 mm pasta açıklığı. [TI çizimi](reference/tps2595.pdf) ve fiziksel pasta çıktısıyla karşılaştırın.
-- Core J2 merkezini, mandalını ve açısını, her iki USB-C gövdesini, RJ45 ve JST çıkıntılarını gerçek numunelerle kontrol edin. Kabuk, anten, ters FPC teması, kol mesafesi ve toleranslar için [mekanik rapor](../reports/rev-d/mechanical.txt) başlangıç noktasıdır.
-- [Fiziksel ped taraması](../reports/rev-d/factory.txt) aynı numarayı taşıyan parçalı termal pedleri ayrı sayar. JLCPCB genel 0,25 mm SMD ölçüsünün altında Core'da 186, tabanda 16 ped var. Bir kısmı P4'ün 0,35 mm adımlı paketindeki 0,20 mm terminaller. Bu şekilleri genişletmek açıklığı bozabilir. [İmalatçıdan](https://jlcpcb.com/capabilities/pcb-capabilities) dar ped, maske, 0201 yerleşimi ve [via dolgu/kapama](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) onayı istenmeli.
+- [GCT USB4105](reference/GCT_USB4105_drawing.pdf) konum delikleri Ø0,65 mm. A1, A12, B1 ve B12 toprak pedlerinin merkezleri ile 0,60 × 1,15 mm boyutları korunarak köşelere 0,24 mm yarıçap verildi. Önceki 0,1944 mm açıklık için [0,20 mm ek tarama](../reports/rev-e/dfm.txt) üç kartta temiz. Deliğin bitmiş çapını, maskeyi ve lehimlenebilirliği üreticiye teyit ettirin.
+- Core 215, Dock tabanı 60 via merkezi SMD pedi içinde. Düzlemsel reçine dolgu ve bakır kapama, via çapı, şablon ve yüzey bitişi [üreticiyle](https://jlcpcb.com/capabilities/pcb-capabilities) kararlaştırılmalı. Açık via lehim çekebilir. Taban U6 DSG0008A için EP 0,9 × 1,6 mm, iki 0,9 × 0,7 mm pasta açıklığı. [TI çizimi](reference/tps2595.pdf) ve fiziksel pasta çıktısıyla karşılaştırın.
+- Core J2 merkezini, mandalını ve açısını, her iki USB-C gövdesini, RJ45 ve JST çıkıntılarını gerçek numunelerle kontrol edin. Kabuk, anten, ters FPC teması, kol mesafesi ve toleranslar için [mekanik rapor](../reports/rev-e/mechanical.txt) başlangıç noktasıdır.
+- [Fiziksel ped taraması](../reports/rev-e/factory.txt) aynı numarayı taşıyan parçalı termal pedleri ayrı sayar. JLCPCB genel 0,25 mm SMD ölçüsünün altında Core'da 186, tabanda 16 ped var. Bir kısmı P4'ün 0,35 mm adımlı paketindeki 0,20 mm terminaller. Bu şekilleri genişletmek açıklığı bozabilir. [İmalatçıdan](https://jlcpcb.com/capabilities/pcb-capabilities) dar ped, maske, 0201 yerleşimi ve [via dolgu/kapama](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) onayı istenmeli.
+
+## Rev E için montaj ve bakır denetimi
+
+- **Temas kartı.** PCB ön yüzünden, sol üst köşeye göre M2 delik merkezleri (1,75 / 3,60) ve (36,00 / 4,50) mm. İki delik Ø2,20 mm. H1'in yanında arka baskıda üçgen var. Kartuşta 14 adet Ø1,70 mm kılavuz ve 1,15 mm yukarı kaydırılmış kulaklar bulunur. Gövde oyuğu ve vida yuvaları aynı kaymayı izler. [Geometrik test](../reports/rev-e/keying.txt) eğilme, baskı çekmesi ve zorlayarak montajı kapsamaz.
+- **Dock.** CHASSIS ile diğer bakırlar için dört katmanda 0,50 mm [proje kuralı](../hardware/dock-base/maratus-dock-base.kicad_dru) geçerli. Dolu bölgeler dahil [son kartın açıklıkları](../reports/rev-e/revision.txt) ön yüzde 0,512 mm, arka yüzde 0,523 mm ve iç katmanlarda en az 0,500 mm. 1206 R103 arka yüzde (28,00 / 17,60) mm. Çekmecede bu eleman için 1,4 mm derinlikte cep açıldı. İki yüz dizgisinde özellikle U7, Q3, D3 ve J1 yönlerini üreticinin önizlemesinde kontrol edin.
+- **Core.** TP501 ve TP502, (54,10 / 35,60) ve (54,10 / 37,80) mm'de Ø1 mm pedler. TP501 merkezi ile U17.5 arası 2,48 mm. TP502 merkezindeki via için dolgu ve kaplama şartı korunur. VDD_FLASH geometrisi değişmedi.

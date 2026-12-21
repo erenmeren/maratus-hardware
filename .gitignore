@@ -10,5 +10,6 @@ docs/*
 !docs/layout-brief.md
 !docs/design-spec.md
 !docs/rev-d-bringup.md
+!docs/rev-e-bringup.md
 !docs/reference/
 /CLAUDE.md

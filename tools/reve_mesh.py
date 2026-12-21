@@ -1,0 +1,37 @@
+"""Check the four binary print meshes before copying them to the release directory."""
+from collections import Counter
+from pathlib import Path
+from struct import pack_into, unpack_from
+import sys
+
+
+def check(path):
+    data = bytearray(path.read_bytes())
+    count, = unpack_from('<I', data, 80)
+    if len(data) != 84 + 50 * count or not count:
+        raise ValueError(f'{path} is not a populated binary STL')
+    edges = Counter()
+    changed = False
+    for i in range(count):
+        points = []
+        for j in range(3):
+            start = 84 + 50*i + 12 + 12*j
+            xyz = unpack_from('<3f', data, start)
+            # After the 180° build-plate rotation, the same z=0 edge can
+            # be written twice at different numerical zeros (~1e-15 mm).
+            vertex = tuple(0. if abs(n) < 1e-9 else n for n in xyz)
+            if xyz != vertex:
+                pack_into('<3f', data, start, *vertex)
+                changed = True
+            points.append(vertex)
+        edges.update(zip(points, points[1:] + points[:1]))
+    if any(a == b or n != 1 or edges[b, a] != 1 for (a, b), n in edges.items()):
+        raise ValueError(f'{path} has an open, duplicate or incorrectly wound edge')
+    if changed:
+        path.write_bytes(data)
+    print(f'PASS {path.name} {count} facets, every edge has exactly one reversed mate.')
+
+
+if __name__ == '__main__':
+    for part in ('drawer', 'contacts-print', 'shell', 'plate'):
+        check(Path(sys.argv[1]) / (part + '.stl'))

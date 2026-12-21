@@ -12,7 +12,7 @@ import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-HERE = ROOT / 'reports/rev-d'
+HERE = ROOT / 'reports/rev-e'
 
 
 def lookup(code, mpn, brand):
