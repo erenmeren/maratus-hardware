@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare prototype previews from saved Rev B boards. Run tools/verify_revb.py first.
+"""Prepare prototype previews from saved Rev C boards. Run tools/verify_revc.py first.
 
 Copper, references and stackups are checked separately. Stock, sourcing, rotation,
 bottom-side hand assembly and the physical stencil still need approval.
@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out" / "fab" / "rev-b"
+OUT = ROOT / "out" / "fab" / "rev-c"
 PARTS = ROOT / "hardware" / "inputs" / "jlcpcb-parts.csv"
 BOARDS = {"maratus-core": ("core", 8, True),
           "maratus-dock-base": ("dock-base", 4, True),

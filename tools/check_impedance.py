@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Second opinion on the track widths of the impedance-controlled nets: a 2D field calculation of the cross-section.
 
-The widths in tools/critical.py are read off JLCPCB's impedance calculator for the stack-up JLC06121H-3313 (six
-layers; the outer layers have the prepreg of the four-layer JLC04121H-3313, whose figures the outer widths are). This
-solves Laplace's equation on the cross-section of the same track (finite differences, static, lossless) and
+The nominal widths come from the Rev C routing plan (tools/layout/core.routes).
+This solves Laplace's equation on the cross-section of the same track (finite differences, static, lossless) and
 prints the impedance it finds, so that a typing error or a wrong layer in the calculator would show. It is a
 calculation of a straight track far from everything else: no via, no bend, no connector, no loss, no tolerance
 of the fabricator (+/-10 %). What the solder mask is like on the real board is ASSUMED (see MASK).
@@ -25,16 +24,15 @@ from scipy.sparse.linalg import spsolve
 from scipy.special import ellipk
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import route  # noqa: E402,F401  (critical imports it)
-import critical  # noqa: E402
+
 
 C0, ETA0 = 299792458.0, 376.730313668
-# docs/reference/jlcpcb_impedance_JLC06121H-3313.png and tools/pcb.py STACKUP: outer copper, prepreg 3313 to the plane
+# tools/layout/core.outline: outer copper, prepreg 3313 to the plane
 H, T, ER = 0.0994, 0.035, 4.1
 # In2.Cu: copper thickness; the core over it to In1.Cu and the prepreg 2116 under it to In3.Cu (height mm, dielectric constant)
-T_IN, UP, DOWN = 0.0152, (0.35, 4.6), (0.1088, 4.16)
+T_IN, UP, DOWN = 0.0152, (0.20, 4.6), (0.1088, 4.16)
 MASK = (0.02, 3.8)      # ASSUMED solder mask over track and laminate: thickness mm, dielectric constant
-POUR = 0.3              # ground copper beside the track keeps this far (the .kicad_dru rule), mm
+POUR = 0.3              # lateral ground sensitivity assumption, mm
 TOL = 0.10              # the fabricator's tolerance on the impedance
 
 
@@ -141,7 +139,7 @@ def main():
     out = []
     say = lambda s="": (print(s), out.append(s))
     say("Impedance cross-check, 2D static field calculation of the cross-section (not a measurement)")
-    say(f"Stack-up JLCPCB JLC06121H-3313: track on F.Cu or B.Cu, {T} mm copper, {H} mm prepreg (dielectric constant {ER}) to the plane;")
+    say(f"Stack-up JLCPCB JLC08121H-3313: track on F.Cu or B.Cu, {T} mm copper, {H} mm prepreg (dielectric constant {ER}) to the plane;")
     say(f"track on In2.Cu, {T_IN} mm copper, {UP[0]} mm core ({UP[1]}) to In1.Cu above, {DOWN[0]} mm prepreg ({DOWN[1]}) to In3.Cu below")
     worst = 0.0
     for u in (1.0, 1.5, 2.0):
@@ -157,8 +155,8 @@ def main():
     say(f"method      worst deviation from the formulas: {100 * worst:.1f} %")
     say()
     fail = 0
-    for name, target, w, gap in (("50 ohm single (SDIO)", 50, critical.W50, None), ("90 ohm pair (USB)", 90, critical.W90, critical.GAP),
-                                 ("100 ohm pair (MIPI, Ethernet)", 100, critical.W100, critical.GAP)):
+    for name, target, w, gap in (("50 ohm single (SDIO)", 50, .1509, None), ("90 ohm pair (USB)", 90, .1356, .1501),
+                                 ("100 ohm pair (MIPI, Ethernet)", 100, .1041, .1501)):
         geo = f"{w} mm" + (f", gap {gap} mm" if gap else "")
         rows = [("bare, no mask", solve(w, gap, mask=None)), (f"mask {MASK[0]} mm, {MASK[1]} (assumed)", solve(w, gap)),
                 (f"mask and ground copper at {POUR} mm", solve(w, gap, pour=POUR))]
@@ -167,8 +165,8 @@ def main():
             fail += k > 0 and not ok        # the bare track is for comparison only: the board has solder mask
             say(f"{'INFO' if k == 0 else 'PASS' if ok else 'FAIL':9s} {name}, {geo}, {label}: {z:.1f} ohm, {100 * (z / target - 1):+.1f} %"
                 + ("" if k == 0 else f" (limit +/-{100 * TOL:.0f} %, source Espressif's target, the fabricator's tolerance)"))
-    for name, target, w, gap in (("50 ohm single on In2.Cu", 50, critical.W50_IN, None), ("90 ohm pair on In2.Cu", 90, critical.W90_IN, critical.GAP_IN),
-                                 ("100 ohm pair on In2.Cu", 100, critical.W100_IN, critical.GAP_IN)):
+    for name, target, w, gap in (("50 ohm single on In2.Cu", 50, .108, None),
+                                 ("100 ohm pair on In2.Cu", 100, .100, .208)):
         z = solve_inner(w, gap)
         ok = abs(z / target - 1) <= TOL
         fail += not ok

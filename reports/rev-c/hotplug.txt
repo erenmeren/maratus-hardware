@@ -1,0 +1,13 @@
+Cold attach sensitivity only, J1 to raw VIN. Assumed 5.25 V, 10 mOhm capacitors.
+Cable and source R, L, input rise and Ceff are independent hypothetical corners.
+SMAJ5.0CA PWL 7.25 V knee and 9.2 V at 43.5 A. No TVS parasitic L or source limit.
+96 cases. Raw VIN >6 V in 69 and >7 V in 50
+Worst raw peak 7.628 V at 0.2 uH, 0.05 ohm, 4.0 uF, 0.1 us rise
+Longest total time above 6 V 24.974 us
+Max raw VIN from 149 us after step start to end of trace 5.510 V
+TPS259531 IN absolute 20 V. EN 2.351 V min at 4.75 V, 4.646 V max at 9.2 V, 1% R, 0.1 uA leakage.
+SLVSE57C. EN rising max 1.27 V, recommended max 6 V. RILM 1k gives 2.04 A nominal backup only.
+At 5 V and open dVdt, typical delay 149 us, 21.9 V/ms. 1.3 uF nominal output bank draws ~28.5 mA on this slope.
+U5 and TPS2553 inputs are on VSAFE. Absolute maxima 6 V and 7 V respectively.
+No eFuse transfer model. 5.5 to 5.9 V clamp onset is not a guaranteed peak. Check VSAFE under hot replug and bounce.
+BQ24392 remains on VIN, abs max 28 V, operating range 4.75 to 5.25 V. Verify detection after transient.

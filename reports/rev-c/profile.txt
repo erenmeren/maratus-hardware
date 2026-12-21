@@ -1,0 +1,1 @@
+PASS host logic only. Qualification, start delay, ramp, voltage hysteresis, dim before beep, dropout and recovery.

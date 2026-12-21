@@ -1,0 +1,55 @@
+TLV62569 and TPS62130 in ngspice, hardware/core/maratus-core.kicad_pcb: TI's transient models (SLVMBW3A, one line taken out; SLVM436C as it is), a simulation
+method      the data sheet's circuit against its Figures 14 and 18 (read off the graphs): fsw 1.59e+06 / 1.4e+06 Hz, ripple 0.0102 / 0.008 V, coil 0.44 / 0.4 A, dip 0.135 / 0.13 V, over 0.128 / 0.18 V; worst deviation 29 %
+method      TPS62130: the data sheet's circuit against its Figures 9-20, 9-32 and 9-33 (read off the graphs): fsw 2.49e+06 / 2.5e+06 Hz (-1 %), dip 0.0849 / 0.17 V (-50 %), over 0.155 / 0.24 V (-36 %); the 3V3 dips below count x 2.00 and the rises x 1.55, by which the model falls short (ASSUMED)
+            load steps at 1 A/us; 3 mA at start-up and at rest; base 0.3 A on 3V3 and 0.2 A on VDD_HP (ASSUMED); capacitors as one with 1 mOhm
+
+== 3V3 (U13): 2.2 uH with 39 mOhm, divider 31.6 k / 10.1 k, soft start 3.3 nF
+A1: 3V3 as on the board, 5.0 V in, least capacitance: 82.3 uF, feed-forward none
+PASS      S1  start-up at 3 mA: highest 3.306 V, limit 3.6 V (C5 p.32)
+PASS      S2  C5 starts to transmit (+403 mA): down 21 mV to 3.282 V (model 10 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
+PASS      S3  0.3 A to the budget's 1.31 A: down 51 mV to 3.251 V (model 26 mV x 2.00), limit 3.0 V
+PASS      S4  the 1.31 A let go: up 40 mV to 3.342 V (model 26 mV x 1.55), limit 3.6 V
+INFO      PHY 3V3 source envelope 3.251 to 3.342 V vs 3.135 to 3.465 V at IP101GRI (R01 table 10; no DC or distribution tolerances included)
+INFO      S5  after the 1.31 A step the output comes back 10 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  3.302 V at 0.3 A, 1.70 MHz of switching pulses, ripple 0.4 mV, coil 0.30 A peak to peak; ripple at 3 mA (power save) 1.3 mV
+A3: 3V3 as on the board, 4.13 V in (low rail scenario), most capacitance: 107.1 uF, feed-forward none
+PASS      S1  start-up at 3 mA: highest 3.307 V, limit 3.6 V (C5 p.32)
+PASS      S2  C5 starts to transmit (+403 mA): down 20 mV to 3.283 V (model 10 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
+PASS      S3  0.3 A to the budget's 1.31 A: down 49 mV to 3.253 V (model 24 mV x 2.00), limit 3.0 V
+PASS      S4  the 1.31 A let go: up 38 mV to 3.340 V (model 24 mV x 1.55), limit 3.6 V
+INFO      PHY 3V3 source envelope 3.253 to 3.340 V vs 3.135 to 3.465 V at IP101GRI (R01 table 10; no DC or distribution tolerances included)
+INFO      S5  after the 1.31 A step the output comes back 14 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  3.302 V at 0.3 A, 1.00 MHz of switching pulses, ripple 0.5 mV, coil 0.29 A peak to peak; ripple at 3 mA (power save) 1.3 mV
+A4: 3V3 as on the board, 5.5 V in, most capacitance: 107.1 uF, feed-forward none
+PASS      S1  start-up at 3 mA: highest 3.306 V, limit 3.6 V (C5 p.32)
+PASS      S2  C5 starts to transmit (+403 mA): down 20 mV to 3.283 V (model 10 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
+PASS      S3  0.3 A to the budget's 1.31 A: down 49 mV to 3.254 V (model 24 mV x 2.00), limit 3.0 V
+PASS      S4  the 1.31 A let go: up 38 mV to 3.340 V (model 24 mV x 1.55), limit 3.6 V
+INFO      PHY 3V3 source envelope 3.254 to 3.340 V vs 3.135 to 3.465 V at IP101GRI (R01 table 10; no DC or distribution tolerances included)
+INFO      S5  after the 1.31 A step the output comes back 14 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  3.302 V at 0.3 A, 2.00 MHz of switching pulses, ripple 0.3 mV, coil 0.30 A peak to peak; ripple at 3 mA (power save) 1.7 mV
+
+== VDD_HP (U4): 2.2 uH with 96 mOhm, divider 499 k / 499 k
+B1: VDD_HP as on the board, 3.30 V in, capacitance under bias: 37.5 uF, feed-forward 22 pF
+INFO      S1  start-up at 3 mA: highest 1.220 V
+INFO      S2  +0.6 A: down 15 mV to 1.195 V (no limit taken from a data sheet)
+INFO      S3  0.2 A to the budget's 1.16 A: down 28 mV to 1.182 V
+INFO      S4  the 1.16 A let go: up 19 mV to 1.229 V
+INFO      S5  after the 1.16 A step the output comes back 8 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  1.210 V at 0.2 A, 0.36 MHz of switching pulses, ripple 7.0 mV, coil 0.64 A peak to peak; ripple at 3 mA (power save) 14.6 mV
+B2: VDD_HP as on the board, 3.24 V in, least capacitance: 30.0 uF, feed-forward 22 pF
+INFO      S1  start-up at 3 mA: highest 1.223 V
+INFO      S2  +0.6 A: down 16 mV to 1.195 V (no limit taken from a data sheet)
+INFO      S3  0.2 A to the budget's 1.16 A: down 30 mV to 1.181 V
+INFO      S4  the 1.16 A let go: up 22 mV to 1.233 V
+INFO      S5  after the 1.16 A step the output comes back 9 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  1.211 V at 0.2 A, 0.36 MHz of switching pulses, ripple 8.7 mV, coil 0.64 A peak to peak; ripple at 3 mA (power save) 18.2 mV
+B3: VDD_HP as on the board, 3.36 V in, most capacitance: 44.9 uF, feed-forward 22 pF
+INFO      S1  start-up at 3 mA: highest 1.217 V
+INFO      S2  +0.6 A: down 15 mV to 1.194 V (no limit taken from a data sheet)
+INFO      S3  0.2 A to the budget's 1.16 A: down 26 mV to 1.183 V
+INFO      S4  the 1.16 A let go: up 19 mV to 1.228 V
+INFO      S5  after the 1.16 A step the output comes back 8 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
+INFO      S6  1.209 V at 0.2 A, 0.36 MHz of switching pulses, ripple 5.8 mV, coil 0.64 A peak to peak; ripple at 3 mA (power save) 12.1 mV
+
+Summary: 12 PASS, 0 FAIL, 0 REVIEW, 27 INFO. Not covered: board copper, capacitor ESL and placement, temperature, the P4's trimming of VDD_HP, real load shapes. Load steps on the prototype settle it.

@@ -1,0 +1,12 @@
+board model (12 parts without a model as boxes: U1, U6, U13, U14, BZ701, L401, J2, D501, D602, D603, D604, D605): parts reach 4.00 mm in front of the PCB (0.50 mm below the panel) and 1.98 mm behind it (0.71 mm above the floor)
+  overlap body / board model: 0.00 mm3
+  overlap panel / board model: 0.00 mm3
+  overlap magnets / board model: 0.00 mm3
+  overlap tail / board model: 0.00 mm3
+  overlap key / board model: 0.00 mm3
+  overlap targets / board model: 0.00 mm3
+  under the tail, its wide part: parts reach 4.00 mm, 0.37 mm below the tail
+  under the tail, the backlight lead's joint: parts reach 0.34 mm, 4.03 mm below the tail
+  under the tail, the first run up to the fold: parts reach 1.10 mm, 3.27 mm below the tail
+  no overlap between any two of: shell, plate, contacts, drawer, core-body, core-panel, core-magnets, core-lens, dock-magnets, base-board, dock-contact
+  docked: 86.6 wide, 87.6 deep, 62.0 mm high; wedge 86.6 wide, 87.7 deep, rear wall 50.1 mm high; glass 25 degrees from the table; base plate 3 mm

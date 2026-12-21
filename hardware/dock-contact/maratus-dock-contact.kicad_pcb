@@ -10,7 +10,7 @@
 	(title_block
 		(title "Maratus dock-contact")
 		(date "2026-12-21")
-		(rev "B")
+		(rev "C")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -96,12 +96,12 @@
 	)
 	(footprint "maratus:BWCD_L5_Pogo"
 		(layer "F.Cu")
-		(uuid "0ab79add-c06b-4238-8e88-2982546774ae")
-		(at 5.5 3)
-		(property "Reference" "P110"
+		(uuid "0a3aef4e-6147-52b4-ae48-65df266d0e60")
+		(at 11.5 6)
+		(property "Reference" "P208"
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "0e81b24b-edce-4c1c-ac3a-c7b340dcf0ce")
+			(uuid "dd24a731-b228-53e4-a424-03869836f051")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -113,7 +113,7 @@
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a1b9df2b-decc-4569-955e-ba2d877c83cb")
+			(uuid "90e37a44-6640-54be-8812-a77dee35475b")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -124,7 +124,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8ad9eedc-3838-4b28-9e29-a1c47ee9da4b")
+			(uuid "341a7a6c-0b94-5162-91cc-b4d00ce2d3d1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -135,7 +135,292 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0d981fbd-70db-4083-99ee-76b6dd45de59")
+			(uuid "304bfd63-d288-53c8-8d30-a5cbd70dbdc7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b8, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0596936f-11bf-50c4-b35e-55323f6055d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/50d48b53-2fba-5e9f-9880-8c6586853907")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ea7dfc61-2b19-5283-94e9-a659ef2615e6")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6f14bef3-77db-5224-b256-7653ff4eaf80")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "4137b685-8e37-5ddc-b516-0481bec0a5c0")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "0d0e100a-17a2-5b08-ab85-480627efaecd")
+		(at 23.5 6)
+		(property "Reference" "P204"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "175ee908-2f41-5433-8f30-f186b85ab743")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "652fa3cd-6494-52db-8977-ea25593a1060")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fc4ca81-c307-5779-bca7-6c40e8486e9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80ac8566-1393-5f88-9bc0-5c1beeb53dbf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b4, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "16cc2518-7a48-5be3-a6b4-e610ec069cbe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/e4ac3e10-441d-581e-87bf-0e76d58dfe01")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "40805317-4fb5-58f0-b127-3c33fb626288")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2d1d7b5b-7983-5efe-8b27-ed5477276fae")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "/dock-contact/DOCK_ID")
+			(uuid "6c60ccea-6c1b-5b1d-831c-d8e9965e540b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "0d6eb0cd-661b-5737-98c0-c7d2b2ad6c7e")
+		(at 29.5 6)
+		(property "Reference" "P202"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "0a2b126e-2210-5a39-9cab-a36467534ebe")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4d809f20-b5c2-56f9-9d02-d189aabf8b7b")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ffb5f0e-2dfa-5c48-914e-0f3289af610d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e98ffc3-cd1a-51cf-a22b-201046393450")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b2, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0c6f902a-35ca-5d32-8ff8-bc465380ab80")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/cf9100a9-7c56-5cab-93b1-5e9f541375db")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ffd182c6-438c-5174-b99d-ecc305953bf9")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b5435a0b-ddb8-5f45-ae26-02bdfa1db1f7")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "/dock-contact/PATH_B")
+			(uuid "8106c661-fb0f-5722-8b89-07a076ecb127")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "2849992c-7b5e-52b3-9fb2-04f7fd2b43d6")
+		(at 5.5 3)
+		(property "Reference" "P110"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "123aaa09-f5e8-5a86-a166-3880222c5c89")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33ffcea6-ee78-5ed5-aee7-f6aabf8f3f32")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1ef7801-bd35-551f-8a5b-6b34ceb9ba39")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "960fcad3-e11b-5d34-ac4f-765da49a7f6e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -146,7 +431,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "f9f468bb-9f1e-4e00-a6eb-5f46e65417dc")
+			(uuid "9158c279-953e-5499-84d8-c34f9763f2f8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -167,7 +452,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "dd2142f0-537a-47bc-9aeb-a8390cb8b559")
+			(uuid "44b1bff0-5e85-5942-a78f-6ce9b9228fb2")
 		)
 		(fp_circle
 			(center 0 0)
@@ -178,109 +463,14 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "e53616a8-466c-4a64-86bc-4b5c01cdb705")
+			(uuid "e0eba7e3-c4cc-5b32-81ef-f6f767970787")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(uuid "bbe482df-cbf2-4a5f-a7c8-210801559da3")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "1da95a4a-2c75-4f5a-9dea-a8ac2fc2c11a")
-		(at 20.5 6)
-		(property "Reference" "P205"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "0b2945e2-e619-42b3-9333-45337787a54b")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1eab8131-cc37-47a8-adef-46d7ad69d948")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ba42ce17-944d-474d-8b1a-8b6e94808f97")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "98a415e8-8eb5-4e96-8999-b14ba3f36d81")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b5, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1c5abd2a-4c08-4c3b-989e-989a63afd766")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/9a20d05f-9fef-5cd1-b2f3-43e6abd18f29")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd dnp)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "1fb73976-2f7f-442a-836a-4a4698c04ec3")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "28a53368-b4e6-4349-aff1-446525656b3b")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(P205-Pin_1-Pad1)")
-			(uuid "e145737b-930f-4c07-84d3-32d7fcd33a18")
+			(uuid "aae35cac-f13f-566f-91bb-da1d30298d7d")
 		)
 		(embedded_fonts no)
 	)
@@ -394,12 +584,12 @@
 	)
 	(footprint "maratus:BWCD_L5_Pogo"
 		(layer "F.Cu")
-		(uuid "3663104a-3991-43f9-a14c-360a6d0548aa")
-		(at 11.5 3)
-		(property "Reference" "P108"
+		(uuid "3bdfc2df-b494-5025-8ad3-5722ea83bb45")
+		(at 20.5 3)
+		(property "Reference" "P105"
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "a8cf7268-fd28-44aa-a194-0b346c43405d")
+			(uuid "960ccc9e-e73a-5218-8910-2a68f3c237d9")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -411,7 +601,7 @@
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e2a73d21-aadd-458b-8237-e2be98f174b4")
+			(uuid "10e08a51-5d27-5550-9a06-ae13f8696153")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -422,7 +612,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d77cc704-dd64-41e1-9633-cedfe786f287")
+			(uuid "c8d75ba4-4137-582e-b1e1-fc5b497089fc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -433,7 +623,292 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0f36d11e-3eb6-467c-89f1-de0d6e79e58f")
+			(uuid "2fc1d8f5-92d0-5e7f-9e9d-4872f356fc89")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a5, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "09f50f96-c1ee-5e56-89d5-7986e519f4da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/3197acfe-741b-524b-8021-5b68040f7ca4")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "d6a384a0-3811-5827-a229-070994f15536")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "eef6e3c2-8247-5990-9191-e6bc914ad7ed")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "/dock-contact/ETH_RX_P")
+			(uuid "73c0f670-b237-50aa-8181-d11eb440277f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "4d97265f-c384-53f0-a57b-4980a952c81e")
+		(at 20.5 6)
+		(property "Reference" "P205"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "4c6bc4d3-dd91-5454-a2fc-a1922a3b857b")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7f5885d-22b7-52b1-9018-5133c4cbea5e")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03e133c8-d300-5178-bb5d-31d2ff93055f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f589e64f-2653-5a7c-b0e3-121fd8c620e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b5, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3fbe95ce-6446-5a2f-86a5-dac03a38543a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/9a20d05f-9fef-5cd1-b2f3-43e6abd18f29")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "830748e8-3f4b-5901-811e-6775fccb7cbd")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b404d2b3-7973-595f-a88d-5e60493e4ac3")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(P205-Pin_1-Pad1)")
+			(uuid "e7dec4c2-9183-58f6-8ecd-6c2330119541")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "50bb4247-e41a-5b77-a314-7bdf84841acb")
+		(at 17.5 6)
+		(property "Reference" "P206"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "3c3a67dd-1ae7-5503-aabf-7f6e83dd42ae")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5042fe3f-5d07-5411-9f29-4d1a67105510")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cc82fc2-1215-5a10-8eb7-dc751bf4e01c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ad064f4-4a3e-51d1-b45e-741f23c450ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b6, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9d5ddcf2-a97b-583f-9fe7-473abddfce45")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/46299f19-850e-57bc-80c7-7d045824cf5b")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "99212422-413a-55ba-be63-9b89030e0afc")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "31e224b3-21c6-5ed6-a7b2-172d27b8fae8")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(P206-Pin_1-Pad1)")
+			(uuid "b679d05f-1bb8-5b20-8e74-4272fa06603a")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "83724529-abfc-5cb0-9533-2d5088d42bd3")
+		(at 11.5 3)
+		(property "Reference" "P108"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "82c1d5c7-6482-5dc6-b4f9-e1d13011fce4")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c177be1c-5f5b-50ff-b391-70ddbe9fb3a4")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "088d2811-621d-5f67-9729-cffd999386d6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7d880487-b4a8-543c-b440-b61f5c6a1cfe")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -444,7 +919,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "16bb70e9-5e9d-4432-9af1-197a53886d38")
+			(uuid "0033f309-34b4-52ed-9471-448d8851f949")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -465,7 +940,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "5dceaef4-c58b-4203-8745-a7740d318f38")
+			(uuid "bd6a32bb-36f7-52e8-af80-2de8704be842")
 		)
 		(fp_circle
 			(center 0 0)
@@ -476,25 +951,25 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "f6b9050a-b0e2-4ac8-bf95-a420a0fc4eba")
+			(uuid "be187b1c-ae13-558e-a95a-06673ef4959e")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(P108-Pin_1-Pad1)")
-			(uuid "392023d7-d6b4-4d3e-878f-2628a9fdf717")
+			(uuid "de61986c-6df8-5653-8214-d4180a5b9f41")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "maratus:BWCD_L5_Pogo"
 		(layer "F.Cu")
-		(uuid "40ec4dc9-db5f-44c5-95cd-2947c3330091")
-		(at 32.5 6)
-		(property "Reference" "P201"
+		(uuid "858c9b7c-0397-5878-8399-009a1871882e")
+		(at 26.5 3)
+		(property "Reference" "P103"
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "b6a0082c-0eef-4848-b63f-2c5da035ea12")
+			(uuid "a0910902-c836-5b27-8f36-079c381a816e")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -506,7 +981,7 @@
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "44dbb1bd-100e-4e0f-b122-6195890c93ea")
+			(uuid "5f601901-25fd-50b6-a64b-b4bc8a382dcd")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -517,7 +992,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "34b65e78-6061-4de1-b6cc-5200a05207a0")
+			(uuid "b364345c-5add-5e7a-807d-8c1faafdc450")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -528,25 +1003,25 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bf076d28-c976-4a21-be1c-5031cba5210a")
+			(uuid "1a94d2d7-8a85-50af-a96a-b6c6b567395d")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Source" "BAT Wireless p.5. Core P1.b1, 1.5 A maximum per pin"
+		(property "Source" "BAT Wireless p.5. Core P1.a3, 1.5 A maximum per pin"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e85f5346-57c7-434e-b066-b5d98e75c763")
+			(uuid "c22f1a6b-5ce5-50eb-955c-ab7c720acc26")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/159dbc9a-3889-5bac-811c-3731f1bd72e5")
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/2739bf21-1e9a-5bc2-b21a-ed1cd8cd62a2")
 		(sheetname "/dock-contact/")
 		(sheetfile "dock-contact.kicad_sch")
 		(attr smd)
@@ -560,7 +1035,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "8eb13fc9-ba08-4887-99ac-ea90292ad7be")
+			(uuid "12e88680-1ae2-52ca-bade-81343599aee9")
 		)
 		(fp_circle
 			(center 0 0)
@@ -571,679 +1046,14 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "ff029673-6e1d-4354-b2ee-376215511759")
+			(uuid "6cc0e09f-61ea-50e9-a638-bfe7294c018b")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/PATH_A")
-			(uuid "c42ca3e9-f5fd-4506-806b-d83693c0de3f")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "420be0b1-64a1-4522-9261-4d145b843f0a")
-		(at 14.5 6)
-		(property "Reference" "P207"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "9b8e58ea-3149-47d0-8bdd-dcaaa45a66c7")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a2c65a50-092d-4cc9-9856-92b0defd7c51")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f3b93a2d-a3f8-4391-8916-130e5d0f077f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4336234d-5a13-44ec-b474-bf9c5316d2e1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b7, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8177b4d0-5b24-4b16-820d-7b22ad42878d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/a0376309-024d-5843-9a29-2df1e5eecfaf")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd dnp)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "2fbd74a0-67a4-4b6e-9fc5-f1ee91028260")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "9a74a08d-df80-4faf-bc76-33b404fecea5")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(P207-Pin_1-Pad1)")
-			(uuid "b6907f6a-cddb-43db-9911-3bab651ea3b2")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "4f6cc677-1efa-4183-a55b-01fb01cd6174")
-		(at 23.5 6)
-		(property "Reference" "P204"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "be55c881-6efd-4b16-be69-17604de46dee")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ef3dfb11-a166-4a78-8243-0768e2b1fc8c")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f70d01e0-52a8-43c1-8b3f-97691e95f98c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d90bf708-9b62-4f56-b937-012d14838ca5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b4, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6dd61fb5-00a5-41ca-8a87-04fe24c1298b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/e4ac3e10-441d-581e-87bf-0e76d58dfe01")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "c5d3f606-a001-42dc-912d-fd1d4c751aa4")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "124d77f5-6777-4ab5-b9c8-79c6d442a1ff")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/DOCK_ID")
-			(uuid "dac6a8ca-acf7-4cf8-82fd-4887edbfc918")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "4fc7f3be-35ed-4fcb-951c-1a79e897e38d")
-		(at 8.5 3)
-		(property "Reference" "P109"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "20e01470-9402-49fe-ad6e-2b0bd7dc95b8")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d32e8a0a-0d91-47ca-8c93-ceff0c152724")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3554511e-487d-4061-b547-6b20656bd721")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ce6513d2-27e5-40ea-b2a8-51c48326b316")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a9, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "679fcf3a-14f4-44fa-9844-c6ad76afb007")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/bc26a365-d9a4-55ae-97dc-04da253fce8c")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd dnp)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "5c5a8cb7-308e-482d-bba0-2cef22195e33")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "c8de9073-bee2-4942-97ef-baf2a7bc9daa")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(P109-Pin_1-Pad1)")
-			(uuid "9b58edd6-4eab-4631-bddf-4b7f2a929b47")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "5ffa4508-a446-41e8-b067-1cebffc089ab")
-		(at 32.5 3)
-		(property "Reference" "P101"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "d88ca424-f45d-49a1-9f3a-6aa02617010e")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e2b336a9-6b7a-4b11-85f3-70d044a525a6")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "80dc1743-d014-4340-9d4a-3a22af884472")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c2957717-e535-4a18-b7d5-4efc441a5a4a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a1, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "5b5bf807-9b5b-48e8-9b92-a46d6940d123")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/7248ab54-0aa7-5fdb-b779-e51f2c96a04a")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "3901093f-79f7-4619-aa9e-39123b2d1657")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "21876204-ca1c-45f1-bf18-f4d180490764")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "8d9369c7-234b-4b0e-98b9-59899bda2067")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "688f25cb-8ea8-42ca-b519-c7b29ea749cd")
-		(at 5.5 6)
-		(property "Reference" "P210"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "6c067691-45e5-464f-be50-bbb19f282060")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b07fbb63-3c8b-4f59-972d-026edb619c98")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9ca9e6f7-c50c-46bd-b933-f350d5ede527")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b4e7093-2a6a-494c-a298-962a3d70d183")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b10, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a6483195-ff62-43f1-b0e7-be5d140e3ab4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/c563617a-3629-57e9-a676-555dc922ad64")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d0817cf1-9827-4295-8605-51ff40cabe3c")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "50391dcf-c36f-409f-8bd7-f7c3fbe888de")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "c361d82d-1ba1-47fb-a852-8799aa4a0049")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "6986784f-890d-48ce-bd19-730accaf60b2")
-		(at 29.5 6)
-		(property "Reference" "P202"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "a7d686c4-23a2-4089-b8bd-bea2ef6f7e80")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6ef9d3eb-bead-4d6d-9667-31cb0a728615")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f9cadde7-4f15-4549-849a-c8aabb9049e5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "def75c27-b202-4c14-82fe-3a5265c9ce61")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b2, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "bf661172-2e0d-4953-8f22-7313abdede56")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/cf9100a9-7c56-5cab-93b1-5e9f541375db")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "5b9304ad-2544-44a3-82a8-7b32dc8a4d4f")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "31b442b1-bd52-4bc8-b7bd-f3bdccc0c79f")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/PATH_B")
-			(uuid "6e49270a-35f2-42f9-bf03-7b4211fe20ee")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "84a7bf1e-c376-4262-b1db-d9334158840c")
-		(at 8.5 6)
-		(property "Reference" "P209"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "62f6370d-b934-4553-be02-e066aa6b1ee4")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "34d3cf17-69b5-4fb3-80ab-f4ffd9b08d24")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4689807d-bcd6-4ec7-af09-d9d011d1ed1f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3e827312-a074-4755-90de-ccb675deb53a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b9, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "228bce0a-9775-4286-a13f-cda6eab68711")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/7f5e00c8-aaff-5faf-a739-2ae12f4b90d4")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd dnp)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "524a885b-0c87-46d6-ac8e-0e991056f06b")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "0f09ed50-0068-4b5b-8c2c-7df5d45afbf1")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(P209-Pin_1-Pad1)")
-			(uuid "45f9e1e3-8599-4046-8b5e-bbc8cc7c984f")
+			(net "/dock-contact/ETH_TX_N")
+			(uuid "7421326b-a62b-5d40-9e6a-d24ab4434fc1")
 		)
 		(embedded_fonts no)
 	)
@@ -1357,677 +1167,12 @@
 	)
 	(footprint "maratus:BWCD_L5_Pogo"
 		(layer "F.Cu")
-		(uuid "b22952a0-326f-4a96-bd54-2cb4810764fa")
-		(at 14.5 3)
-		(property "Reference" "P107"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "3e0163c7-fb0e-4aee-ac45-9558d463c2a5")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cbe9cae9-bb87-4b52-9674-8222ef4eb80d")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b2496e1d-0bc8-496f-b32d-888809c03a50")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5789a6a3-c546-4360-ad0e-eb55d8a5b292")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a7, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "54dae66b-ea36-44cc-83ce-2aa663f7daee")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/8fb7a2f7-55be-5ec0-9a63-f4b778158e7c")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "967a78b6-5e44-4a9a-bd60-21e1f5199dc1")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "1198e351-177e-4479-8f2b-73aeaf16e65b")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "8d5aad60-2e9e-4f09-8a6d-5f84a5b2d3a8")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "b2bd0d33-5cab-4a66-a454-69eae4202ad1")
-		(at 26.5 6)
-		(property "Reference" "P203"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "7af2b5d2-b0e6-404c-b5d9-6d8e10dd567d")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b8a8c56-327c-4f92-8fdf-3e15d4b90d0f")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e3fd8b97-c29e-41ec-b60b-414eff547ff4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f7e5d23c-2057-43fa-9c70-cb5c4fe87e33")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b3, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "81027b3b-e191-4e4f-b8af-a1bd80336135")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/4101310c-4a03-5892-8f0b-b81e3ecfc937")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "47361957-0316-4ee8-989e-4ff9e04a30b8")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "f04ee6a5-e486-4e5b-b573-72dc2a61ea87")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "6b11645e-f390-40db-9431-a5e2e368316d")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "d0df8d54-e076-4b2d-bf92-44b5d0dbe79a")
-		(at 11.5 6)
-		(property "Reference" "P208"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "9d25cc96-4ccd-43fa-b7c5-2581b93656d3")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8eee931d-6b5f-4d93-88f7-94e4199f2edf")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da5da64a-724f-4bd9-a9e5-98b26e6b8d36")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c8472e15-df38-4139-af99-a08587cb4941")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.b8, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6ee7ee56-f91b-407a-8c1e-78314a5f3238")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/50d48b53-2fba-5e9f-9880-8c6586853907")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "7917bf0a-a3bf-47a7-8dc8-f35ab20d3eaa")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "42040290-18a8-4533-99e5-45d1d1ff3e83")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "9463a449-f93c-4719-be77-7bcf5782654a")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "d748cf44-6ca6-4c7d-8e40-01063e613fba")
-		(at 26.5 3)
-		(property "Reference" "P103"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "0d2ca8e3-f493-4855-8108-67a38f9cb330")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c9695ce3-6ddd-49b2-b9f4-59c3e21b1bd3")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "aa9c9815-6c03-470f-9d42-db2a068b4f87")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bb9d9959-0d6e-4049-bb2f-bed3efc2cb21")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a3, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a68ccd16-a7b3-4d0a-aa9a-f1bdb4dd62a3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/2739bf21-1e9a-5bc2-b21a-ed1cd8cd62a2")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "2d83498c-ca39-4e72-8da2-4606debcec6f")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "57112125-9554-41f7-b508-83d96ba4929a")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/ETH_TX_N")
-			(uuid "e68e72b7-3382-4af9-97dc-5ae1c3af5239")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "d970fe59-b5b0-4818-9ddf-61d90e8a9625")
-		(at 20.5 3)
-		(property "Reference" "P105"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "0c53208e-ac27-43cf-8b17-6f7b06066b72")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cc317c10-0bbc-4555-ad78-ec6964bfa378")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ea6b9d28-2b37-4d63-80ab-f2e7e7f6dbce")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f7b3993b-c311-46fd-a48e-191767e7e1c2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a5, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "4ab65152-fc53-4be3-9be2-0f60744d8564")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/3197acfe-741b-524b-8021-5b68040f7ca4")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "7aa84503-f495-4856-bddc-f145e9c9744d")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "82696536-956a-45ca-88ea-c09f99ddc277")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/ETH_RX_P")
-			(uuid "fbb96127-f91d-4bc9-8dda-eb66eacfeb27")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "dfa5cbf0-a579-4311-81f4-83fcb8af1d09")
-		(at 23.5 3)
-		(property "Reference" "P104"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "2127fee6-2cef-4edc-839a-c95cc8ed0e82")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "25c928b4-fb0a-4f3a-a318-4c07bc2ed9c9")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3e15519e-c3fa-4553-aa24-32b6adcfd596")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "88116af7-4ab8-4d4d-ba81-7afd063c9ad2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a4, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a214f901-7ebd-4764-93df-6dffa761063d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/0b7ef47b-dc56-5c62-80e7-6b7fa2e0bdbe")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "f1d54e53-5cbb-4061-bd7f-6acc5abff9aa")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "b645acd1-28dc-4320-a0ab-290e0aa50a67")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "703ecc72-9128-494e-b460-069f37849684")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "e0bac96b-5d6a-472e-ace9-517db1f9d849")
-		(at 17.5 3)
-		(property "Reference" "P106"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "5699b7ee-9803-49e4-bac8-c7ffb83c65fd")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(property "Value" "BWCD-L5.0W2.0H2.5"
-			(at 0 1.8 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2e13d2f5-f9b6-47ec-8e2a-70df9e83644a")
-			(effects
-				(font
-					(size 0.6 0.6)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f2162646-4c83-49de-8f27-15a37b063d89")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9a8fcfd9-3bf7-4f50-83e6-4c418f094861")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Source" "BAT Wireless p.5. Core P1.a6, 1.5 A maximum per pin"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d7a50a60-a4df-42c1-90f1-4028686f7aff")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/b9794d0f-d7b3-5eef-9463-0d9693f8312c")
-		(sheetname "/dock-contact/")
-		(sheetfile "dock-contact.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 1.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "863d9893-1744-4f5b-9f49-1398b62f37a1")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.07)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "9d8715c9-3765-484a-8c90-b5faa851a801")
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 2.2 2.2)
-			(layers "F.Cu" "F.Mask")
-			(net "/dock-contact/ETH_RX_N")
-			(uuid "b416282e-552d-4f73-9eb6-eb4f1dec73ba")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "maratus:BWCD_L5_Pogo"
-		(layer "F.Cu")
-		(uuid "f7534937-7237-4eff-b04d-8a23ff204506")
+		(uuid "9c80d30e-e9f5-5e5c-af4b-3af5409b8a13")
 		(at 29.5 3)
 		(property "Reference" "P102"
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "1ad75e00-28e5-4d44-aabe-69e9c0950d26")
+			(uuid "d532c01d-fff4-5b6d-a2b1-45aba999c85a")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -2039,7 +1184,7 @@
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a1c72489-89d2-4013-9911-0b2019d4b11c")
+			(uuid "31feabc4-8e1d-5774-aecd-d4603974a542")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -2050,7 +1195,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "572b05ff-3b92-4b6e-a081-03faf02defef")
+			(uuid "f97fd729-f20f-5474-8ccc-518d729cb4eb")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2061,7 +1206,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b52f9720-15a7-43c8-9e9c-3b8c70ca565c")
+			(uuid "ca6a9967-e0c8-5031-ad99-8123ed6f3ef3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2072,7 +1217,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "0f8d24b2-e0d4-4f8e-b3fb-9783e22b7d52")
+			(uuid "31866aba-3275-54f9-a9d5-19bc3bc626b0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2093,7 +1238,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "3dae824b-e260-4d9c-9fb6-9729f8504a9f")
+			(uuid "73ca5a7c-c65d-523c-8840-30a1be4702bd")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2104,25 +1249,25 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "a04a89bd-1f5a-48c5-835f-d33a8fa9bb85")
+			(uuid "2007f49f-b50e-5332-9341-c28331a972e2")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask")
 			(net "/dock-contact/ETH_TX_P")
-			(uuid "df581391-b8e6-4769-8000-7549b567eefe")
+			(uuid "5d9ccf79-f6ee-5251-9558-905190c4faf2")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "maratus:BWCD_L5_Pogo"
 		(layer "F.Cu")
-		(uuid "ff9e022d-8c6c-4152-bcda-6b8011a10a5a")
-		(at 17.5 6)
-		(property "Reference" "P206"
+		(uuid "a1852729-bd5b-5cfa-b3b1-5a42136ef794")
+		(at 14.5 6)
+		(property "Reference" "P207"
 			(at 0 0 0)
 			(layer "F.Fab")
-			(uuid "4f12fb1e-8c7e-402f-82c8-4ff5dd748dd7")
+			(uuid "779e325a-5e0d-5052-8ad4-1b97ef032167")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -2134,7 +1279,7 @@
 			(at 0 1.8 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d11a7307-616a-47cc-83f1-9073aefc3a5a")
+			(uuid "8f383200-b74d-569e-9f42-36abcb9e1ac3")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -2145,7 +1290,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d7c1d882-90ec-429e-8629-4c9d4f6c5ecb")
+			(uuid "63f9ebab-72bb-50ba-96a1-2f32ab651508")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2156,25 +1301,25 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1333c868-f68c-48d4-bbeb-eff8ee8ac299")
+			(uuid "1f746133-a117-561f-97cf-9ae9d4be3963")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Source" "BAT Wireless p.5. Core P1.b6, 1.5 A maximum per pin"
+		(property "Source" "BAT Wireless p.5. Core P1.b7, 1.5 A maximum per pin"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e28b8588-80fa-498d-9ea0-5b06a34755d1")
+			(uuid "74b30e5e-ce34-5deb-aa39-22571244737a")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/46299f19-850e-57bc-80c7-7d045824cf5b")
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/a0376309-024d-5843-9a29-2df1e5eecfaf")
 		(sheetname "/dock-contact/")
 		(sheetfile "dock-contact.kicad_sch")
 		(attr smd dnp)
@@ -2188,7 +1333,7 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "9a2428f1-d4e4-4ef4-ae1a-261e42e2845c")
+			(uuid "3236333c-0a8d-5139-9ba5-c5e1b29f308c")
 		)
 		(fp_circle
 			(center 0 0)
@@ -2199,25 +1344,880 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "3a3cfb76-243a-46b6-97ae-7d184be534f7")
+			(uuid "0aaaa5ea-2e38-51b5-a9bc-76919bec4a7f")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 2.2 2.2)
 			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(P206-Pin_1-Pad1)")
-			(uuid "6b902ac5-f491-4cb5-a7a1-8925720fae5c")
+			(net "unconnected-(P207-Pin_1-Pad1)")
+			(uuid "9b6faac0-63ac-55bd-a502-b79e33008c8f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "ace6ba7a-7bfd-5d43-8009-e4c3186bd592")
+		(at 14.5 3)
+		(property "Reference" "P107"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "5db484c8-c25f-5efa-b25d-5237eafb414b")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e6ece97-8651-582e-b0a9-06d0cdf4c18f")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d47c38cc-61e3-5e07-b3d2-dcb1809a8459")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64558181-a534-52ac-ae56-6d45a6d7b8a6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a7, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "42296c88-5672-5df5-aa3e-4d6631350f52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/8fb7a2f7-55be-5ec0-9a63-f4b778158e7c")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "d7251e0c-47df-5cef-b1bb-2b6d7d528601")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ca055c75-edc1-5d3e-8f78-d320be605040")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "09524d63-bf5b-587e-9f93-d97b6dfa0c42")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "bc7ca0dd-f55f-5ed0-bf6b-0e94e277718f")
+		(at 5.5 6)
+		(property "Reference" "P210"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "91f6c7da-130d-5047-bd7c-817de5fe5981")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5e2a6063-f13c-5c90-b906-4d66dfa4b2e1")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "725c7b38-d39e-50bd-bd8c-c4c3549eb5ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd4708a7-1f50-5a92-b03b-41bb4b052278")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b10, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "67200721-6657-5fa5-9f94-4ed319c7b19b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/c563617a-3629-57e9-a676-555dc922ad64")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "86e075e4-b2ac-5308-a8df-d0abd918bebb")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ce13483d-1763-5239-ade5-0b35f1d21194")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "9b0e0111-a8fd-509d-a9d1-e89dc332fc7e")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "be4e15d6-eb8b-5945-8714-81ad29cc95b0")
+		(at 23.5 3)
+		(property "Reference" "P104"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "68bfac77-ea45-5317-8e5a-bae3b99dcc4b")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a60099d9-7134-51d8-ae98-8cd97328dc41")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07614e7d-e447-55f3-8820-803a5520586f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5355ef4-2dee-5f30-be96-a60454a989eb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a4, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4d46cf87-9d1a-5a6e-828b-f7e2cd03e62a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/0b7ef47b-dc56-5c62-80e7-6b7fa2e0bdbe")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "b3daac94-7e40-5bc7-9253-a0e046a9c0a8")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "868be061-0b9e-57a3-ad1b-2c583a6c8eb5")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "b1c3ee5d-ad37-5a3c-b01e-29edb8df3555")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "c80da3aa-f7a8-5c47-a96c-daed387025bb")
+		(at 8.5 6)
+		(property "Reference" "P209"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "007f3a47-2342-53a5-9a6d-34cf0b567f52")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e7131e6-5ef9-570d-b439-2e2b08e979ea")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa63258f-ac80-5b55-8603-75826ada802d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdc3a69b-760c-515d-b476-b8240e704a70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b9, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "08e9de77-9637-5b0c-be42-b24dc5a30f2c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/7f5e00c8-aaff-5faf-a739-2ae12f4b90d4")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "1d4ad5b1-0227-572a-9db9-d3d1b8993af0")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b12af7b2-c449-5d95-8bf5-6828e172756d")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(P209-Pin_1-Pad1)")
+			(uuid "31ad4a33-2744-5a0c-b4a8-14bf108c7e6c")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "d819d42f-110f-5947-bbd1-f2a86db0cd8b")
+		(at 8.5 3)
+		(property "Reference" "P109"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "4b1dfd67-c7b3-523c-98a8-e308d538b46f")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "21d46a10-e0f8-51c8-8058-c1c0af18006c")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c9e8fa0-70ec-5763-998d-a15aa629905e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "052887a6-cd74-5f0e-8925-b773a5f616b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a9, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b596e191-7674-5df9-937c-af8b69d51904")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/bc26a365-d9a4-55ae-97dc-04da253fce8c")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd dnp)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7b43ded3-5dbb-5305-afd2-aa38b8eee8cd")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c8746ec9-ca45-5f3d-bf79-653df5a5a0a3")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "unconnected-(P109-Pin_1-Pad1)")
+			(uuid "9d50ff9a-48c7-5ecc-9290-090a35f162fc")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "e1c435ea-8549-57ce-a682-6dca0cfe92c3")
+		(at 26.5 6)
+		(property "Reference" "P203"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f0ec6d64-12c4-5047-b60d-0506bc900ff9")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1b7e5ab1-2c78-5cc4-9a2c-023462ed869c")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94b8c57a-4599-5662-9400-56c91a63ce64")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7cadea5-7c79-56b3-8fe8-cb4c072b1a41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b3, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "42eecd33-15eb-5f1a-b159-dbf7b557ad68")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/4101310c-4a03-5892-8f0b-b81e3ecfc937")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "9c66b905-16ef-54f5-a721-eebdf043f9f3")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "b7d77d4c-3c7f-5362-bc64-a69552062b15")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "3674dfef-392b-5a0c-a548-f3705dfa110b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "e5f77ede-e4bc-5058-9bac-d988b40998cc")
+		(at 32.5 6)
+		(property "Reference" "P201"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f07079ea-5058-555f-aedb-a9bcd6cfc8ab")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef867df1-fa84-5331-be72-a092fa30aade")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ceae9bb9-fb3b-5077-a88a-5a0c6102234a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad917193-5cb9-5c07-9260-0824c6738e08")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.b1, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2c0c0484-09c0-5fd1-8c80-4f26995eaba4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/159dbc9a-3889-5bac-811c-3731f1bd72e5")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "9d7d7b3c-22df-564a-a9cc-c37e481b6ae2")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "6a894406-fb07-5ea2-9074-ebd10a5f45c7")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "/dock-contact/PATH_A")
+			(uuid "660dbd0c-ae7f-533a-ae50-431d7f6f598f")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "f10e945f-6cc5-5adb-9779-5118d451619d")
+		(at 17.5 3)
+		(property "Reference" "P106"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f55829e9-114b-5b01-861a-15d1f4b01c97")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc70f94f-c75f-504a-92c5-1c16ba889876")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7e2c02b5-e75a-519e-897b-558c6eefdc50")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7231ec34-a24e-5b1a-a4b1-39c2ee955b2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a6, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ed5c104d-7933-583f-abce-4c9dcbed764d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/b9794d0f-d7b3-5eef-9463-0d9693f8312c")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "385077c4-0eaf-5fd8-9dab-0b2a692d3c7c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "50500015-0b78-5833-a7f5-af5b502c04d9")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "/dock-contact/ETH_RX_N")
+			(uuid "fde039ae-16e3-5fff-b7f8-9b00e7505cd6")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "maratus:BWCD_L5_Pogo"
+		(layer "F.Cu")
+		(uuid "fa72a7c3-c8e2-5e12-a04e-631b72cde076")
+		(at 32.5 3)
+		(property "Reference" "P101"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "c116c471-a863-51a6-b447-1bd0c25b2f4c")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+			)
+		)
+		(property "Value" "BWCD-L5.0W2.0H2.5"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "603a03e1-963e-5f04-bfd9-8b9a01bf9180")
+			(effects
+				(font
+					(size 0.6 0.6)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1cc47c2c-bbbb-5687-b18c-c2b19d1887df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "945578cf-0d9b-5d53-aed0-0070eb39edfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Source" "BAT Wireless p.5. Core P1.a1, 1.5 A maximum per pin"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "37f0e31a-ffff-55ce-a183-1f65e072b98a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/50395b71-929a-5a40-8ebc-5c54abb18946/7248ab54-0aa7-5fdb-b779-e51f2c96a04a")
+		(sheetname "/dock-contact/")
+		(sheetfile "dock-contact.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "e1b963fc-62df-5199-bcbb-541d726762fa")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.07)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "231a867c-53cb-5ca7-81f8-90d7f1d17879")
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 2.2 2.2)
+			(layers "F.Cu" "F.Mask")
+			(net "GND")
+			(uuid "ce48d6e7-7cc3-5fec-bf86-9bbaae17ee0c")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "maratus:Dock_Wires"
 		(layer "B.Cu")
-		(uuid "1f814c84-4eb0-40f1-a0cd-872274131022")
+		(uuid "03afeb04-fa8d-5e01-a32a-7fcd418433d4")
 		(at 19 4.5 180)
 		(property "Reference" "J1"
 			(at 0 0 0)
 			(layer "B.Fab")
-			(uuid "64244263-bd4b-4aa2-8626-0724d6d15394")
+			(uuid "bc0d3f1a-ae95-565d-a270-6fb85f63bb1f")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -2230,7 +2230,7 @@
 			(at 0 -1.8 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "c71ecf92-aa9a-48c5-9f34-e541e3c63d27")
+			(uuid "59f8b6ed-b33d-5060-a398-ff3d0530efd2")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -2242,7 +2242,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "0fcb6920-f80a-42ff-807d-9ba616c18571")
+			(uuid "d3ba0ec6-43f9-5f73-80ba-32bb4a546e1f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2254,7 +2254,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "885ce870-1125-4718-a977-78f1240f41cb")
+			(uuid "94bfb3c9-0158-52fd-9aed-dc9f96c52fce")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2266,7 +2266,7 @@
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "968ac53d-7d49-4e96-99a8-a244074962c5")
+			(uuid "08fd4b75-a696-5cb0-8914-6724778747fe")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2285,7 +2285,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/PATH_A")
-			(uuid "1babaad7-29c6-4d4f-b6a3-e8a1a5db0602")
+			(uuid "e0edeb04-187b-5092-b388-68b4bef6d78d")
 		)
 		(pad "2" smd roundrect
 			(at -10.5 -1.95 180)
@@ -2293,7 +2293,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/PATH_B")
-			(uuid "bed04b46-b9bc-4aef-a400-cc80f5791260")
+			(uuid "7b3b4532-fc1f-57de-92b9-ba393ba3b124")
 		)
 		(pad "3" smd roundrect
 			(at -7.5 -1.95 180)
@@ -2301,7 +2301,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "GND")
-			(uuid "9b7ed2b9-0523-434c-a79b-1c4f7b02883a")
+			(uuid "b9e5f35a-93ae-5ce6-bccc-60cad9465e62")
 		)
 		(pad "4" smd roundrect
 			(at -10.5 1.95 180)
@@ -2309,7 +2309,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/ETH_TX_P")
-			(uuid "a94e0710-f4e0-472b-8562-de0aa9e2c733")
+			(uuid "46a7e388-2144-594e-ae52-c79f26dc6bba")
 		)
 		(pad "5" smd roundrect
 			(at -7.5 1.95 180)
@@ -2317,7 +2317,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/ETH_TX_N")
-			(uuid "83f76357-0d90-4093-825b-3357648e5855")
+			(uuid "bff26952-3e0b-5c4e-9b4a-0966ff463251")
 		)
 		(pad "6" smd roundrect
 			(at -4.5 1.95 180)
@@ -2325,7 +2325,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "GND")
-			(uuid "a41c9164-f06f-432f-b68b-adbbcf75a2c7")
+			(uuid "53f37e25-e133-5624-8da1-198566b470a0")
 		)
 		(pad "7" smd roundrect
 			(at -1.5 1.95 180)
@@ -2333,7 +2333,7 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/ETH_RX_P")
-			(uuid "11f90a6d-b87a-4e2e-9964-ef512e4b908d")
+			(uuid "a4c3628f-3ff3-5178-9ee4-aadfc0440b3c")
 		)
 		(pad "8" smd roundrect
 			(at 1.5 1.95 180)
@@ -2341,20 +2341,20 @@
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.18)
 			(net "/dock-contact/ETH_RX_N")
-			(uuid "d5ee6f12-a702-4799-b761-832a9fa2462b")
+			(uuid "de5a016f-d45c-56fb-83ac-637bd340e354")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
-		(uuid "bfad5b22-83ea-4995-a43a-158ea5d0006f")
+		(uuid "d8aac038-a815-5a09-bbe0-2162df64e166")
 		(at 20.25 6.35 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R101"
 			(at 0 0 0)
 			(layer "B.Fab")
-			(uuid "a92f5323-9530-4005-9721-9aa78e776347")
+			(uuid "7cd8e6a6-105e-5e8f-ad2d-6f4233cd7cd1")
 			(effects
 				(font
 					(size 0.4 0.4)
@@ -2367,7 +2367,7 @@
 			(at 0 -1.17 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "35499ebc-63dd-4e05-b53c-ea092d3b3f84")
+			(uuid "d23c84a4-409f-5c9d-8da6-169bfa79118c")
 			(effects
 				(font
 					(size 1 1)
@@ -2380,7 +2380,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "27901d9c-a5d6-4a14-b35b-dbce13ab0bb7")
+			(uuid "23d1cdc4-e96f-542d-a9c1-d79b50d35a5c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2392,7 +2392,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "1032028e-f523-4f14-8a2e-94c6db8a406a")
+			(uuid "3b9ce879-813d-52a4-99fb-42e5b55460a2")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2404,7 +2404,7 @@
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "06f01131-1a32-41f2-b294-c3955a50d7f8")
+			(uuid "c9d91f16-499f-5000-ab53-023c2b2f6049")
 			(effects
 				(font
 					(size 1 1)
@@ -2417,7 +2417,7 @@
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "54cfda5d-58d5-4853-a201-bcfe67ddbbd2")
+			(uuid "c9935979-ca93-52b9-acdb-7fdbef6e9d56")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2438,7 +2438,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "37f94aea-5c46-429e-936c-5a7658bade9f")
+			(uuid "3bd4402f-af0c-5fde-8e34-25210cf89fbc")
 		)
 		(fp_line
 			(start -0.153641 -0.38)
@@ -2448,7 +2448,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "938d282d-8164-4078-a033-ac8bb909b49c")
+			(uuid "2bf147ad-c09e-5399-a74a-0e6ae87db31c")
 		)
 		(fp_rect
 			(start -0.93 0.47)
@@ -2459,7 +2459,7 @@
 			)
 			(fill no)
 			(layer "B.CrtYd")
-			(uuid "6025eac6-c587-490e-8dd5-966fe9bed4ed")
+			(uuid "93d0f3ad-e35a-57ac-874f-85461f9eb8c9")
 		)
 		(fp_rect
 			(start -0.525 0.27)
@@ -2470,12 +2470,12 @@
 			)
 			(fill no)
 			(layer "B.Fab")
-			(uuid "da5086c9-3dec-47d5-b9df-423a34f41bf5")
+			(uuid "5c3d81e0-4f3d-5309-80a3-36f35c2e893e")
 		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 0)
 			(layer "B.Fab")
-			(uuid "c8ea9626-22c3-46e7-b6db-98cfec27bdf7")
+			(uuid "29af38f3-4d8e-5235-a679-eb76af546465")
 			(effects
 				(font
 					(size 0.26 0.26)
@@ -2490,7 +2490,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "/dock-contact/DOCK_ID")
-			(uuid "2e5eccd0-ebb2-4160-9135-1dd42f190876")
+			(uuid "2567e81e-91a6-5414-b456-43a7636175a7")
 		)
 		(pad "2" smd roundrect
 			(at 0.51 0 180)
@@ -2498,7 +2498,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
-			(uuid "148f02d2-b7b4-4a2b-9408-9bde2e99df0d")
+			(uuid "d2b4e886-8bc1-5372-877b-9911bab2ecd6")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
@@ -2597,7 +2597,7 @@
 			)
 		)
 	)
-	(gr_text "CONTACT B"
+	(gr_text "CONTACT C"
 		(at 9.5 4.48 0)
 		(layer "B.SilkS")
 		(uuid "c375a998-f1a8-4c1b-afdc-56b5a5b0428b")
@@ -2706,20 +2706,20 @@
 		)
 	)
 	(segment
-		(start 26.5 6)
-		(end 27.03 4.5)
-		(width 0.58)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "2f4bd3a0-28bd-4930-b296-a9eabfeff07e")
-	)
-	(segment
 		(start 23.5 3)
 		(end 23.5 1.2)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "GND")
-		(uuid "77c39c3c-e7c5-46e3-b9b9-5ecf7601d165")
+		(uuid "29f47c0c-4f19-5b4a-a05b-1d3aea651a14")
+	)
+	(segment
+		(start 26.5 6)
+		(end 27.03 4.5)
+		(width 0.58)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "cae3560c-692b-52b9-8e28-0ece9aaa2c56")
 	)
 	(segment
 		(start 26.5 6)
@@ -2727,47 +2727,7 @@
 		(width 0.58)
 		(layer "F.Cu")
 		(net "GND")
-		(uuid "8c6a8ddd-1fe5-4468-b6c0-c6ead74ccd23")
-	)
-	(via
-		(at 5.5 1.39)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "07078242-3e2a-43cb-ab31-1a9781387c2e")
-	)
-	(via
-		(at 18.97 6.35)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "0de005e6-8091-43e4-87c9-62784f3c21e3")
-	)
-	(via
-		(at 25.97 4.5)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "22ed229d-0013-4138-a646-38b92a19b83a")
-	)
-	(via
-		(at 23.5 1.2)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "252159a4-c1ee-4ee5-ac52-061bae589a64")
-	)
-	(via
-		(at 27.03 4.5)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "2a47dfbd-1571-42a5-8a12-df3fcc990017")
+		(uuid "ea160725-27fd-57b9-b5d5-c420b07c0a7e")
 	)
 	(via
 		(at 32.5 1.39)
@@ -2775,15 +2735,15 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "76cb19c7-5af0-41e1-be9f-4d2d2d75a501")
+		(uuid "17a9ef5e-1a3d-5af7-b1a8-ca989b922b52")
 	)
 	(via
-		(at 5.5 7.61)
+		(at 18.97 6.35)
 		(size 0.55)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "92d4af54-2683-4cdc-b2b3-2730eb6637a1")
+		(uuid "20fccabd-d530-5b14-b40c-b528717ac37d")
 	)
 	(via
 		(at 11.5 7.61)
@@ -2791,7 +2751,23 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "c867e77d-961d-4c77-8669-42fe2ed869c8")
+		(uuid "7313d500-31b9-52c5-b24c-e1b49c76a5c3")
+	)
+	(via
+		(at 25.97 4.5)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "77ee7745-4905-5863-b0a8-921583f5810f")
+	)
+	(via
+		(at 23.5 1.2)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "91e401dc-fff5-5d66-b57c-e758e2f78a48")
 	)
 	(via
 		(at 14.5 1.39)
@@ -2799,23 +2775,31 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "ed27f6db-bdb8-4bf3-9489-af245b220e76")
+		(uuid "98fe8034-4d2f-5d15-9043-c401693de75b")
 	)
-	(segment
-		(start 23.5 2.55)
-		(end 23.5 1.2)
-		(width 0.3)
-		(layer "B.Cu")
+	(via
+		(at 5.5 7.61)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "149e6721-f25d-4363-afb0-5825dc319734")
+		(uuid "affd89c4-7388-5b0c-b189-143b93e49156")
 	)
-	(segment
-		(start 26.5 6.45)
-		(end 25.97 4.5)
-		(width 0.58)
-		(layer "B.Cu")
+	(via
+		(at 5.5 1.39)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
 		(net "GND")
-		(uuid "99fca8d6-a472-40c0-9780-9fbbb5fc46e9")
+		(uuid "b745eda9-9819-58fd-ab6b-cf653b2bdffa")
+	)
+	(via
+		(at 27.03 4.5)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "d9c03dd5-2751-55d1-b54c-66e10c5a38f2")
 	)
 	(segment
 		(start 26.5 6.45)
@@ -2823,7 +2807,15 @@
 		(width 0.58)
 		(layer "B.Cu")
 		(net "GND")
-		(uuid "de0493d2-64cb-4fe5-81cb-926d1da31e0b")
+		(uuid "1622449c-df96-5602-a8d5-892b7ec16995")
+	)
+	(segment
+		(start 26.5 6.45)
+		(end 25.97 4.5)
+		(width 0.58)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "46ed62a7-3018-51eb-a454-51d2379f8294")
 	)
 	(segment
 		(start 19.74 6.35)
@@ -2831,55 +2823,15 @@
 		(width 0.24)
 		(layer "B.Cu")
 		(net "GND")
-		(uuid "f034c586-735a-4ff7-927e-fceae1d32b60")
+		(uuid "642e4c72-f191-5b68-a870-2937ea6b2e49")
 	)
 	(segment
-		(start 32.5 6)
-		(end 33.03 4.5)
-		(width 0.58)
-		(layer "F.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "0b0dae19-6f19-4d39-91eb-236f015970a1")
-	)
-	(segment
-		(start 32.5 6)
-		(end 31.97 4.5)
-		(width 0.58)
-		(layer "F.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "0da365e3-8670-4139-a493-211c5ad835d6")
-	)
-	(via
-		(at 31.97 4.5)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "77191f6e-dee3-4f2f-ae9c-22d5702b9030")
-	)
-	(via
-		(at 33.03 4.5)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "e86f7eb0-7583-48aa-8a97-138a863cb541")
-	)
-	(segment
-		(start 32.5 6.45)
-		(end 31.97 4.5)
-		(width 0.58)
+		(start 23.5 2.55)
+		(end 23.5 1.2)
+		(width 0.3)
 		(layer "B.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "175f2a57-90c0-4e0a-a345-e1f00dcb179e")
-	)
-	(segment
-		(start 32.5 6.45)
-		(end 33.03 4.5)
-		(width 0.58)
-		(layer "B.Cu")
-		(net "/dock-contact/PATH_A")
-		(uuid "5736d288-c597-4ba0-996b-ba9264cbd2c1")
+		(net "GND")
+		(uuid "9d18de81-aeff-551e-b660-151a21c25be2")
 	)
 	(segment
 		(start 23.5 6)
@@ -2887,7 +2839,7 @@
 		(width 0.24)
 		(layer "F.Cu")
 		(net "/dock-contact/DOCK_ID")
-		(uuid "67d69cd4-53aa-4f8e-b1a1-4dd65ee9651d")
+		(uuid "9f7658c9-6761-5db8-b1ef-4e791e1f8584")
 	)
 	(via
 		(at 23.5 7.7)
@@ -2895,7 +2847,7 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "/dock-contact/DOCK_ID")
-		(uuid "820dce54-064c-40c2-ab69-16dfdafd2378")
+		(uuid "4acd3f18-3b4c-58e2-9410-acd24de922c0")
 	)
 	(segment
 		(start 22.15 6.35)
@@ -2903,7 +2855,7 @@
 		(width 0.24)
 		(layer "B.Cu")
 		(net "/dock-contact/DOCK_ID")
-		(uuid "147ef255-a674-4760-b8a2-9a8aff2e5ac6")
+		(uuid "23826aa7-7be4-51b8-a1ad-ce2eca2ea1dc")
 	)
 	(segment
 		(start 23.5 7.7)
@@ -2911,7 +2863,7 @@
 		(width 0.24)
 		(layer "B.Cu")
 		(net "/dock-contact/DOCK_ID")
-		(uuid "4ebc819f-b66e-4061-a148-0abe2a0156dc")
+		(uuid "fcf470f0-45a9-54b7-9c45-e6a137205c6e")
 	)
 	(segment
 		(start 29.5 6)
@@ -2919,7 +2871,7 @@
 		(width 0.58)
 		(layer "F.Cu")
 		(net "/dock-contact/PATH_B")
-		(uuid "0c500f89-85fb-46d0-abb2-dcc09cc7e71c")
+		(uuid "a28f9831-c483-5cba-a6e4-b5d7d04ec64c")
 	)
 	(segment
 		(start 29.5 6)
@@ -2927,15 +2879,7 @@
 		(width 0.58)
 		(layer "F.Cu")
 		(net "/dock-contact/PATH_B")
-		(uuid "c1d059c2-82a8-4f5c-8fae-76489fe2fa16")
-	)
-	(via
-		(at 28.97 4.5)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/dock-contact/PATH_B")
-		(uuid "3e4d971d-325d-44bf-ae18-7c29b1a2b789")
+		(uuid "d6cbc39c-5cd1-5342-af24-00d7e94aa268")
 	)
 	(via
 		(at 30.03 4.5)
@@ -2943,7 +2887,15 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "/dock-contact/PATH_B")
-		(uuid "55302bde-02ae-4cac-97d5-13dc77561eb4")
+		(uuid "4ac014aa-5792-52fd-84fb-322a2c2caa97")
+	)
+	(via
+		(at 28.97 4.5)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/dock-contact/PATH_B")
+		(uuid "9c91f92b-dc56-5fe9-9c44-bc97f881a48a")
 	)
 	(segment
 		(start 29.5 6.45)
@@ -2951,7 +2903,7 @@
 		(width 0.58)
 		(layer "B.Cu")
 		(net "/dock-contact/PATH_B")
-		(uuid "45891204-072a-4cc9-9ac9-19c300b5571a")
+		(uuid "36cd729b-823b-50b4-9b2e-7c26ab2bc9b2")
 	)
 	(segment
 		(start 29.5 6.45)
@@ -2959,31 +2911,7 @@
 		(width 0.58)
 		(layer "B.Cu")
 		(net "/dock-contact/PATH_B")
-		(uuid "467a3908-d0df-4d26-8e3a-336c78d9eaf6")
-	)
-	(segment
-		(start 26.5 3)
-		(end 26.5 1.2)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "/dock-contact/ETH_TX_N")
-		(uuid "42310999-bb6f-443c-8883-0d207c03be99")
-	)
-	(via
-		(at 26.5 1.2)
-		(size 0.55)
-		(drill 0.25)
-		(layers "F.Cu" "B.Cu")
-		(net "/dock-contact/ETH_TX_N")
-		(uuid "8df896c8-9ab1-4442-833c-23347fe4d366")
-	)
-	(segment
-		(start 26.5 2.55)
-		(end 26.5 1.2)
-		(width 0.3)
-		(layer "B.Cu")
-		(net "/dock-contact/ETH_TX_N")
-		(uuid "c62fe0e9-9705-486c-bf2b-ef71b0572063")
+		(uuid "70e2b2fe-46ce-5042-8289-bf71c39aca43")
 	)
 	(segment
 		(start 20.5 3)
@@ -2991,7 +2919,7 @@
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/dock-contact/ETH_RX_P")
-		(uuid "78de2056-4a6c-4167-bccf-39b9718ec2d4")
+		(uuid "b3a8c8b1-8fd4-584a-81c4-3d7447946395")
 	)
 	(via
 		(at 20.5 1.2)
@@ -2999,7 +2927,7 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "/dock-contact/ETH_RX_P")
-		(uuid "17a6d5ce-cf78-40c2-9a00-6d136042fecf")
+		(uuid "37a0f6d0-97fd-5627-8554-33df205ddc14")
 	)
 	(segment
 		(start 20.5 2.55)
@@ -3007,31 +2935,31 @@
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/dock-contact/ETH_RX_P")
-		(uuid "568b6b8b-0b06-4eb2-accc-b858ec7331a5")
+		(uuid "d17808b6-982f-5983-a4b9-9ad142c58042")
 	)
 	(segment
-		(start 17.5 3)
-		(end 17.5 1.2)
+		(start 26.5 3)
+		(end 26.5 1.2)
 		(width 0.3)
 		(layer "F.Cu")
-		(net "/dock-contact/ETH_RX_N")
-		(uuid "e7dc861f-f2b9-451b-8797-37e00e0c7108")
+		(net "/dock-contact/ETH_TX_N")
+		(uuid "e5fa12c5-9d10-593c-b90b-c21a1f08a8a7")
 	)
 	(via
-		(at 17.5 1.2)
+		(at 26.5 1.2)
 		(size 0.55)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
-		(net "/dock-contact/ETH_RX_N")
-		(uuid "08adeb28-6178-4818-a615-8083f1e094ac")
+		(net "/dock-contact/ETH_TX_N")
+		(uuid "ab0f0300-e5de-5ac9-b891-78e435230b14")
 	)
 	(segment
-		(start 17.5 2.55)
-		(end 17.5 1.2)
+		(start 26.5 2.55)
+		(end 26.5 1.2)
 		(width 0.3)
 		(layer "B.Cu")
-		(net "/dock-contact/ETH_RX_N")
-		(uuid "3e316af6-55ff-4496-beb1-30ec54b39d56")
+		(net "/dock-contact/ETH_TX_N")
+		(uuid "3238bd23-65ed-551e-9399-0bd14a9979a8")
 	)
 	(segment
 		(start 29.5 3)
@@ -3039,7 +2967,7 @@
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/dock-contact/ETH_TX_P")
-		(uuid "069dddbc-b498-4693-ac0d-866aa39cf5a4")
+		(uuid "faf6560f-b28d-5716-99ee-647b868d0f5b")
 	)
 	(via
 		(at 29.5 1.2)
@@ -3047,7 +2975,7 @@
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
 		(net "/dock-contact/ETH_TX_P")
-		(uuid "696bea1a-48c7-4092-9d95-954bd10c2929")
+		(uuid "d199e455-c3a9-5470-a0f7-70f32338ff75")
 	)
 	(segment
 		(start 29.5 2.55)
@@ -3055,7 +2983,79 @@
 		(width 0.3)
 		(layer "B.Cu")
 		(net "/dock-contact/ETH_TX_P")
-		(uuid "59ab399f-99e1-4364-80de-0782d7ce9933")
+		(uuid "2b329c52-885e-5977-8a6c-1cf534cb67ec")
+	)
+	(segment
+		(start 32.5 6)
+		(end 33.03 4.5)
+		(width 0.58)
+		(layer "F.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "9c30dcc6-2c3e-5c51-a251-3808fec8a34b")
+	)
+	(segment
+		(start 32.5 6)
+		(end 31.97 4.5)
+		(width 0.58)
+		(layer "F.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "a4b58d52-f94c-55ec-a0a7-2efb362354f8")
+	)
+	(via
+		(at 31.97 4.5)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "4c44e050-cae1-59b5-a4fb-2400b2227755")
+	)
+	(via
+		(at 33.03 4.5)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "9f8e9207-75ef-5647-bc0e-8c34f5cd2eab")
+	)
+	(segment
+		(start 32.5 6.45)
+		(end 31.97 4.5)
+		(width 0.58)
+		(layer "B.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "1467b6ab-ac65-594d-83fc-f4f5ec4e0151")
+	)
+	(segment
+		(start 32.5 6.45)
+		(end 33.03 4.5)
+		(width 0.58)
+		(layer "B.Cu")
+		(net "/dock-contact/PATH_A")
+		(uuid "deb5e02c-e6ea-54c3-9314-650598c8f3a6")
+	)
+	(segment
+		(start 17.5 3)
+		(end 17.5 1.2)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "/dock-contact/ETH_RX_N")
+		(uuid "ba189d7b-2167-5a38-ab83-79e095232fa2")
+	)
+	(via
+		(at 17.5 1.2)
+		(size 0.55)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "/dock-contact/ETH_RX_N")
+		(uuid "013c706b-2ba3-52c7-aa8d-7dbe86fb15af")
+	)
+	(segment
+		(start 17.5 2.55)
+		(end 17.5 1.2)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "/dock-contact/ETH_RX_N")
+		(uuid "c6fbdfde-c1ef-5749-ad00-04575ddceb14")
 	)
 	(zone
 		(net "GND")

@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 -1.8 0)
 		(layer "F.Fab")
-		(uuid "6783fce2-5f7a-4406-8eb4-13ae59c1927c")
+		(uuid "45cb066d-9357-46d7-a30f-d638561b69c7")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -16,7 +16,7 @@
 	(property "Value" "Dock_Wires"
 		(at 0 1.8 0)
 		(layer "F.Fab")
-		(uuid "84de2511-98a5-456d-b084-507a34b7b12b")
+		(uuid "c59a58e3-f5db-4adc-bc37-fbcf4157cc70")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9534d289-f577-40e3-a733-75c6bb2177a2")
+		(uuid "b140b635-94d7-48f1-a382-a75dc119a5fa")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "20c47cc8-6278-420d-8555-a4274cc60202")
+		(uuid "14227d6b-327a-4370-bd93-3e125305543a")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -52,56 +52,56 @@
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "fe4204ca-2424-4b99-b145-f7dda1730de8")
+		(uuid "264a561f-a297-4e5b-b340-19d34992d646")
 	)
 	(pad "2" smd roundrect
 		(at -10.5 1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "a0695d01-9992-4ded-ad7e-98ec4721e53a")
+		(uuid "7f728b0f-c4cc-402f-b74c-eb07c381584e")
 	)
 	(pad "3" smd roundrect
 		(at -7.5 1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "95bcdd5c-9b70-4418-b34f-6de2eaf71a94")
+		(uuid "cc34a5de-9d08-4e90-93f6-076690b6671b")
 	)
 	(pad "4" smd roundrect
 		(at -10.5 -1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "0d9443d2-8c58-45ce-9b07-ef292c9d66a7")
+		(uuid "cb2b76ce-0995-4eea-8bda-a4d24055022c")
 	)
 	(pad "5" smd roundrect
 		(at -7.5 -1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "b2912ea4-2a2a-4ad6-a889-d3130e76f2f4")
+		(uuid "5f300706-6174-43c0-9b0c-6cb76fc7deef")
 	)
 	(pad "6" smd roundrect
 		(at -4.5 -1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "15a90193-7398-4f04-ac5b-87251061983d")
+		(uuid "6411d2fc-c404-4fa9-b131-e5ecc7dc3f1c")
 	)
 	(pad "7" smd roundrect
 		(at -1.5 -1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "1c60a8d4-552a-48e4-a6ac-384a563efec7")
+		(uuid "7ee97951-06bc-40ea-a626-7fd2a52bae38")
 	)
 	(pad "8" smd roundrect
 		(at 1.5 -1.95)
 		(size 1.65 2.25)
 		(layers "F.Cu" "F.Mask")
 		(roundrect_rratio 0.18)
-		(uuid "579dc84a-1748-4a2d-84a6-db032949a181")
+		(uuid "8e35f907-25b6-4595-b563-8bef3cc7f3a1")
 	)
 	(embedded_fonts no)
 )

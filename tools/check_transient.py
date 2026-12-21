@@ -80,15 +80,15 @@ BUCKS = {"TLV62569DBVR": dict(name="TLV62569", vfb=VFB, psm=(VFB[0], VFB[2] * (1
 # tps2553.pdf p.16-17 eq. 1-3 (mA, kOhm); p.6 rise time 0.7 ms at 2.5 V, 1.1 ms at 6.5 V; p.16 deglitch 7.5 ms typ
 ios = lambda r: tuple(k / (r / 1e3) ** e / 1e3 for k, e in ((25230, 1.016), (23950, 0.977), (22980, 0.94)))
 ACC_TR, ACC_DEGLITCH = 0.7e-3, 7.5e-3
-# tps3839.pdf p.7-8: K33 threshold 2.857 / 2.93 / 2.974 V, hysteresis 29 mV, delay 120 / 200 / 350 ms, 20 us to act
-SUP_VIT, SUP_HYS, SUP_TD, SUP_TPD = 2.974, 0.029, 0.120, 20e-6
+# TLV803EA29 DBZ. Max falling and hysteresis, minimum timeout, 10% overdrive delay max.
+SUP_VIT, SUP_HYS, SUP_TD, SUP_TPD = 2.93*1.02, 2.93*1.02*.015, .130, 50e-6
 # esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf p.32 Table 6-2 (3.0 to 3.6 V), p.33 Table 6-5 (403 mA peak at 5 GHz);
 # esp-hardware-design-guidelines-en-master-esp32p4.pdf p.11 (3.0 to 3.6 V), p.14 Table 2; esp32-p4_datasheet_en.pdf p.90
 V33 = (3.0, 3.6)
 C5_STEP = 0.403
 T_STBL = 50e-6
 VIL_NRST = 0.25
-I33_PEAK = 1.31                         # design-spec section 3
+I33_PEAK = 1.31                         # 1.288 A stress vector in revc_paths.py + 22 mA
 MUX_RON, ACC_RON = 0.085, 0.135         # tps2121.pdf p.7 (to 85 C), tps2553.pdf p.6 (DBV, over temperature): maximum
 TVS = (7.25, (TVS_CLAMP - 7.25) / 43.5)  # smaj5.0a p.2: highest breakdown voltage, ohm from there to the clamp point
 CONTACT_R = 0.050                       # one rear contact: a Mill-Max 1942 target (no figure) under a BAT WIRELESS
@@ -218,8 +218,8 @@ def main():
     r1, r2 = one("R", "3V3", "BUCK3V3_FB"), one("R", "BUCK3V3_FB")
     ref33, b33 = buck(parts, "BUCK3V3_FB")
     refhp, bhp = buck(parts, "FB_DCDC")
-    v33 = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["vfb"], (-0.01, 0, 0.01))]
-    psm = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["psm"], (-0.01, 0.01))]      # light load
+    v33 = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["vfb"], (-0.001, 0, 0.001))]
+    psm = [v * (1 + r1 * (1 + s) / (r2 * (1 - s))) for v, s in zip(b33["psm"], (-0.001, 0.001))]      # light load
     need = V33[0] + I33_PEAK * (b33["rds"] + dcr5)      # the input that holds 3.0 V in 100 % mode (tps62130 p.12 eq. 3)
 
     say("== Plugging in (USB-C or the rear contacts)")
@@ -234,7 +234,7 @@ def main():
          f"plugged into the input: {held:.1f} V with the TVS, {free:.1f} V without it, {amps:.1f} A in the cable for a few microseconds")
     rule("INFO", "T1", f"on each input before the mux: {rail('VBUS') * 1e6:.1f} uF as printed, {cin_b * 1e6:.2f} uF at 5 V (Samsung's bias "
          "curve); the rest is behind the mux's soft start")
-    t_buck, t_sup, t_5v = b33["uvlo"] / slew, (SUP_VIT + SUP_HYS) / slew, 5.0 / slew
+    t_buck, t_sup, t_5v = b33["uvlo"] / slew, (2.93*.98*1.009) / slew, 5.0 / slew
     if b33["name"] == "TLV62569":
         i_start = c33 * BUCK_UVLO / BUCK_TSS
         how = f"charges {c33 * 1e6:.1f} uF with about {i_start:.2f} A for {BUCK_TSS * 1e3:.1f} ms"
@@ -247,20 +247,20 @@ def main():
          f"{c5v * slew * 1e3:.1f} mA; {ref33} starts at {b33['uvlo']:.2f} V ({t_buck * 1e3:.0f} ms) and {how} (mux limit at least "
          f"{lim - MUX_TOL:.2f} A)")
     margin = t_sup + SUP_TD - t_5v
-    rule("PASS" if margin > T_STBL else "FAIL", "T2", f"reset: 3V3 passes {SUP_VIT + SUP_HYS:.3f} V at {t_sup * 1e3:.0f} ms, P4_EN is let go "
+    rule("PASS" if margin > T_STBL else "FAIL", "T2", f"reset: 3V3 passes {2.93*.98*1.009:.3f} V earliest at {t_sup * 1e3:.0f} ms, P4_EN is let go "
          f"{SUP_TD * 1e3:.0f} ms later at the earliest, 5V_SYS is at 5 V after {t_5v * 1e3:.0f} ms: rails stable {margin * 1e3:.0f} ms before, "
-         f"{T_STBL * 1e6:.0f} us needed (tps3839 p.7-8, P4 guidelines p.14)")
+         f"{T_STBL * 1e6:.0f} us needed (TLV803E switching characteristics, P4 guidelines p.14)")
     say()
 
     say(f"== 3.3 V ({ref33}) and the core converter ({refhp})")
     tol = 100 * (b33["vfb"][2] / b33["vfb"][1] - 1)
     light = f"up to {psm[1]:.2f} V at light load" if b33["name"] == "TLV62569" else f"{psm[0]:.3f} to {psm[1]:.3f} V in power save mode"
     rule("PASS" if psm[1] < V33[1] else "FAIL", "T3", f"3V3 is {v33[0]:.3f} / {v33[1]:.3f} / {v33[2]:.3f} V (feedback +/-{tol:.2g} %, "
-         f"resistors 1 %), {light}: below {V33[1]} V ({b33['window']}; C5 p.32)")
+         f"resistors 0.1 %), {light}: below {V33[1]} V ({b33['window']}; C5 p.32)")
     v_lo = min(v33[0], psm[0])
     low = v_lo - b33["step"] * C5_STEP
     rule("PASS" if low > max(V33[0], SUP_VIT) else "FAIL", "T3", f"C5 starts to transmit ({C5_STEP * 1e3:.0f} mA step): 3V3 down to about {low:.3f} V, "
-         f"limit {V33[0]} V and the supervisor's {SUP_VIT} V; a step of {(v_lo - max(V33[0], SUP_VIT)) / b33['step']:.2f} A would reach it "
+         f"limit {V33[0]} V and the supervisor's {SUP_VIT:.4f} V; a step of {(v_lo - max(V33[0], SUP_VIT)) / b33['step']:.2f} A would reach it "
          f"({b33['step_src']})")
     for net, b, own, note in (("3V3", b33, C5_OWN, f"and the C5 module brings {C5_OWN * 1e6:.1f} uF of its own (parts not named; half "
                                "of it or more is left under bias, C5 data sheet p.47)"), ("VDD_HP", bhp, 0.0, "the values of Espressif's EV board")):
@@ -345,7 +345,7 @@ def main():
     rule("PASS" if v_low < VIL_NRST else "FAIL", "T9", f"P4_EN held at {v_low:.2f} x 3V3 by the supervisor through {r_sup / 1e3:g} k against the "
          f"{r_up / 1e3:g} k pull-up: reset needs under {VIL_NRST} x (P4 data sheet p.90)")
     t_rst = SUP_TPD + r_sup * r_up / (r_sup + r_up) * c_en * math.log((1 - v_low) / (VIL_NRST - v_low))
-    rule("INFO", "T9", f"3V3 lost: P4_EN reaches the reset level {t_rst * 1e3:.1f} ms after 3V3 passes {SUP_VIT} V; at 1 A the rail's "
+    rule("INFO", "T9", f"3V3 lost: P4_EN reaches the reset level {t_rst * 1e3:.1f} ms after 3V3 passes {SUP_VIT:.4f} V; at 1 A the rail's "
          f"{c33_b * 1e6:.1f} uF fall 1 V in {c33_b * 1e6:.0f} us, so the P4's own brown-out detector acts first (P4 data sheet section 4.1.4.15)")
     say()
     say("Summary: " + ", ".join(f"{count.get(s, 0)} {s}" for s in ("PASS", "FAIL", "WARN", "INFO"))

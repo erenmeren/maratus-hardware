@@ -7,7 +7,7 @@ import subprocess
 import shutil
 from tempfile import TemporaryDirectory
 
-root=Path('out/revb/dfm')
+root=Path('out/revc/dfm')
 root.mkdir(parents=True,exist_ok=True)
 other=0
 for name in ('core','dock-base','dock-contact'):
@@ -56,11 +56,7 @@ for name in ('core','dock-base','dock-contact'):
         print(name, '0.20 mm drill-to-copper probe:', len(v), 'findings, unconnected:', len(data['unconnected_items']))
         for problem in v + data['unconnected_items']:
             labels = [i['description'] for i in problem['items']]
-            locator = (problem['type'] == 'hole_clearance' and len(labels) == 2
-                       and 'actual 0.1944 mm' in problem['description']
-                       and any('NPTH pad of J1' in s for s in labels)
-                       and any('Pad ' in s and '[GND] of J1' in s for s in labels))
-            print('  CAM REVIEW' if locator else '  INVESTIGATE', *labels, problem['description'])
-            other += int(not locator)
+            print('  INVESTIGATE', *labels, problem['description'])
+            other += 1
 if other:
-    raise SystemExit('Inspect unexpected results under out/revb/dfm')
+    raise SystemExit('Inspect unexpected results under out/revc/dfm')

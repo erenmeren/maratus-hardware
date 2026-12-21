@@ -1,0 +1,79 @@
+Dock plated copper only. Cu at 20 C, assumed 18 um barrel. 1.10 A, equally divided.
+Board net convergence at 0.10/0.05 mm grid, finer result used for the load model.
+dock-base VIN max mV 5.367 5.266 loss mW 5.759
+dock-base VSAFE max mV 4.468 4.43 loss mW 4.838
+dock-base GND max mV 2.342 2.31 loss mW 2.393
+dock-base PATH_A max mV 5.037 4.995 loss mW 2.747
+dock-base PATH_B max mV 1.802 1.771 loss mW 0.974
+dock-contact PATH_A max mV 0.687 0.656 loss mW 0.361
+dock-contact PATH_B max mV 0.687 0.656 loss mW 0.361
+dock-contact GND max mV 0.686 0.678 loss mW 0.559
+Copper equivalent at balanced load, J1 to U6 common, protected copper as a drop per leg (mOhm)
+VBUS, A, B and common ground 4.79 18.33 12.35 2.72
+Static scenarios. Vdock measured at J1. Added 135 mOhm per TPS2553, 50 mOhm return harness,
+53 mOhm Dock eFuse, 100 mOhm Core U6 and 25 mOhm Core copper. Harness/contact resistance in mOhm per positive leg.
+Nominal case has radio and buzzer, V_ACC off. Limited case defers buzzer and uses 75% BL power.
+Beep uses 25% BL power plus 150 mA. Weak supply profile 55% / 5% respectively.
+PWM to power proportionality is an approximation. All modes shown independent of guard state.
+No limiting model. A branch over IOSmin means sharing/limiting requires a bench run.
+Vdock  R_A R_B   mode       I_A   I_B    Vsys    load     min-limit check
+ 4.75   50  50   full     0.611 0.629  4.334   1.240    TOTAL
+ 4.75   50  50   limited  0.495 0.510  4.412   1.006    below
+ 4.75   50  50   beep     0.507 0.522  4.405   1.029    below
+ 4.75   50  50   weak     0.468 0.482  4.431   0.950    below
+ 4.75   50  50   weak+snd 0.480 0.494  4.423   0.974    below
+ 4.75   50 150   full     0.740 0.506  4.306   1.247    TOTAL
+ 4.75   50 150   limited  0.600 0.411  4.390   1.011    below
+ 4.75   50 150   beep     0.614 0.420  4.382   1.033    SHARE
+ 4.75   50 150   weak     0.567 0.388  4.410   0.955    below
+ 4.75   50 150   weak+snd 0.581 0.397  4.402   0.978    below
+ 4.75  150  50   full     0.491 0.755  4.307   1.246    TOTAL
+ 4.75  150  50   limited  0.398 0.612  4.391   1.011    SHARE
+ 4.75  150  50   beep     0.407 0.626  4.383   1.033    SHARE
+ 4.75  150  50   weak     0.376 0.578  4.411   0.955    below
+ 4.75  150  50   weak+snd 0.385 0.592  4.403   0.977    below
+ 4.75   50 500   full     0.958 0.301  4.259   1.259    TOTAL
+ 4.75   50 500   limited  0.776 0.244  4.352   1.020    SHARE
+ 4.75   50 500   beep     0.792 0.249  4.344   1.041    SHARE
+ 4.75   50 500   weak     0.733 0.230  4.374   0.963    SHARE
+ 4.75   50 500   weak+snd 0.749 0.235  4.366   0.984    SHARE
+ 5.00   50  50   full     0.579 0.596  4.605   1.175    below
+ 5.00   50  50   limited  0.467 0.481  4.682   0.948    below
+ 5.00   50  50   beep     0.482 0.497  4.672   0.978    below
+ 5.00   50  50   weak     0.441 0.455  4.699   0.896    below
+ 5.00   50  50   weak+snd 0.457 0.470  4.689   0.927    below
+ 5.00   50 150   full     0.702 0.480  4.579   1.181    SHARE
+ 5.00   50 150   limited  0.566 0.387  4.661   0.952    below
+ 5.00   50 150   beep     0.583 0.399  4.650   0.982    below
+ 5.00   50 150   weak     0.534 0.365  4.679   0.900    below
+ 5.00   50 150   weak+snd 0.552 0.378  4.669   0.930    below
+ 5.00  150  50   full     0.466 0.715  4.581   1.181    SHARE
+ 5.00  150  50   limited  0.375 0.577  4.662   0.952    below
+ 5.00  150  50   beep     0.387 0.595  4.651   0.982    below
+ 5.00  150  50   weak     0.355 0.545  4.681   0.900    below
+ 5.00  150  50   weak+snd 0.367 0.563  4.670   0.930    below
+ 5.00   50 500   full     0.907 0.285  4.535   1.191    SHARE
+ 5.00   50 500   limited  0.730 0.229  4.626   0.960    SHARE
+ 5.00   50 500   beep     0.752 0.236  4.614   0.989    SHARE
+ 5.00   50 500   weak     0.690 0.217  4.646   0.906    SHARE
+ 5.00   50 500   weak+snd 0.712 0.224  4.635   0.936    SHARE
+ 5.25   50  50   full     0.551 0.568  4.874   1.119    below
+ 5.25   50  50   limited  0.442 0.455  4.949   0.897    below
+ 5.25   50  50   beep     0.460 0.474  4.937   0.934    below
+ 5.25   50  50   weak     0.418 0.430  4.965   0.848    below
+ 5.25   50  50   weak+snd 0.436 0.449  4.953   0.886    below
+ 5.25   50 150   full     0.667 0.456  4.850   1.124    SHARE
+ 5.25   50 150   limited  0.535 0.366  4.929   0.900    below
+ 5.25   50 150   beep     0.557 0.381  4.916   0.937    below
+ 5.25   50 150   weak     0.506 0.346  4.947   0.851    below
+ 5.25   50 150   weak+snd 0.528 0.361  4.934   0.888    below
+ 5.25  150  50   full     0.443 0.681  4.851   1.124    SHARE
+ 5.25  150  50   limited  0.355 0.545  4.930   0.900    below
+ 5.25  150  50   beep     0.369 0.568  4.917   0.937    below
+ 5.25  150  50   weak     0.335 0.516  4.948   0.851    below
+ 5.25  150  50   weak+snd 0.350 0.538  4.935   0.888    below
+ 5.25   50 500   full     0.862 0.271  4.808   1.132    SHARE
+ 5.25   50 500   limited  0.690 0.217  4.896   0.907    SHARE
+ 5.25   50 500   beep     0.717 0.225  4.882   0.943    SHARE
+ 5.25   50 500   weak     0.652 0.205  4.916   0.857    SHARE
+ 5.25   50 500   weak+snd 0.680 0.213  4.901   0.893    SHARE

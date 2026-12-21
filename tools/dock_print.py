@@ -182,10 +182,12 @@ def contact_part(f):
 
 
 def base_board(d):
-    """The base board from KiCad with boxes for the RJ45 jack and the harness plug."""
+    """The base board from KiCad with clearance envelopes for J2, J3 and the three leadless ICs."""
     src = ROOT / "dock" / "maratus-dock-base-pcb.step"
     solids = [Pos(*d.xy(0, 0), d.top - dock.BASE["t"]) * Rot(0, 0, 180) * import_step(str(src))]
-    for (x0, y0, x1, y1), h in ((dock.BASE["jack"][:4], dock.BASE["jack"][4]), (dock.BASE["j3"], dock.PLUG_THT)):
+    for (x0, y0, x1, y1), h in ((dock.BASE["jack"][:4], dock.BASE["jack"][4]), (dock.BASE["j3"], dock.PLUG_THT),
+                             ((6.51, 7.43, 8.21, 9.13), .50), ((6.16, 11.52, 8.26, 13.12), .70),
+                             ((12.17,20.15,14.27,22.25), .80)):
         (ax, ay), (bx, by) = d.xy(x0, y0), d.xy(x1, y1)
         solids.append(block(bx, ay, d.top, ax, by, d.top + h))
     return Compound(children=solids)

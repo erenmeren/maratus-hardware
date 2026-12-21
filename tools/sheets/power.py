@@ -19,7 +19,7 @@ def build(s):
     s.part("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB4105-GF-A", {
         "VBUS": "VBUS", "GND": "GND", "SHIELD": "GND", "CC1": "USBC_CC1", "CC2": "USBC_CC2",
         "D+": "USBC_CONN_DP", "D-": "USBC_CONN_DN", "SBU1": NC, "SBU2": NC,
-    }, "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    }, "maratus:USB4105_GF_A_R024",
         src="GCT_USB4105_drawing.pdf p.1: pin table, ratings, ordering grid (GF = gold flash, A = tape and reel, 0.95 mm shell stakes)")
     s.R("5.1k", "USBC_CC1", "GND", src="design-spec 3: 5.1k Rd on each CC")
     s.R("5.1k", "USBC_CC2", "GND")
@@ -118,10 +118,10 @@ def build(s):
     s.tp("V_ACC")
     s.tp("GND")     # ground for a probe or a programming jig (design-spec section 11 item 8)
 
-    s.group("Reset supervisor U10 - holds P4_EN low until 3V3 is above 3.08 V nominal plus hysteresis, then 200 ms nominal")
-    s.part("U10", "maratus:TLV803EA30DBZ", "TLV803EA30DBZR", {
+    s.group("Reset supervisor U10 - holds P4_EN low until 3V3 is above 2.93 V nominal plus hysteresis, then 200 ms nominal")
+    s.part("U10", "maratus:TLV803EA29DBZ", "TLV803EA29DBZR", {
         "VDD": "3V3", "GND": "GND", "~{RESET}": "SUP_RESET_N",
-    }, "Package_TO_SOT_SMD:SOT-23", src="TI SLVSES2J Table 6-1 and ordering guide, 3.08 V open drain")
+    }, "Package_TO_SOT_SMD:SOT-23", src="TI SLVSES2J Table 6-1 and ordering guide, 2.93 V open drain")
     # Open drain. R213 and C239 set the release time. Series resistance limits C239 discharge current.
     s.R("470R", "SUP_RESET_N", "P4_EN", src="470 ohm series into 10k pull-up")
     s.C("100nF", "3V3")

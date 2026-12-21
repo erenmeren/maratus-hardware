@@ -1,21 +1,8 @@
 #!/usr/bin/env python3
-"""Maratus Core PCB generator (draft layout). Run `python3 tools/sch.py gen` first.
-
-  python3 tools/pcb.py place   netlist -> hardware/core/maratus-core.kicad_pcb: outline, footprints, nets,
-                               scripted placement, inner planes, rules. Also writes out/pcb/maratus-core.dsn
-  python3 tools/pcb.py route   Freerouting on the DSN, imports the session, adds outer GND pours, fills zones
-  python3 tools/pcb.py finish  second Freerouting session on the routed board, for the last few connections;
-                               `finish 12 free` also lets it put vias under the P4 (see tune_dsn)
-  python3 tools/pcb.py fab     Gerbers, drill files, position file, STEP model and renders
-
-Every part has a fixed position: FIXED here (the parts whose place the housing gives) and PLACE of the groups in
-tools/critical.py (all other parts). A part that had none would go to the nearest
-free spot next to the IC pin it connects to. The critical nets are drawn by tools/critical.py before the autorouter
-runs and stay locked; the autorouter does the rest.
-`python3 tools/check_layout.py` measures the result against the layout rules. Still a draft: not reviewed by a
-layout engineer, not a design to order.
-KiCad's top side (F.Cu) faces the display: the parts sit there. The rear contacts, the user key and its ESD diode
-are on the back, which faces the housing floor.
+"""Rev C generator. See revc_board.py and layout/ for the active build.
+place creates an unrouted preview in out/pcb, route and finish rebuild and DRC
+the boards, fab also verifies the complete set and exports CAM previews.
+The pre-Rev C placement helpers remain for compatibility with design tools.
 """
 import collections
 import importlib
@@ -940,5 +927,5 @@ def cmd_fab():
 
 
 if __name__ == "__main__":
-    raise SystemExit("Legacy layout generator for 5c089de. Rev B copper lives in hardware/. "
-                     "Use KiCad to edit and tools/jlc.py to preview fabrication files.")
+    import revc_board
+    revc_board.main(['core'])

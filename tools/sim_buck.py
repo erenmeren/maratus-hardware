@@ -34,6 +34,7 @@ python3 (pcbnew, numpy) runs the cases; for --png it starts itself again under o
 (matplotlib) to draw out/spice/plot.npz.
 """
 import argparse
+import os
 import concurrent.futures
 import pathlib
 import subprocess
@@ -45,7 +46,8 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPICE = ROOT / "out" / "spice"
-PLOTTER = ROOT / "out" / "tools" / "emenv" / "bin" / "python"
+PLOT_ENV = ROOT / "out" / "tools" / "emenv" / "bin" / "python"
+PLOTTER = os.getenv("PLOT_PYTHON") or (PLOT_ENV if PLOT_ENV.is_file() else sys.executable)
 URL = "https://www.ti.com/lit/zip/slvmbw3"
 URL_TPS = "https://www.ti.com/lit/zip/slvm436"           # SLVM436C, TPS62130 PSpice transient model
 DROP = "X_U10_U19         U10_LS_ON_Z LDRV INV_BASIC_GEN PARAMS: VDD=1 VSS=0\n+  VTHRESH=500E-3\n"
@@ -142,12 +144,15 @@ wrdata {n}.dat v(out) i(L1) {gate}
 .endc
 .end
 """)
-    log = (SPICE / f"{n}.log").open("w")
-    subprocess.run(["ngspice", "-b", f"{n}.cir"], cwd=SPICE, stdout=log, stderr=subprocess.STDOUT, check=False, timeout=3600)
     dat = SPICE / f"{n}.dat"
+    dat.unlink(missing_ok=True)
+    with (SPICE / f"{n}.log").open("w") as log:
+        subprocess.run(["ngspice", "-b", f"{n}.cir"], cwd=SPICE, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=7200)
     if not dat.exists():
         sys.exit(f"sim_buck: ngspice wrote no data for case {n}, see {SPICE / (n + '.log')}")
     d = np.fromfile(dat, sep=" ").reshape(-1, 4)
+    if not np.isfinite(d).all() or d[-1, 0] < T_END + case.get("shift", 0.) - 1.5 * DT:
+        sys.exit(f"sim_buck: incomplete trace for {n}")
     dat.unlink()
     return case, d[:, 0], d[:, 1], d[:, 2], d[:, 3] / (case["vin"] if tps else 1.0)
 
@@ -240,7 +245,7 @@ def main():
         dict(u5, name="A1", what="3V3 as on the board, 5.0 V in, least capacitance", vin=5.0, c=c33[0], cff=ff5),
         dict(u5, name="A2", what=f"3V3 with the feed-forward capacitor {'taken off' if ff5 else 'fitted'}, 5.0 V in, least "
              "capacitance", vin=5.0, c=c33[0], cff=None if ff5 else FF),
-        dict(u5, name="A3", what=f"3V3 as on the board, {weak} V in (weakest USB-C source), most capacitance", vin=weak, c=c33[1], cff=ff5),
+        dict(u5, name="A3", what=f"3V3 as on the board, {weak} V in (low rail scenario), most capacitance", vin=weak, c=c33[1], cff=ff5),
         dict(u5, name="A4", what=f"3V3 as on the board, {ct.USB_V[1]} V in, most capacitance", vin=ct.USB_V[1], c=c33[1], cff=ff5),
         dict(u4, name="B1", what=f"VDD_HP as on the board, {v33[1]:.2f} V in, capacitance under bias", vin=round(v33[1], 3), c=chp[1]),
         dict(u4, name="B2", what=f"VDD_HP as on the board, {v33[0]:.2f} V in, least capacitance", vin=round(v33[0], 3), c=chp[0]),
@@ -300,11 +305,15 @@ def main():
             raw = lambda x, k: f" (model {x * 1e3:.0f} mV x {k:.2f})" if k > 1 else ""
             rule("PASS" if m["start"] < hi else "FAIL", "S1", f"start-up at {LIGHT * 1e3:g} mA: highest {m['start']:.3f} V, limit {hi} V (C5 p.32)")
             rule("PASS" if low["small"] > lo else "FAIL", "S2", f"C5 starts to transmit (+{c['small'] * 1e3:.0f} mA): down {dip['small'] * 1e3:.0f} mV "
-                 f"to {low['small']:.3f} V{raw(m['small_dip'], k_dip)}, limit {lo} V (C5 p.32, the supervisor tps3839 p.7)")
+                 f"to {low['small']:.3f} V{raw(m['small_dip'], k_dip)}, limit {lo} V (C5 p.32, TLV803EA29 falling threshold)")
             rule("PASS" if low["peak"] > lo else "FAIL", "S3", f"{c['base']:g} A to the budget's {c['peak']:g} A: down {dip['peak'] * 1e3:.0f} mV to "
                  f"{low['peak']:.3f} V{raw(m['peak_dip'], k_dip)}, limit {lo} V")
             rule("PASS" if rel < hi else "FAIL", "S4", f"the {c['peak']:g} A let go: up {m['peak_over'] * k_over * 1e3:.0f} mV to {rel:.3f} V"
                  f"{raw(m['peak_over'], k_over)}, limit {hi} V")
+            worst_lo, worst_hi = min(low.values()), max(rel, m["start"])
+            rule("INFO" if worst_lo >= 3.135 and worst_hi <= 3.465 else "REVIEW", "PHY",
+                 f"3V3 source envelope {worst_lo:.3f} to {worst_hi:.3f} V vs 3.135 to 3.465 V at IP101GRI "
+                 "(R01 table 10; no DC or distribution tolerances included)")
         else:
             rule("INFO", "S1", f"start-up at {LIGHT * 1e3:g} mA: highest {m['start']:.3f} V")
             rule("INFO", "S2", f"+{c['small']:g} A: down {m['small_dip'] * 1e3:.0f} mV to {m['small']:.3f} V (no limit taken from a data sheet)")
@@ -315,7 +324,7 @@ def main():
         rule("INFO", "S6", f"{m['mean']:.3f} V at {c['base']:g} A, {m['fsw'] / 1e6:.2f} MHz of switching pulses, ripple {m['ripple'] * 1e3:.1f} mV, coil "
              f"{m['coil']:.2f} A peak to peak; ripple at {LIGHT * 1e3:g} mA (power save) {m['light'] * 1e3:.1f} mV")
     say()
-    say("Summary: " + ", ".join(f"{count.get(k, 0)} {k}" for k in ("PASS", "FAIL", "INFO")) + ". Not covered: board copper, capacitor "
+    say("Summary: " + ", ".join(f"{count.get(k, 0)} {k}" for k in ("PASS", "FAIL", "REVIEW", "INFO")) + ". Not covered: board copper, capacitor "
         "ESL and placement, temperature, the P4's trimming of VDD_HP, real load shapes. Load steps on the prototype settle it.")
     if args.report:
         pathlib.Path(args.report).write_text("\n".join(out) + "\n")

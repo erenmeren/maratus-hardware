@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What a layer change does to a fast pair of the Core: a 3D field calculation (openEMS, FDTD) of a cut-out of the board.
 
-For each case of CASES all copper of the six layers inside a box is cut out of the board file (tracks, pads, zone
+For each case of CASES all copper of the eight layers inside a box is cut out of the board file (tracks, pads, zone
 fills as saved, vias as solid posts) and put between the stack-up's dielectrics. The pair is cut where it runs
 straight across the box's two y edges and goes on from there as two ideal strips, over a solid plane on the layer
 next to theirs (on the inner signal layer: between solid planes on both layers next to it), into absorbing walls. Both strips at the y0 edge are driven against each other, and the calculation
@@ -27,7 +27,7 @@ limit is taken from a data sheet here.
 
 Run from the repo root:  python3 tools/check_em.py [board.kicad_pcb] [--only CASE,...] [--report FILE]
 It reads the board with KiCad's Python and hands the cut-out to out/tools/openems/venv/bin/python to solve
-(openEMS built from source into out/tools/openems, CLAUDE.md). Five to ten minutes per case on eight cores.
+(openEMS with Python bindings in out/tools/openems). Allow tens of minutes per cut-out.
 """
 import argparse
 import json
@@ -42,7 +42,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOLVER = ROOT / "out" / "tools" / "openems" / "venv" / "bin" / "python"
 OUT = ROOT / "out" / "em"
 C0, ETA0 = 299792458.0, 376.730313668
-LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu")
+LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu")
 FMAX = 5e9                  # Hz: the pulse's upper end
 FINE = 0.0125               # mm: mesh across the strips and through the prepreg (the self-test is within 1 % with it)
 ALONG = 0.05                # mm: mesh along the pair
@@ -51,7 +51,7 @@ AIR = 1.2                   # mm of air above and below the board
 SIDE = 0.5                  # mm of laminate between the cut-out's copper and the side walls: copper touching a Mur wall
                             # made the calculation unstable (the field energy grew without end)
 # the planes a strip runs over (the inner layer: between two; its voltage is read against the first, the nearer one)
-REF = {"F.Cu": ("In1.Cu",), "In2.Cu": ("In3.Cu", "In1.Cu"), "B.Cu": ("In4.Cu",)}
+REF = {"F.Cu": ("In1.Cu",), "In2.Cu": ("In3.Cu", "In1.Cu"), "B.Cu": ("In6.Cu",)}
 # the layers whose copper has its thickness: it stands up (1) or hangs down (-1) from the layer's height, which is the
 # laminate's face for F.Cu and the copper's upper face for every layer below it
 THICK = {"F.Cu": 1, "In2.Cu": -1, "B.Cu": -1}
@@ -301,7 +301,7 @@ def main():
     if args.solve:
         return solver(args)
     if not SOLVER.exists():
-        sys.exit(f"check_em: {SOLVER.relative_to(ROOT)} is missing: build openEMS first (CLAUDE.md, Toolchain)")
+        sys.exit(f"check_em: {SOLVER.relative_to(ROOT)} is missing: install openEMS with CSXCAD and its Python bindings first")
     OUT.mkdir(parents=True, exist_ok=True)
     wanted = args.only.split(",") if args.only else list(CASES)
     job = {name: {**extract(args.board, nets, box, layers), "what": what} for name, (nets, box, layers, what) in CASES.items() if name in wanted}

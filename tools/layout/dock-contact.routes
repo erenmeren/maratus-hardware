@@ -1,0 +1,45 @@
+# net layer diameter_mm x_mm y_mm [drill_mm | end_x_mm end_y_mm]
+GND F.Cu 0.58 26.5 6.0 27.03 4.5
+GND F.Cu 0.3 23.5 3.0 23.5 1.2
+GND F.Cu 0.58 26.5 6.0 25.97 4.5
+GND via 0.55 5.5 1.39 0.25
+GND via 0.55 18.97 6.35 0.25
+GND via 0.55 25.97 4.5 0.25
+GND via 0.55 23.5 1.2 0.25
+GND via 0.55 27.03 4.5 0.25
+GND via 0.55 32.5 1.39 0.25
+GND via 0.55 5.5 7.61 0.25
+GND via 0.55 11.5 7.61 0.25
+GND via 0.55 14.5 1.39 0.25
+GND B.Cu 0.3 23.5 2.55 23.5 1.2
+GND B.Cu 0.58 26.5 6.45 25.97 4.5
+GND B.Cu 0.58 26.5 6.45 27.03 4.5
+GND B.Cu 0.24 19.74 6.35 18.97 6.35
+/dock-contact/PATH_A F.Cu 0.58 32.5 6.0 33.03 4.5
+/dock-contact/PATH_A F.Cu 0.58 32.5 6.0 31.97 4.5
+/dock-contact/PATH_A via 0.55 31.97 4.5 0.25
+/dock-contact/PATH_A via 0.55 33.03 4.5 0.25
+/dock-contact/PATH_A B.Cu 0.58 32.5 6.45 31.97 4.5
+/dock-contact/PATH_A B.Cu 0.58 32.5 6.45 33.03 4.5
+/dock-contact/DOCK_ID F.Cu 0.24 23.5 6.0 23.5 7.7
+/dock-contact/DOCK_ID via 0.55 23.5 7.7 0.25
+/dock-contact/DOCK_ID B.Cu 0.24 22.15 6.35 20.76 6.35
+/dock-contact/DOCK_ID B.Cu 0.24 23.5 7.7 22.15 6.35
+/dock-contact/PATH_B F.Cu 0.58 29.5 6.0 30.03 4.5
+/dock-contact/PATH_B F.Cu 0.58 29.5 6.0 28.97 4.5
+/dock-contact/PATH_B via 0.55 28.97 4.5 0.25
+/dock-contact/PATH_B via 0.55 30.03 4.5 0.25
+/dock-contact/PATH_B B.Cu 0.58 29.5 6.45 30.03 4.5
+/dock-contact/PATH_B B.Cu 0.58 29.5 6.45 28.97 4.5
+/dock-contact/ETH_TX_N F.Cu 0.3 26.5 3.0 26.5 1.2
+/dock-contact/ETH_TX_N via 0.55 26.5 1.2 0.25
+/dock-contact/ETH_TX_N B.Cu 0.3 26.5 2.55 26.5 1.2
+/dock-contact/ETH_RX_P F.Cu 0.3 20.5 3.0 20.5 1.2
+/dock-contact/ETH_RX_P via 0.55 20.5 1.2 0.25
+/dock-contact/ETH_RX_P B.Cu 0.3 20.5 2.55 20.5 1.2
+/dock-contact/ETH_RX_N F.Cu 0.3 17.5 3.0 17.5 1.2
+/dock-contact/ETH_RX_N via 0.55 17.5 1.2 0.25
+/dock-contact/ETH_RX_N B.Cu 0.3 17.5 2.55 17.5 1.2
+/dock-contact/ETH_TX_P F.Cu 0.3 29.5 3.0 29.5 1.2
+/dock-contact/ETH_TX_P via 0.55 29.5 1.2 0.25
+/dock-contact/ETH_TX_P B.Cu 0.3 29.5 2.55 29.5 1.2

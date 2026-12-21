@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""PCB of the Dock's base board (draft). Run `python3 tools/dock_sch.py` first.
-
-  python3 tools/dock_pcb.py     -> hardware/dock-base/maratus-dock-base.kicad_pcb, reports/drc-dock-base.rpt
-
-Same flow as tools/pcb.py: connectors at fixed positions, the few passives next to the pin they connect to,
-Freerouting, GND pours on both sides, DRC. Two layers, 1.6 mm. The Ethernet pairs are autorouted, not routed as
-pairs: redo them by hand before ordering.
+"""Rev C generator. See revc_board.py and layout/ for the active build.
+place creates an unrouted preview in out/pcb, route and finish rebuild and DRC
+the boards, fab also verifies the complete set and exports CAM previews.
+The pre-Rev C placement helpers remain for compatibility with design tools.
 """
 import shutil
 import subprocess
@@ -146,5 +143,5 @@ def build(name):
 
 
 if __name__ == "__main__":
-    raise SystemExit("Legacy layout generator for 5c089de. Rev B copper lives in hardware/. "
-                     "Use KiCad to edit and tools/jlc.py to preview fabrication files.")
+    import revc_board
+    revc_board.main(['dock-base', 'dock-contact'])

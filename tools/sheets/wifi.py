@@ -51,7 +51,7 @@ def build(s):
         s.tp(net)
 
     s.group("C5 brownout and delayed release. P4 GPIO45 must operate open-drain.")
-    s.part("U16", "maratus:TLV803EA30DBZ", "TLV803EA30DBZR", {
+    s.part("U16", "maratus:TLV803EA29DBZ", "TLV803EA29DBZR", {
         "VDD": "3V3", "GND": "GND", "~{RESET}": "C5_SUP_RESET_N",
     }, "Package_TO_SOT_SMD:SOT-23", src="TI TLV803E Table 6-1 DBZ. Independent clamp during 3V3 ramp.")
     s.R("470R", "C5_SUP_RESET_N", "C5_EN", ref="R319")

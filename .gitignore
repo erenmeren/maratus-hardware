@@ -8,5 +8,6 @@ fp-info-cache
 __pycache__/
 docs/*
 !docs/layout-brief.md
+!docs/design-spec.md
 !docs/reference/
 /CLAUDE.md

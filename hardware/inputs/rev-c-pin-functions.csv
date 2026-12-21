@@ -406,16 +406,16 @@ core,D103,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
 dock-base,J1,A1,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,A4,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,A5,CC1,USBC_CC1,GCT USB4105 / USB Type-C
-dock-base,J1,A6,D+,-,GCT USB4105 / USB Type-C
-dock-base,J1,A7,D-,-,GCT USB4105 / USB Type-C
+dock-base,J1,A6,D+,BC_DP,GCT USB4105 / USB Type-C
+dock-base,J1,A7,D-,BC_DM,GCT USB4105 / USB Type-C
 dock-base,J1,A8,SBU1,-,GCT USB4105 / USB Type-C
 dock-base,J1,A9,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,A12,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,B1,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,B4,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,B5,CC2,USBC_CC2,GCT USB4105 / USB Type-C
-dock-base,J1,B6,D+,-,GCT USB4105 / USB Type-C
-dock-base,J1,B7,D-,-,GCT USB4105 / USB Type-C
+dock-base,J1,B6,D+,BC_DP,GCT USB4105 / USB Type-C
+dock-base,J1,B7,D-,BC_DM,GCT USB4105 / USB Type-C
 dock-base,J1,B8,SBU2,-,GCT USB4105 / USB Type-C
 dock-base,J1,B9,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,B12,GND,GND,GCT USB4105 / USB Type-C
@@ -443,51 +443,20 @@ dock-base,J3,7,RD+,ETH_RX_P,JST PH / bağlantı amacı
 dock-base,J3,8,RD-,ETH_RX_N,JST PH / bağlantı amacı
 dock-base,D1,1,TVS-A,VIN,Vishay SMAJ CA
 dock-base,D1,2,TVS-B,GND,Vishay SMAJ CA
-dock-base,U1,1,CC1DB,USBC_CC1,ST DS13102 Table 1 QFN
-dock-base,U1,2,CC1,USBC_CC1,ST DS13102 Table 1 QFN
-dock-base,U1,3,NU,GND,ST DS13102 Table 1 QFN
-dock-base,U1,4,CC2,USBC_CC2,ST DS13102 Table 1 QFN
-dock-base,U1,5,CC2DB,USBC_CC2,ST DS13102 Table 1 QFN
-dock-base,U1,6,RESET,GND,ST DS13102 Table 1 QFN
-dock-base,U1,7,SCL,-,ST DS13102 Table 1 QFN
-dock-base,U1,8,SDA,-,ST DS13102 Table 1 QFN
-dock-base,U1,9,DISCH,-,ST DS13102 Table 1 QFN
-dock-base,U1,10,GND,GND,ST DS13102 Table 1 QFN
-dock-base,U1,11,ATTACH,-,ST DS13102 Table 1 QFN
-dock-base,U1,12,ADDR0,GND,ST DS13102 Table 1 QFN
-dock-base,U1,13,ADDR1,GND,ST DS13102 Table 1 QFN
-dock-base,U1,14,RP_1A5,-,ST DS13102 Table 1 QFN
-dock-base,U1,15,GPIO,-,ST DS13102 Table 1 QFN
-dock-base,U1,16,VBUS_EN_SNK,SNK_EN_N,ST DS13102 Table 1 QFN
-dock-base,U1,17,A_B_SIDE,-,ST DS13102 Table 1 QFN
-dock-base,U1,18,VBUS_VS_DISCH,VS_DISCH,ST DS13102 Table 1 QFN
-dock-base,U1,19,ALERT,-,ST DS13102 Table 1 QFN
-dock-base,U1,20,RP_3A,RP_3A_N,ST DS13102 Table 1 QFN
-dock-base,U1,21,VREG_1V2,VREG_1V2,ST DS13102 Table 1 QFN
-dock-base,U1,22,VSYS,GND,ST DS13102 Table 1 QFN
-dock-base,U1,23,VREG_2V7,VREG_2V7,ST DS13102 Table 1 QFN
-dock-base,U1,24,VDD,VIN,ST DS13102 Table 1 QFN
-dock-base,U1,25,EP,GND,ST DS13102 Table 1 QFN
-dock-base,U2,1,IN,GATED_5V,TI TPS2552 Table 5-1 DBV
-dock-base,U2,2,GND,GND,TI TPS2552 Table 5-1 DBV
-dock-base,U2,3,EN#,RP_3A_N,TI TPS2552 Table 5-1 DBV
-dock-base,U2,4,FAULT#,-,TI TPS2552 Table 5-1 DBV
-dock-base,U2,5,ILIM,LIMIT_A,TI TPS2552 Table 5-1 DBV
-dock-base,U2,6,OUT,PATH_A,TI TPS2552 Table 5-1 DBV
-dock-base,U3,1,IN,GATED_5V,TI TPS2552 Table 5-1 DBV
-dock-base,U3,2,GND,GND,TI TPS2552 Table 5-1 DBV
-dock-base,U3,3,EN#,RP_3A_N,TI TPS2552 Table 5-1 DBV
-dock-base,U3,4,FAULT#,-,TI TPS2552 Table 5-1 DBV
-dock-base,U3,5,ILIM,LIMIT_B,TI TPS2552 Table 5-1 DBV
-dock-base,U3,6,OUT,PATH_B,TI TPS2552 Table 5-1 DBV
-dock-base,Q1,1,G,SNK_EN_N,AOS AO3401A
-dock-base,Q1,2,S,VIN,AOS AO3401A
-dock-base,Q1,3,D,GATED_5V,AOS AO3401A
 dock-base,D2,1,NC,-,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,2,NC,-,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,3,IO1,USBC_CC1,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,4,GND,GND,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
+dock-base,U6,1,dVdt,-,TI SLVSE57C section 6 DSG
+dock-base,U6,2,EN_UVLO,FUSE_EN,TI SLVSE57C section 6 DSG
+dock-base,U6,3,IN,VIN,TI SLVSE57C section 6 DSG
+dock-base,U6,4,IN,VIN,TI SLVSE57C section 6 DSG
+dock-base,U6,5,OUT,VSAFE,TI SLVSE57C section 6 DSG
+dock-base,U6,6,FLT_N,-,TI SLVSE57C section 6 DSG
+dock-base,U6,7,ILM,FUSE_ILM,TI SLVSE57C section 6 DSG
+dock-base,U6,8,GND,GND,TI SLVSE57C section 6 DSG
+dock-base,U6,9,EP,GND,TI SLVSE57C section 6 DSG
 dock-contact,J1,1,A,PATH_A,Dock base J3
 dock-contact,J1,2,B,PATH_B,Dock base J3
 dock-contact,J1,3,GND,GND,Dock base J3
@@ -516,3 +485,48 @@ dock-contact,P207,1,b7,-,Core P1 physical map
 dock-contact,P208,1,b8,GND,Core P1 physical map
 dock-contact,P209,1,b9,-,Core P1 physical map
 dock-contact,P210,1,b10,GND,Core P1 physical map
+dock-base,U1,1,CC1,USBC_CC1,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,2,CC2,USBC_CC2,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,3,PORT,GND,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,4,VBUS_DET,VBUS_DET,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,5,ADDR,-,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,6,INT#/OUT3,-,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,7,SDA/OUT1,ALLOW_N,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,8,SCL/OUT2,-,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,9,ID,-,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,10,GND,GND,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,11,EN#,GND,TI TUSB320LAI pin functions / Table 3
+dock-base,U1,12,VDD,CC_3V3,TI TUSB320LAI pin functions / Table 3
+dock-base,U2,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
+dock-base,U2,2,GND,GND,TI TPS2553 Table 5-1 DBV
+dock-base,U2,3,EN,PATH_EN,TI TPS2553 Table 5-1 DBV
+dock-base,U2,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
+dock-base,U2,5,ILIM,LIMIT_A,TI TPS2553 Table 5-1 DBV
+dock-base,U2,6,OUT,PATH_A,TI TPS2553 Table 5-1 DBV
+dock-base,U3,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
+dock-base,U3,2,GND,GND,TI TPS2553 Table 5-1 DBV
+dock-base,U3,3,EN,PATH_EN,TI TPS2553 Table 5-1 DBV
+dock-base,U3,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
+dock-base,U3,5,ILIM,LIMIT_B,TI TPS2553 Table 5-1 DBV
+dock-base,U3,6,OUT,PATH_B,TI TPS2553 Table 5-1 DBV
+dock-base,U4,1,SW_OPEN,-,TI BQ24392 §5 RSE
+dock-base,U4,2,DM_HOST,-,TI BQ24392 §5 RSE
+dock-base,U4,3,DP_HOST,-,TI BQ24392 §5 RSE
+dock-base,U4,4,CHG_AL_N,BC_ALLOWED_N,TI BQ24392 §5 RSE
+dock-base,U4,5,GOOD_BAT,CC_3V3,TI BQ24392 §5 RSE
+dock-base,U4,6,GND,GND,TI BQ24392 §5 RSE
+dock-base,U4,7,DP_CON,BC_DP,TI BQ24392 §5 RSE
+dock-base,U4,8,DM_CON,BC_DM,TI BQ24392 §5 RSE
+dock-base,U4,9,VBUS,VIN,TI BQ24392 §5 RSE
+dock-base,U4,10,CHG_DET,BC_HIGH,TI BQ24392 §5 RSE
+dock-base,U5,1,IN,VSAFE,TI TLV755P DBV
+dock-base,U5,2,GND,GND,TI TLV755P DBV
+dock-base,U5,3,EN,VSAFE,TI TLV755P DBV
+dock-base,U5,4,NC,-,TI TLV755P DBV
+dock-base,U5,5,OUT,CC_3V3,TI TLV755P DBV
+dock-base,Q1,1,G,ALLOW_N,AOS AO3401A
+dock-base,Q1,2,S,CC_3V3,AOS AO3401A
+dock-base,Q1,3,D,PATH_EN,AOS AO3401A
+dock-base,Q2,1,G,BC_HIGH,AOS AO3400A
+dock-base,Q2,2,S,BC_ALLOWED_N,AOS AO3400A
+dock-base,Q2,3,D,ALLOW_N,AOS AO3400A

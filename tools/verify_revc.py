@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent, read-only checks of Rev B KiCad sources. Requires KiCad 10 CLI and pcbnew."""
+"""Independent, read-only checks of Rev C KiCad sources. Requires KiCad 10 CLI and pcbnew."""
 import csv
 import json
 from collections import Counter, defaultdict
@@ -13,9 +13,9 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / 'hardware'
-OUT = ROOT / 'out' / 'revb' / 'verify'
-FAB = ROOT / 'out' / 'fab' / 'rev-b'
-REPORT = ROOT / 'reports' / 'rev-b'
+OUT = ROOT / 'out' / 'revc' / 'verify'
+FAB = ROOT / 'out' / 'fab' / 'rev-c'
+REPORT = ROOT / 'reports' / 'rev-c'
 BOARDS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.2)}
 MECHANICAL = {('BZ701', '3'), ('BZ701', '4')}
 
@@ -36,6 +36,78 @@ def cli(*args):
 
 def short(name):
     return '-' if name.startswith('unconnected-') else name.split('/')[-1]
+
+
+def compare_geometry(board, b, fps):
+    """Check the actual KiCad copper against *all* route records and placements, including vias."""
+    from revc_board import LAYOUT, rows
+    planned = Counter()
+    actual = Counter()
+    for net, layer, *fields in rows(LAYOUT / f'{board}.routes'):
+        planned[net, layer, *(round(float(n)*1e6) for n in fields)] += 1
+    for t in b.GetTracks():
+        if isinstance(t, k.PCB_VIA):
+            item = (t.GetNetname(), 'via', t.GetWidth(k.F_Cu), *t.GetPosition(), t.GetDrillValue())
+        else:
+            require(t.GetClass() == 'PCB_TRACK', t.GetClass())
+            item = (t.GetNetname(), b.GetLayerName(t.GetLayer()), t.GetWidth(), *t.GetStart(), *t.GetEnd())
+        actual[item] += 1
+    require(planned == actual, (board, 'route mismatch', list((planned-actual).keys())[:2],
+                                list((actual-planned).keys())[:2]))
+    refs = set()
+    for ref, x, y, deg, side, _ in rows(LAYOUT / f'{board}.place'):
+        require(ref not in refs, ref)
+        refs.add(ref)
+        f = fps[ref]
+        angle = float(deg) if side == 'F' else 180-float(deg)
+        require((side == 'B') == f.IsFlipped() and (f.GetOrientationDegrees()-angle) % 360 == 0 and
+                tuple(f.GetPosition()) == tuple(round(float(v)*1e6) for v in (x,y)), (board, ref, 'placement'))
+    require(refs == {r for r,f in fps.items() if not f.IsBoardOnly()}, (board, 'footprint set'))
+    print(board, 'placement and track/via records', len(refs), sum(actual.values()))
+    if board != 'dock-contact':
+        fp = fps['J1']
+        for name in ('A1','A12','B1','B12'):
+            pad = fp.FindPadByNumber(name)
+            require(tuple(pad.GetSize()) == (600000,1150000) and pad.GetRoundRectCornerRadius() == 240000,
+                    (board, 'USB outer land', name))
+        require(sum(p.GetDrillSize().x == 650000 and not p.GetNumber() for p in fp.Pads()) == 2,
+                (board, 'USB locator holes'))
+    if board == 'dock-base':
+        # TI DSG0008A. Two .9 x .7 mm apertures, aligned with a .9 x 1.6 mm ground pad.
+        f = fps['U6']
+        require(f.GetOrientationDegrees()==90 and not f.IsFlipped(), 'DSG orientation')
+        for n, y in enumerate([.95]*4 + [-.95]*4 + [0.], 1):
+            x = [-.75,-.25,.25,.75,.75,.25,-.25,-.75,0][n-1]
+            pad = f.FindPadByNumber(str(n))
+            require(tuple(k.ToMM(pad.GetPosition()-f.GetPosition())) == (x,y), ('DSG location',n))
+            require(tuple(k.ToMM(pad.GetSize())) == ((.9,1.6) if n==9 else (.5,.25)), ('DSG size',n))
+            require(pad.IsOnLayer(k.F_Paste) == (n!=9), ('DSG stencil',n))
+        windows = [(tuple(k.ToMM(p.GetPosition()-f.GetPosition())), tuple(k.ToMM(p.GetSize())))
+                   for p in f.Pads() if not p.GetNumber() and p.IsOnLayer(k.F_Paste)]
+        require(sorted(windows)==[((-.45,0),(.9,.7)),((.45,0),(.9,.7))], 'DSG exposed pad paste')
+        # Direct transcription of TI RWB0012A land pattern, mm, unrotated.
+        fp = fps['U1']
+        require(fp.GetOrientationDegrees() == 90 and not fp.IsFlipped(), 'RWB top view')
+        centres = [(-.65,-.2),(-.65,.2),(-.6,.75),(-.2,.75),(.2,.75),(.6,.75),
+                   (.65,.2),(.65,-.2),(.6,-.75),(.2,-.75),(-.2,-.75),(-.6,-.75)]
+        for n, (x,y) in enumerate(centres, 1):
+            pad = fp.FindPadByNumber(str(n))
+            wx,wy = tuple(k.ToMM(pad.GetPosition() - fp.GetPosition()))
+            require(max(abs(wx-y),abs(wy+x)) < 2e-6, ('RWB pad centre',n))
+            dims = (700000,200000) if n in (1,2,7,8) else (200000,500000)
+            require(tuple(pad.GetSize()) == dims, ('RWB pad size',n))
+    if board == 'core':
+        # Check copper at each power pin independently of the historical project exceptions.
+        for n in [9,21,26,51,54,62,75,76,77,85,91,96,101,102]:
+            p = fps['U1'].FindPadByNumber(str(n))
+            widths = [t.GetWidth() for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK'
+                      and t.GetLayer() == k.F_Cu and t.GetNetname() == p.GetNetname()
+                      and (p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()))]
+            require(widths and max(widths) >= 254000, ('U1 supply escape below 10 mil',n))
+            target = 508000 if n in (26,54,75,76,77,91) else 254000
+            if min(widths) < target:
+                print(f'  REVIEW U1.{n} {p.GetNetname()} pin neck mm', *[v/1e6 for v in widths],
+                      'vs HDG supply width mm', target/1e6, 'pad width mm', min(k.ToMM(p.GetSize())))
 
 
 def compare(board, spec):
@@ -65,6 +137,7 @@ def compare(board, spec):
     b = k.LoadBoard(str(pcb))
     require((b.GetCopperLayerCount(), k.ToMM(b.GetDesignSettings().GetBoardThickness())) == spec, spec)
     fp = {f.GetReference(): f for f in b.GetFootprints()}
+    compare_geometry(board, b, fp)
     pads = {}
     for ref, f in fp.items():
         for pad in f.Pads():
@@ -81,7 +154,7 @@ def compare(board, spec):
     nets = {key: short(name) for key, name in nodes.items()}
     nc = [name for name in nodes.values() if short(name) == '-']
     require(len(nc) == len(set(nc)), 'joined NC pins')
-    table = [r for r in read(HW / 'inputs/rev-b-pin-functions.csv') if r['board'] == board]
+    table = [r for r in read(HW / 'inputs/rev-c-pin-functions.csv') if r['board'] == board]
     expected = {(r['reference'], r['pin']): r['net'] for r in table}
     refs = {r['reference'] for r in table}
     require(len(expected) == len(table) and {p for p in pads if p[0] in refs} == expected.keys(),
@@ -159,11 +232,11 @@ def interfaces(core, base, contact):
         passive(core, f'R{101+i}', '5.1k', 'USBC_CC'+str(i+1), 'GND')
         passive(core, f'R{113-2*i}', '22.6k 0.1%', n, 'MUX_OV'+str(2-i))
         passive(core, f'R{114-2*i}', '4.99k 0.1%', 'MUX_OV'+str(2-i), 'GND')
-        passive(base, f'R{107+i}', '20k 1%', 'LIMIT_'+'AB'[i], 'GND')
+        passive(base, f'R{107+i}', '39.2k 1%', 'LIMIT_'+'AB'[i], 'GND')
         passive(core, f'R{216+i}', '4.02k 1%', ['DSI_REXT','CSI_REXT'][i], 'GND')
     for row in [
         ('R115','44.2k 1%','MUX_ILM','GND'), ('R119','31.6k 0.1%','3V3','BUCK3V3_FB'),
-        ('R120','10.1k 0.1%','BUCK3V3_FB','GND'), ('R409','5.1R 1%','LED_K','GND'),
+        ('R120','10.1k 0.1%','BUCK3V3_FB','GND'), ('R409','5.62R 1%','LED_K','GND'),
         ('R506','0R','PHY_CLKO','RMII_REF_CLK'), ('R508','0R','ETH_REFCLK_ALT','RMII_REF_CLK',True),
         ('R513','10k','ETH_PHY_RST_N','GND'), ('R707','10k','3V3','USB_ISOLATE'),
         ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.40k 0.1%','VBUS_DIV','GND'),
@@ -171,6 +244,20 @@ def interfaces(core, base, contact):
         ('C118','1uF','VIN','GND'), ('C104','22uF 25V','5V_SYS','GND'),
         ('C105','22uF 25V','5V_SYS','GND'), ('C108','22uF 25V','5V_SYS','GND')]:
         passive(core, *row)
+    for ref in ('U10', 'U16'):
+        require(core[1][ref].GetValue() == 'TLV803EA29DBZR' and not core[1][ref].IsDNP(), ref)
+    for row in [
+        ('R104', '499k 1%', 'VIN', 'DET_A'), ('R109', '200k 1%', 'DET_A', 'DET_B'),
+        ('R110', '200k 1%', 'DET_B', 'VBUS_DET'), ('R105', '10k', 'CC_3V3', 'ALLOW_N'),
+        ('R106', '10k', 'PATH_EN', 'GND'), ('R111', '100k', 'CC_3V3', 'BC_ALLOWED_N'),
+        ('R113','10k','VIN','FUSE_EN'), ('R114','10k','FUSE_EN','GND'), ('R115','1k','FUSE_ILM','GND'),
+        ('C114','100nF','VIN','GND'), ('C115','100nF','VSAFE','GND'), ('C106','1uF 25V','VSAFE','GND'),
+        ('C109','100nF','VSAFE','GND'), ('C111','100nF','VSAFE','GND'),
+        ('R112', '100k', 'BC_HIGH', 'GND'), ('C107', '1uF 25V', 'CC_3V3', 'GND')]:
+        passive(base, *row)
+    for ref, mpn in [('U1','TUSB320LAIRWBR'), ('U2','TPS2553DBVR'), ('U3','TPS2553DBVR'),
+                     ('U4','BQ24392RSER'), ('U5','TLV75533PDBVR'), ('U6','TPS259531DSGR'), ('Q1','AO3401A'), ('Q2','AO3400A')]:
+        require(base[1][ref].GetValue() == mpn and not base[1][ref].IsDNP(), ref)
     windows = [(tuple(k.ToMM(p.GetPosition())), tuple(k.ToMM(p.GetSize())))
                for p in core[1]['J2'].Pads() if not p.GetNumber() and p.IsOnLayer(k.F_Paste)]
     require(sorted(windows) == [((round(32.56 + .5*i, 2), 50.105), (.25,.65)) for i in range(20)],

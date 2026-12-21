@@ -1,4 +1,4 @@
-"""Check the enclosure and Dock with STEP exported from the saved Rev B boards (build123d)."""
+"""Check the enclosure and Dock with STEP exported from the saved Rev C boards (build123d)."""
 from pathlib import Path
 import csv
 import json
@@ -7,7 +7,7 @@ import enclosure
 import dock_print
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'out/revb/mechanical'
+OUT = ROOT / 'out/revc/mechanical'
 # Clearance proxies (mm), only used for checking the occupied volume against the enclosure.
 BOX = {'U1': (10.,10.,.9), 'U6': (2.,2.5,.9), 'U13': (3.,3.,1.),
        'U14': (1.5,1.5,.65), 'BZ701': (8.5,8.5,4.), 'L401': (4.,4.,1.8),
@@ -18,7 +18,7 @@ if __name__ == '__main__':
     enclosure.OUT = OUT / 'core-check'
     enclosure.OUT.mkdir(parents=True, exist_ok=True)
     enclosure.PLACEHOLDERS = OUT / 'boxes.json'
-    with (ROOT / 'out/fab/rev-b/maratus-core-cpl.csv').open() as f:
+    with (ROOT / 'out/fab/rev-c/maratus-core-cpl.csv').open() as f:
         coords = {r['Designator']: (float(r['Mid X']), -float(r['Mid Y']), float(r['Rotation']))
                   for r in csv.DictReader(f)}
     enclosure.PLACEHOLDERS.write_text(json.dumps({r: (*coords[r], *dims) for r,dims in BOX.items()}))

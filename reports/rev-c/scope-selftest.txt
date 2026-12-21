@@ -1,0 +1,1 @@
+PASS synthetic data only. Thresholds, timing, overvoltage and invalid samples.

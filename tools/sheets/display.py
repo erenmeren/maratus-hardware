@@ -64,8 +64,8 @@ def build(s):
                "open-LED protection voltage (36-39 V, p.5): 1 V of margin at the 39 V limit")
     s.C("1uF 50V", "LED_A", fp=C0805, src="tps61169.pdf p.11 Figure 7-1, p.13: 1 uF to 4.7 uF. 50 V for open-LED")
     s.C("4.7uF 10V", "3V3", fp=C0603, src="tps61169.pdf p.11 Figure 7-1")
-    # ILED = VFB / RSET. 5.1 ohm: 36.9 / 40.0 / 43.1 mA for VFB 188 / 204 / 220 mV. 9.5 mW at 43.1 mA.
-    s.R("5.1R 1%", "LED_K", "GND", fp=R0603, src="tps61169.pdf p.9 eq. 1, p.5 VREF. KD040WXFID017.pdf p.13: "
+    # ILED = VFB / RSET. 5.62 ohm, 1% initial. 33.12 / 36.30 / 39.54 mA for VFB 188 / 204 / 220 mV.
+    s.R("5.62R 1%", "LED_K", "GND", fp=R0603, src="tps61169.pdf p.9 eq. 1, p.5 VREF. KD040WXFID017.pdf p.13: "
                                                   "backlight 40 mA typical")
     s.R("100k", "LED_A", "GND", src="assumption: discharges the output capacitor after an open-LED shutdown, so "
                                     "plugging the panel back in does not dump up to 39 V into the array")

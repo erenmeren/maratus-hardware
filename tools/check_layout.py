@@ -3,7 +3,7 @@
 
 Prints a length report: per group a table of the lines and one line per rule,
 PASS / FAIL / EXCEPTION / WARN / INFO, with the measured value, the limit and where the limit comes
-from (Espressif, the PHY's data sheet, the fabricator's calculator, or the project's own figure).
+from (Espressif, the PHY's data sheet, the Rev C nominal geometry, check_impedance and revc_impedance, or the project's own figure).
 Lengths are pin-to-pin paths through the tracks: pad centre to pad centre, vias add no length.
 The board is only read. Zone fills are taken as saved in the file: refill the zones (B in the
 KiCad GUI) and save before measuring an edited board.
@@ -13,10 +13,10 @@ Default board: hardware/core/maratus-core.kicad_pcb. --report also writes the re
 --only runs only the named blocks (general, dsi, usb, sdio, crystal, rmii, eth, supplies, decoupling); G3, G4
 and G5 then judge only the fast nets of the named groups (with none named: all). A block whose
 parts, pads or nets are not on the board prints one FAIL line saying what is missing.
-Exit code 1 if any rule is FAIL, else 0. A FAIL with an entry in EXCEPTIONS is printed as
-EXCEPTION with its reason and does not count.
+Exit code 1 if any rule is FAIL, else 0. Only the bounded Rev C geometry deviations below may be
+reported as EXCEPTION. Missing links and regressions remain failures.
 
-Rules for the six-layer board's weaknesses; limits marked judged are the
+Additional Rev C regression checks. Limits marked judged are the
 project's, not a data sheet's:
   G8  no part with pads on the back but SW701, D703 and P1 (owner's ruling of 2026-12-14).
   X6  no track or via of another net (GND excepted) within 0.3 mm of the copper of Y1's and Y2's nets (judged; HDG
@@ -51,39 +51,24 @@ import sch  # noqa: E402
 
 import pcbnew  # noqa: E402
 
-# {(rule id, net or "*"): "reason"}: a FAIL listed here is printed as EXCEPTION.
+# Limits on existing project deviations. These values are not component specifications.
+# Distances rounded outwards to 0.01 mm. An unconnected or different capacitor cannot inherit a waiver.
+CAP_REVIEW = {
+    "U1.30": {"C210": (2.99, 2)},
+    "U1.51": {"C215": (4.34, 2), "C216": (5.39, 2)},
+    "U1.75": {"C226": (3.01, 2), "C248": (5.05, 2)},
+    "U1.91": {"C231": (3.08, 0)},
+}
+# Pin pair -> maximum length, minimum width away from entries, minimum length at >=1 mm.
+LINK_REVIEW = {"71-30": (17.53, .20, 9.7), "72-59": (10.76, .40, 4.5), "73-41": (14.89, .20, 6.1)}
 EXCEPTIONS = {
-    # All but ETH_REFCLK_ALT lie at the P4's ring (tools/ring.py), which is not changed for them. The figures are the
-    # board's of 2026-12-20; the rule's own line prints the measured ones.
-    ("G4", "/SDIO_D3"): "ring via under the chip at (46.40, 17.35), F.Cu to In2.Cu: C249's VDD_HP finger on In4.Cu and the "
-                        "VDD_MIPI link on In2.Cu leave no place for a ground via nearer than the one at (45.10, 17.85), "
-                        "1.39 mm",
-    ("G4", "/RMII_TXD0"): "ring via under the chip at (46.65, 21.64), F.Cu to B.Cu, nearest ground via 1.46 mm (the VDD_MIPI "
-                          "link on In2.Cu lies between). The reference changes there from GND on In1.Cu to the supply "
-                          "copper on In4.Cu: the return goes through the ring's capacitors at the pin row, a ground via "
-                          "would not carry it",
-    ("G4", "/RMII_TXD1"): "ring via under the chip at (46.65, 21.14), F.Cu to B.Cu, nearest ground via 1.49 mm: as RMII_TXD0",
-    ("G4", "/ETH_REFCLK_ALT"): "R508 is not fitted: the line is the option of a later board without the PHY's crystal and "
-                               "carries no signal in operation (at bring-up the P4's 50 MHz test output is read at R508 "
-                               "pin 1 to measure Y1). The grid router drew it with the slow lines (tools/crit/long.py, "
-                               "F.Cu and B.Cu, 4 vias); a board that uses it has to draw it as a clock line",
-    ("G5", "/RMII_TXD1"): "B.Cu at (49.37, 21.30): the line crosses the column of the ring capacitors' ground vias (x 49.56, "
-                          "0.92 mm apart) beside its own via in R214's pad, and their antipads in the 3V3 plane on In4.Cu "
-                          "join. GND on In3.Cu is whole behind the gap as far as the line's own via",
-    ("V5", "U1.30"): "C210 (100 nF) stands behind C209 and is joined on B.Cu through two vias: on F.Cu the flash lanes pass "
-                     "on both sides of the two capacitors. C209 (1 uF) is on the pin without a via",
-    ("V5", "U1.51"): "no capacitor fits in front of pin 51 between the two USB pairs: the pin goes down its ring via and its "
-                     "three capacitors hang on B.Cu links, two vias each. Lead's decision of 2026-12-19: no ring change",
-    ("V5", "U1.75"): "C247 (1 uF) is on the pin without a via; one 0402 fits in front of a pin, so C226 and C248 stand in the "
-                     "second ring and are joined through the 3V3 plane, two vias each. Lead's decision of 2026-12-19",
-    ("V5", "U1.91"): "C251 (4.7 uF) is on the pin without a via; C231 (100 nF) stands behind it on the same F.Cu line, 0.6 mm "
-                     "over its 2.5 mm. Lead's decision of 2026-12-19: no ring change",
-    ("V8", "71-30"): "pins 71 and 30 lie 10.65 mm apart in a straight line (east side to south side): the link cannot be "
-                     "10 mm. It runs on B.Cu under the chip, 1.0 mm wide between the exposed pad's vias, into C209's pad",
-    ("V8", "72-59"): "each end goes through the pin's own 1 uF first (C223 at pin 72, C218 at pin 59: 3.5 mm of F.Cu in "
-                     "all); between them 6.6 mm on In2.Cu, the band under the east pad row 1.0 mm wide",
-    ("V8", "73-41"): "pins 73 and 41 lie 8.67 mm apart in a straight line (east side to south side); the link runs on In2.Cu "
-                     "under the chip between the exposed pad's vias into C211's pad",
+    ("V5", "U1.30"): "C210 via pair behind C209, next to the flash bus",
+    ("V5", "U1.51"): "C215 and C216 on the reverse between the USB pairs",
+    ("V5", "U1.75"): "C226 and C248 via the plane behind C247",
+    ("V5", "U1.91"): "C231 after C251 on F.Cu",
+    ("V8", "71-30"): "10.65 mm direct distance before routing. Review FLASH at the load",
+    ("V8", "72-59"): "via pair and C223, C218 at the two ends. Review PSRAM at the load",
+    ("V8", "73-41"): "In2.Cu under the exposed pad. Review MIPI at the load",
 }
 
 MM, MIL = 1e-6, 0.0254
@@ -92,19 +77,19 @@ ENTRY = 1.0      # pad entry: path length next to each pad that the width and ga
 STEP = 0.05      # sampling step along a track centre line, mm
 SIDE = 0.3       # edge gap up to which the two lines of a pair count as running side by side, mm
 VOID = 0.5       # longest run without reference copper that counts as an antipad, mm
-REF = {"F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In4.Cu"}     # the plane next to each signal layer
-GND_PLANES, SUPPLY = ("In1.Cu", "In3.Cu"), "In4.Cu"                # tools/critical.py
+REF = {"F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In6.Cu"}     # the plane next to each signal layer
+GND_PLANES, SUPPLY = ("In1.Cu", "In3.Cu", "In6.Cu"), "In4.Cu"                # tools/critical.py
 W50, W90, W100, GAP = 0.1509, 0.1356, 0.1041, 0.1501
 INNER = "In2.Cu"                                                   # there the same impedances have other widths
-W_IN, GAP_IN = {W50: 0.1349, W90: 0.1384, W100: 0.1082}, 0.1999   # tools/critical.py W50_IN, W90_IN, W100_IN, GAP_IN
-STACKUP = ("JLCPCB JLC06121H-3313, 6 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In4.Cu (3V3), 0.0994 mm; "
+W_IN, GAP_IN = {W50: 0.1080, W90: 0.1384, W100: 0.1000}, 0.2080   # tools/critical.py W50_IN, W90_IN, W100_IN, GAP_IN
+STACKUP = ("JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In6.Cu (GND), 0.0994 mm; "
            "In2.Cu between In1.Cu and In3.Cu (GND); "
            "50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; "
-           "on In2.Cu 0.1349 mm, 0.1384/0.1999 mm, 0.1082/0.1999 mm")
-ESP, PRJ, FAB, PHY = "Espressif", "project", "fabricator's calculator", "IP101G data sheet p.55"
+           "on In2.Cu 0.1080 mm, 0.1384/0.2080 mm, 0.1000/0.2080 mm")
+ESP, PRJ, FAB, PHY = "Espressif", "project", "Rev C nominal geometry, check_impedance and revc_impedance", "IP101G data sheet p.55"
 
 DSI = [("/DSI_CLK_P", "/DSI_CLK_N"), ("/DSI_D0_P", "/DSI_D0_N"), ("/DSI_D1_P", "/DSI_D1_N")]
-USB = [("/USBC_DP", "/USBC_DN"), ("/USBC_CONN_DP", "/USBC_CONN_DN"), ("/ACC_USB_DP", "/ACC_USB_DN")]
+USB = [("/USBC_DP", "/USBC_DN"), ("/misc/USB_LINK_DP", "/misc/USB_LINK_DN"), ("/USBC_CONN_DP", "/USBC_CONN_DN"), ("/ACC_USB_DP", "/ACC_USB_DN")]
 SDIO = ["/SDIO_CLK", "/SDIO_CMD", "/SDIO_D0", "/SDIO_D1", "/SDIO_D2", "/SDIO_D3"]
 XTAL = ["/p4-core/XTAL_P", "/p4-core/XTAL_N", "/p4-core/XTAL_P_X", "/p4-core/XTAL_N_X"]
 RMII = ["/RMII_REF_CLK", "/RMII_TXD0", "/RMII_TXD1", "/RMII_TX_EN", "/RMII_RXD0", "/RMII_RXD1",
@@ -195,11 +180,23 @@ def arc_points(s, m, e):
 # ---- the board as plain data
 segs = collections.defaultdict(list)   # net -> [(layer, width, start, end)], arcs as polylines
 vias = collections.defaultdict(list)   # net -> [(x, y, radius)]
-loose = collections.defaultdict(collections.Counter)   # net -> {layer: mm of tracks that are not locked (the router's)}
+loose = collections.defaultdict(collections.Counter)
+# Match geometric inputs, independent of whether the editor locked a segment.
+specified = collections.Counter()
+for line in (pathlib.Path(__file__).parent / "layout/core.routes").read_text().splitlines():
+    if not line or line.startswith("#"):
+        continue
+    name, layer, width, *points = line.split()
+    if layer != "via":
+        specified[name, layer, *(round(float(v)*1e6) for v in (width, *points))] += 1
 for t in b.GetTracks():
     net = t.GetNetname()
-    if t.GetClass() != "PCB_VIA" and not t.IsLocked():
-        loose[net][b.GetLayerName(t.GetLayer())] += t.GetLength() * MM
+    if t.GetClass() != "PCB_VIA":
+        key = (net, b.GetLayerName(t.GetLayer()), t.GetWidth(), *t.GetStart(), *t.GetEnd())
+        if specified[key] > 0 and t.GetClass() == "PCB_TRACK":
+            specified[key] -= 1
+        else:
+            loose[net][b.GetLayerName(t.GetLayer())] += t.GetLength() * MM
     if t.GetClass() == "PCB_VIA":
         p = xy(t.GetPosition())
         vias[net].append((p[0], p[1], t.GetWidth(pcbnew.F_Cu) * MM / 2))
@@ -498,12 +495,12 @@ def say(text=""):
         out.extend(textwrap.wrap(line, 150, subsequent_indent=" " * 16, break_on_hyphens=False, break_long_words=False) or [""])
 
 
-def rule(verdict, rid, net, what, measured, limit=None, source=None, info=False):
+def rule(verdict, rid, net, what, measured, limit=None, source=None, info=False, reviewed=False):
     """One rule line. info=True turns the verdict into INFO (for a group whose connector is not fitted)."""
     if info and verdict != "INFO":
         measured += f" (connector not fitted; would be {verdict})"
         verdict = "INFO"
-    reason = EXCEPTIONS.get((rid, net)) or EXCEPTIONS.get((rid, "*"))
+    reason = EXCEPTIONS.get((rid, net)) if reviewed else None
     if verdict == "FAIL" and reason:
         verdict, measured = "EXCEPTION", f"{measured} [exception: {reason}]"
     counts[verdict] += 1
@@ -611,13 +608,13 @@ def general(fast):
     # G6: the inner signal layer is for the scripted lines: nothing of the router's there (tools/pcb.py outer_only),
     # and which other nets the scripts put there and how near a fast line they come
     stray = {n: c[INNER] for n, c in loose.items() if c[INNER] > 0}
-    rule("FAIL" if stray else "PASS", "G6", "*", f"the router's tracks on {INNER}",
+    rule("FAIL" if stray else "PASS", "G6", "*", f"unlisted tracks on {INNER}",
          ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(stray.items())) or "none", "none",
          "project: the inner signal layer between the ground planes is kept for the scripted lines")
     # G7: the router adds only the last step into a pad to a scripted fast net; a second run of the whole net
     # (as when a net class is kept off the layer its locked copper is on) shows here
     added = {n: sum(loose[n].values()) for n in fast if sum(loose[n].values()) > 1.0}
-    rule("FAIL" if added else "PASS", "G7", "*", "the router's copper on a fast net",
+    rule("FAIL" if added else "PASS", "G7", "*", "unlisted copper on a fast net",
          ", ".join(f"{n} {v:.1f} mm" for n, v in sorted(added.items())) or
          f"at most {max((sum(loose[n].values()) for n in fast), default=0):.2f} mm on a net", "1.0 mm a net",
          "project: the fast nets are drawn by script and locked")
@@ -746,11 +743,13 @@ def mipi(pairs, conn, info):
 
 
 def usb():
-    rs = {"/USBC_DP": bridge("/USBC_DP", "/USBC_CONN_DP"), "/USBC_DN": bridge("/USBC_DN", "/USBC_CONN_DN")}
+    rs = {"/USBC_DP": bridge("/USBC_DP", "/misc/USB_LINK_DP"), "/USBC_DN": bridge("/USBC_DN", "/misc/USB_LINK_DN")}
     ends = {"/USBC_DP": (pad_of("U1", "/USBC_DP"), rs["/USBC_DP"][1]),
             "/USBC_DN": (pad_of("U1", "/USBC_DN"), rs["/USBC_DN"][1]),
-            "/USBC_CONN_DP": (rs["/USBC_DP"][2], "J1.A6"),
-            "/USBC_CONN_DN": (rs["/USBC_DN"][2], "J1.A7"),
+            "/misc/USB_LINK_DP": (rs["/USBC_DP"][2], "U14.3"),
+            "/misc/USB_LINK_DN": (rs["/USBC_DN"][2], "U14.5"),
+            "/USBC_CONN_DP": ("U14.2", "J1.A6"),
+            "/USBC_CONN_DN": ("U14.6", "J1.A7"),
             "/ACC_USB_DP": (pad_of("U1", "/ACC_USB_DP"), pad_of("P1", "/ACC_USB_DP")),
             "/ACC_USB_DN": (pad_of("U1", "/ACC_USB_DN"), pad_of("P1", "/ACC_USB_DN"))}
     R = {n: route(n, *ends[n]) for n in ends}
@@ -798,7 +797,7 @@ def sdio():
         if whole[n] is not None:
             rule("PASS" if whole[n] / MIL <= 2000 else "WARN", "S3", n, f"{n} whole run", f"{whole[n] / MIL:.0f} mil",
                  "2000 mil (ideally)", ESP)
-    # S4: no change of layer, or (six layers) every line once down to the inner layer and once up again
+    # S4: no change of layer, or (inner signal layer) every line once down to the inner layer and once up again
     ks = {n: len(vias[n]) + len(vias[C5[n]]) for n in SDIO}
     for n in SDIO:
         inner = sum(R[m]["layers"].get(INNER, 0.0) for m in (n, C5[n]) if R[m])
@@ -1064,12 +1063,14 @@ def decoupling():
         u = f"U1.{pin}"
         net, lims = PAD[u].GetNetname(), DECAP.get(pin, ())
         parts, bad, ds = [], False, []
+        reviewed = u in CAP_REVIEW
         for k, c in enumerate(mine[pin]):
             lim, via_ok = lims[k] if k < len(lims) else (None, 1)
             limit = f" [<= {lim} mm{'' if via_ok else ', no via'}]" if lim else " [no limit]"
             f, cp = b.FindFootprintByReference(c), pad_of(c, net)
             if f is None or cp is None:
                 parts.append(f"{c} " + ("part not on this board" if f is None else f"{f.GetValue()} not on {net}") + limit)
+                reviewed = False
                 bad, ds = True, None
                 continue
             straight, r = dist(pos(u), pos(cp)), route(net, u, cp)
@@ -1078,15 +1079,19 @@ def decoupling():
             if d is None:
                 parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, not joined by copper{limit}")
                 bad = True
+                reviewed = False
                 if ds is not None:
                     ds.append((c, straight, False))
                 continue
-            bad |= (lim is not None and d > lim + TOL) or (nv > 0 and not via_ok)
+            if (lim is not None and d > lim + TOL) or (nv > 0 and not via_ok):
+                bad = True
+                max_length, max_vias = CAP_REVIEW.get(u, {}).get(c, (-1, -1))
+                reviewed &= d <= max_length and nv <= max_vias
             parts.append(f"{c} {f.GetValue()} {straight:.2f} mm straight, {d:.2f} mm of copper{how}, {nv} via" + "s" * (nv != 1) + limit)
             if ds is not None:
                 ds.append((c, d, True))
         rule("FAIL" if bad else "PASS", "V5", u, f"{u} ({net})", "; ".join(parts), "per capacitor in [ ]",     # exceptions by pin
-             PRJ + " judgement: PDN study of 2026-12-14 (table D); sheet p4-core")
+             PRJ + " decoupling targets, sheet p4-core", reviewed=reviewed)
         if ds is None:
             skipped.append(pin)
         elif len(ds) > 1:
@@ -1118,7 +1123,7 @@ def decoupling():
     for net, a, z in LDO_LINKS:   # V8: the LDO outputs to the pins they feed
         r = route(net, f"U1.{a}", f"U1.{z}")
         what = f"{net} link pin {a} to pin {z}"
-        src = PRJ + " judgement (baseline of 2026-12-14, F7); HDG p.24 gives no width for these rails"
+        src = PRJ + " LDO routing goal. HDG p.24 gives no width for these rails"
         if r is None:
             rule("FAIL", "V8", f"{a}-{z}", what, "not joined by tracks", f"{LINK_MAX} mm, {LINK_VIAS} vias", src)
             continue
@@ -1127,9 +1132,11 @@ def decoupling():
         narrow = min((w for _, _, w, _ in ws), default=min(r["widths"], default=0.0))
         wide = sum(dl for _, _, w, dl in ws if w >= 1.0 - TOL)
         lays = " ".join(f"{l.split('.')[0]} {v:.1f}" for l, v in sorted(r["layers"].items()))
+        longest, neck, broad = LINK_REVIEW.get(f"{a}-{z}", (-1, 0, 0))
+        reviewed = r["len"] <= longest and nv <= LINK_VIAS and narrow >= neck - TOL and wide >= broad
         rule("PASS" if r["len"] <= LINK_MAX + TOL and nv <= LINK_VIAS else "FAIL", "V8", f"{a}-{z}", what,          # exceptions by link
              f"{r['len']:.2f} mm, {nv} via" + "s" * (nv != 1) + f", layers (mm) {lays}; narrowest {narrow:.2f} mm beyond the pad "
-             f"entries, {wide:.1f} mm of it 1 mm wide or more", f"{LINK_MAX} mm, {LINK_VIAS} vias; width INFO", src)
+             f"entries, {wide:.1f} mm of it 1 mm wide or more", f"{LINK_MAX} mm, {LINK_VIAS} vias; width INFO", src, reviewed=reviewed)
 
 
 SDIO_ON = [("U1", n) for n in SDIO] + [("U2", C5[n]) for n in SDIO]
@@ -1138,9 +1145,9 @@ BLOCKS = [  # name, title, what it needs, measure
     ("dsi", "DSI, U1 to J2", lambda: missing(["U1", "J2"], on=[(r, n) for r in ("U1", "J2") for n in FAST_OF["dsi"]]),
      lambda: mipi(DSI, "J2", False)),
     ("usb", "USB", lambda: missing(["U1", "J1", "P1"], ["J1.A6", "J1.A7"],
-                                   [("U1", n) for n in ("/USBC_DP", "/USBC_DN", "/ACC_USB_DP", "/ACC_USB_DN")]
+                                   [("U14", n) for n in USB[1] + USB[2]] + [("U1", n) for n in ("/USBC_DP", "/USBC_DN", "/ACC_USB_DP", "/ACC_USB_DN")]
                                    + [("P1", "/ACC_USB_DP"), ("P1", "/ACC_USB_DN")],
-                                   [("/USBC_DP", "/USBC_CONN_DP"), ("/USBC_DN", "/USBC_CONN_DN")]), usb),
+                                   [("/USBC_DP", "/misc/USB_LINK_DP"), ("/USBC_DN", "/misc/USB_LINK_DN")]), usb),
     ("sdio", "SDIO, U1 to series part to U2", lambda: missing(["U1", "U2"], on=SDIO_ON, parts=[(n, C5[n]) for n in SDIO]), sdio),
     ("crystal", "40 MHz crystal", lambda: missing(["U1", "Y1"], ["U1.99", "U1.100"],
                                                   [("U1", "/p4-core/XTAL_P"), ("U1", "/p4-core/XTAL_N"),

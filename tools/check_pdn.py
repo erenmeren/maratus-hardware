@@ -16,8 +16,8 @@ figures; INFO has no limit from a data sheet.
 P3: the P4's rails fed by tracks (TRACK_FED), seen from each of their P4 pins. Each capacitor counts
 with the copper between its pad and the pin, found along the net's tracks and vias (the path of least inductance):
 a track is a strip over a plane (Hammerstad's air microstrip, L = Z0 / c), a via a wire against a return via 1 mm off.
-Two cases: the return current on the nearest plane, and on the nearest ground plane for B.Cu tracks too (In3.Cu), since
-the plane next to B.Cu (In4.Cu) is a supply plane. A track on In2.Cu counts as a strip over the nearer of its two
+Both B.Cu return estimates use the adjacent In6 ground plane in Rev C.
+A track on In2.Cu counts as a strip over the nearer of its two
 ground planes, which is on the high side. The P4's own return through its exposed pad is the same for every capacitor
 and left out. INFO: Espressif gives no current step for these rails.
 
@@ -56,7 +56,7 @@ MLCC = {"CL05B103KB5NNNC": (9.056e-9, 0.08139, 9.62e7), "CL05B104KO5NNNC": (8.05
         "CL10A475KO8NNNC": (3.1e-6, 0.00642, 3.79e6), "CL10A106KP8NNNC": (6.874e-6, 0.00454, 2.35e6),
         "CL21A106KAYNNNE": (7.774e-6, 0.00419, 2.08e6), "CL21A226MAQNNNE": (1.566e-5, 0.00357, 1.37e6),
         "CL05A475MP5NRNC": (2.698e-06, 0.00616, 4.53e+06)}
-VDD_HP = (0.99, 1.1)                    # V, lowest and typical: design-spec section 3 (P4 data sheet)
+VDD_HP = (0.99, 1.1)                    # V, lowest and typical: project reference for a P4 HP load step
 # The P4's rails fed by tracks and their volts: VDD_FLASH 3.3 V (LDO1, design-spec section 3), VDD_PSRAM 1.8 V (P4 data
 # sheet p.35 and p.88 Table 5-2), VDD_MIPI 2.5 V (LDO3, set in firmware: design-spec section 3)
 TRACK_FED = {"VDD_FLASH": 3.3, "VDD_PSRAM": 1.8, "VDD_MIPI": 2.5}
@@ -144,7 +144,7 @@ def track_fed(path, net):
             depth[name] = z
         z += float(t)
     over = {"F.Cu": (depth["In1.Cu"] - depth["F.Cu"],) * 2, "In2.Cu": (depth["In3.Cu"] - depth["In2.Cu"],) * 2,
-            "B.Cu": (depth["B.Cu"] - depth[SUPPLY], depth["B.Cu"] - depth["In3.Cu"])}
+            "B.Cu": (depth["B.Cu"] - depth["In6.Cu"], depth["B.Cu"] - depth["In6.Cu"])}
     key = lambda q: (round(q[0], 4), round(q[1], 4))
     segs, vias, adj = [], [], {}
 
@@ -282,12 +282,17 @@ def main():
     say()
 
     _, b33 = ct.buck(parts, "BUCK3V3_FB")           # the 3.3 V converter on this board, its lowest regulated output
-    v33_low = min(b33["vfb"][0], b33["psm"][0]) * (1 + one("3V3", "BUCK3V3_FB") * 0.99 / (one("BUCK3V3_FB") * 1.01))
+    v33_low = min(b33["vfb"][0], b33["psm"][0]) * (1 + one("3V3", "BUCK3V3_FB") * 0.999 / (one("BUCK3V3_FB") * 1.001))
+    if b33['name'] == 'TPS62130':
+        v33_low -= 100e-9 * one("3V3", "BUCK3V3_FB") * .999  # worst FB current at the low divider corner
     v33_src = {"TLV62569": "tlv62569 p.4", "TPS62130": "tps62130 p.5"}[b33["name"]]
     hp_amps = sum(next(c[2] for c in check_power.CASES if c[0] == "VDD_HP").values())
     cases = (("3V3", "P1", v33_low - max(ct.V33[0], ct.SUP_VIT), ct.C5_STEP,
               f"the C5 starting to transmit ({ct.C5_STEP * 1e3:.0f} mA, C5 data sheet p.33) from the lowest regulated {v33_low:.3f} V down to "
-              f"{max(ct.V33[0], ct.SUP_VIT):g} V ({v33_src}, C5 p.32, tps3839 p.7)", True),
+              f"{max(ct.V33[0], ct.SUP_VIT):g} V ({v33_src}, C5 p.32, TLV803EA29)", True),
+             ("3V3", "PHY", v33_low - 3.135, ct.C5_STEP,
+              "the same C5 step with IP101GRI on the shared rail. R01 table 10 requires 3.135 V at the PHY. "
+              "This capacitor-only budget excludes copper and ground drop", True),
              ("VDD_HP", "P2", VDD_HP[1] - VDD_HP[0], hp_amps,
               f"the whole ASSUMED {hp_amps:.2f} A of the core as one step (tools/check_power.py) from the typical {VDD_HP[1]} V down to "
               f"{VDD_HP[0]} V; the converter's own error is not counted", False))

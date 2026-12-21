@@ -33,16 +33,16 @@ import check_power  # noqa: E402
 
 ROOT, OUT, SOLVER, LAYERS = check_power.ROOT, check_power.OUT, check_power.SOLVER, check_power.LAYERS
 K_CU, K_FR4 = 390.0, 0.3    # W/(m K): copper; FR-4 in the plane (typical figures, not the fabricator's)
-BOARD_T = 1.14              # mm, finished (JLC06121H-3313: 1.1384 by JLCPCB's order page; 1.16 on four layers)
+BOARD_T = 1.20              # mm, nominal Rev C finished board. Thin-plate approximation.
 H = 5.0                     # W/(m2 K) from each face to the air inside: ASSUMED, still air in a closed housing
 STEP = 0.25                 # mm
 
-SPEC = "design-spec section 3"
+SPEC = "Illustrative 0.65 A case"
 # part -> (watts, where the figure comes from). ASSUMED marks a guess.
 POWER = {
     "U1": (0.50, "ASSUMED: the P4 under load; its data sheet's idle figure is 15 to 56 mA at 3.3 V"),
     "U2": (0.30, "ASSUMED mean of the C5 module; 403 mA at 3.3 V only while it transmits"),
-    "U7": (0.15, "IP101G data sheet p.7, about 150 mW (design-spec section 11)"),
+    "U7": (0.15, "IP101G data sheet p.7, about 150 mW"),
     "U13": (0.145, f"{SPEC}: 2.15 W typical through the 3.3 V converter at about 93 % (tps62130 p.20, ESTIMATE); all but the coil's share in the chip"),
     "L101": (0.016, "as U13: the coil's DC loss, 0.65 A in 38.7 mOhm (coilcraft_xal4020.pdf p.1); its core loss is not known"),
     "U8": (0.09, "backlight boost: 0.74 W of LEDs (18.6 V, 40 mA) at an ASSUMED 80 %, 0.19 W lost, about half in the chip"),
@@ -189,7 +189,20 @@ def run(geom, report, png):
     power = np.zeros((ny, nx))
     cells = lambda box: (slice(max(0, int((box[1] - y0) / h)), min(ny, math.ceil((box[3] - y0) / h))),
                          slice(max(0, int((box[0] - x0) / h)), min(nx, math.ceil((box[2] - x0) / h))))
-    heat = POWER
+    heat = POWER.copy()
+    if geom.get("stress"):
+        # Simultaneous sustained dissipation assumptions. A thermal sensitivity
+        # case, not chip power limits or a claim about TX duty or available power.
+        heat.update({
+            "U1": (.90, "ASSUMED sustained P4 dissipation at high load"),
+            "U2": (.75, "ASSUMED average C5 dissipation during repeated transmissions"),
+            "U3": (.05, "ASSUMED external flash activity"),
+            "U7": (.198, "3.3 V at assumed 60 mA"),
+            "U4": (.10, "0.90 W out, assumed 90% efficiency"),
+            "U6": (.10, "1 A through Core TPS2121 at assumed 100 mOhm"),
+            "L101": (.0387, "DCR at 1 A, core loss omitted"),
+            "U13": (3.3*(1/.90-1)-.0387, "1 A at 3.3 V and assumed 90% efficiency, excluding L101"),
+        })
     missing = [r for r in heat if r not in geom["parts"]]
     for ref, (watts, _) in heat.items():
         if ref in geom["parts"]:
@@ -214,7 +227,7 @@ def run(geom, report, png):
             continue
         say(f"INFO      {ref:6s} {watts:.2f} W: {t[cells(geom['parts'][ref])].max():5.1f} K under it   ({why})")
     for ref in WATCH:
-        if ref in geom["parts"]:
+        if ref not in heat and ref in geom["parts"]:
             s = t[cells(geom["parts"][ref])]
             say(f"INFO      {ref:6s} no heat of its own: {s.max():5.1f} K under it")
     say()
@@ -242,6 +255,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("board", nargs="?", default=str(ROOT / "hardware" / "core" / "maratus-core.kicad_pcb"))
     ap.add_argument("--report")
+    ap.add_argument("--stress", action="store_true", help="higher sustained heating scenario")
     ap.add_argument("--png")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--housing", metavar="BOARD_W[,PANEL_W]", help="only the housing estimate, for these watts")
@@ -265,9 +279,11 @@ def main():
     board = pathlib.Path(args.board).resolve()
     OUT.mkdir(parents=True, exist_ok=True)
     geom = extract(board)
+    geom["stress"] = args.stress
     geom.update(board=str(board.relative_to(ROOT) if board.is_relative_to(ROOT) else board.name), date=datetime.datetime.fromtimestamp(board.stat().st_mtime).strftime("%Y-%m-%d %H:%M"))
-    (OUT / "thermal-geom.json").write_text(json.dumps(geom))
-    cmd = [str(SOLVER), __file__, "--solve", str(OUT / "thermal-geom.json")]
+    cache = OUT / ("thermal-stress-geom.json" if args.stress else "thermal-geom.json")
+    cache.write_text(json.dumps(geom))
+    cmd = [str(SOLVER), __file__, "--solve", str(cache)]
     cmd += ["--report", args.report] if args.report else []
     cmd += ["--png", args.png] if args.png else []
     return subprocess.run(cmd).returncode

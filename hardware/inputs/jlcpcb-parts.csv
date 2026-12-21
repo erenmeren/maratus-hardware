@@ -40,14 +40,14 @@ Value,Footprint,JLCPCB part,Manufacturer,MPN,Library,Unit price USD,Checked,Note
 200k 1%,Resistor_SMD:R_0402_1005Metric,C25764,UNI-ROYAL,0402WGF2003TCE,Basic,0.0013,2026-11-13,
 316k 1%,Resistor_SMD:R_0402_1005Metric,C25777,UNI-ROYAL,0402WGF3163TCE,Extended,0.0013,2026-12-14,"U13's feedback divider. 124,344 in stock on the day"
 499k 1%,Resistor_SMD:R_0402_1005Metric,C137971,YAGEO,RC0402FR-07499KL,Extended,0.0038,2026-11-13,
-5.1R 1%,Resistor_SMD:R_0603_1608Metric,C25197,UNI-ROYAL,0603WAF510KT5E,Basic,0.003,2026-12-12,backlight sense resistor R409 since the Startek panel
+5.62R 1%,Resistor_SMD:R_0603_1608Metric,C407516,UNI-ROYAL,0603WAF562KT5E,,,2026-12-21,Backlight sense resistor R409
 SMAJ5.0CA,Diode_SMD:D_SMA,C91198,Vishay,SMAJ5.0CA-E3/61,Extended,0.1293,2026-11-13,
 MBR0540,Diode_SMD:D_SOD-123,C21353,onsemi,MBR0540T1G,Extended,0.0576,2026-11-13,
 TPD4E05U06DQA,maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm,C138714,Texas Instruments,TPD4E05U06DQAR,Extended,0.1041,2026-12-14,"D501, D602, D603; footprint drawn to TI's DQA0010A land pattern since 2026-12-14. 11,934 in stock on the day (26 on 2026-11-13)"
 TPD4E02B04DQA,maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm,C106794,Texas Instruments,TPD4E02B04DQAR,Extended,0.2858,2026-12-14,"Ethernet ESD at the rear contacts (D604, D605). 114,066 in stock on the day"
 BAT54S,Package_TO_SOT_SMD:SOT-23,C19726,onsemi,BAT54SLT1G,Extended,0.0231,2026-11-13,
 USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,STMicroelectronics,USBLC6-2SC6,Extended,0.1568,2026-11-13,
-USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,GCT,USB4105-GF-A,Extended,1.0209,2026-11-13,
+USB4105-GF-A,maratus:USB4105_GF_A_R024,C3020560,GCT,USB4105-GF-A,Extended,1.0209,2026-11-13,
 FH34SRJ-20S-0.5SH(50),maratus:Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal,C2802370,Hirose,FH34SRJ-20S-0.5SH(50),Extended,0.2833,2026-12-12,1711 in stock on the day; top and bottom contact
 2.2uH XAL4020-222ME,Inductor_SMD:L_Coilcraft_XAL4020-XXX,C3151182,Coilcraft,XAL4020-222MEC,Extended,2.2103,2026-11-13,the same part with another packaging suffix
 2.2uH WPN252010U2R2MT,Inductor_SMD:L_1008_2520Metric,C279871,Sunlord,WPN252010U2R2MT,Extended,0.056,2026-11-13,
@@ -77,18 +77,20 @@ PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066
 31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
 10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
 3.40k 0.1%,Resistor_SMD:R_0402_1005Metric,C1704777,Vishay,MCS04020D3401BE100,,,2026-12-20,Verify JLC stock before release
-TLV803EA30DBZR,Package_TO_SOT_SMD:SOT-23,C5218924,Texas Instruments,TLV803EA30DBZR,,,2026-12-20,Verify JLC stock before release
+TLV803EA29DBZR,Package_TO_SOT_SMD:SOT-23,C1852114,Texas Instruments,TLV803EA29DBZR,,,2026-12-20,Verify JLC stock before release
 TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,C33002,Texas Instruments,TPS3700DDCR,,,2026-12-20,Verify JLC stock before release
 TS3USB31ERSER,maratus:TI_RSE0008A,C967436,Texas Instruments,TS3USB31ERSER,,,2026-12-20,Verify JLC stock before release
 4.7uF 16V,Capacitor_SMD:C_0805_2012Metric,C1746,Samsung,CL21A475KOFNNNE,,,2026-12-20,Dock input
 TPD2E2U06DRLR,Package_TO_SOT_SMD:SOT-553,C1972959,Texas Instruments,TPD2E2U06DRLR,,,2026-12-20,CC protection
 1M,Resistor_SMD:R_0402_1005Metric,C26083,UNI-ROYAL,0402WGF1004TCE,,,2026-12-20,Chassis bleed
 1nF 2kV,Capacitor_SMD:C_1206_3216Metric,C23631,Yageo,CC1206KKX7RDBB102,,,2026-12-20,Shield coupling
-STUSB4500LQTR,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm,C506650,STMicroelectronics,STUSB4500LQTR,,,2026-12-20,5 V L variant. Verify supply before release
-TPS2552DBVR,Package_TO_SOT_SMD:SOT-23-6,C46506,Texas Instruments,TPS2552DBVR,,,2026-12-20,Active-low auto-retry without QOD
 20k 1%,Resistor_SMD:R_0402_1005Metric,C25765,UNI-ROYAL,0402WGF2002TCE,,,2026-12-20,Current limit
 AO3401A,Package_TO_SOT_SMD:SOT-23,C15127,Alpha and Omega,AO3401A,,,2026-12-20,P-channel
 7499010121A,maratus:RJ45_Wuerth_7499010121A_Edge,,Wurth Elektronik,7499010121A,,,,Hand-fit shielded non-PoE jack
 B8B-PH-K-S,Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,,JST,B8B-PH-K-S(LF)(SN),,,,Hand-fit vertical PH header
 BWCD-L5.0W2.0H2.5,maratus:BWCD_L5_Pogo,,BAT Wireless,BWCD-L5.0W2.0H2.5,,,,Fit 14 contacts in alignment jig. C2826549
 8 wire tail,maratus:Dock_Wires,,JST,PHR-8,,,,Hand fit eight wires and crimp housing. See wiring table
+TUSB320LAIRWBR,maratus:TI_RWB0012A,C132554,Texas Instruments,TUSB320LAIRWBR,,,2026-12-21,GPIO OUT1 low for 1.5 A and 3 A
+BQ24392RSER,Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm,C128408,Texas Instruments,BQ24392RSER,,,2026-12-21,BC1.2 detection
+TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,C404027,Texas Instruments,TLV75533PDBVR,,,2026-12-21,Logic supply
+TPS259531DSGR,maratus:TI_DSG0008A,C2155674,Texas Instruments,TPS259531DSGR,,,2026-12-21,Check stock and stencil before purchase

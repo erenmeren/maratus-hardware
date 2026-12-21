@@ -1,0 +1,88 @@
+Static corners at initial resistor tolerance, unspecified effects omitted
+U6 OVP rising   5.5730..6.0942 V
+U6 OVP falling  5.4626..6.0388 V
+U15 isolate release  4.0686..4.1668 V
+U15 disconnect       3.9762..4.1256 V
+U13 PWM, Vin >= Vo+1V  3.2354..3.3707 V
+U13 PSM spec, C=22uF   3.2190..3.4038 V
+U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor  3.2110..3.4122 V
+U10/U16 falling 2.8714..2.9886 V, max release 3.0334 V
+U6 IN2 -> IN1 nominal 4.604 V, ideal ST, assumed ±40mV comparison 4.277..4.973 V
+U6 IN1 -> IN2 nominal 3.995 V, ideal ST, assumed ±40mV comparison 3.692..4.336 V
+R409 initial nominal at 100% duty 36.30 mA. Previous 5.1 ohm would allow 43.57 mA.
+Stress at +60 K and -200ppm/K TCR, ignoring other errors 40.02 mA. Measure at temperature.
+LED current at full duty 33.12..39.54 mA (TA >= 25 C)
+Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
+Dock USB-C 1.5 / 3 A. TPS2553 IOS curve per path (A) 0.60083 0.66476 0.7375
+Combined limit 1.2017..1.4750 A, plus 5 mA housekeeping budget. Headroom to 1.5 A 19.99 mA.
+3V3 stress allocation in A. Measured system load is unknown.
+{'P4 incl HP input': 0.43, 'C5 TX': 0.403, 'PHY': 0.06, 'BL': 0.31, 'panel': 0.03, '1V8': 0.005, 'flash/other': 0.05} total 1.288
+5V_SYS required A at 90% buck efficiency, 150 mA buzzer, V_ACC off
+4.10 V  1.3019 A  margin to combined min -100.2 mA
+4.40 V  1.2233 A  margin to combined min -21.7 mA
+4.60 V  1.1767 A  margin to combined min +25.0 mA
+4.80 V  1.1339 A  margin to combined min +67.8 mA
+5.00 V  1.0945 A  margin to combined min +107.1 mA
+At 1.11 A example only, without current limiting, largest share allowed at IOSmin 54.1%. One contact cannot carry the full assumed load.
+Independent steady-state limit curves omit inrush, transient overshoot, overload and fault recovery.
+OFF unattached
+OFF Type-C default / SDP
+OFF open D+/D-
+ON  Type-C 1.5 A
+ON  Type-C 3 A
+ON  DCP / CDP
+ON  Apple / TomTom pattern, validate rated current separately
+OFF permission absent
+3V3 radio sensitivity. ΔI=403 mA hypothetical rectangular deficit. TI models are in buck.txt.
+Effective µF  ESR mΩ  delay µs  Vmin  mV above reset / ESP / PHY at worst initial PSM voltage
+          33      25         2  3.1845 195.85 184.45 49.45
+          33      25         5  3.1478 159.22 147.82 12.82
+          33      25        10  3.0868 98.16 86.76 -48.24
+          33      25        15  3.0257 37.1 25.7 -109.3
+          33      25        20  2.9646 -23.96 -35.36 -170.36
+          50      25         2  3.1928 204.16 192.76 57.76
+          50      25         5  3.1686 179.98 168.58 33.58
+          50      25        10  3.1283 139.68 128.28 -6.72
+          50      25        15  3.0880 99.38 87.98 -47.02
+          50      25        20  3.0477 59.08 47.68 -87.32
+          66      25         2  3.1967 208.07 196.67 61.67
+          66      25         5  3.1784 189.75 178.35 43.35
+          66      25        10  3.1478 159.22 147.82 12.82
+          66      25        15  3.1173 128.69 117.29 -17.71
+          66      25        20  3.0868 98.16 86.76 -48.24
+Stress points below respective limits, not probabilities 3 3 24
+Voltage at a device can be lower due to copper, GND bounce, ESL and simultaneous loads.
+Provided example 3.15 V. Worst reset headroom B +8.4 mV, C +161.4 mV. PHY +15.0 mV.
+Provided example 3.08 V. Worst reset headroom B -61.6 mV, C +91.4 mV. PHY -55.0 mV.
+Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating
+U6 TPS2121 1 A ohmic 0.100 W  +7.2 K
+U6 TPS2121 1.8 A ohmic 0.324 W  +23.5 K
+U6 TPS2121 2 A ohmic 0.400 W  +29.0 K
+Dock U6 TPS259531 1 A ohmic 0.053 W  +3.5 K
+Dock U6 TPS259531 1.2 A ohmic 0.076 W  +5.0 K
+Dock U6 TPS259531 1.475 A ohmic 0.115 W  +7.6 K
+Dock U2 or U3 TPS2553 0.555 A ohmic 0.042 W  +7.6 K
+Dock U2 or U3 TPS2553 0.6 A ohmic 0.049 W  +8.9 K
+Dock U2 or U3 TPS2553 0.738 A ohmic 0.074 W  +13.4 K
+U13 3V3 @2A 85% efficiency scenario 1.165 W  +52.4 K
+U13 3V3 @2A 90% efficiency scenario 0.733 W  +33.0 K
+U13 3V3 @2A 95% efficiency scenario 0.347 W  +15.6 K
+U8 BL @40mA 85% efficiency scenario 0.131 W  +34.6 K
+U8 BL @40mA 90% efficiency scenario 0.083 W  +21.8 K
+U8 BL @40mA 95% efficiency scenario 0.039 W  +10.3 K
+Power-path example: 5V at dock, 150mOhm common loss incl cables/return & PCB,
+50mOhm per harness/contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.
+1 A  VIN 4.705 V  5V_SYS 4.605 V, I3V3 if 90% efficient and no direct loads 1.256 A
+1.11 A  VIN 4.672 V  5V_SYS 4.561 V, I3V3 if 90% efficient and no direct loads 1.381 A
+1.2 A  VIN 4.645 V  5V_SYS 4.525 V, I3V3 if 90% efficient and no direct loads 1.481 A
+ngspice switch-off scenario. Vmin at 5V_SYS, pre-step 4.60 V, ESR=20mOhm
+Ceff(uF)  I(A)   gap5us    gap10us   gap20us
+      22   1.0   4.3527   4.1254   3.6709
+      22   1.8   4.1548   3.7457   2.9276
+      22   2.0   4.1054   3.6508   2.7417
+      33   1.0   4.4285   4.2769   3.9739
+      33   1.8   4.2912   4.0185   3.4730
+      33   2.0   4.2569   3.9539   3.3478
+      66   1.0   4.5042   4.4285   4.2770
+      66   1.8   4.4276   4.2912   4.0185
+      66   2.0   4.4085   4.2569   3.9539

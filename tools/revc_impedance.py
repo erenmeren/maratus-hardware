@@ -1,4 +1,4 @@
-"""Quasi-static estimate for straight Rev B cross sections, dimensions in mm.
+"""Quasi-static estimate for straight Rev C cross sections, dimensions in mm.
 
 Run with numpy and scipy. The odd-mode symmetry plane is grounded. For a
 single line the centre plane is insulating. Solve the electrostatic problem
