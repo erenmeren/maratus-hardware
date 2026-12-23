@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 out=reports/rev-e
-for item in revision keying mesh checks handoff dfm factory pinmap fpc netlist layout negative profile power panel hotplug \
+for item in revision keying insertion mesh checks handoff dfm factory pinmap fpc netlist layout negative profile power panel hotplug \
     scope-selftest timing-selftest sections copper flash dock-paths impedance thermal thermal-stress housing \
     transient pdn em buck waveforms model-inputs mechanical; do
     test -s "$out/$item.txt" && ! grep -Eq '^FAILED|^FAIL ' "$out/$item.txt" || {

@@ -44,8 +44,11 @@ SPEC = "Rev E stress case at 5 V, including a separate accessory scenario"
 CASES = [
     ("VIN", ["P1"], {"U6": 1.78}, f"{SPEC}: 5V_SYS budget at the accessory switch's highest limit"),
     ("VBUS", ["J1"], {"U6": 1.78}, f"{SPEC}: the same budget from the USB-C port"),
-    ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U9": 0.638, "R703": 0.15},
-     f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer"),
+    ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U9": 0.638, "U19": 0.15},
+     f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, "
+     "U19 at -6 dB: the firmware's limit while V_ACC is on or on a Dock"),
+    ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U19": 0.50},
+     "V_ACC off, U19's peak at full level into 6.8 ohm (efficiency 0.88 assumed)"),
     ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
     ("V_ACC", ["U9"], {"J4": 0.638}, "the light line at the TPS2553's highest limit"),
     ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050},

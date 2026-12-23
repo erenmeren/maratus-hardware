@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconstruct Rev E2 Gerber copper independently of the PCB editor.
+"""Reconstruct Rev E4 Gerber copper independently of the PCB editor.
 
 Run after reve_package.py. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
 Only positive KiCad plots, through barrels and IPC-D-356A CUST 0 are supported.
@@ -22,8 +22,8 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e2'
-JOBS = {'core': (8, 234, 0), 'dock-base': (4, 32, 16), 'dock-contact': (2, 0, 0)}
+KIT = FAB / 'rev-e4'
+JOBS = {'core': (8, 231, 0), 'dock-base': (4, 32, 16), 'dock-contact': (2, 0, 0)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -220,9 +220,6 @@ def schematic(board, points):
                     for net in ET.parse(xml).findall('nets/net') for pad in net.findall('node')}
     aliases = {s.split()[1][5:]:s.split(maxsplit=2)[2].strip().upper()
                for s in points if s.startswith('P  NNAME')}
-    # Same Sky CMT-8504-100-SMT-TR drawing, p. 2, two isolated dummy pads.
-    if board == 'core':
-        expected.update({('BZ701','3'): 'N/C', ('BZ701','4'): 'N/C'})
     seen = set()
     for row in points:
         if not row.startswith(('317', '327')) or row[20:26].strip() == 'VIA':
@@ -233,8 +230,7 @@ def schematic(board, points):
         require(full == expected.get(key), (board, key, full, expected.get(key)))
         seen.add(key)
     require(seen == set(expected), (board, 'missing pins', expected.keys() - seen))
-    print(f'PASS {board} / {len(seen)} unique pad identifiers checked against '
-          'schematic and documented mechanical pads.')
+    print(f'PASS {board} / {len(seen)} unique pad identifiers checked against schematic.')
 
 
 def inspect(board, folder, pin_table):
@@ -295,7 +291,7 @@ def build(folder):
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e2-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e4-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name
@@ -314,7 +310,7 @@ if __name__ == '__main__':
                     (KIT,'SHA256SUMS')]:
         subprocess.run(['sha256sum','--quiet','-c',f], cwd=root, check=True)
     require((ROOT/'reports/rev-e/FABRICATION.md').read_bytes() == (KIT/'FABRICATION.md').read_bytes(),
-            'Refresh the E2 release before running CAM tests')
+            'Refresh the E4 release before running CAM tests')
     with TemporaryDirectory(dir=FAB) as tmp:
         work = Path(tmp)/'pilot'
         work.mkdir()

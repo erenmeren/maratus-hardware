@@ -1,5 +1,5 @@
 Layout check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-23 07:10; run 2026-12-23 07:12; zone fills as saved in the file
+File date 2026-12-23 21:48; run 2026-12-23 21:51; zone fills as saved in the file
 Stack-up: JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In6.Cu (GND), 0.0994 mm; In2.Cu between In1.Cu and In3.Cu (GND);
                 50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; on In2.Cu 0.1080 mm, 0.1384/0.2080
                 mm, 0.1000/0.2080 mm
@@ -11,9 +11,9 @@ PASS      G6  unlisted tracks on In2.Cu: none (limit none, source project: the i
                 lines)
 PASS      G7  unlisted copper on a fast net: at most 0.00 mm on a net (limit 1.0 mm a net, source project: the fast nets are drawn by script and
                 locked)
-INFO      G6  other scripted nets on In2.Cu, nearest fast line there: /LIGHT_DATA 6.3 mm (1.68 mm from /ETH_RX_N); /p4-core/FB_DCDC 4.0 mm (0.55 mm
-                from /SDIO_D2); VDD_FLASH 27.9 mm (1.02 mm from /DSI_CLK_N); VDD_HP 13.1 mm (1.51 mm from /SDIO_D3); VDD_PSRAM 20.2 mm (0.90 mm from
-                /ETH_RX_N)
+INFO      G6  other scripted nets on In2.Cu, nearest fast line there: /AUDIO_BCLK 6.5 mm (17.24 mm from /DSI_CLK_N); /AUDIO_LRCLK 7.6 mm (17.42 mm
+                from /DSI_CLK_N); /LIGHT_DATA 6.3 mm (1.68 mm from /ETH_RX_N); /p4-core/FB_DCDC 4.0 mm (0.55 mm from /SDIO_D2); VDD_FLASH 27.9 mm
+                (1.02 mm from /DSI_CLK_N); VDD_HP 13.1 mm (1.51 mm from /SDIO_D3); VDD_PSRAM 20.2 mm (0.90 mm from /ETH_RX_N)
 PASS      G2  GND zone on In1.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G2  GND zone on In3.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G2  GND zone on In6.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
@@ -63,8 +63,8 @@ PASS      G5  /USBC_DP reference copper (mm): F over GND 3.3 (limit gap 0.5 mm; 
 PASS      G5  /USBC_DN reference copper (mm): F over GND 2.7 (limit gap 0.5 mm; GND only, source Espressif, brief)
 PASS      G5  /misc/USB_LINK_DP reference copper (mm): F over GND 29.5 (limit gap 0.5 mm; GND only, source Espressif, brief)
 PASS      G5  /misc/USB_LINK_DN reference copper (mm): F over GND 28.8 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /USBC_CONN_DP reference copper (mm): F over GND 15.6 (limit gap 0.5 mm; GND only, source Espressif, brief)
-PASS      G5  /USBC_CONN_DN reference copper (mm): F over GND 17.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /USBC_CONN_DP reference copper (mm): F over GND 17.0 (limit gap 0.5 mm; GND only, source Espressif, brief)
+PASS      G5  /USBC_CONN_DN reference copper (mm): F over GND 18.6 (limit gap 0.5 mm; GND only, source Espressif, brief)
 PASS      G5  /ACC_USB_DP reference copper (mm): F over GND 53.6, F over no copper 0.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
 INFO      G5  /ACC_USB_DP short gaps (antipads next to vias): 0.20 mm in all
 PASS      G5  /ACC_USB_DN reference copper (mm): F over GND 53.6, F over no copper 0.2 (limit gap 0.5 mm; GND only, source Espressif, brief)
@@ -181,8 +181,8 @@ PASS      D5  /DSI_D1_N spacing: to other pairs 0.242 mm (/DSI_D0_P on In2.Cu ne
   /USBC_DN                 U1.52 to R702.2             3.34    132  F 3.3                         0  0.1356
   /misc/USB_LINK_DP        R701.1 to U14.3            29.86   1176  F 29.9                        0  0.1356
   /misc/USB_LINK_DN        R702.1 to U14.5            29.17   1149  F 29.2                        0  0.1356
-  /USBC_CONN_DP            U14.2 to J1.A6             19.94    785  F 19.9                        0  0.1356 0.1000
-  /USBC_CONN_DN            U14.6 to J1.A7             20.59    811  F 20.4                        0  0.1356 0.1000
+  /USBC_CONN_DP            U14.2 to J1.A6             21.33    840  F 21.3                        0  0.1356 0.1000
+  /USBC_CONN_DN            U14.6 to J1.A7             21.98    865  F 21.8                        0  0.1356 0.1000
   /ACC_USB_DP              U1.50 to P1.a8             56.16   2211  F 55.4                        0  0.1356
   /ACC_USB_DN              U1.49 to P1.a9             56.16   2211  F 55.4                        0  0.1356
 PASS      U1  /USBC_DP width and gap: 100 % at width, 90 % side by side, 69 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384 and
@@ -193,9 +193,9 @@ PASS      U1  /misc/USB_LINK_DP width and gap: 100 % at width, 95 % side by side
                 (0.1384 and 0.208 mm on In2.Cu), source Rev E nominal geometry, check_impedance and revd_impedance)
 PASS      U1  /misc/USB_LINK_DN width and gap: 100 % at width, 96 % side by side, 93 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm
                 (0.1384 and 0.208 mm on In2.Cu), source Rev E nominal geometry, check_impedance and revd_impedance)
-PASS      U1  /USBC_CONN_DP width and gap: 92 % at width, 38 % side by side, 34 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /USBC_CONN_DP width and gap: 92 % at width, 35 % side by side, 31 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.208 mm on In2.Cu), source Rev E nominal geometry, check_impedance and revd_impedance)
-PASS      U1  /USBC_CONN_DN width and gap: 96 % at width, 37 % side by side, 33 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
+PASS      U1  /USBC_CONN_DN width and gap: 96 % at width, 35 % side by side, 30 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.208 mm on In2.Cu), source Rev E nominal geometry, check_impedance and revd_impedance)
 PASS      U1  /ACC_USB_DP width and gap: 100 % at width, 94 % side by side, 85 % at gap (limit >= 90 % at 0.1356 mm +/-0.002, gap 0.1501 mm (0.1384
                 and 0.208 mm on In2.Cu), source Rev E nominal geometry, check_impedance and revd_impedance)
@@ -217,9 +217,9 @@ INFO      U4  /ACC_USB_DP P1.a8 to its first clamp: D603.2, 2.74 mm of copper, 0
                 here), source project judgement: owner's item 4 of 2026-12-14, the clamps at the contacts)
 INFO      U4  /ACC_USB_DN P1.a9 to its first clamp: D603.1, 2.74 mm of copper, 0 vias (limit 5.0 mm, no via before the clamp (judged for E4; INFO
                 here), source project judgement: owner's item 4 of 2026-12-14, the clamps at the contacts)
-PASS      U5  service USB A: pad centre paths 53.760/53.104 mm, skew 25.8 mil, excludes package delay and series components (limit 50 mil, source
+PASS      U5  service USB A: pad centre paths 55.150/54.494 mm, skew 25.8 mil, excludes package delay and series components (limit 50 mil, source
                 project, evaluate both plug directions)
-PASS      U5  service USB B: pad centre paths 51.301/51.955 mm, skew 25.8 mil, excludes package delay and series components (limit 50 mil, source
+PASS      U5  service USB B: pad centre paths 52.691/53.345 mm, skew 25.8 mil, excludes package delay and series components (limit 50 mil, source
                 project, evaluate both plug directions)
 
 == SDIO, U1 to series part to U2

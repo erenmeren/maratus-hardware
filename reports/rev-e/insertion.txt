@@ -1,0 +1,1 @@
+PASS 82 positions, largest overlap 0.000 mm3. Not covered: print tolerance, the antenna cable, the hand.

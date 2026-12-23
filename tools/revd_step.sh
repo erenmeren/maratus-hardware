@@ -15,6 +15,8 @@ for board in core dock-base dock-contact; do
     sed -i 's/[[:blank:]]*$//' "$dest"
 done
 "$cad" tools/revd_mechanics.py > out/revd/mechlog
+"$cad" tools/check_insertion.py > reports/rev-e/insertion.txt
+cat reports/rev-e/insertion.txt
 "$cad" tools/reve_keying.py > reports/rev-e/keying.txt
 cat reports/rev-e/keying.txt
 # Keep the unversioned CAD viewing directory in sync with the printable kit.

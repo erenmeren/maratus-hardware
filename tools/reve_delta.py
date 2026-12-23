@@ -1,4 +1,4 @@
-"""Optional comparison to the parent design, requires Rev E1 in the local Git history."""
+"""Optional comparison to the parent design, requires Core E2 in the local Git history."""
 from collections import Counter
 from pathlib import Path
 import subprocess
@@ -6,9 +6,14 @@ from tempfile import TemporaryDirectory
 
 from reve_checks import ROOT, board, k, require
 
-BASE = 'a96512709f38ed30de78e5fab7f2f4e734251b7c'
-LIGHT = {'J4', 'U18', 'R710', 'R711', 'C705', 'C706', 'C707'}
-RENAMED = {'/p4-core/TP_GPIO33': '/LIGHT_DATA'}      # E1's spare GPIO, now the light line's data
+BASE = '71c69bbeebcc78320499dabb363b20dd2e34e64f'
+MOVED = {'LOGO1', 'SW701', 'D703', 'D101', 'J1', 'H2'}       # the key 3.7 mm further in, symmetric holes, USB-C level with the body
+GONE = {'H5', 'BZ701', 'C701', 'D702', 'Q701', 'R703', 'R704', 'R705'}     # a screw hole, the buzzer with its driver
+ADDED = {'U19', 'C708', 'C709', 'LS701'}            # amplifier and speaker
+REWIRED = {('U1', '5'), ('U1', '6'), ('U1', '7'), ('U1', '8')}
+NETS = {'GND', 'VBUS', '5V_SYS', '/AUDIO_DIN', '/AUDIO_SD_N', '/AUDIO_LRCLK', '/AUDIO_BCLK', '/misc/SPK_P', '/misc/SPK_N',
+        '/BUZZER_PWM', '/misc/BUZZER_P', '/misc/BUZZER_N', '/misc/BUZZER_GATE', '/SERVICE_BTN_N', '/C5_BOOT', '/C5_U0TXD', '/C5_U0RXD', '/ETH_MDIO', '/ETH_PHY_RST_N',
+        '/USBC_CONN_DP', '/USBC_CONN_DN', '/power/USBC_CC1', '/power/USBC_CC2'}
 
 
 def footprints(b):
@@ -18,12 +23,12 @@ def footprints(b):
 
 
 def pinmap(b):
-    return Counter((f.GetReference(), p.GetNumber(), RENAMED.get(p.GetNetname(), p.GetNetname()))
+    return Counter((f.GetReference(), p.GetNumber(), p.GetNetname())
                    for f in b.GetFootprints() for p in f.Pads())
 
 
 def tracks(b):
-    return Counter((RENAMED.get(t.GetNetname(), t.GetNetname()), b.GetLayerName(t.GetLayer()), tuple(t.GetStart()), tuple(t.GetEnd()),
+    return Counter((t.GetNetname(), b.GetLayerName(t.GetLayer()), tuple(t.GetStart()), tuple(t.GetEnd()),
                     t.GetWidth(k.F_Cu) if isinstance(t, k.PCB_VIA) else t.GetWidth(),
                     t.GetDrillValue() if isinstance(t, k.PCB_VIA) else 0) for t in b.GetTracks())
 
@@ -38,23 +43,22 @@ def core():
         before.write_bytes(parent('core'))
         old, new = k.LoadBoard(str(before)), board('core')
     a, b = footprints(old), footprints(new)
-    delta = {r for r in a.keys() | b.keys() if a.get(r) != b.get(r)}
-    require(delta == LIGHT | {'TP219'} and a['TP219'][1:] == b['TP219'][1:], delta)
-    removed, added = pinmap(old) - pinmap(new), pinmap(new) - pinmap(old)
-    require(not removed and {r for r, _, _ in added} == LIGHT, (removed, added))
+    require({r for r in a.keys() | b.keys() if a.get(r) != b.get(r)} == MOVED | GONE | ADDED, 'footprints')
+    require(not GONE & b.keys() and not ADDED & a.keys(), 'parts')
+    for r in MOVED:
+        require(a[r][:2] == b[r][:2] and a[r][4:] == b[r][4:], r)      # only place and angle differ
+    kept = lambda b: Counter({q: n for q, n in pinmap(b).items() if q[0] not in GONE | ADDED and q[:2] not in REWIRED})
+    require(kept(old) == kept(new), 'pad nets')
     gone, drawn = tracks(old) - tracks(new), tracks(new) - tracks(old)
-    # U9 to TP103, 0.3 mm before and 0.5 mm now, is the only copper of E1 that changed
-    require(gone.total() == 2 and all(g[0] == 'V_ACC' and g[4] == 300000 and (*g[:4], 500000, g[5]) in drawn for g in gone), gone)
-    nets = {d[0] for d in drawn}
-    require(nets == {'GND', '3V3', 'V_ACC', '/LIGHT_DATA', '/misc/LIGHT_5V', '/misc/LIGHT_DOUT'}, nets)
-    print('PASS core. E1 parts, places and pad nets unchanged, TP_GPIO33 is now LIGHT_DATA. New parts', *sorted(LIGHT))
-    print('  Two V_ACC tracks widened from 0.3 to 0.5 mm, no other E1 track or via changed. New tracks and vias',
-          drawn.total() - 2, 'on', *sorted(nets))
+    require({t[0] for t in gone + drawn} == NETS, {t[0] for t in gone + drawn})
+    print('PASS core. Other E2 parts and pad nets unchanged. Moved', *sorted(MOVED), '. Outline without tabs')
+    print('  Removed', *sorted(GONE), '. Added', *sorted(ADDED), '. GPIO5 to 8 carry the audio lines')
+    print('  Tracks and vias removed', gone.total(), 'and new', drawn.total(), 'on', *sorted(NETS))
 
 
 if __name__ == '__main__':
-    print('Rev E1 baseline', BASE, 'compared with saved PCB files. Zone fills and graphics excluded.')
+    print('Core E2 baseline', BASE, 'compared with saved PCB files. Zone fills and graphics excluded.')
     core()
     for name in ('dock-base', 'dock-contact'):
         require(parent(name) == (ROOT / f'hardware/{name}/maratus-{name}.kicad_pcb').read_bytes(), name)
-        print(f'PASS {name}. The board file equals E1 byte for byte.')
+        print(f'PASS {name}. The board file equals E2 byte for byte.')

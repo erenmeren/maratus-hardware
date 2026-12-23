@@ -1,6 +1,6 @@
 # Maratus Rev E · Tasarım şartnamesi
 
-23 Aralık 2026 · KiCad 10 · Core kartı E2, Dock kartları E · Prototip için elektriksel ve mekanik hedefler
+23 Aralık 2026 · KiCad 10 · Core kartı E4, Dock kartları E · Prototip için elektriksel ve mekanik hedefler
 
 Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev haritasına](../hardware/inputs/rev-d-pin-functions.csv) ve [yerleşim ölçülerine](layout-brief.md) aittir. Sayısal varsayımlar [denetim raporunda](../reports/rev-e/README.md) ayrılmıştır. Rev B, Rev C, Rev D ve altı katmanlı sürüm belgeleri geçmiş revizyonlara aittir.
 
@@ -44,12 +44,22 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 - **Veri** GPIO33'ten çıkar. [SN74LVC1T45](reference/sn74lvc1t45.pdf) U18 seviyeyi 3,3 V'tan 5 V'a yükseltir, R710 470 Ω seridir. 5 V ile beslenen WS2812B türlerinin bir kısmı yüksek seviye için en az 3,5 V ister. V_ACC kapalıyken U18'in çıkışı yüksek empedanstadır ve P4 LED'leri veri hattından beslemez. R711 100 kΩ açılışta hattı düşük tutar. TP219 veri, TP103 5 V, TP502 GND ölçüm noktasıdır.
 - LED'ler tek tek programlanır. 50 LED tam beyazda yaklaşık 1,8 A ister. U9 ve kaynak bunu veremez. Yazılım LED'lerin toplam akımını sınırlamalıdır. Dock'taki sınır [aşağıda](#dock-uygulama-örneği).
 
+### Hoparlör
+
+- **LS701** [FUET FS-1340](reference/fuet_fs-1340.pdf), 13 × 13 × 4 mm, 8 Ω, anma gücü 1,0 W, en çok 1,5 W. Yüzeye lehimlenir. Konuşma ve melodi çalar. Rezonansı yaklaşık 1 kHz'tir, bunun altındaki bas zayıf kalır. Aynı pedlere oturan ikinci seçenek [Same Sky CMS-131304-SMT-TR](reference/cms-131304-smt-tr.pdf), anma gücü 0,7 W. O takılırsa sayısal seviye her durumda en çok −2 dB olmalıdır.
+- **U19** [MAX98357AETE+T](reference/max98357a.pdf) sayısal sesi (I2S) alır ve hoparlörü 5V_SYS'ten sürer. Ayrı bir ses çeviricisi gerekmez. GAIN_SLOT 5V_SYS'e bağlı, kazanç 6 dB. Tam seviyede çıkış yaklaşık 2,54 Vrms, 8 Ω'da 0,8 W olur. Kazanç toleransıyla da hoparlörün 1 W anma gücü aşılmaz.
+- **Yazılım.** Standart I2S, 16 bit, 16–48 kHz örnekleme. Yükselteç sol kanalı çalar. Önce saatleri başlatın, sonra GPIO6'yı yükseltin. Kapatırken önce sesi sıfıra indirip GPIO6'yı düşürün. GPIO6 boştayken U19 içindeki 100 kΩ direnç sesi kapalı tutar. 700 Hz altını yazılımda süzün, böylece hoparlör boşuna zorlanmaz.
+- **Akım.** Tam seviyede 5V_SYS'ten en çok 0,5 A tepe çekilir. Tam seviye yalnız Core kendi USB-C'sinden beslenirken ve V_ACC kapalıyken kullanılabilir. Dock'ta veya ışık çizgisi açıkken sayısal seviye en çok −6 dB olmalıdır. O zaman tepe 0,15 A'in altında kalır ve toplam yük U6'nın 2,00 A'lik en düşük sınırını [aşmaz](../reports/rev-e/transient.txt).
+- **Kayıtlar** için ek bellek gerekmez. ADPCM ile saniyesi yaklaşık 8 kB, MP3 ile 4 kB'tır. 16 MB flash içinde her 1 MB alan yaklaşık iki ile dört dakika konuşma tutar.
+- **Hava odası.** Hoparlörün arkasındaki hava, karttaki dört yarıktan gövdenin tabanındaki kapalı odaya geçer. Oda duvarının üstüne 0,5 mm kapalı gözenekli köpük konur. Ses önden çıkar ve alt kenardaki sol delik sırasına gider. Hoparlörün ön kenarına ve iki yanına yumuşak köpük konur. Köpük olmazsa kasanın içindeki hava sesin çoğunu yutar.
+
 ## P4 yazılım bağlantıları
 
 | Sinyal | GPIO | İlk açılış ve kullanım |
 |---|---|---|
 | Ekran | 2, 3 | BL PWM ve aktif düşük panel reseti. Reset sırasında ışığı kapatın. LDO3'ü 2,5 V yapın. TP204, 1,8 V ve 3,3 V hazırken paneli üretici sırasıyla başlatın |
-| Buzzer ve tuş | 6, 9 | Buzzer için kısa 4 kHz, %50 görev. Tuş aktif düşük |
+| Ses | 5, 6, 7, 8 | I2S DIN, yükselteç açma, LRCLK, BCLK. GPIO6 yüksekken ses açık, açılışta düşük. [Ayrıntı](#hoparlör) |
+| Tuş | 9 | Aktif düşük |
 | Aksesuar | 10/11, 12, 13, 14 | IO1/IO2, INT_N, PWR_EN, FLT_N. GPIO13 açılışta düşüktür. Dock'ta yalnız ışık çizgisi için ve aşağıdaki profille açılır |
 | Işık çizgisi | 33 | LED verisi, RMT ile (Espressif `led_strip`). 5 V için GPIO13. GPIO14 düşerse kapatın, kendiliğinden yeniden denemeyin |
 | Kaynak ve kimlik | 15, 16, 17 | ST, ACC_ID_ADC, VSYS_SENSE. 1 kΩ kimlik ve 10 kΩ çekme ile yaklaşık 0,30 V. VSYS için 200/100 kΩ bölücü ve 100 nF. ADC'leri kalibre edin |
@@ -66,7 +76,7 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 [revd_dock.h](../hardware/firmware-reference/revd_dock.h) mikrodenetleyici sürücüsü içermez. Güç ve temas durumunu doğrulayan uygulama, kaynak her değiştiğinde durumu sıfırlar ve her 1 ms'de bir ölçülmüş 5V_SYS ile örneği çağırır. Kimlik tek başına kaynak seçimini göstermez. Bilinmeyen kaynakta PWM, ses ve V_ACC kapalı kalır.
 
 - Başlangıç için 50 ms boyunca 4,4–5,5 V, çalışma sırasında 4,2 V altı veya 5,5 V üstünde durdurma uygulanır. Bu eşikler geçici proje tercihleridir. Bölücünün yaklaşık 6,7 ms zaman sabiti mikrosaniyelik olayları gizler.
-- Başlangıçta aydınlatma en çok %80, ses sırasında %20'dir. 5V_SYS en az 100 ms kesintisiz 4,65 V veya üzerinde kalırsa sınırlar %100 ve %40'a çıkar. 4,55 V altına düşünce düşük profile dönülür. Ses istenince önce PWM düşürülür, 10 ms beklenir. Ses bırakılınca aydınlatma her ms en fazla bir puan artar. Ses, akım ve LCD limitlerini ölçün. Kaynak değişimi ve hata halinde uygulama kendi yüklerini de kapatmalıdır.
+- Başlangıçta aydınlatma en çok %80, ses sırasında %20'dir. 5V_SYS en az 100 ms kesintisiz 4,65 V veya üzerinde kalırsa sınırlar %100 ve %40'a çıkar. 4,55 V altına düşünce düşük profile dönülür. Ses istenince önce PWM düşürülür, 10 ms beklenir. Sayısal ses seviyesi en çok −6 dB'dir. Ses bırakılınca aydınlatma her ms en fazla bir puan artar. Ses, akım ve LCD limitlerini ölçün. Kaynak değişimi ve hata halinde uygulama kendi yüklerini de kapatmalıdır.
 - Işık çizgisi istenince ekran ışığı en çok %50 olur, 10 ms sonra V_ACC açılır. LED'lerin boştaki akım dahil toplam ortalaması en çok 100 mA'dir. Ses sırasında ekran ışığı %10, LED'ler 80 mA ile sınırlanır. Core Dock'un kaynak sınıfını okuyamaz. Bu yüzden sınırlar 1,5 A kaynağa göre [hesaplandı](../reports/rev-e/dock-paths.txt). LED'ler darbeli çalışır, tepe akımı ortalamanın üzerindedir ve ölçülmelidir.
 - Bu profil yükün dengeli bölündüğünü varsayar. Tek yayla çalışmayı veya her adaptörde tam parlaklığı desteklemez. Hızlı koruma ve akım paylaşımı donanım üzerinde ayrıca doğrulanır.
 

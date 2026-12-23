@@ -52,7 +52,6 @@ FH34SRJ-20S-0.5SH(50),maratus:Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizont
 2.2uH XAL4020-222ME,Inductor_SMD:L_Coilcraft_XAL4020-XXX,C3151182,Coilcraft,XAL4020-222MEC,Extended,2.2103,2026-11-13,MRC termination and tape orientation per Coilcraft
 2.2uH WPN252010U2R2MT,Inductor_SMD:L_1008_2520Metric,C279871,Sunlord,WPN252010U2R2MT,Extended,0.056,2026-11-13,
 4.7uH LPS4018-472MRC,Inductor_SMD:L_Coilcraft_LPS4018,C4153163,Coilcraft,LPS4018-472MRC,Extended,1.2221,2026-11-13,MRC termination and tape orientation per Coilcraft
-AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Alpha & Omega,AO3400A,Basic,0.0789,2026-11-13,
 ESP32-P4NRW32X,PCM_Espressif:ESP32-P4,C54540373,Espressif,ESP32-P4NRW32X,Extended,6.1401,2026-12-14,"0 in stock at JLCPCB and LCSC on 2026-12-14 and on 2026-12-02 (6 on 2026-11-13); DigiKey 0 with 23 weeks' lead time, its page expects 2,000 on 2027-05-19; Mouser lists it as not stocked, minimum 2,000 (both from a web search of 2026-12-14, not opened page by page): assembled by JLCPCB through its Global Sourcing service or as a consigned part"
 W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,C97521,Winbond,W25Q128JVSIQ,Basic,2.2594,2026-11-13,
 TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,Texas Instruments,TLV62569DBVR,Extended,0.0675,2026-11-13,
@@ -66,7 +65,6 @@ TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,C55266,Texas Instruments,TPS2553DBVR,Ext
 TPS3839K33DBZ,Package_TO_SOT_SMD:SOT-23,C96333,Texas Instruments,TPS3839K33DBZR,Extended,0.8851,2026-11-13,
 40MHz 10ppm CL15pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5444549,YXC,XL2EL89CPI-111YLC-40M,Extended,0.0809,2026-11-13,40 MHz 15 pF 10 ppm
 25MHz 10ppm CL20pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5280577,YXC,XL2EL89CSI-111YLC-25M,Extended,0.0839,2026-12-14,"25 MHz, CL 20 pF, +/-10 ppm: Y2 since 2026-12-14. 130,008 in stock on the day. Until then TKD SX32Y025000BA1T001 (C20612972, CL 10 pF) with 20 pF capacitors"
-CMT-8504-100-SMT,Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT,C22359707,Same Sky (CUI),CMT-8504-100-SMT-TR,Extended,2.2976,2026-12-01,781 at JLCPCB under this number; the older number C3811795 has none and is listed as no longer manufactured. DigiKey UK lists the part as active. Polarised: check its turn in JLCPCB's placement preview
 ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32-C5-WROOM-1U-N8R8-V1.2,Extended,,2026-12-21,JLC listing suffix identifies C5 silicon v1.2. Espressif PCN20251201. Pad 19 reserved for onboard PSRAM.
 KMR231G LFS,Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG,C99271,C&K,KMR231GLFS,Extended,0.6045,2026-12-12,"the user key, on the board's back (owner, 2026-12-12): the only SMD part there, so the assembly is two-sided. 3,898 in stock that day. KMR241G LFS (C221682, 4.0 N) fits the same pads. Until 2026-12-12 the B3U-3000P (C963349) at the bottom edge"
 PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066,2026-12-12,"ESD diode on SERVICE_BTN_N beside the user key, on the board's back (owner, 2026-12-01). 29,858 in stock that day"
@@ -100,3 +98,6 @@ SN74LVC1G02DBVR,Package_TO_SOT_SMD:SOT-23-5,C16360,Texas Instruments,SN74LVC1G02
 0R,Resistor_SMD:R_0201_0603Metric,C106228,YAGEO,RC0201JR-070RL,,,2026-12-21,R205 oscillator adjustment
 BAT54WS-7-F,Diode_SMD:D_SOD-323,C124205,Diodes Incorporated,BAT54WS-7-F,,,2026-12-21,BC permission isolation
 SM03B-SRSS-TB,Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,C160403,JST,SM03B-SRSS-TB(LF)(SN),,,2026-12-23,Light line connector J4. Plug SHR-03V-S-B (C268100)
+MAX98357AETE+T,Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,C910544,Analog Devices,MAX98357AETE+T,Extended,,2026-12-23,speaker amplifier
+AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,Alpha & Omega,AO3400A,Basic,0.0789,2026-11-13,
+FS-1340,maratus:Speaker_FUET_FS-1340_13x13mm,C482342,FUET,FS-1340,Extended,,2026-12-23,"speaker; second source with the same lands: Same Sky CMS-131304-SMT-TR, 0.7 W"

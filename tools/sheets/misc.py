@@ -1,8 +1,8 @@
-"""misc: buzzer, user key (the service switch until 2026-12-12), USB-C data, light line. (The unfitted camera connector J3 was taken off on 2026-11-30.)
+"""misc: speaker, user key (the service switch until 2026-12-12), USB-C data, light line. (The unfitted camera connector J3 was taken off on 2026-11-30.)
 
 Sources: docs/design-spec.md sections 4 and 9; SCH_ESP32-P4X_FUNCTION_EV_BOARD_V1.7_20260203.pdf p.3
 (CSI connector J9 pin order). Datasheets in docs/reference/ (PDF page indexes): usblc6-2.pdf,
-cmt-8504-100-smt.pdf, ao3400a.pdf, mbr0540.pdf, ck_kmr2.pdf, pesd5v0s1ba.pdf, jst_sr_sz.pdf, sn74lvc1t45.pdf.
+fuet_fs-1340.pdf, max98357a.pdf, ck_kmr2.pdf, pesd5v0s1ba.pdf, jst_sr_sz.pdf, sn74lvc1t45.pdf.
 """
 from sch import NC, C0805
 
@@ -15,21 +15,23 @@ def build(s):
     s.R("22R", "USB_LINK_DP", "USBC_DP", src="design-spec 4: series 22R on GPIO25 (D+)")
     s.R("22R", "USB_LINK_DN", "USBC_DN", src="design-spec 4: series 22R on GPIO24 (D-)")
 
-    s.group("Buzzer - 5 V magnetic transducer on 5V_SYS, low-side N-MOSFET, flyback diode, gate pull-down")
-    s.part("BZ701", "Device:Buzzer", "CMT-8504-100-SMT", {"+": "BUZZER_P", "-": "BUZZER_N"},
-           "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT",
-           src="cmt-8504-100-smt.pdf p.1: rated 5 V, 1-6 V, 150 mA max, 4 kHz, 100 dB at 10 cm, coil 12-18 ohm. "
-               "p.2: + pad top left, - pad bottom left, two dummy pads (footprint pads 1, 2, 3 and 4)")
-    s.R("0R", "5V_SYS", "BUZZER_P", src="buzzer is rated 5 V; keeps its 4 kHz current pulses off 3V3")
-    s.C("10uF 10V", "BUZZER_P", fp=C0805, src="assumption: local reservoir for the coil current pulses")
-    s.part("D702", "Diode:MBR0540", "MBR0540", {"K": "BUZZER_P", "A": "BUZZER_N"}, "Diode_SMD:D_SOD-123",
-           src="flyback across the coil, design-spec 9. Same part as D401. mbr0540.pdf p.2: 40 V, 0.5 A average, "
-               "1.0 A repetitive peak; coil peak is 5.5 V / 12 ohm = 0.46 A")
-    s.part("Q701", "Transistor_FET:AO3400A", "AO3400A", {"G": "BUZZER_GATE", "S": "GND", "D": "BUZZER_N"},
-           "Package_TO_SOT_SMD:SOT-23", src="ao3400a.pdf p.1-2: 30 V, 5.7 A, under 48 mOhm at 2.5 V gate drive, "
-                                            "threshold 0.65-1.45 V. Replaces 2N7002 (too weak for 0.46 A)")
-    s.R("100R", "BUZZER_PWM", "BUZZER_GATE", src="assumption: gate series resistor")
-    s.R("100k", "BUZZER_GATE", "GND", src="design-spec 9: 100k pull-down")
+    s.group("Speaker - mono class D amplifier with an I2S input on 5V_SYS, 8 ohm 1 W surface-mount speaker")
+    s.retire("BZ701", "Q701", "D702", "C701", "R703", "R704", "R705")    # the buzzer and its driver, until Core E3
+    s.part("U19", "maratus:MAX98357AETE", "MAX98357AETE+T", {
+        "1": "AUDIO_DIN", "2": "5V_SYS", "3": "GND", "4": "AUDIO_SD_N", "5": NC, "6": NC, "7": "5V_SYS", "8": "5V_SYS",
+        "9": "SPK_P", "10": "SPK_N", "11": "GND", "12": NC, "13": NC, "14": "AUDIO_LRCLK", "15": "GND", "16": "AUDIO_BCLK",
+        "17": "GND",
+    }, "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+           src="max98357a.pdf p.15 (pins, TQFN), p.17 Table 5: SD_MODE above 1.5 V plays the left channel, low is off, "
+               "100 k pull-down inside. p.5: GAIN_SLOT on VDD is 6 dB (5.4 to 6.6), 2.54 Vrms at full scale, 0.8 W into "
+               "8 ohm: under the speaker's 1.0 W whatever the firmware plays")
+    s.C("10uF 10V", "5V_SYS", fp=C0805, ref="C708", src="max98357a.pdf, supply bypassing: 10 uF and 100 nF at VDD")
+    s.C("100nF", "5V_SYS", ref="C709", src="as C708")
+    s.part("LS701", "maratus:FS-1340", "FS-1340", {"1": "SPK_N", "2": "SPK_P", "3": "GND", "4": NC},
+           "maratus:Speaker_FUET_FS-1340_13x13mm",
+           src="fuet_fs-1340.pdf p.3: 8 ohm, 1.0 W, 1.5 W max, 81 dB at 0.1 W and 10 cm, 1050 Hz without baffle. "
+               "Turned (+ on OUTN) to keep the tracks short: one speaker sounds the same either way. "
+               "CMS-131304-SMT-TR (0.7 W) fits the same lands")
 
     s.group("User key - on the board's back under a flush key in the rear face, active low")
     s.part("SW701", "Switch:SW_Push_Shielded", "KMR231G LFS", {"1": "SERVICE_BTN_N", "2": "GND", "SH": "GND"},

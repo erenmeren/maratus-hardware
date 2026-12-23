@@ -3,10 +3,10 @@ P4 pin,P4 pin name,Net,Group,Notes
 2,GPIO2,LCD_BL_PWM,display,LEDC PWM to backlight boost driver CTRL/EN. 1k pull-down so backlight is off in reset and boot (GPIO2 has the pad-JTAG 45k pull-up after reset).
 3,GPIO3,LCD_RST_N,display,"Panel reset, active low, through the SN74LVC1T45 level shifter U12 (IOVCC 1.8 V). 10k pull-up to 3V3."
 4,GPIO4,NC,spare,"Open. Was TP_RST_N for the touch panel, dropped on 2026-12-11 (design-spec section 8); no test pad: the pin's escape went with the touch lines."
-5,GPIO5,NC,spare,"Open. Was TP_INT for the touch panel, dropped on 2026-12-11 (design-spec section 8); no test pad: the pin's escape went with the touch lines."
-6,GPIO6,BUZZER_PWM,audio,LEDC PWM to buzzer low-side driver gate. 100k pull-down.
-7,GPIO7,NC,spare,"Open. Was I2C0_SDA for the touch panel, dropped on 2026-12-11 (design-spec section 8); no test pad: the pin's escape went with the touch lines."
-8,GPIO8,NC,spare,"Open. Was I2C0_SCL for the touch panel, dropped on 2026-12-11 (design-spec section 8); no test pad: the pin's escape went with the touch lines."
+5,GPIO5,AUDIO_DIN,audio,I2S data to the MAX98357A.
+6,GPIO6,AUDIO_SD_N,audio,MAX98357A SD_MODE. High plays the left channel. Off in reset: 100k pull-down inside the amplifier.
+7,GPIO7,AUDIO_LRCLK,audio,I2S frame clock to the MAX98357A.
+8,GPIO8,AUDIO_BCLK,audio,I2S bit clock to the MAX98357A.
 9,VDD_LP,3V3,power,100 nF at pin and 10 uF.
 10,GPIO9,SERVICE_BTN_N,service,"User key SW701 (KMR231G) on the back of the board, under the key in the rear face, active low, 10k pull-up, ESD diode D703."
 11,GPIO10,ACC_IO1,expansion,"Accessory IO 1. UART1 TXD on IO MUX, or I2C SDA via GPIO matrix. 100R series + ESD."

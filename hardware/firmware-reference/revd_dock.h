@@ -16,7 +16,9 @@
 enum { REVD_BL_NORMAL = 100, REVD_BL_BEEP = 40,
        REVD_BL_LOW = 80, REVD_BL_LOW_BEEP = 20, REVD_SETTLE_MS = 10,
        REVD_BL_LIGHT = 50, REVD_BL_LIGHT_BEEP = 10,
-       REVD_LIGHT_MA = 100, REVD_LIGHT_BEEP_MA = 80 };
+       REVD_LIGHT_MA = 100, REVD_LIGHT_BEEP_MA = 80,
+       REVD_AUDIO_DB = -6 };   /* digital level of full scale on a Dock, and anywhere while V_ACC
+                                is on (U6's lowest limit); `beep` stands for any sound */
 
 typedef struct {
     uint8_t healthy_ms;
@@ -25,7 +27,7 @@ typedef struct {
     uint8_t light_ms;
     bool strong;
     uint8_t backlight_pct;  /* set GPIO2 PWM to this percentage */
-    bool buzzer;            /* permission for rated GPIO6 drive, never DC */
+    bool audio;             /* permission for GPIO6, the amplifier's enable; samples at most REVD_AUDIO_DB */
     bool light;             /* GPIO13. V_ACC for J4, also on rear contact b9 */
     uint8_t light_ma;       /* scale all LEDs of the light line to this sum, idle current included */
     bool ready;
@@ -48,7 +50,7 @@ static inline void revd_dock_tick(revd_dock_t *d, bool qualified_dock,
         if (!d->ready) return;
     }
     /* Dim first. The TPS61169 reference filter has a typical 1 ms time constant.
-       Release the buzzer before the next slow ramp towards normal brightness. */
+       Stop the sound before the next slow ramp towards normal brightness. */
     /* Require 100 consecutive healthy samples under load before brightening.
        A weak supply returns to the conservative profile immediately. */
     if (vsys_mv < 4550) d->strong = false;
@@ -62,7 +64,7 @@ static inline void revd_dock_tick(revd_dock_t *d, bool qualified_dock,
     uint8_t target = request_pct > cap ? cap : request_pct;
     if (d->backlight_pct > target) d->backlight_pct = target;
     else if (d->backlight_pct < target) ++d->backlight_pct;
-    d->buzzer = beep && d->dim_ms >= REVD_SETTLE_MS;
+    d->audio = beep && d->dim_ms >= REVD_SETTLE_MS;
     if (!beep) d->dim_ms = 0;
     else if (d->dim_ms < REVD_SETTLE_MS) ++d->dim_ms;
     /* The light starts 10 ms after the backlight is down and never during a beep. */

@@ -18,10 +18,11 @@ PASS hardware/lib/maratus/maratus.pretty/BWCD_L5_Pogo.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/Dock_Wires.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/RJ45_Wuerth_7499010121A_Edge.kicad_mod
+PASS hardware/lib/maratus/maratus.pretty/Speaker_FUET_FS-1340_13x13mm.kicad_mod
+PASS hardware/lib/maratus/maratus.pretty/Targets_MillMax-1942_2x10_P3.00mm.kicad_mod
+PASS hardware/lib/maratus/maratus.pretty/Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/TI_DSG0008A.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/TI_RSE0008A.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/TI_RWB0012A.kicad_mod
-PASS hardware/lib/maratus/maratus.pretty/Targets_MillMax-1942_2x10_P3.00mm.kicad_mod
-PASS hardware/lib/maratus/maratus.pretty/Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/USB4105_GF_A_R024.kicad_mod
 PASS byte comparison. Current generator, KiCad libraries and submodule.

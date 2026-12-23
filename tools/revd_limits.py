@@ -5,7 +5,9 @@ QUIESCENT = .005  # allocation for the CC and BC logic after the eFuse
 PHY = .080        # U17, assumed 60 mA for PHY plus 20 mA for P4 I/O
 I33_FIXED = .430+.403+.030+.005+.050  # P4, C5, panel, IOVCC, other
 BACKLIGHT = .310
-BUZZER = .150
+# U19's peak on a Dock with the digital level held to -6 dB of full scale (REVD_AUDIO_DB in revd_dock.h): 2.1 dBV and 6.6 dB of
+# gain (max98357a.pdf p.5) into 6.8 ohm (fuet_fs-1340.pdf p.3, 8 ohm -15 %) at 4.2 V, efficiency 0.88 assumed: 149 mA.
+AUDIO = .150
 # Light line at J4 on a Dock, average current: REVD_LIGHT_MA and REVD_LIGHT_BEEP_MA in revd_dock.h.
 LIGHT, LIGHT_BEEP = .100, .080
 
@@ -27,4 +29,4 @@ def source_limits(boost):
 
 
 def load(vsys, eff, brightness, tone, light=0.):
-    return PHY + BUZZER*tone + light + 3.3*(I33_FIXED+BACKLIGHT*brightness)/(eff*vsys)
+    return PHY + AUDIO*tone + light + 3.3*(I33_FIXED+BACKLIGHT*brightness)/(eff*vsys)

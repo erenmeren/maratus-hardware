@@ -43,27 +43,27 @@ FIXED = {
     # pad 1 on the right. Only its middle 13.5 mm is under the LCD tail; KEEPOUT keeps parts off the rest.
     "P1": (*mech.REAR_PADS, 0),
     # User key on the back under the round key in the rear face (owner, 2026-12-12; mech.USER_KEY): KMR231G, its
-    # ground pad towards the board's middle, so that its pads stay 0.7 mm inside the top edge. Its ESD diode beside it,
+    # ground pad towards the board's middle: its pads stay 0.7 mm inside the top edge. Its ESD diode beside it,
     # towards the board's middle, its SERVICE_BTN_N pad towards the switch.
     "SW701": (*mech.USER_KEY, 180),
-    "D703": (mech.USER_KEY[0] + 4.5, 1.0, 180),
-    "BZ701": (*mech.BUZZER, 0),
+    "D703": (17.2, 1.0, 180),
+    "LS701": (*mech.SPEAKER, 0),
 }
 # For parts that are placed automatically; empty, as every part has a fixed place.
 NEAR = {}   # ref -> part: placed next to this part, not next to the biggest one on its nets
 LAST = {}   # ref -> (x, y): only on a plane, no net to follow: after everything else, the free spot nearest to this point
 BACK = {"P1", "SW701", "D703"}    # footprints on B.Cu, the side that faces the housing floor
 # The open-source-hardware mark (owner, 2026-11-15: anyone who wants may build the Core), on the back's silkscreen,
-# in the bottom left seen from the front (x 5 to 15, y 54 to 62): none of the back's pads is there. KiCad's own
+# right of the rear contacts seen from the front (x 55 to 65, y 56 to 64): none of the back's pads is there. KiCad's own
 # footprint: footprint, x, y.
-LOGO = ("Symbol:OSHW-Logo2_9.8x8mm_SilkScreen", 10.0, 58.0)
+LOGO = ("Symbol:OSHW-Logo2_9.8x8mm_SilkScreen", 60.0, 60.0)
 # Body sizes of parts that have no 3D model on this machine (w, h, height in mm), for the 3D views only.
-# Buzzer: cmt-8504-100-smt.pdf p.1. Inductor: tps61169.pdf p.12 Table 7-2. P4 and mux heights are nominal.
-NO_MODEL = {"U1": (10.0, 10.0, 0.9), "BZ701": (8.5, 8.5, 4.0), "L401": (4.0, 4.0, 1.8), "U6": (2.0, 2.5, 0.9)}
+# Inductor: tps61169.pdf p.12 Table 7-2. P4 and mux heights are nominal.
+NO_MODEL = {"U1": (10.0, 10.0, 0.9), "U19": (3.0, 3.0, 0.8), "LS701": (13.0, 13.0, 4.0), "L401": (4.0, 4.0, 1.8), "U6": (2.0, 2.5, 0.9)}
 RAILS = sch.RAILS | {"GND"}
 # 3V3 and GND are planes: their pads only need a short default-width stub to a via.
 POWER_NETS = {"5V_SYS", "VIN", "VBUS", "V_ACC", "VDD_HP", "VDD_FLASH", "VDD_PSRAM", "VDD_MIPI",
-              "BUCK3V3_SW", "VDD_HP_SW", "BL_SW", "LED_A", "LED_K", "BUZZER_P", "BUZZER_N"}
+              "BUCK3V3_SW", "VDD_HP_SW", "BL_SW", "LED_A", "LED_K", "SPK_P", "SPK_N"}
 # No parts here (x0, y0, x1, y1): the panel's tail lying over the board (its stiffener north of J2's opening), screw
 # heads, the rear pads (their tails come through on the part side; a part above them finds no room for its vias).
 # cmd_place adds the tracks of the critical nets (route.Plan.keepouts). The strip below J2 (x 30.25..43.75 from
@@ -169,13 +169,9 @@ def geometry(fp):
 
 
 def outline(board):
-    r = mech.PCB_R
-    tw, tl = mech.USB_TAB       # the tab under the USB-C receptacle, in the bottom edge
-    kx0, ky0, kx1 = mech.KEY_TAB  # the tab under the user key, in the top edge
-    pts = [(r, 0), (kx0, 0), (kx0, ky0), (kx1, ky0), (kx1, 0), (W - r, 0), "arc", (W, r), (W, H - r), "arc", (W - r, H),
-           (mech.USB_X + tw / 2, H), (mech.USB_X + tw / 2, H + tl), (mech.USB_X - tw / 2, H + tl), (mech.USB_X - tw / 2, H),
-           (r, H), "arc", (0, H - r), (0, r), "arc", (r, 0)]
-    corners = iter([(W - r, r), (W - r, H - r), (r, H - r), (r, r)])
+    t, b = mech.PCB_R, mech.PCB_R_BOTTOM
+    pts = [(t, 0), (W - t, 0), "arc", (W, t), (W, H - b), "arc", (W - b, H), (b, H), "arc", (0, H - b), (0, t), "arc", (t, 0)]
+    corners = iter([(W - t, t, t), (W - b, H - b, b), (b, H - b, b), (t, t, t)])
     prev = pts[0]
     for i, p in enumerate(pts[1:], 1):
         if p == "arc":
@@ -184,7 +180,7 @@ def outline(board):
         s.SetLayer(pcbnew.Edge_Cuts)
         s.SetWidth(IU(0.1))
         if pts[i - 1] == "arc":
-            cx, cy = next(corners)
+            cx, cy, r = next(corners)
             ang = math.atan2((prev[1] + p[1]) / 2 - cy, (prev[0] + p[0]) / 2 - cx)
             s.SetShape(pcbnew.SHAPE_T_ARC)
             s.SetArcGeometry(P(*prev), P(cx + r * math.cos(ang), cy + r * math.sin(ang)), P(*p))
@@ -202,7 +198,7 @@ def zone(board, net, layer, box=None, priority=0, name="", polys=None):
     z.SetLayer(layer)
     if net:
         z.SetNet(board.FindNet(net))
-    x0, y0, x1, y1 = box or (0, mech.KEY_TAB[1], W, H)    # the fill keeps to the outline: this takes in the key's tab
+    x0, y0, x1, y1 = box or (0, 0, W, H)
     union = pcbnew.SHAPE_POLY_SET()
     for pts in polys or [((x0, y0), (x1, y0), (x1, y1), (x0, y1))]:
         one = pcbnew.SHAPE_POLY_SET()
@@ -713,8 +709,8 @@ def cmd_place():
         FIXED["J1"] = (FIXED["J1"][0], round(H - MM(edge[0]), 3), 0)
     FIXED.update({ref: (x, y, rot % 360) for ref, (x, y, rot) in critical.PLACE.items()})    # the groups write -90 for 270
     # The critical nets are drawn from the fixed parts' pads before anything else is placed: no part may stand on
-    # them. J1 is taken where it will stand, on the tab (see below).
-    spot = {**FIXED, "J1": (FIXED["J1"][0], round(FIXED["J1"][1] + mech.USB_TAB[1], 3), 0)}
+    # them.
+    spot = dict(FIXED)
 
     def pad(ref, num):
         x, y, rot = spot[ref]
@@ -724,10 +720,6 @@ def cmd_place():
     KEEPOUT.extend(crit.keepouts())
     KEEPOUT.extend(critical.NO_F)
     pos = Placer(comps, nets, info, geo, tight=critical.PLACE, at_pad=decoupling()).run()
-    # The receptacle stands on the board's tab, mech.USB_TAB[1] further out. The placer sees it at the board's bottom
-    # edge, so the parts around it keep their places and the strip between the two positions stays free for the
-    # tracks to its pads.
-    pos["J1"] = (pos["J1"][0], round(pos["J1"][1] + mech.USB_TAB[1], 3), pos["J1"][2])
     populate(board, fps, comps, nets, pos, info, BACK)
     real = {(fp.GetReference(), p.GetNumber()): p.GetPosition() for fp in board.GetFootprints() for p in fp.Pads()}
     off = [(ref, num) for ref in spot for num in geo[ref][0][1] if num and (ref, num) in real

@@ -1,15 +1,15 @@
 KiCad 10.0.9
 core erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
 core drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
-core placement and track/via records 275 3025
+core placement and track/via records 272 3095
   REVIEW U1.26 VDD_HP pin neck mm 0.298 vs HDG supply width mm 0.508 pad width mm 0.2
   REVIEW U1.54 VDD_HP pin neck mm 0.298 vs HDG supply width mm 0.508 pad width mm 0.2
   REVIEW U1.75 3V3 pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
   REVIEW U1.76 VDD_HP pin neck mm 0.254 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
   REVIEW U1.77 3V3 pin neck mm 0.254 vs HDG supply width mm 0.508 pad width mm 0.2
   REVIEW U1.91 VDD_HP pin neck mm 0.298 vs HDG supply width mm 0.508 pad width mm 0.2
-core 8 1.2 layers/mm, schematic pins = PCB pins: 856 pin functions: 419 isolated NC: 56
-core 571 vias, 215 centres in SMD lands
+core 8 1.2 layers/mm, schematic pins = PCB pins: 866 pin functions: 433 isolated NC: 58
+core 586 vias, 220 centres in SMD lands
 core DSI_D0_ copper mm P/N 39.8448 39.8448
 core DSI_D1_ copper mm P/N 39.6774 39.677
 core DSI_CLK_ copper mm P/N 39.6771 39.6773
@@ -17,8 +17,8 @@ core ETH_TX_ copper mm P/N 64.2503 64.251
 core ETH_RX_ copper mm P/N 68.9038 68.9042
 core ACC_USB_D copper mm P/N 56.229 56.2289
 RMII 7 nets, 188.48 mm routed at 0.152 mm on F/B
-core USBC_DP+USBC_CONN_DP+USB_LINK_DP total track mm incl branches 53.76
-core USBC_DN+USBC_CONN_DN+USB_LINK_DN total track mm incl branches 53.7594
+core USBC_DP+USBC_CONN_DP+USB_LINK_DP total track mm incl branches 55.15
+core USBC_DN+USBC_CONN_DN+USB_LINK_DN total track mm incl branches 55.1494
 core SDIO_CLK+SDIO_CLK_C5 total track mm incl branches 36.9623
 core SDIO_CMD+SDIO_CMD_C5 total track mm incl branches 37.686
 core SDIO_D0+SDIO_D0_C5 total track mm incl branches 37.0565
@@ -41,7 +41,7 @@ dock-contact ETH_TX_ copper mm P/N 3.15 3.15
 dock-contact ETH_RX_ copper mm P/N 3.15 3.15
 Shared RMII supply verified at P4 IO4/6, IP101GRI VDDIO/AVDD and strap resistors
 Harness 8/8, contact XY 20/20, springs 14 fitted, J2 stencil 20/20, critical passives checked
-core 8 Gerber copper layers, BOM=CPL {'SMT': 234, 'manual': 3, 'DNP': 3}
+core 8 Gerber copper layers, BOM=CPL {'SMT': 231, 'manual': 3, 'DNP': 3}
 Dock base both sides, including 16 back placements. Coordinates and angles match KiCad.
 dock-base 4 Gerber copper layers, BOM=CPL {'SMT': 48, 'manual': 2}
 dock-contact 2 Gerber copper layers, BOM=CPL {'manual': 16, 'DNP': 6}

@@ -6,7 +6,7 @@ int main(void) {
     revd_dock_t d = {0};
     for (int n = 0; n < 100; ++n) {
         revd_dock_tick(&d, false, 5000, 100, true, false);
-        assert(!d.ready && !d.backlight_pct && !d.buzzer && !d.light);
+        assert(!d.ready && !d.backlight_pct && !d.audio && !d.light);
     }
     for (int n = 0; n < 49; ++n) {
         revd_dock_tick(&d, true, 4400, 255, false, false);
@@ -16,7 +16,7 @@ int main(void) {
     assert(!d.healthy_ms);
     for (int n = 0; n < 150; ++n) {
         revd_dock_tick(&d, true, 4400, 100, false, false);
-        assert(!d.light && !d.buzzer && d.backlight_pct <= 80);
+        assert(!d.light && !d.audio && d.backlight_pct <= 80);
     }
     assert(d.ready && !d.strong && d.backlight_pct == 80);
     for (int n = 0; n < 99; ++n) revd_dock_tick(&d, true, 4650, 100, false, false);
@@ -26,25 +26,25 @@ int main(void) {
     for (int n = 0; n < 20; ++n) revd_dock_tick(&d, true, 4550, 100, false, false);
     assert(d.strong && d.backlight_pct == 100);
     for (int n = 0; n < 11; ++n) revd_dock_tick(&d, true, 4650, 100, true, false);
-    assert(d.buzzer && d.backlight_pct == 40);
+    assert(d.audio && d.backlight_pct == 40);
     revd_dock_tick(&d, true, 4549, 100, false, false);
-    assert(!d.strong && !d.buzzer);
+    assert(!d.strong && !d.audio);
     for (int n = 0; n < 10; ++n) {
         revd_dock_tick(&d, true, 4200, 100, true, false);
-        assert(!d.buzzer && d.backlight_pct == 20);
+        assert(!d.audio && d.backlight_pct == 20);
     }
     revd_dock_tick(&d, true, 4300, 100, true, false);
-    assert(d.buzzer && d.backlight_pct == 20);
+    assert(d.audio && d.backlight_pct == 20);
     revd_dock_tick(&d, true, 4300, 100, false, false);
-    assert(!d.buzzer && d.backlight_pct == 21);
+    assert(!d.audio && d.backlight_pct == 21);
     revd_dock_tick(&d, true, 4300, 100, true, false);
-    assert(!d.buzzer);
+    assert(!d.audio);
     revd_dock_tick(&d, true, 4199, 100, true, false);
-    assert(!d.ready && !d.buzzer && !d.backlight_pct);
+    assert(!d.ready && !d.audio && !d.backlight_pct);
     for (int n = 0; n < 100; ++n) revd_dock_tick(&d, true, 4600, 5, true, false);
-    assert(d.ready && d.buzzer && d.backlight_pct == 5);
+    assert(d.ready && d.audio && d.backlight_pct == 5);
     revd_dock_tick(&d, true, 5501, 100, true, false);
-    assert(!d.ready && !d.buzzer && !d.backlight_pct);
+    assert(!d.ready && !d.audio && !d.backlight_pct);
     /* Light line: backlight down first, V_ACC 10 ms later, less light during a beep, off with everything else. */
     d = (revd_dock_t){0};
     for (int n = 0; n < 400; ++n) revd_dock_tick(&d, true, 4900, 100, false, false);
@@ -57,12 +57,12 @@ int main(void) {
     assert(d.light && d.light_ma == 100 && d.backlight_pct == 50);
     for (int n = 0; n < 10; ++n) {
         revd_dock_tick(&d, true, 4900, 100, true, true);
-        assert(d.light && d.light_ma == 80 && d.backlight_pct == 10 && !d.buzzer);
+        assert(d.light && d.light_ma == 80 && d.backlight_pct == 10 && !d.audio);
     }
     revd_dock_tick(&d, true, 4900, 100, true, true);
-    assert(d.buzzer && d.light && d.light_ma == 80);
+    assert(d.audio && d.light && d.light_ma == 80);
     revd_dock_tick(&d, true, 4900, 100, false, true);
-    assert(!d.buzzer && d.light_ma == 100 && d.backlight_pct == 11);
+    assert(!d.audio && d.light_ma == 100 && d.backlight_pct == 11);
     revd_dock_tick(&d, true, 4900, 100, false, false);
     assert(!d.light && !d.light_ma && d.backlight_pct == 12);
     for (int n = 0; n < 300; ++n) {
@@ -79,7 +79,7 @@ int main(void) {
     }
     revd_thermal_t t = REVD_THERMAL_INIT;
     for (int i = 0; i < 200; ++i) revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, false);
-    assert(!d.buzzer && d.backlight_pct == 50);
+    assert(!d.audio && d.backlight_pct == 50);
     for (int i = 0; i < 19; ++i)
         assert(revd_thermal_sample(&t, true, 590, true, 599) == REVD_REDUCE);
     assert(revd_thermal_sample(&t, true, 590, true, 599) == REVD_RUN);
@@ -87,10 +87,10 @@ int main(void) {
     assert(d.backlight_pct == 100);
     assert(revd_thermal_sample(&t, true, 650, true, 400) == REVD_REDUCE);
     revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, false);
-    assert(!d.buzzer && d.backlight_pct == 50);
+    assert(!d.audio && d.backlight_pct == 50);
     assert(revd_thermal_sample(&t, false, 0, true, 750) == REVD_HOLD);
     revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, false);
-    assert(!d.ready && !d.backlight_pct && !d.buzzer);
+    assert(!d.ready && !d.backlight_pct && !d.audio);
     for (int i = 0; i < 19; ++i) revd_thermal_sample(&t, true, 550, true, 550);
     assert(revd_thermal_sample(&t, true, 550, false, 0) == REVD_HOLD);
     for (int i = 0; i < 20; ++i) revd_thermal_sample(&t, true, 550, true, 550);

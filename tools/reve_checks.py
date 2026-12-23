@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and actual populated spring positions. The Core is revision E2."""
+"""Rev E checks on saved PCB copper, exported assembly and actual populated spring positions. The Core is revision E4."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,7 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
-REVISION = {'core': 'E2', 'dock-base': 'E', 'dock-contact': 'E'}
+REVISION = {'core': 'E4', 'dock-base': 'E', 'dock-contact': 'E'}
 
 
 def board(name):
@@ -194,7 +194,7 @@ def cam(rows):
                 drill = pack.read('maratus-dock-contact-NPTH.drl').decode()
                 holes = {(float(x), -float(y)) for x,y in re.findall(r'X([0-9.]+)Y(-[0-9.]+)', drill)}
                 require('T1C2.200' in drill and holes == {(1.75, 3.60), (36., 4.50)}, 'keyed M2 drills')
-    print('PASS Core E2 and Dock E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.')
+    print('PASS Core E4 and Dock E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.')
 
 
 def check():

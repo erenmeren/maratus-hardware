@@ -143,6 +143,25 @@ SYMBOLS = {
         right=[("1", "SW", "passive"), ("3", "FB", "input")],
         bottom=[("2", "GND", "power_in")],
     ),
+    "FS-1340": dict(
+        description="Speaker 8 ohm 1 W, 13x13x4 mm, surface mount",
+        footprint="maratus:Speaker_FUET_FS-1340_13x13mm",
+        datasheet="https://www.lcsc.com/product-detail/C482342.html",
+        source="docs/reference/fuet_fs-1340.pdf p.6 (outline), docs/reference/cms-131304-smt-tr.pdf p.2 (lands, their names)",
+        left=[("1", "+", "passive"), ("2", "-", "passive")],
+        right=[("3", "GND", "passive"), ("4", "NC", "no_connect")],
+    ),
+    "MAX98357AETE": dict(
+        description="Mono class D audio amplifier with I2S input, 2.5 to 5.5 V, TQFN-16 3x3 mm",
+        footprint="Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+        datasheet="https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf",
+        source="docs/reference/max98357a.pdf p.15 (Pin Configurations and Pin Description, TQFN column)",
+        left=[("16", "BCLK", "input"), ("14", "LRCLK", "input"), ("1", "DIN", "input"), ("4", "SD_MODE", "input"),
+              ("2", "GAIN_SLOT", "input"), ("5", "NC", "no_connect"), ("6", "NC", "no_connect")],
+        right=[("9", "OUTP", "output"), ("10", "OUTN", "output"), ("12", "NC", "no_connect"), ("13", "NC", "no_connect")],
+        top=[("7", "VDD", "power_in"), ("8", "VDD", "power_in")],
+        bottom=[("3", "GND", "power_in"), ("11", "GND", "power_in"), ("15", "GND", "power_in"), ("17", "GND", "power_in")],
+    ),
 }
 
 FONT = "(effects (font (size 1.27 1.27))%s)"
@@ -208,6 +227,7 @@ def write():
     PRETTY.mkdir(exist_ok=True)
     (PRETTY / f"{CONTACT}.kicad_mod").write_text(contact())
     (PRETTY / f"{FH34}.kicad_mod").write_text(fh34srj20())
+    (PRETTY / f"{SPEAKER}.kicad_mod").write_text(speaker())
     # KiCad Connector_RJ, CC BY-SA 4.0 with KiCad exception. Stop the silk at the panel edge.
     from sch import KICAD_FP
     # Derived from KiCad Connector_USB, CC BY-SA 4.0 with the KiCad library exception.
@@ -240,7 +260,7 @@ def write():
     # KiCad's upgrade creates random object IDs for generated drawings and pads.
     # Limit normalisation to our own generated footprints. Imported USB and RJ45
     # parts keep the IDs from their upstream libraries.
-    for name in (CONTACT, FH34, "BWCD_L5_Pogo", "Dock_Wires", "TI_DSG0008A",
+    for name in (CONTACT, FH34, SPEAKER, "BWCD_L5_Pogo", "Dock_Wires", "TI_DSG0008A",
                  "TI_RWB0012A", "TI_RSE0008A", DQA):
         path = PRETTY / f"{name}.kicad_mod"
         text = path.read_text()
@@ -286,6 +306,29 @@ def contact():
             + '\t(attr through_hole exclude_from_pos_files)\n'
             + line(-14.9, -2.9, 14.9, 2.9, "F.CrtYd", 0.05)
             + fab + pads + ")\n")
+
+
+SPEAKER = "Speaker_FUET_FS-1340_13x13mm"
+
+
+def speaker():
+    """LS701. Body and terminals: docs/reference/fuet_fs-1340.pdf p.6 (sheet 5/6), 13 x 13 x 4.0 mm. FUET prints no land pattern; the lands
+    are those of cms-131304-smt-tr.pdf p.2, a speaker with the same body and terminals: 1.8 x 3.2 mm at 11.4 x 8.7 mm, seen
+    from above, contacts at the top, + at the right. 1 is +, 2 is -, 3 (GND) and 4 (others) only hold. The four slots
+    (1.6 x 2.4 mm) lie under the four holes in the speaker's underside, at 4.4 x 4.3 mm from its middle by scale, taken for the
+    vents of its back: the air goes through them into the chamber under the board."""
+    rect = lambda x, y, layer, w: (f'(fp_rect (start {-x:g} {-y:g}) (end {x:g} {y:g}) (stroke (width {w}) (type solid)) '
+                                   f'(fill no) (layer "{layer}"))\n')
+    lands = ((1, 5.7, -4.35), (2, -5.7, -4.35), (3, -5.7, 4.35), (4, 5.7, 4.35))
+    return (f'(footprint "{SPEAKER}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
+            '(attr smd)\n'
+            '(property "Reference" "REF**" (at 0 -0.6) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
+            f'(property "Value" "{SPEAKER}" (at 0 0.9) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))\n'
+            + rect(6.5, 6.5, "F.Fab", 0.1) + rect(6.85, 6.75, "F.CrtYd", 0.05)
+            + '(fp_text user "+" (at 7.6 -4.35 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
+            + "".join(f'(pad "{n}" smd rect (at {x:g} {y:g}) (size 1.8 3.2) (layers "F.Cu" "F.Mask" "F.Paste"))\n' for n, x, y in lands)
+            + "".join(f'(pad "" np_thru_hole oval (at {x:g} {y:g}) (size 1.6 2.4) (drill oval 1.6 2.4) (layers "*.Cu" "*.Mask"))\n'
+                      for x in (-3.7, 3.7) for y in (-4.4, 4.4)) + ")\n")
 
 
 FH34 = "Hirose_FH34SRJ-20S-0.5SH_1x20-1MP_P0.50mm_Horizontal"

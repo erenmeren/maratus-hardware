@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'out/revd/mechanical'
 # Clearance proxies (mm), only used for checking the occupied volume against the enclosure.
 BOX = {'U1': (10.,10.,.9), 'U6': (2.,2.5,.9), 'U13': (3.,3.,1.),
-       'U14': (1.5,1.5,.65), 'BZ701': (8.5,8.5,4.), 'L401': (4.,4.,1.8),
+       'U14': (1.5,1.5,.65), 'L401': (4.,4.,1.8), 'U19': (3.,3.,.8), 'LS701': (13.,13.,4.),
        'J2': (12.6,3.83,1.1),
        **{d:(2.5,1.,.6) for d in ('D501','D602','D603','D604','D605')}}
 

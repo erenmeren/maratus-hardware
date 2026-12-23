@@ -5,7 +5,7 @@ method      mux limit at 44.2 k and 80 k, TI's dip example (3.0 V), TPS2553 limi
 PASS      T1  input spike held by the TVS at 9.2 V: mux input rated 24 V, its divider pins see 3.52 V (rated 6 V), input capacitors 25 V (smaj5.0a p.2, tps2121 p.6)
 PASS      T1  a live 5.5 V cable of 2 m (1.4 uH, 50 mOhm, ASSUMED) plugged into the input: 7.4 V with the TVS, 10.7 V without it, 3.7 A in the cable for a few microseconds
 INFO      T1  on each input before the mux: 1.0 uF as printed, 0.66 uF at 5 V (Samsung's bias curve); the rest is behind the mux's soft start
-PASS      T2  start-up: 5V_SYS rises at 88 V/s and charges 71.1 uF with 6.3 mA; U13 starts at 3.00 V (34 ms) and ramps 161.7 uF towards 3.30 V in 1.53 ms at the shortest (tps62130 p.5, p.16 eq. 10) with about 0.35 A, then follows 5V_SYS with 14.2 mA (mux limit at least 2.00 A)
+PASS      T2  start-up: 5V_SYS rises at 88 V/s and charges 81.2 uF with 7.1 mA; U13 starts at 3.00 V (34 ms) and ramps 161.7 uF towards 3.30 V in 1.53 ms at the shortest (tps62130 p.5, p.16 eq. 10) with about 0.35 A, then follows 5V_SYS with 14.2 mA (mux limit at least 2.00 A)
 PASS      T2  reset: 3V3 passes 2.897 V earliest at 33 ms, P4_EN is let go 130 ms later at the earliest, 5V_SYS is at 5 V after 57 ms: rails stable 106 ms before, 50 us needed (TLV803E switching characteristics, P4 guidelines p.14)
 
 == 3.3 V (U13) and the core converter (U4)
@@ -21,7 +21,7 @@ PASS      T5  current limit 2.00 / 2.50 / 3.00 A at 44.2 k; the Core alone draws
 PASS      T5  current limit 2.00 / 2.50 / 3.00 A at 44.2 k; with a 0.5 A accessory 1.64 A: +0.36 A to the lowest limit (tps2121 p.8, p.13)
 PASS      T5  current limit 2.00 / 2.50 / 3.00 A at 44.2 k; with the accessory switch at its highest limit 1.78 A: +0.22 A to the lowest limit (tps2121 p.8, p.13)
 PASS      T6  reference on CP2 1.63 V (1.60 V at least): above the 1.10 V that turns fast switchover on (tps2121 p.8, p.18)
-PASS      T6  rear power taken away with USB-C plugged in: the mux changes over at VIN = 4.00 V (3.73 to 4.27 V), 5V_SYS dips to 3.74 V (3.47 V worst) at 1.78 A and 34.9 uF (what bias leaves of 71.1 uF); U13 needs 3.27 V to hold 3.0 V with its coil's 38.7 mOhm (tps2121 p.7, p.15)
+PASS      T6  rear power taken away with USB-C plugged in: the mux changes over at VIN = 4.00 V (3.73 to 4.27 V), 5V_SYS dips to 3.78 V (3.51 V worst) at 1.78 A and 39.9 uF (what bias leaves of 81.2 uF); U13 needs 3.27 V to hold 3.0 V with its coil's 38.7 mOhm (tps2121 p.7, p.15)
 PASS      T7  both inputs live: the mux leaves the rear input under 4.00 V and takes it back over 4.61 V (4.31 to 4.91 V), whatever VBUS is; at least 0.59 V between the two, so a rear path of up to 329 mOhm at 1.78 A cannot make it hand the load back and forth. A cable at the USB Type-C limit and the contacts have 282 mOhm
 INFO      T7  the weakest rear source the specification allows gives 4.25 V at 1.78 A: it keeps the load at nominal values; with every tolerance against it (leaving point 4.27 V) the mux goes to USB-C and stays there. A rear source under 4.91 V with no load may stay second to USB-C until USB-C is unplugged
 PASS      T7  PWR_SRC_ST reads 0.90 x 3V3 as high with the hysteresis resistor's 39.2 k on it: the P4 needs 0.75 x (P4 data sheet p.89)

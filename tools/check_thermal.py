@@ -54,7 +54,7 @@ POWER = {
 }
 # The 3.3 V converter U13: 2.15 W is 0.65 A at 3.3 V; tps62130.pdf p.20 Figures 9-10 and 9-11 (read off the graphs) give
 # about 94 to 95 % at 5 V and 0.65 A, less at higher inputs: 93 % taken for 5V_SYS up to 6 V (ESTIMATE), 0.16 W lost.
-WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "BZ701"]     # crystals, flash, panel connector, 5 V parts, buzzer
+WATCH = ["Y1", "Y2", "U3", "J2", "U6", "U9", "U19"]       # crystals, flash, panel connector, 5 V parts, amplifier
 
 # Housing estimate. Lens body, design-spec section 12: 1.6 mm floor behind the board, 1.0 mm lens on the panel.
 FLOOR_T, LENS_T = 1.6, 1.0

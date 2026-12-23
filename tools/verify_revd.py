@@ -17,7 +17,6 @@ OUT = ROOT / 'out' / 'revd' / 'verify'
 FAB = ROOT / 'out' / 'fab' / 'rev-e'
 REPORT = ROOT / 'reports' / 'rev-e'
 BOARDS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.2)}
-MECHANICAL = {('BZ701', '3'), ('BZ701', '4')}
 
 
 def require(ok, detail):
@@ -145,9 +144,6 @@ def compare(board, spec):
                 continue
             key = ref, pad.GetNumber()
             net = pad.GetNetname().replace('{slash}', '/')
-            if board == 'core' and key in MECHANICAL:
-                require(not net, key)
-                continue
             require(nodes.get(key) == net, (board, key, net, nodes.get(key)))
             pads[key] = pad
     require(pads.keys() == nodes.keys(), nodes.keys() ^ pads.keys())

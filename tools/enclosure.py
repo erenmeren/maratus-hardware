@@ -12,9 +12,10 @@ border under the picture.
 Needs build123d (Python 3.12 environment in out/tools/cadenv). Dimensions come from tools/mech.py.
 CAD frame: X = PCB x (device seen from the front), Y = -PCB y, Z = 0 on the PCB's part side, +Z towards the display.
 Assembly: lock nut into its pocket (glue), the user key into its hole from the inside (key.stl, flange inwards),
-antenna onto the floor above the board, PCB lowered straight onto the five bosses (the 20 rear contacts on its back
-into their holes, the USB-C receptacle's front into its slot in the bottom wall; M2 x 4 thread-forming screws from the
-part side), the tail into J2, panel folded down onto the taped shelf, lens taped over it. The rear shows 20 gold
+antenna onto the floor above the board, PCB tilted in: top edge up by 8 degrees, the USB-C receptacle's mouth into its
+hole in the bottom wall, then down onto the four bosses, the 20 rear contacts on its back into their holes
+(tools/check_insertion.py; M2 x 4 thread-forming screws from the part side; foam lies on the speaker chamber's wall
+before), the foam round the speaker, the tail into J2, panel folded down onto the taped shelf, lens taped over it. The rear shows 20 gold
 contacts in their own holes, the lock hole and the key.
 Not a tooling design: no draft angles, no sealing, wall strength not analysed, panel and lens are held by tape only.
 The STEP files open in FreeCAD (same OpenCascade kernel); the assembly's parts carry names.
@@ -26,14 +27,14 @@ import sys
 
 from build123d import (Align, Axis, Box, Circle, Compound, ExportDXF, FontStyle, Plane, Polygon, Pos, Rectangle,
                        RectangleRounded, RegularPolygon, Rot, Sphere, Text, Unit, export_step, export_stl, extrude, fillet,
-                       import_step)
+                       import_step, loft)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mech as m  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = OUT = ROOT / "mechanical" / "core"
-WALL_BOTTOM, FLOOR_T, PLAY = 2.0, m.FLOOR_T, 0.25
+WALL_BOTTOM, FLOOR_T, PLAY = 1.14, m.FLOOR_T, 0.25
 Z_PCB_BACK = -m.PCB_T                                   # -1.2
 Z_FLOOR = Z_PCB_BACK - m.STANDOFF                       # -3.89: inside face of the floor
 Z_REAR = Z_FLOOR - FLOOR_T                              # -5.49: rear face of the device
@@ -48,12 +49,14 @@ OX0, OY0, OX1, OY1 = -6.293, -15.977, 80.293, 74.59
 PY0, PY1 = m.PANEL_Y0, m.PANEL_Y1                       # the panel in the PCB frame
 CX0, CX1 = m.PANEL_X0 - PLAY, m.PANEL_X0 + m.PANEL_W + PLAY
 CY0, PCY1 = PY0 - PLAY, PY1 + PLAY                      # the panel's cavity
-CY1 = OY1 - WALL_BOTTOM                                 # the board's cavity ends here (72.59)
+CY1 = OY1 - WALL_BOTTOM                                 # the board's cavity ends here (73.45)
 assert abs((m.USER_KEY[0] - OX0) - (m.USER_KEY[1] - OY0)) < 1e-6, "the key is to sit as far from the side as from the top"
 assert min(m.PANEL_X0 - OX0, OX1 - m.PANEL_X0 - m.PANEL_W, PY0 - OY0, OY1 - PY1) >= EDGE, "panel corner through the outline"
 # USB-C receptacle (GCT_USB4105_drawing.pdf p.1): centre 1.73 mm above the PCB, shell 3.31 mm high, mouth 8.34 x
-# 2.56 mm inside. The opening is that mouth plus 0.28 mm all round, with full round ends, as on a phone.
+# 2.56 mm inside. USB_W x USB_H is that mouth plus 0.28 mm all round: the Dock's opening. The Core's holds the shell
+# itself (8.94 x 3.16 mm in the board model) with USB_PLAY all round, with full round ends.
 USB_Z, USB_W, USB_H, USB_TOP = 1.73, 8.9, 3.1, 3.31
+USB_SHELL, USB_PLAY, USB_LEAD = (8.94, 3.16), 0.15, 0.5
 MAGNET_SKIN = 0.5                                       # floor left behind a Dock magnet: it cannot be seen from outside
 AA_R = 5.0                                              # corners of the lens's window; the picture is rounded to match
 # The name (owner, 2026-11-14: it has to be on the product somewhere): printed on the lens, in the middle of the wide
@@ -84,6 +87,37 @@ def across(x0, x1, outline):
     return Pos(x0, 0, 0) * extrude(face, amount=x1 - x0, dir=(1, 0, 0))     # the outline's turn sets no direction
 
 
+def lead_in(x, y, z0, z1, lead):
+    """A target's hole sheared by `lead` towards the top of the device between z0 and z1."""
+    disc = Circle(m.TARGET_HOLE / 2)
+    return loft([Pos(x, -y, z0) * disc, Pos(x, -y + lead, z1) * disc])
+
+
+def outline(points, z0, z1):
+    """Prism of an outline given as PCB points."""
+    return Pos(0, 0, z0) * extrude(Polygon(*[(x, -y) for x, y in points], align=None), amount=z1 - z0, dir=(0, 0, 1))
+
+
+def chamber(inset=0.0, z1=Z_PCB_BACK - m.CHAMBER_GAP):
+    """The speaker chamber's outline as a solid on the floor, `inset` inside its wall's outer face (an L: the corner
+    under the speaker and an arm along the left side)."""
+    (x0, y0), (x1, _), (_, y1), (x2, _), (_, y2), _ = m.CHAMBER
+    g = inset
+    part = outline([(x0 + g, y0 + g), (x1 - g, y0 + g), (x1 - g, y1 + g), (x2 - g, y1 + g), (x2 - g, y2 - g), (x0 + g, y2 - g)],
+                   Z_FLOOR, z1)
+    corner = part.edges().filter_by(Axis.Z).sort_by_distance((x0 + g, -(y2 - g), Z_FLOOR))[0]
+    return fillet(corner, m.PCB_R_BOTTOM - x0 - g)      # the board's own corner, or the foam would miss it there
+
+
+def foam():
+    """Soft foam that leads the sound to the holes, cut by hand, drawn at its size in place: a U on the speaker's front rim up
+    to the panel and a block either side from the speaker to the bottom wall. Lies in after the board."""
+    (x, y), (w, h, t), f = m.SPEAKER, m.SPEAKER_SIZE, m.FOAM
+    x0, x1, y0, y1 = x - w / 2, x + w / 2, y - h / 2, y + h / 2
+    rim = block(x0, y0, x1, y1, t, Z_PANEL_BACK - m.FPC_T) - block(x0 + f, y0 + f, x1 - f, y1 + 1, 0, 9)
+    return Compound(children=[rim, *(block(a, y1, a + f, CY1, 0, Z_PANEL_BACK) for a in (x0, x1 - f))])
+
+
 def body():
     part = block(OX0, OY0, OX1, OY1, Z_REAR, Z_TOP, r=R_OUT)
     part = fillet(part.edges().group_by(Axis.Z)[0], 2.5)                  # rear edge
@@ -95,7 +129,7 @@ def body():
     # (wider, it would break through the body's round corners), from the floor up to the lens: nothing overhangs the
     # board, which goes in from above; the tail and the backlight's lead turn round the panel's edge in it; the steps
     # either side, under the panel's two bottom corners, keep the panel from sliding down.
-    part -= block(-0.4, PCY1 - 3, m.PCB_W + 0.4, CY1, Z_FLOOR, Z_GLASS, r=m.PCB_R + 0.2)
+    part -= block(-0.4, PCY1 - 12, m.PCB_W + 0.4, CY1, Z_FLOOR, Z_GLASS, r=m.PCB_R_BOTTOM + 0.2)
     # Shelf under the panel's edge on the top, left and right walls and in the two bottom corners. A wedge: the
     # tapered void leaves 1.5 mm at the top and nothing at the bottom.
     ring = block(CX0, CY0, CX1, PCY1, Z_PANEL_BACK - SHELF, Z_PANEL_BACK)
@@ -104,6 +138,7 @@ def body():
     shelf = ring - void
     shelf -= block(CX0 + SHELF, PCY1 - SHELF - 0.2, CX1 - SHELF, PCY1 + 0.2, Z_PANEL_BACK - SHELF, Z_PANEL_BACK)
     part += shelf
+    part += chamber() - chamber(m.CHAMBER_WALL)                           # the air behind the speaker
     for x, y in m.HOLES:                                                  # PCB bosses, pilot holes for M2 screws
         part += cyl(x, y, 5.5, Z_FLOOR, Z_PCB_BACK)
         part -= cyl(x, y, 1.7, Z_REAR + 0.5, Z_PCB_BACK)
@@ -124,22 +159,23 @@ def body():
     # back; their faces lie in them 0.10 mm behind the rear face, 0.16 mm play round the 1.78 mm face.
     for x, y in m.TARGETS:
         part -= cyl(x, y, m.TARGET_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
+        straight, lead = m.TARGET_LEAD
+        part -= lead_in(x, y, Z_REAR + straight, Z_FLOOR + 0.01, lead)
     # User key (owner, 2026-12-12): a round hole through the floor; the key (key.stl) goes in from the inside, its
     # flange on the floor's inside face holds it.
     part -= cyl(*m.USER_KEY, m.KEY_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
     part -= cyl(*m.USER_KEY, m.KEY_FLANGE[0] + 0.4, Z_FLOOR - m.KEY_SEAT, Z_FLOOR + 0.01)   # the flange's seat
-    # Bottom wall: USB-C opening (owner, 2026-11-14: like a phone's). The receptacle stands on the board's tab, its
-    # mouth mech.USB_TAB[1] beyond the bottom edge, in a slot on the inside of the wall that is open up to the wall's
-    # top, so the board goes straight in from above; the plug goes through an oval hole in the wall's outer part. The
-    # plug's overmould stops on the outer face, which is within the drawing's 1.85 mm of the mouth.
-    tw, tl = m.USB_TAB
-    mouth = m.PCB_H + tl
-    assert 0.3 < OY1 - mouth < 1.85 - 0.3, f"USB-C mouth {OY1 - mouth:.2f} mm behind the outer face"
-    part -= block(m.USB_X - tw / 2 - 0.3, CY1 - 0.7, m.USB_X + tw / 2 + 0.3, mouth + 0.25, Z_PCB_BACK - 0.3, Z_GLASS)
-    part -= Pos(m.USB_X, -(mouth + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
-        RectangleRounded(USB_W, USB_H, USB_H / 2 - 0.01), amount=(OY1 - mouth) / 2 + 0.5, both=True)
+    # Bottom wall: USB-C opening (owner, 2026-12-23: 0 mm, as on a phone). The receptacle's shell stands in it, its mouth
+    # level with the outer face.
+    assert abs(OY1 - m.USB_MOUTH) < 1e-6, "USB-C mouth not level with the outer face"
+    w, h = (v + 2 * USB_PLAY for v in USB_SHELL)
+    part -= Pos(m.USB_X, -(CY1 + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
+        RectangleRounded(w, h, h / 2 - 0.01), amount=WALL_BOTTOM / 2 + 0.3, both=True)
+    # 0.4 mm behind the outer face it widens towards the inside: the shell goes in tilted (tools/check_insertion.py)
+    part -= loft([Pos(m.USB_X, -y, USB_Z) * Rot(90, 0, 0) * RectangleRounded(w + 2 * g, h + 2 * g, h / 2 + g - 0.01)
+                  for y, g in ((OY1 - 0.4, 0), (CY1 - 0.01, USB_LEAD))])
     # Sound holes (bottom option A): a row of round holes either side of the USB-C opening, mirrored, at its height;
-    # the buzzer stands behind the left row.
+    # the speaker lies behind the left row.
     n, d, pitch = m.SOUND_HOLES
     for cx in m.SOUND_ROWS:
         for k in range(n):
@@ -218,10 +254,8 @@ def tail():
 
 def dummies():
     out = {"panel-dummy": block(m.PANEL_X0, PY0, m.PANEL_X0 + m.PANEL_W, PY1, Z_PANEL_BACK, Z_GLASS)}
-    pcb = block(0, 0, m.PCB_W, m.PCB_H, Z_PCB_BACK, 0, r=m.PCB_R)
-    pcb += block(m.USB_X - m.USB_TAB[0] / 2, m.PCB_H - 1, m.USB_X + m.USB_TAB[0] / 2, m.PCB_H + m.USB_TAB[1], Z_PCB_BACK, 0)
-    kx0, ky0, kx1 = m.KEY_TAB       # the tab under the user key's switch
-    pcb += block(kx0, ky0, kx1, 1, Z_PCB_BACK, 0)
+    pcb = (block(0, 0, m.PCB_W, m.PCB_H - 10, Z_PCB_BACK, 0, r=m.PCB_R)
+           + block(0, 20, m.PCB_W, m.PCB_H, Z_PCB_BACK, 0, r=m.PCB_R_BOTTOM))
     for x, y in m.HOLES:     # so a printed stand-in can be screwed onto the bosses
         pcb -= cyl(x, y, m.HOLE_D, Z_PCB_BACK, 0)
     out["pcb-dummy"] = pcb
@@ -236,6 +270,12 @@ def dummies():
                     cyl(x, y, m.TARGET_TAIL[0], z0 + m.TARGET_BODY_L, z0 + m.TARGET_BODY_L + m.TARGET_TAIL[1])]
     out["targets-dummy"] = Compound(children=targets)
     out["key"] = key()
+    out["speaker-foam"] = foam()
+    (x, y), (w, h, t) = m.SPEAKER, m.SPEAKER_SIZE
+    out["speaker-dummy"] = block(x - w / 2, y - h / 2, x + w / 2, y + h / 2, 0, t)
+    for dx in (-3.7, 3.7):     # the board's four slots under it
+        for dy in (-4.4, 4.4):
+            out["pcb-dummy"] -= block(x + dx - 0.8, y + dy - 1.2, x + dx + 0.8, y + dy + 1.2, Z_PCB_BACK, 0, r=0.79)
     (x0, y0, x1, y1, r), _ = lens_outline()
     out["lens-dummy"] = block(x0, y0, x1, y1, Z_GLASS, Z_TOP, r=r)
     out["tail-dummy"] = tail()
@@ -248,8 +288,7 @@ def plugs():
     tip in the nut's thread or in the receptacle's mouth (0.8 mm: the receptacle's tongue starts behind that).
     Sizes are a first guess: nothing is printed or tried."""
     lock = cyl(0, 0, 8.0, 0, 0.8) + cyl(0, 0, 4.4, 0.8, 1.6) + cyl(0, 0, 3.5, 1.6, 3.6)
-    wall = OY1 - (m.PCB_H + m.USB_TAB[1])               # outer face to the receptacle's mouth: 1.39
-    usb = slot(0, 0, 11.0, 5.0, 0, 0.8) + slot(0, 0, USB_W, USB_H, 0.8, 0.8 + wall) + slot(0, 0, 8.2, 2.4, 0.8 + wall, 1.6 + wall)
+    usb = slot(0, 0, 11.0, 5.0, 0, 0.8) + slot(0, 0, 8.2, 2.4, 0.8, 1.6)
     return {"plug-lock": lock, "plug-usb": usb}
 
 
@@ -292,7 +331,8 @@ def top_under(model, x0, y0, x1, y1):
 def walls():
     """Thinnest wall at the panel cavity's and the board cavity's corners against the round outline (mm)."""
     corners = [(OX0 + R_OUT, OY0 + R_OUT, CX0 + 0.5, CY0 + 0.5, 0.5), (OX1 - R_OUT, OY0 + R_OUT, CX1 - 0.5, CY0 + 0.5, 0.5),
-               (OX0 + R_OUT, OY1 - R_OUT, -0.4 + m.PCB_R + 0.2, CY1 - m.PCB_R - 0.2, m.PCB_R + 0.2)]
+               (OX0 + R_OUT, OY1 - R_OUT, -0.4 + m.PCB_R_BOTTOM + 0.2, CY1 - m.PCB_R_BOTTOM - 0.2,
+                m.PCB_R_BOTTOM + 0.2)]
     return [R_OUT - math.hypot(cx - x, cy - y) - r for cx, cy, x, y, r in corners]
 
 
@@ -322,6 +362,14 @@ def main():
     v = overlap(tl, panel)
     print(f"  overlap tail / panel: {v:.2f} mm3")
     assert v < 0.01, "tail collides with the panel"
+    air = max((chamber(m.CHAMBER_WALL, Z_PCB_BACK) - part).solids(), key=lambda s: s.volume).volume
+    print(f"speaker chamber: {air / 1000:.2f} cm3 under the board (the data sheet measures in 1 cm3)")
+    print(f"speaker: {Z_PANEL_BACK - m.FPC_T - m.SPEAKER_SIZE[2]:.2f} mm below the tail's wide part")
+    for a, b in (("speaker-dummy", "tail-dummy"), ("speaker-dummy", "panel-dummy"), ("speaker-dummy", "targets-dummy"),
+                 ("speaker-foam", "targets-dummy")):
+        v = overlap(parts[a], parts[b])
+        print(f"  overlap {a} / {b}: {v:.2f} mm3")
+        assert v < 0.01, f"{a} collides with {b}"
     print(f"magnets: {len(m.DOCK_MAGNETS)} x {m.MAGNET_D:.0f} x {m.MAGNET_T:.0f} mm behind {MAGNET_SKIN} mm of floor, "
           f"{Z_PCB_BACK - mag.bounding_box().max.Z:.2f} mm under the PCB")
     labelled = []
@@ -353,7 +401,7 @@ def main():
         return
     pcb3d = Pos(0, 0, -m.PCB_T) * import_step(str(board))   # KiCad's STEP frame: y flipped, z = 0 on the board's back
     bb = pcb3d.bounding_box()
-    if abs(bb.size.X - m.PCB_W) > 0.5 or abs(bb.size.Y - (m.PCB_H + m.USB_TAB[1] - m.KEY_TAB[1])) > 0.3:   # with both tabs
+    if abs(bb.size.X - m.PCB_W) > 0.5 or abs(bb.size.Y - m.USB_MOUTH) > 0.3:
         print(f"  board model is {bb.size.X:.1f} x {bb.size.Y:.1f} mm, not this layout's board: run tools/pcb.py fab")
         return
     boxes = placeholders()
@@ -363,7 +411,7 @@ def main():
           f"in front of the PCB ({Z_PANEL_BACK - bb.max.Z:.2f} mm below the panel) and {Z_PCB_BACK - bb.min.Z:.2f} mm "
           f"behind it ({bb.min.Z - Z_FLOOR:.2f} mm above the floor)")
     for name, a in (("body", part), ("panel", panel), ("magnets", mag), ("tail", tl), ("key", parts["key"]),
-                    ("targets", parts["targets-dummy"])):
+                    ("targets", parts["targets-dummy"]), ("speaker foam", parts["speaker-foam"])):
         v = overlap(a, model)
         print(f"  overlap {name} / board model: {v:.2f} mm3")
         assert v < 0.05, f"{name} collides with the board model"

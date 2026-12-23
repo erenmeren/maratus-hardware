@@ -1,21 +1,18 @@
-PASS E2 kit. All 47 files with matching SHA256 and local copies.
-PASS vs a965127 local E1 kit. BOM and CPL differ only by J4, U18, R710, R711, C705, C706 and C707. Manual parts and 14 STL files identical.
+PASS E4 kit. All 47 files with matching SHA256 and local copies.
 PASS core 8 copper layers. Copper, mask, silk, outline and PTH/NPTH tool paths equal a fresh export after date removal, also after a zone refill.
-PASS core outline, NPTH, bottom mask and bottom paste equal E1 apart from date and revision mark.
-PASS populated Core stencil embedded, 820 flashes, R314/R315/R508 omitted, no other opening removed.
-PASS core BOM, MPN, LCSC and CPL against the board. Front 234 back 0.
-PASS dock-base 4 copper layers. Equal to a fresh export and to E1 after date removal.
-PASS dock-base BOM, MPN, LCSC and CPL against the board. Front 32 back 16. Files identical to E1.
-PASS dock-contact 2 copper layers. Equal to a fresh export and to E1 after date removal.
+PASS populated Core stencil embedded, 831 flashes, R314/R315/R508 omitted, no other opening removed.
+PASS core BOM, MPN, LCSC and CPL against the board. Front 231 back 0.
+PASS dock-base 4 copper layers. Equal to a fresh export after date removal. The board file equals E2 byte for byte.
+PASS dock-base BOM, MPN, LCSC and CPL against the board. Front 32 back 16.
+PASS dock-contact 2 copper layers. Equal to a fresh export after date removal. The board file equals E2 byte for byte.
 PASS 14 fitted spring positions, no automated contact-board placements.
-PASS IPC-D-356 netlists of the five-set archive equal a fresh export byte for byte. 51 pin references on their pads.
-PASS PDF text extraction, three schematics, Core J4 and R709 values.
-PASS 14 released STL files. Positive signed volume, no repeated triangle vertices, closed oriented edges.
+PASS IPC-D-356 netlists of the five-set archive equal a fresh export byte for byte. 49 pin references on their pads.
+PASS 14 released STL files. Closed oriented edges.
 Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
-SHA256 of the local E2 handoff, 2026-12-23. Regeneration can change KiCad timestamps.
-e8931572215483143691281af920f289e8a3fab5d4e867c6966cebcb76791c04  out/fab/maratus-rev-e2.zip
-9a85eecbc616f15972dee33377643f15c509a5b562763165e3baaca8bbc4c2fc  out/fab/maratus-rev-e2-5sets.zip
-9e91810f2797e403997af6c8d54d09ca877e5625010c3bee2e78658650fb2b70  out/fab/rev-e2/core/maratus-core-gerber.zip
-ecc70b58878652fcd0bcc2ce2c548753a1eff2b133ba504a7a7b3dba5ed4b095  out/fab/rev-e2/dock-base/maratus-dock-base-gerber.zip
-4fffe3daad9848d954823282fc184aa49b2d9f1ebfdbda9ecf1344e794d1854b  out/fab/rev-e2/dock-contact/maratus-dock-contact-gerber.zip
+SHA256 of the local E4 handoff, 2026-12-23. Regeneration can change KiCad timestamps.
+eac38db939e2838462ecffdc25ecc5832b91df48976252be82a446f5bffdb62e  out/fab/maratus-rev-e4.zip
+d5e927fbddb31ed7b919489f86fcebf77e4f69dc29d6117f8d6e190e2194ce69  out/fab/maratus-rev-e4-5sets.zip
+de2f04d69a629494dc2766e92ead8fc1f7c17a5fc4f375b6fe16eac9a4d739a1  out/fab/rev-e4/core/maratus-core-gerber.zip
+a45fa52e7ef7ed6388495372b4da1de6a98657ef21a0ad74a2ba1f43f2f3c5e4  out/fab/rev-e4/dock-base/maratus-dock-base-gerber.zip
+c7b3499973d7d37b8be4e82faf8f4d9a4730f6a6be64f4e146e5c23b3dbc4094  out/fab/rev-e4/dock-contact/maratus-dock-contact-gerber.zip

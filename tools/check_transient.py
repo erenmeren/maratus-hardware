@@ -202,7 +202,7 @@ def main():
         sys.exit("check_transient: the formulas do not give the data sheets' figures")
     say()
 
-    load5 = dict(next(c[2] for c in check_power.CASES if c[0] == "5V_SYS"))     # U13, U9 at its highest limit, buzzer
+    load5 = dict(next(c[2] for c in check_power.CASES if c[0] == "5V_SYS"))     # U13, U9 at its highest limit, amplifier
     alone = sum(a for part, a in load5.items() if part != "U9")
     c5v, c33 = rail("5V_SYS"), rail("3V3")
     c5v_b, c33_b, cacc_b, cin_b = rail("5V_SYS", True), rail("3V3", True), rail("V_ACC", True), min(rail("VBUS", True), rail("VIN", True))

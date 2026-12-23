@@ -1,5 +1,6 @@
-Rev E1 baseline a96512709f38ed30de78e5fab7f2f4e734251b7c compared with saved PCB files. Zone fills and graphics excluded.
-PASS core. E1 parts, places and pad nets unchanged, TP_GPIO33 is now LIGHT_DATA. New parts C705 C706 C707 J4 R710 R711 U18
-  Two V_ACC tracks widened from 0.3 to 0.5 mm, no other E1 track or via changed. New tracks and vias 63 on /LIGHT_DATA /misc/LIGHT_5V /misc/LIGHT_DOUT 3V3 GND V_ACC
-PASS dock-base. The board file equals E1 byte for byte.
-PASS dock-contact. The board file equals E1 byte for byte.
+Core E2 baseline 71c69bbeebcc78320499dabb363b20dd2e34e64f compared with saved PCB files. Zone fills and graphics excluded.
+PASS core. Other E2 parts and pad nets unchanged. Moved D101 D703 H2 J1 LOGO1 SW701 . Outline without tabs
+  Removed BZ701 C701 D702 H5 Q701 R703 R704 R705 . Added C708 C709 LS701 U19 . GPIO5 to 8 carry the audio lines
+  Tracks and vias removed 117 and new 187 on /AUDIO_BCLK /AUDIO_DIN /AUDIO_LRCLK /AUDIO_SD_N /BUZZER_PWM /C5_BOOT /C5_U0RXD /C5_U0TXD /ETH_MDIO /ETH_PHY_RST_N /SERVICE_BTN_N /USBC_CONN_DN /USBC_CONN_DP /misc/BUZZER_GATE /misc/BUZZER_N /misc/BUZZER_P /misc/SPK_N /misc/SPK_P /power/USBC_CC1 /power/USBC_CC2 5V_SYS GND VBUS
+PASS dock-base. The board file equals E2 byte for byte.
+PASS dock-contact. The board file equals E2 byte for byte.

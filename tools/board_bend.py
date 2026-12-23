@@ -6,8 +6,8 @@ spring pins (section 7, Board support).
 
 A Kirchhoff plate of bare FR4, free edges, each screw head clamping a 3.8 mm disc of the board (w = 0 at its centre
 and on its rim), solved by Rayleigh-Ritz on Legendre products. Checked against the beam formula for a narrow strip
-within 2 %. Parts and the module's shield stiffen the real board; the tab the switch stands on is not in the plate,
-so the key's load is put at the tab's root on the board's top edge. The pins' loads are put on the 20 targets.
+within 2 %. Parts and the module's shield stiffen the real board. The key's load is put at the switch, the pins' loads
+on the 20 targets.
 """
 import math
 import pathlib
@@ -66,11 +66,11 @@ def plate(holes, pts, **kw):
 
 
 if __name__ == "__main__":
-    root = np.array([(m.USER_KEY[0], 0.0)])
+    root = np.array([m.USER_KEY])
     for E in (18000.0, 25000.0):                  # FR4, the low and the high end
-        print(f"key:  E {E / 1000:.0f} GPa: {plate(m.HOLES, root, E=E)[0]:.4f} mm under {FORCE:.0f} N at ({root[0][0]:.2f}, 0)")
+        print(f"key:  E {E / 1000:.0f} GPa: {plate(m.HOLES, root, E=E)[0]:.4f} mm under {FORCE:.0f} N at ({root[0][0]:.2f}, {root[0][1]:.2f})")
     pts = np.array(m.TARGETS)
-    for name, holes in (("five screws", m.HOLES), ("without H5", m.HOLES[:4])):
+    for name, holes in (("four screws", m.HOLES),):
         for E in (18000.0, 25000.0):
             for g in PIN_G:
                 w = influence(holes, pts, E=E).sum(axis=1) * g * 9.81e-3      # every pin pushes with g gram

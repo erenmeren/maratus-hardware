@@ -1,0 +1,138 @@
+(footprint "Speaker_FUET_FS-1340_13x13mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -0.6 0)
+		(layer "F.Fab")
+		(uuid "6395f843-cdaa-558b-b7c8-48e9628b1040")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Speaker_FUET_FS-1340_13x13mm"
+		(at 0 0.9 0)
+		(layer "F.Fab")
+		(uuid "457adda8-fecd-5fed-b1a2-9670361390e8")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "591b71c0-ed1a-5e24-8f1a-49747282ae26")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aa6967fd-91b3-5717-a6f9-e2a96929e06c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -6.85 -6.75)
+		(end 6.85 6.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "167665b2-e203-518e-9255-acd45c2ac237")
+	)
+	(fp_rect
+		(start -6.5 -6.5)
+		(end 6.5 6.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "8e3d547b-e9d8-593c-b207-ac8147a7cc07")
+	)
+	(fp_text user "+"
+		(at 7.6 -4.35 0)
+		(layer "F.SilkS")
+		(uuid "800f2847-df91-593a-b5f1-9a1d02b18fba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole oval
+		(at -3.7 -4.4)
+		(size 1.6 2.4)
+		(drill oval 1.6 2.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "0801e867-60f0-5451-8f91-ff5d409d6ab9")
+	)
+	(pad "" np_thru_hole oval
+		(at -3.7 4.4)
+		(size 1.6 2.4)
+		(drill oval 1.6 2.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "36e88b67-91b3-584d-815a-cac193dbfbc5")
+	)
+	(pad "" np_thru_hole oval
+		(at 3.7 -4.4)
+		(size 1.6 2.4)
+		(drill oval 1.6 2.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "bf94fc21-3faf-5da0-9371-e76d14cd8bc1")
+	)
+	(pad "" np_thru_hole oval
+		(at 3.7 4.4)
+		(size 1.6 2.4)
+		(drill oval 1.6 2.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "5cfd8000-3fe1-5a6d-b040-5d447d599026")
+	)
+	(pad "1" smd rect
+		(at 5.7 -4.35)
+		(size 1.8 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f89836c4-7f2e-59a3-afd7-8abce1f4ec01")
+	)
+	(pad "2" smd rect
+		(at -5.7 -4.35)
+		(size 1.8 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5997c865-8b63-50ea-a41e-5baa8a88d10d")
+	)
+	(pad "3" smd rect
+		(at -5.7 4.35)
+		(size 1.8 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0b8ea555-43d3-581c-a961-6c562a6e3b6a")
+	)
+	(pad "4" smd rect
+		(at 5.7 4.35)
+		(size 1.8 3.2)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d929f8d7-a83c-5932-8d0e-2c68dd3ccb3d")
+	)
+	(embedded_fonts no)
+)
