@@ -1,5 +1,5 @@
 Layout check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-21 20:51; run 2026-12-21 20:55; zone fills as saved in the file
+File date 2026-12-23 07:10; run 2026-12-23 07:12; zone fills as saved in the file
 Stack-up: JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In6.Cu (GND), 0.0994 mm; In2.Cu between In1.Cu and In3.Cu (GND);
                 50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; on In2.Cu 0.1080 mm, 0.1384/0.2080
                 mm, 0.1000/0.2080 mm
@@ -11,8 +11,9 @@ PASS      G6  unlisted tracks on In2.Cu: none (limit none, source project: the i
                 lines)
 PASS      G7  unlisted copper on a fast net: at most 0.00 mm on a net (limit 1.0 mm a net, source project: the fast nets are drawn by script and
                 locked)
-INFO      G6  other scripted nets on In2.Cu, nearest fast line there: /p4-core/FB_DCDC 4.0 mm (0.55 mm from /SDIO_D2); VDD_FLASH 27.9 mm (1.02 mm from
-                /DSI_CLK_N); VDD_HP 13.1 mm (1.51 mm from /SDIO_D3); VDD_PSRAM 20.2 mm (0.90 mm from /ETH_RX_N)
+INFO      G6  other scripted nets on In2.Cu, nearest fast line there: /LIGHT_DATA 6.3 mm (1.68 mm from /ETH_RX_N); /p4-core/FB_DCDC 4.0 mm (0.55 mm
+                from /SDIO_D2); VDD_FLASH 27.9 mm (1.02 mm from /DSI_CLK_N); VDD_HP 13.1 mm (1.51 mm from /SDIO_D3); VDD_PSRAM 20.2 mm (0.90 mm from
+                /ETH_RX_N)
 PASS      G2  GND zone on In1.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G2  GND zone on In3.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)
 PASS      G2  GND zone on In6.Cu: 1 piece (limit 1 piece, source brief: ground reference without a break)

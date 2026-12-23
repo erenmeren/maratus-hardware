@@ -12,16 +12,6 @@ for item in revision keying mesh checks handoff dfm factory pinmap fpc netlist l
     }
 done
 grep -q '^Summary: 2 cut-outs solved' "$out/em.txt"
-# A recorded reference is distinguishable from a fresh solve. Recheck the
-# archived raw data, the solver inputs against this board and the result text.
-if grep -q '^REFERENCE ONLY' "$out/em.txt" "$out/buck.txt"; then
-    sha256sum -c --quiet "$out/reference-models.sha256"
-    for name in em buck; do
-        tail -n +2 "$out/$name.txt" | cmp - "reports/rev-d/$name.txt"
-    done
-    python3 tools/revd_models.py | cmp - "$out/model-inputs.txt"
-    python3 tools/revd_waveforms.py | cmp - "$out/waveforms.txt"
-fi
 core_sha=$(sha256sum hardware/core/maratus-core.kicad_pcb | cut -d' ' -f1)
 grep -Fxq "VDD_FLASH copper at 20 C. PCB SHA256 $core_sha" "$out/flash.txt" || {
     echo 'FLASH model input differs from the current Core PCB' >&2

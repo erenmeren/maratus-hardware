@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and actual populated spring positions."""
+"""Rev E checks on saved PCB copper, exported assembly and actual populated spring positions. The Core is revision E2."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,6 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
+REVISION = {'core': 'E2', 'dock-base': 'E', 'dock-contact': 'E'}
 
 
 def board(name):
@@ -146,7 +147,7 @@ def service(core, upper, lower):
 def stencil(data):
     # KiCad 10 X2 top paste uses tagged flashes. Compare shape and coordinates
     # per part, independent of ordering and of aperture number assignment.
-    require('%MOMM*%' in data and '%FSLAX46Y46*%' in data and ',E*%' in data, 'paste header')
+    require('%MOMM*%' in data and '%FSLAX46Y46*%' in data and f",{REVISION['core']}*%" in data, 'paste header')
     shapes = dict(re.findall(r'^%ADD(\d+)(.+)\*%$', data, re.M))
     ref, current = None, None
     items = Counter()
@@ -172,7 +173,7 @@ def cam(rows):
                 if member.endswith(('.drl', '.gbrjob')):
                     continue
                 data = pack.read(member).decode()
-                require(re.search(r'%TF\.ProjectId,[^*]+,E\*%', data), (member, 'stale Gerber revision'))
+                require(re.search(rf'%TF\.ProjectId,[^*]+,{REVISION[name]}\*%', data), (member, 'stale Gerber revision'))
                 if name == 'dock-base' and member.endswith(('.gtp', '.gbp')):
                     side = 'front' if member.endswith('.gtp') else 'back'
                     ids = set(re.findall(r'%TO\.C,([^*]+)\*%', data))
@@ -193,7 +194,7 @@ def cam(rows):
                 drill = pack.read('maratus-dock-contact-NPTH.drl').decode()
                 holes = {(float(x), -float(y)) for x,y in re.findall(r'X([0-9.]+)Y(-[0-9.]+)', drill)}
                 require('T1C2.200' in drill and holes == {(1.75, 3.60), (36., 4.50)}, 'keyed M2 drills')
-    print('PASS Rev E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.')
+    print('PASS Core E2 and Dock E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.')
 
 
 def check():
@@ -205,11 +206,13 @@ def check():
         ('core','R708','31.6k 0.1%','RT0402BRD0731K6L','C852720'),
         ('core','R709','3.92k 0.1%','TNPW04023K92BEED','C4000048'),
         ('core','L401','4.7uH LPS4018-472MRC','LPS4018-472MRC','C4153163'),
+        ('core','J4','SM03B-SRSS-TB','SM03B-SRSS-TB(LF)(SN)','C160403'),
+        ('core','U18','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
         ('dock-base','R103','1M 1% HV','RV1206FR-071ML','C706459')]:
         row = rows[name, ref]
         fp = (core if name == 'core' else base).FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
-    print('PASS R708, R709, R103 and L401 fitted MPNs and codes.')
+    print('PASS R708, R709, R103, L401, J4 and U18 fitted MPNs and codes.')
     service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:

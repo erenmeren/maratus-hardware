@@ -1,12 +1,12 @@
 # Maratus Rev E · Core ve Dock denetimi
 
-**21 Aralık 2026 · Prototip adayı. Seri üretim onayı bekliyor.** Kaynak dalı `codex/core-dock-rev-e`. [Rev D](../rev-d/README.md) için kaydedilen `7500ecf` sürümüyle karşılaştırıldı. [Değişiklik kontrolünde](delta.txt) eski pedlerin tüm ağları aynı kaldı. Core'da hiçbir iz veya via kaldırılmadı. Üç kartın bakır katman sayısı 8 / 4 / 2.
+**23 Aralık 2026 · Core E2, Dock tabanı ve temas kartı E · Prototip adayı. Seri üretim onayı bekliyor.** E2, `a965127` sürümündeki E1'e [ışık çizgisi konektörünü](#işık-çizgisi-konektörü) ekler. [Karşılaştırmada](delta.txt) E1'in bütün parçaları, konumları ve ped ağları aynı kaldı. İki kısa V_ACC izi 0,3 mm'den 0,5 mm'ye genişledi, E1'in başka izi veya via'sı değişmedi. İki Dock kartı E1 ile bayt bayt aynı. Üç kartın bakır katman sayısı 8 / 4 / 2.
 
 [Şartname](../../docs/design-spec.md) · [Yerleşim](../../docs/layout-brief.md) · [Numune planı](../../docs/rev-e-bringup.md) · [PCB özetleri](boards.sha256) · [Mekanik dosya özetleri](mechanical.sha256)
 
-**E1 sipariş dosyaları.** [Arşiv doğrulama kaydı](release.txt) `5ddf2f8` ile E1 arasında üç kartın bakır, maske, delik ve profil çıktılarının değişmediğini gösterir. R709 yeni dizgi listesindedir. [İngilizce üretici talimatı](FABRICATION.md) ve [Türkçe sipariş notları](CAM.md) aynı setle kullanılmalı. Panel tasarımını ve üretici onayını bekleyin. [Baskı kontrolü](print.txt) 14 STL dosyasını kapsar. Yedi tuş deneme kopyasının her birinden çakışan iki köşesi olan sıfır alanlı tek üçgen çıkarıldı. CAD katıları değişmedi.
+**E2 sipariş dosyaları.** [Arşiv doğrulama kaydı](release.txt) paketteki dosyaları bu üç kartın yeni dışa aktarımıyla karşılaştırır. [İngilizce üretici talimatı](FABRICATION.md) ve [Türkçe sipariş notları](CAM.md) aynı setle kullanılmalı. Panel tasarımını ve üretici onayını bekleyin. [Baskı kontrolü](print.txt) 14 STL dosyasını kapsar. Yedi tuş deneme kopyasının her birinden çakışan iki köşesi olan sıfır alanlı tek üçgen çıkarıldı. CAD katıları değişmedi.
 
-[Beş takımın kabul tablosu](pilot-5.md) ve [Gerber bağlantı doğrulaması](cam-5.txt) sipariş öncesi son kontroldür. 1.046 şema ucu ve buzzer'ın iki mekanik pedi eşleştirildi. Üç kartın toplam 731 delik ve 1.025 SMD noktası incelendi. Kart başına tekil dosyalar kullanıldı.
+[Beş takımın kabul tablosu](pilot-5.md) ve [Gerber bağlantı doğrulaması](cam-5.txt) sipariş öncesi son kontroldür. 1.066 şema ucu ve buzzer'ın iki mekanik pedi eşleştirildi. Üç kartın toplam 749 delik ve 1.046 SMD noktası incelendi. Kart başına tekil dosyalar kullanıldı.
 
 ## 1. Ters montaj
 
@@ -20,7 +20,7 @@ P202 ters takıldığında 5 V kolu Core P1.a9 üzerinden ACC_USB_DN hattına ul
 
 ## 2. Servis portunun VBUS algılaması
 
-**E1 dizgisi.** R708 [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 31,6 kΩ, R709 [Vishay TNPW04023K92BEED](../../docs/reference/vishay_tnpw_e3.pdf) 3,92 kΩ (C4000048). İkisi de 0402, %0,1 ve 25 ppm/K. [TPS3700 s.6](../../docs/reference/tps3700.pdf#page=6) B karşılaştırıcısı yükselirken 396–404 mV, düşerken 387–400 mV sınırlarına sahip. [TS3USB31E](../../docs/reference/ts3usb31e.pdf) U14 veri yolunu OE düşükken bağlar. Bakır ve katman yapısı Rev E ile aynı.
+R708 [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 31,6 kΩ, R709 [Vishay TNPW04023K92BEED](../../docs/reference/vishay_tnpw_e3.pdf) 3,92 kΩ (C4000048). İkisi de 0402, %0,1 ve 25 ppm/K. [TPS3700 s.6](../../docs/reference/tps3700.pdf#page=6) B karşılaştırıcısı yükselirken 396–404 mV, düşerken 387–400 mV sınırlarına sahip. [TS3USB31E](../../docs/reference/ts3usb31e.pdf) U14 veri yolunu OE düşükken bağlar.
 
 Hesap `VBUS = VIT × (1 + R708/R709) + IIN × R708`. [Testler](revision.txt) iki direncin başlangıç toleransı ve sıcaklık sapmalarını bağımsız ele alır. ±15 nA giriş akımı 0,1 V'ta belirtildiği için eşikte duyarlılık varsayımıdır. 100 K sapma bir sınır hesabıdır.
 
@@ -43,19 +43,32 @@ Yalnız J1 ile tam ışık ve ses örneği, 4,75 V kaynak, 0,25 Ω kablo, 85 mΩ
 | [Würth RJ45](../../docs/reference/wurth_7499010121A.pdf) | Dört katmanda CHASSIS için 0,50 mm proje kuralı. KiCad bakır geometrisinde ön/arka asgari 0,512 / 0,523 mm. [TX yolları](checks.txt) 21,9849 ve 21,9850 mm. Kablo dahil bütün kanal için numune testi gerekiyor. |
 | U17 | Ön yüzde TP501 PHY_3V3 ve TP502 GND arası 2,20 mm. U17.5 ile TP501 merkezleri 2,48 mm. U17 çıkışı ile U7 ve P4 yük uçlarını ayrı ölçün. |
 | L401 | Şema ve BOM aynı [Coilcraft LPS4018-472MRC](https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/lps/lps4018/lps4018-472/) ve C4153163 kodunu taşır. [Yerel veri sayfası](../../docs/reference/coilcraft_lps4018.pdf). |
-| Dizgi | [BOM ve CPL](handoff.txt) ile [pasta Gerber dosyası kontrolü](revision.txt) tabanda 32 ön ve 16 arka yerleşimi kapsar. J2/J3 elle takılır. Core 227 otomatik ve 3 manuel referans, temas kartı 16 manuel referans. [Dizgi](assembly.csv) ve [manuel montaj](manual.csv) birlikte kullanılmalı. P1 yirmi ayrı hedeftir. |
+| Dizgi | [BOM ve CPL](handoff.txt) ile [pasta Gerber dosyası kontrolü](revision.txt) tabanda 32 ön ve 16 arka yerleşimi kapsar. J2/J3 elle takılır. Core 234 otomatik ve 3 manuel referans, temas kartı 16 manuel referans. [Dizgi](assembly.csv) ve [manuel montaj](manual.csv) birlikte kullanılmalı. P1 yirmi ayrı hedeftir. |
 
-[Stok taramasında](sourcing.csv) 85 kodun 82'si stokta göründü. R709, R103 ve L401 buna dahil. **ESP32-P4NRW32X C54540373, R111/R113 C20014212 ve R120 C4306675** stokta görünmedi. Bu durum kamuya açık katalog sayfasından alındı. Satın alınabilir adet ve teslim tarihi teyit edilmedi. İşlemci revizyonu, direnç toleransı veya sıcaklık katsayısını doğrulamadan muadil kullanmayın.
+[Stok taramasında](sourcing.csv) 86 kodun 83'ü stokta göründü. R709, R103, L401 ve J4 buna dahil. J4'ün kaydı 23 Aralık, ötekiler 21 Aralık tarihli. **ESP32-P4NRW32X C54540373, R111/R113 C20014212 ve R120 C4306675** stokta görünmedi. Bu durum kamuya açık katalog sayfasından alındı. Satın alınabilir adet ve teslim tarihi teyit edilmedi. İşlemci revizyonu, direnç toleransı veya sıcaklık katsayısını doğrulamadan muadil kullanmayın.
 
-Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu üç ayak izine açıklık var. [Ek üst yüz şablonu](revision.txt) yalnız bu altı açıklığı çıkarır. Dizilecek 227 parça için 799 açıklık standart çıktıyla karşılaştırıldı. E1 sipariş arşivinde [doğrulanan şablon](CAM.md) doğrudan standart katmanın yerini alır.
+Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu üç ayak izine açıklık var. [Ek üst yüz şablonu](revision.txt) yalnız bu altı açıklığı çıkarır. Dizilecek 234 parça için 820 açıklık standart çıktıyla karşılaştırıldı. E2 sipariş arşivinde [doğrulanan şablon](CAM.md) doğrudan standart katmanın yerini alır.
 
 [Üretici incelemesi](factory.txt) için Core 215 ve tabanda 60 via merkezi SMD bakırı içinde. Düzlemsel dolgu ve kapama, gerçek yığın, empedans kuponları, maske ve dar pedler için CAM onayı alın. [Ek delik taraması](dfm.txt) üç kartta temiz. [KiCad çıkışıyla](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) konumlar, açılar ve yüzler eşleştirildi. Üreticinin fiziksel pin 1 ve polarite önizlemesini ayrıca kontrol edin.
 
+### Işık çizgisi konektörü
+
+| Konu | Sonuç |
+|---|---|
+| Devre | J4 [JST SM03B-SRSS-TB](../../docs/reference/jst_sr_sz.pdf), 1 GND, 2 veri, 3 5 V. 5 V kaynağı V_ACC, GPIO13 ile açılır, U9 en çok 0,638 A verir, uçlar 0,7 A. Veri GPIO33'ten [U18](../../docs/reference/sn74lvc1t45.pdf) ile 5 V'a yükselir ve R710 470 Ω üzerinden çıkar. U18, karttaki U12 ile aynı parça. |
+| Bakır | U9 ile J4 arası 0,638 A'de 8,5 mV, dönüş yolu 0,3 mV. [Rapor](copper.txt) |
+| Dock akımı | Seste değilken LED'ler toplam 100 mA, ekran ışığı en çok %50. Ses sırasında LED'ler 80 mA, ekran ışığı %10. 1,5 A kaynakta Dock'taki U6'nın tahmini en düşük akım sınırına en az 55 mA kalır. [Rapor](dock-paths.txt). LED darbeleri bu ortalamanın üzerindedir. [Örnek yazılım](../../hardware/firmware-reference/revd_dock.h) bu sırayı ve sınırları uygular. |
+| Isı | 100 mA sürekli yanarsa 0,5 W ekler. [Kasa modelinde](housing.txt) nominal yükte, ekran ışığı yarıya inmişken kart ortalaması 54 °C'den 59 °C'ye çıkar. |
+| Mekanik | J4 modeli gövde, panel ve ekran kuyruğuyla çakışmıyor. [Rapor](mechanical.txt). Fiş kart gövdeye girmeden takılır. |
+| Ölçülecek | LED'lerin darbe akımı, kısa devrede U9 ve kaynak, şeritle Wi-Fi menzili, ısı ve ESD. [Plan](../../docs/rev-e-bringup.md#core-e2-ışık-çizgisi) |
+
+J4 boş kalırsa kart E1 gibi çalışır. GPIO33 dışında hiçbir hat değişmedi.
+
 ## 4. Sonuçlar ve açık işler
 
-- [KiCad 10.0.9](checks.txt) üç kartta sıfır ERC/DRC bulgusu, sıfır kopuk bağlantı ve sıfır şema farkı verdi. Raporda etkin olmayan kategoriler de listeleniyor. Core, taban ve temas kartında 836 / 180 / 30 şema ucu karşılaştırıldı. [GPIO](pinmap.txt) 36 ve [bağlantı](netlist.txt) 56 kontrolü geçti. [FPC](fpc.txt) 20/20. [Sıfırdan kurulum](rebuild.txt) birebir eşleşti.
+- [KiCad 10.0.9](checks.txt) üç kartta sıfır ERC/DRC bulgusu, sıfır kopuk bağlantı ve sıfır şema farkı verdi. Raporda etkin olmayan kategoriler de listeleniyor. Core, taban ve temas kartında 856 / 180 / 30 şema ucu karşılaştırıldı. [GPIO](pinmap.txt) 36 ve [bağlantı](netlist.txt) 57 kontrolü geçti. [FPC](fpc.txt) 20/20. [Sıfırdan kurulum](rebuild.txt) birebir eşleşti.
 - [Yerleşim](layout.txt) 191 başarılı kontrol, 0 hata, 0 uyarı, 1 açık proje istisnası ve 76 bilgi. [Kasıtlı hatalar](negative.txt) reddedildi. P4'teki altı kısa güç çıkışı için ince ped ve üretilebilirlik değerlendirmesi devam ediyor.
-- [Dock](dock-paths.txt) 120 statik senaryo ve [akım profili](profile.txt) sınandı. 1,5 A kaynakta parlaklık ve ses kısıtını gerçek yükte sınayın. [Ani takma hesabında](hotplug.txt) 96 varsayımsal durumda ham VIN en çok 7,628 V oldu. Bu değer eFuse çıkışı VSAFE'i göstermez. İki hattı eşzamanlı ölçün.
+- [Dock](dock-paths.txt) 168 statik senaryo ve [akım profili](profile.txt) sınandı. 1,5 A kaynakta parlaklık ve ses kısıtını gerçek yükte sınayın. [Ani takma hesabında](hotplug.txt) 96 varsayımsal durumda ham VIN en çok 7,628 V oldu. Bu değer eFuse çıkışı VSAFE'i göstermez. İki hattı eşzamanlı ölçün.
 - [Bakır](copper.txt), [statik toleranslar](power.txt), [geçiş](transient.txt), [PDN](pdn.txt), [empedans](impedance.txt) ve [kesit duyarlılığı](sections.txt) yeniden hesaplandı. Ortak beslemeye rağmen RMII yüksek seviye kağıt üzerindeki en kötü durumda sıfır marjlı. [Panel akımı](panel.txt) R409 5,62 Ω ile başlangıç toleransında 33,12–39,54 mA. Soğuk/sıcak parlaklığı, 3V3 çökmesini, RF yayını ve resetleri kontrol edin.
 - [Normal](thermal.txt) ve [yüksek yük](thermal-stress.txt) tahminleri ile [kasa modeli](housing.txt) yenilendi. 25 °C ortamda 2,88 W kart kaybı ve arka ısı atımının dörtte bire düştüğü varsayımında PCB ortalaması 94,2 °C. Bu bir duyarlılık senaryosu. Gerçek sıcaklık, yarı iletken birleşim sıcaklığı ve dokunma güvenliği ölçülmedi. Akım ve sıcaklık kısıtını doğrulamadan tam yükü sürdürmeyin.
 - [Ölçüm dosyası](scope-selftest.txt) ve [zamanlama](timing-selftest.txt) araçları sentetik verilerle sınandı. Fiziksel ölçüm yapılmadı.
@@ -66,6 +79,6 @@ Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu ü�
 
 ### Model sınırı ve tekrar üretim
 
-[İki Core alan kesitinin ve altı dönüştürücü senaryosunun girdileri](model-inputs.txt) son kartla karşılaştırıldı. [Rev D openEMS](em.txt) ve [ngspice](buck.txt) çözümleri yeniden koşturulmadı. [Kayıtlı girdiler ve ham veriler](reference-models.sha256) yerel analiz dizinini içerir. [Kaydedilmiş dalga pencereleri](waveforms.txt) Rev E bakır kayıplarıyla yeniden değerlendirildi. Bu alan kesitleri yeni Dock TX geometrisini kapsamaz. Kablo ve yaylar üzerinden 100BASE-TX doğrulaması açık.
+[openEMS](em.txt) ile iki Core alan kesiti ve [ngspice](buck.txt) ile altı dönüştürücü senaryosu E2 kartıyla yeniden çözüldü. [Girdileri](model-inputs.txt) son kartla karşılaştırıldı. [Dalga pencereleri](waveforms.txt) bakır kayıplarıyla değerlendirildi. Bu alan kesitleri yeni Dock TX geometrisini kapsamaz. Kablo ve yaylar üzerinden 100BASE-TX doğrulaması açık.
 
-[Yeniden üretim komutları](../../README.md) ana sayfada. Tam çalışma iki uzun çözümü de üretir. `python3 tools/reve_delta.py` için Rev D Git geçmişi gerekir. [Temas kontrolü](../../tools/reve_keying.py) STEP ve baskı seti üretilirken çalışır. [Çıkış denetimi](../../tools/reve_checks.py) hızlı çalışmaya da dahildir.
+[Yeniden üretim komutları](../../README.md) ana sayfada. Tam çalışma iki uzun çözümü de üretir. `python3 tools/reve_delta.py` için E1'in (`a965127`) Git geçmişi gerekir. [Temas kontrolü](../../tools/reve_keying.py) STEP ve baskı seti üretilirken çalışır. [Çıkış denetimi](../../tools/reve_checks.py) hızlı çalışmaya da dahildir.

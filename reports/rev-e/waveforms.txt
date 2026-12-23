@@ -4,7 +4,7 @@ Combine independent DC limits, switching excursion and nominal Cu+GND loss for s
 HP uses unscaled excursions. TLV62569 model adapted for ngspice. No P4 active trim or FB leakage.
 PASS A1 3V3 at U2, DC 3.2190..3.4038 V, assumed drop 2.3 mV, combined 3.1689..3.4410 V vs 3.00..3.60 V
 PASS A3 3V3 at U2, DC 3.2190..3.4038 V, assumed drop 2.3 mV, combined 3.1715..3.4389 V vs 3.00..3.60 V
-PASS A4 3V3 at U2, DC 3.2190..3.4038 V, assumed drop 2.3 mV, combined 3.1716..3.4389 V vs 3.00..3.60 V
+PASS A4 3V3 at U2, DC 3.2190..3.4038 V, assumed drop 2.3 mV, combined 3.1716..3.4388 V vs 3.00..3.60 V
 PASS B1 VDD_HP at U1, DC 1.1644..1.2364 V, assumed drop 14.1 mV, combined 1.1224..1.2553 V vs 0.99..1.30 V
 PASS B2 VDD_HP at U1, DC 1.1644..1.2364 V, assumed drop 14.1 mV, combined 1.1203..1.2585 V vs 0.99..1.30 V
 PASS B3 VDD_HP at U1, DC 1.1644..1.2364 V, assumed drop 14.1 mV, combined 1.1239..1.2553 V vs 0.99..1.30 V

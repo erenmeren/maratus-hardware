@@ -1,0 +1,11 @@
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!
+Warning: Unused primitive (type: Box) detected in property: copper!

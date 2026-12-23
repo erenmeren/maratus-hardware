@@ -37,7 +37,7 @@ PLATING = 0.018     # copper in a hole wall, mm. ASSUMED: not read from the fabr
 WARN_K = 10.0       # project figure
 
 # net (last part of the name), sources, {sink part: amperes}, where the current comes from.
-# A part named here stands for all its pads on that net; they share its current equally.
+# A part named here stands for all its pads on that net; they share its current equally. "J4.1" names one pad.
 # U13 is the 3.3 V converter: 0.91 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
 # 94 % at 1 A from 5 V, so it draws a little less).
 SPEC = "Rev E stress case at 5 V, including a separate accessory scenario"
@@ -47,6 +47,7 @@ CASES = [
     ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U9": 0.638, "R703": 0.15},
      f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, buzzer"),
     ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
+    ("V_ACC", ["U9"], {"J4": 0.638}, "the light line at the TPS2553's highest limit"),
     ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050},
      f"{SPEC}: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; "
      "ASSUMED: HP input 430 mA, flash and other 50 mA lumped at U1"),
@@ -57,6 +58,7 @@ CASES = [
     ("LED_K", ["J2"], {"R409": 0.03955}, "as LED_A, the return through the sense resistor"),
     ("GND", ["P1"], {"U1": 0.45, "U2": 0.403, "U8": 0.31, "U9": 0.638, "U7": 0.060},
      "return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only"),
+    ("GND", ["P1"], {"J4.1": 0.638}, "return of the light line to the rear contacts at the TPS2553's highest limit"),
 ]
 
 
@@ -228,7 +230,8 @@ def solve(geo, sources, sinks, h=None, cells=1.2e6):
         nodes = [(l, n) for l in layers if l in p["polys"] and (n := node_for(l, p["polys"][l])) is not None]
         if p["drill"]:
             barrel(nodes, p["drill"])
-        pad_nodes.setdefault(p["ref"], []).append((p["num"], [n for _, n in nodes]))
+        for key in (p["ref"], f'{p["ref"]}.{p["num"]}'):
+            pad_nodes.setdefault(key, []).append((p["num"], [n for _, n in nodes]))
     n_all = extra
     A = sp.coo_matrix((np.concatenate(G + [np.array(vals)]), (np.concatenate(R + [np.array(rows, np.int64)]),
                        np.concatenate(C + [np.array(cols, np.int64)]))), shape=(n_all, n_all)).tocsr()

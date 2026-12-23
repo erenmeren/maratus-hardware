@@ -6,6 +6,8 @@ PHY = .080        # U17, assumed 60 mA for PHY plus 20 mA for P4 I/O
 I33_FIXED = .430+.403+.030+.005+.050  # P4, C5, panel, IOVCC, other
 BACKLIGHT = .310
 BUZZER = .150
+# Light line at J4 on a Dock, average current: REVD_LIGHT_MA and REVD_LIGHT_BEEP_MA in revd_dock.h.
+LIGHT, LIGHT_BEEP = .100, .080
 
 
 def spring_limits():
@@ -24,5 +26,5 @@ def source_limits(boost):
     return min(values)*.92, current(1540,4020,0), max(values)*1.08
 
 
-def load(vsys, eff, brightness, tone):
-    return PHY + BUZZER*tone + 3.3*(I33_FIXED+BACKLIGHT*brightness)/(eff*vsys)
+def load(vsys, eff, brightness, tone, light=0.):
+    return PHY + BUZZER*tone + light + 3.3*(I33_FIXED+BACKLIGHT*brightness)/(eff*vsys)

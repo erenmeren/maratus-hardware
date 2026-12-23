@@ -1,4 +1,4 @@
-56 checks, 0 failed; 268 parts, 210 nets
+57 checks, 0 failed; 275 parts, 212 nets
   ok   P4: all 105 pads on the gpio-map net
   ok   C5: all 32 pads on the pin-map net
   ok   Rear contact part: all 20 contacts on the design-spec net
@@ -43,6 +43,7 @@
   ok   Link p4-core <-> misc: USBC_DN has 2 pins
   ok   Link p4-core <-> misc: BUZZER_PWM has 2 pins
   ok   Link p4-core <-> misc: SERVICE_BTN_N has 5 pins
+  ok   Link p4-core <-> misc: LIGHT_DATA has 4 pins
   ok   Link p4-core <-> expansion: ACC_ID_ADC has 4 pins
   ok   Link p4-core <-> expansion: ACC_IO1 has 3 pins
   ok   Link p4-core <-> expansion: ACC_IO2 has 3 pins

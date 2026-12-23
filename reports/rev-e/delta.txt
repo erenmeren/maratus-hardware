@@ -1,7 +1,5 @@
-Rev D baseline 7500ecf5ae6473e3a95cf725b1423de4d29b307a compared with saved PCB files. Zone fills and graphics excluded.
-PASS core. Old pad nets unchanged. Changed or new footprints L401 R709 TP501 TP502
-  Changed track/via nets ['GND', 'PHY_3V3'] removed 0 added 2
-PASS dock-base. Old pad nets unchanged. Changed or new footprints R103
-  Changed track/via nets ['/dock-base/CHASSIS', '/dock-base/ETH_TX_N', '/dock-base/ETH_TX_P', 'GND'] removed 17 added 22
-PASS dock-contact. Old pad nets unchanged. Changed or new footprints H1
-  Changed track/via nets [] removed 0 added 0
+Rev E1 baseline a96512709f38ed30de78e5fab7f2f4e734251b7c compared with saved PCB files. Zone fills and graphics excluded.
+PASS core. E1 parts, places and pad nets unchanged, TP_GPIO33 is now LIGHT_DATA. New parts C705 C706 C707 J4 R710 R711 U18
+  Two V_ACC tracks widened from 0.3 to 0.5 mm, no other E1 track or via changed. New tracks and vias 63 on /LIGHT_DATA /misc/LIGHT_5V /misc/LIGHT_DOUT 3V3 GND V_ACC
+PASS dock-base. The board file equals E1 byte for byte.
+PASS dock-contact. The board file equals E1 byte for byte.

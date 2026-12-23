@@ -1,8 +1,8 @@
-PASS Core separate stencil 227 parts, 799 flashes, only six DNP apertures omitted.
+PASS Core separate stencil 234 parts, 820 flashes, only six DNP apertures omitted.
 PASS Dock back paste Gerber references match 16 placements.
 PASS Dock front paste Gerber references match 32 placements.
-PASS Rev E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.
-PASS R708, R709, R103 and L401 fitted MPNs and codes.
+PASS Core E2 and Dock E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.
+PASS R708, R709, R103, L401, J4 and U18 fitted MPNs and codes.
 PASS J1, D701, U15 comparator B, U14 active-low OE, USB D+/D- and P4 IO4 supply.
 PASS U15 |dT| 0 K, attach 3.58139..3.66773 V, detach 3.49999..3.63142 V.
 PASS U15 |dT| 65 K, attach 3.57106..3.67835 V, detach 3.48989..3.64194 V.

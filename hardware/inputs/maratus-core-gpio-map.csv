@@ -62,7 +62,7 @@ P4 pin,P4 pin name,Net,Group,Notes
 61,GPIO31,ETH_MDC,ethernet,SMI clock (GPIO matrix).
 62,VDD_IO_4,PHY_3V3,power,100 nF at pin.
 63,GPIO32,TP_GPIO32,spare,Test pad.
-64,GPIO33,TP_GPIO33,spare,Test pad.
+64,GPIO33,LIGHT_DATA,light,"Data of the light line's addressable LEDs (RMT over the GPIO matrix), to 5 V through U18, out at J4 pin 2. 100k pull-down. Test pad TP219."
 65,GPIO34,RMII_TXD0,ethernet,"IO MUX function 3. Strapping pin: PHY input only, no pull fitted."
 66,GPIO35,RMII_TXD1,ethernet,"IO MUX function 3. Strapping pin BOOT: 10k pull-up, no capacitor, BOOT test pad."
 67,VDD_PSRAM_1,VDD_PSRAM,power,1 uF + 0.1 uF (2026-12-14; 0.1 uF until then).

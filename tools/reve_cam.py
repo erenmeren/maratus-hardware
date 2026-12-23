@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconstruct Rev E1 Gerber copper independently of the PCB editor.
+"""Reconstruct Rev E2 Gerber copper independently of the PCB editor.
 
 Run after reve_package.py. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
 Only positive KiCad plots, through barrels and IPC-D-356A CUST 0 are supported.
@@ -22,8 +22,8 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-E1 = FAB / 'rev-e1'
-JOBS = {'core': (8, 227, 0), 'dock-base': (4, 32, 16), 'dock-contact': (2, 0, 0)}
+KIT = FAB / 'rev-e2'
+JOBS = {'core': (8, 234, 0), 'dock-base': (4, 32, 16), 'dock-contact': (2, 0, 0)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -248,10 +248,10 @@ def inspect(board, folder, pin_table):
     points = ipc.read_text().splitlines()
     schematic(board, points)
     layers, front, back = JOBS[board]
-    parts = {r['ref']: r for r in table(E1/'assembly.csv') if r['board'] == board and r['fit'] == 'SMT'}
+    parts = {r['ref']: r for r in table(KIT/'assembly.csv') if r['board'] == board and r['fit'] == 'SMT'}
     for suffix in (['gerber.zip', 'bom.csv', 'cpl.csv'] if front else ['gerber.zip']):
         filename = f'{prefix}-{suffix}'
-        (dest/filename).write_bytes((E1/board/filename).read_bytes())
+        (dest/filename).write_bytes((KIT/board/filename).read_bytes())
     with ZipFile(dest / f'{prefix}-gerber.zip') as z:
         physical = copper(z, board, layers)
         pads, drills, nets, via = compare(points, *physical)
@@ -289,13 +289,13 @@ def build(folder):
                             'reference X mm','reference Y mm','delta X mm','delta Y mm'])
         for board in JOBS:
             inspect(board, folder, pin_table)
-    (folder/'FABRICATION.md').write_bytes((E1/'FABRICATION.md').read_bytes())
+    (folder/'FABRICATION.md').write_bytes((KIT/'FABRICATION.md').read_bytes())
     print('Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.')
     print('No assessment of actual plating, solder transfer, in-service behaviour or supplier rotations.')
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e1-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e2-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name
@@ -311,10 +311,10 @@ def publish(folder):
 
 if __name__ == '__main__':
     for root, f in [(ROOT,'reports/rev-e/boards.sha256'), (ROOT,'reports/rev-e/inputs.sha256'),
-                    (E1,'SHA256SUMS')]:
+                    (KIT,'SHA256SUMS')]:
         subprocess.run(['sha256sum','--quiet','-c',f], cwd=root, check=True)
-    require((ROOT/'reports/rev-e/FABRICATION.md').read_bytes() == (E1/'FABRICATION.md').read_bytes(),
-            'Refresh the E1 release before running CAM tests')
+    require((ROOT/'reports/rev-e/FABRICATION.md').read_bytes() == (KIT/'FABRICATION.md').read_bytes(),
+            'Refresh the E2 release before running CAM tests')
     with TemporaryDirectory(dir=FAB) as tmp:
         work = Path(tmp)/'pilot'
         work.mkdir()

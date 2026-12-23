@@ -45,10 +45,10 @@ static inline revd_heat_mode_t revd_thermal_sample(revd_thermal_t *state,
 
 /* Call every ms. The power guard can always tighten the thermal cap. */
 static inline void revd_dock_guarded_tick(revd_dock_t *d, const revd_thermal_t *t,
-        bool qualified, uint16_t vsys_mv, uint8_t request_pct, bool beep)
+        bool qualified, uint16_t vsys_mv, uint8_t request_pct, bool beep, bool light)
 {
     bool run = t->mode == REVD_RUN;
-    uint8_t light = run || request_pct < 50 ? request_pct : 50;
-    revd_dock_tick(d, qualified && t->mode != REVD_HOLD, vsys_mv, light, beep && run);
+    uint8_t pct = run || request_pct < 50 ? request_pct : 50;
+    revd_dock_tick(d, qualified && t->mode != REVD_HOLD, vsys_mv, pct, beep && run, light && run);
 }
 #endif

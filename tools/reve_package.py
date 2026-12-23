@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release the verified Rev E boards with the E1 assembly and print set."""
+"""Release the verified boards, Core E2 and Dock E, with assembly and print set."""
 import csv
 from hashlib import sha256
 import json
@@ -92,7 +92,7 @@ def assemble(stage):
     drawings.mkdir()
     for name in JOBS:
         prefix = f'maratus-{name}'
-        pdf = drawings / f'{prefix}-rev-e1.pdf'
+        pdf = drawings / f'{prefix}-rev-e2.pdf'
         subprocess.run(['kicad-cli', 'sch', 'export', 'pdf', '-o', pdf,
                         ROOT / 'hardware' / name / f'{prefix}.kicad_sch'], check=True)
         dest = stage / name
@@ -118,14 +118,14 @@ def package():
     root = FAB.parent
     # Isolate the release from stale drawings, extra STLs or old Gerbers.
     with TemporaryDirectory(dir=root) as tmp:
-        stage = Path(tmp) / 'rev-e1'
+        stage = Path(tmp) / 'rev-e2'
         stage.mkdir()
         assemble(stage)
-        output = Path(tmp) / 'maratus-rev-e1.zip'
+        output = Path(tmp) / 'maratus-rev-e2.zip'
         archive(stage, output)
         for p in stage.rglob('*'):
             if p.is_file():
-                dest = root / 'rev-e1' / p.relative_to(stage)
+                dest = root / 'rev-e2' / p.relative_to(stage)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(p, dest)
         shutil.copyfile(stage / 'checks/print.txt', REPORT / 'print.txt')

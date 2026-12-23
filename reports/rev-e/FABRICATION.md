@@ -1,10 +1,12 @@
-# Maratus • PCB revision E • Assembly E1 • Prototype RFQ and CAM instructions
+# Maratus • Release E2 • Prototype RFQ and CAM instructions
+
+PCB revisions: **core E2**, dock-base E, dock-contact E. The Gerber files carry these marks. Do not mix them with core files of an earlier release.
 
 Please quote **five finished single boards per job**. These are three separate jobs, five complete sets in total. Confirm the finished quantity and any supplier minimum before panel setup. Each Gerber ZIP describes one board. Return the panel drawing, stack-up, solder mask and stencil previews, impedance proposal and placement preview for approval before fabrication. No part substitutions or changes to the finished outline, pad geometry or controlled traces without review.
 
 | Job | Finished profile envelope (mm) | FR-4 | Assembly per board |
 |---|---|---|---|
-| core | 74.0 × 76.9 | 8 layers, 1.2 mm, JLC08121H-3313 | Standard PCBA, top only, 227 placements |
+| core | 74.0 × 76.9 | 8 layers, 1.2 mm, JLC08121H-3313 | Standard PCBA, top only, 234 placements |
 | dock-base | 46.2 × 25.0 | 4 layers, 1.6 mm, JLC04161H-3313 | Standard PCBA, both sides, 32 top and 16 bottom |
 | dock-contact | 38.0 × 9.0 | 2 layers, 1.2 mm | Bare PCB only, no stencil |
 
@@ -31,9 +33,9 @@ Target ±10% with coupon and TDR report. Match the actual copper, mask and diele
 | Core RMII | 50 Ω single | Outer • adjacent ground | 0.152 |
 | Dock-base Ethernet MDI | 100 Ω differential | Outer • local ground | 0.136 / 0.164 |
 
-## Assembly E1
+## Assembly
 
 - Core R709 must be **TNPW04023K92BEED** (C4000048), 3.92 kΩ, 0.1%, 25 ppm/K, 0402. Check ESP32-P4NRW32X silicon revision and C5 module variant before procurement.
-- Use the single top paste layer supplied inside the E1 core ZIP. It has 799 openings. Keep R314, R315 and R508 unpopulated and free of paste. Exclude core bottom from stencil and automated assembly. SW701, D703 and the 20 individual P1 targets are for hand assembly.
+- Use the single top paste layer supplied inside the E2 core ZIP. It has 820 openings. Keep R314, R315 and R508 unpopulated and free of paste. Exclude core bottom from stencil and automated assembly. SW701, D703 and the 20 individual P1 targets are for hand assembly.
 - Include U7, Q3, D3 and R103 on the back of dock-base. Exclude J2 and J3 from automated placement. Both will be hand fitted.
 - Use only the matching per-board BOM and CPL. Do not order from the combined reference table. Obtain approval for unavailable parts and all exceptions before starting.

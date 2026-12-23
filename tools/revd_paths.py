@@ -68,13 +68,15 @@ def solve():
     print('Static scenarios. Vdock measured at J1. Added 135 mOhm per TPS2553, 50 mOhm return harness,')
     print('53 mOhm Dock eFuse, 100 mOhm Core U6 and 25 mOhm Core copper. Harness/contact resistance in mOhm per positive leg.')
     print('Full = 100% plus tone, normal = 100%, beep = 40% plus tone, weak = 80%, lowtone = 20% plus tone.')
-    print('Radio transmitting, PHY powered, V_ACC off. PWM proportional power assumed. Current includes logic.')
+    print(f'glow = 50% plus the light line at {limits.LIGHT*1000:.0f} mA, glowtone = 10% plus tone and the light line at {limits.LIGHT_BEEP*1000:.0f} mA.')
+    print('Radio transmitting, PHY powered, V_ACC off but for glow. PWM proportional power assumed. Current includes logic.')
     print('Compare 1.5 A and 3 A eFuse sensitivity minima and individual leg IOSmin. No current limit dynamics.')
     print('The 500 mOhm fault and simultaneous maximum stress are diagnostic cases.')
     limit = limits.spring_limits()[0]
     imin, imax = [limits.source_limits(boost)[0] for boost in (False,True)]
     print('eff Vdock  R_A R_B   mode       I_A   I_B    Vsys    load   1.5A    3A')
     errors = []
+    spare = 1.
     for eff in (.85, .9):
         for va in (4.75,5.,5.25):
             for wire_a,wire_b in [(50,50),(50,150),(150,50),(50,500)]:
@@ -82,26 +84,32 @@ def solve():
                 rb=paths[1]+.135+wire_b/1000
                 upstream=common+ground+.053+.050
                 resistance=upstream+.125+ra*rb/(ra+rb)
-                for mode,bl,tone in [('full',1,True),('normal',1,False),('beep',.40,True),
-                                    ('weak',.80,False),('lowtone',.20,True)]:
+                for mode,bl,tone,light in [('full',1,True,0),('normal',1,False,0),('beep',.40,True,0),
+                                    ('weak',.80,False,0),('lowtone',.20,True,0),
+                                    ('glow',.50,False,limits.LIGHT),('glowtone',.10,True,limits.LIGHT_BEEP)]:
                     i=1.
                     for _ in range(20):
                         vsys=va-i*resistance-limits.QUIESCENT*upstream
-                        i=limits.load(vsys,eff,bl,tone)
+                        i=limits.load(vsys,eff,bl,tone,light)
                     ia,ib=i*rb/(ra+rb),i*ra/(ra+rb)
                     total=i+limits.QUIESCENT
                     def risk(threshold):
                         if max(ia,ib)>=limit:
                             return 'SHARE'
                         return 'TOTAL' if total>=threshold else 'below'
-                    expected=(max(wire_a,wire_b)<=150 and (mode in ('weak','lowtone') or
+                    expected=(max(wire_a,wire_b)<=150 and (mode in ('weak','lowtone','glow','glowtone') or
                               (mode in ('normal','beep') and va>=5)))
                     if (expected and risk(imin)!='below') or (max(wire_a,wire_b)<=150 and risk(imax)!='below'):
                         errors.append((mode,va,eff,total))
                     print(f'{eff:.2f} {va:5.2f}  {wire_a:3} {wire_b:3}   {mode:8} {ia:.3f} {ib:.3f}  {vsys:.3f}   {total:.3f}    {risk(imin):6}  {risk(imax)}')
+                    if mode in ('glow','glowtone') and max(wire_a,wire_b)<=150:
+                        spare=min(spare,imin-total)
     if errors:
         raise ValueError(errors)
-    print('PASS 120 static scenarios, qualified combinations below estimated thresholds. Check 500 mOhm rows separately.')
+    if spare<.05:
+        raise ValueError(('light line margin',spare))
+    print(f'Light line, average current: at least {1000*spare:.0f} mA below the lowest 1.5 A estimate. LED pulses are higher, measure them.')
+    print('PASS 168 static scenarios, qualified combinations below estimated thresholds. Check 500 mOhm rows separately.')
 
 
 if __name__ == '__main__':

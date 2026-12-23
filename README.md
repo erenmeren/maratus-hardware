@@ -10,7 +10,7 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 
 | KiCad 10 | Kart | İşlev |
 |---|---|---|
-| [Core](hardware/core/maratus-core.kicad_pro) | 8 katman · 1,2 mm | İşlemci, Wi-Fi, ekran, PHY, USB-C servis ve besleme, iki kaynak seçimi |
+| [Core](hardware/core/maratus-core.kicad_pro) | 8 katman · 1,2 mm | İşlemci, Wi-Fi, ekran, PHY, USB-C servis ve besleme, iki kaynak seçimi, ışık çizgisi konektörü |
 | [Dock tabanı](hardware/dock-base/maratus-dock-base.kicad_pro) | 4 katman · 1,6 mm | USB-C ve şarj portu algılama, eFuse, iki akım sınırlı kol, RJ45 ve J3 |
 | [Temas kartı](hardware/dock-contact/maratus-dock-contact.kicad_pro) | 2 katman · 1,2 mm | 14 yay, 6 boş konum, kimlik direnci, 8 lehim ucu |
 
@@ -21,15 +21,16 @@ ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1
 [Temas kartını](hardware/dock-contact/maratus-dock-contact.kicad_pcb), [14 delikli kartuşu](mechanical/dock/maratus-rev-e-contacts-print.stl), [gövdeyi](mechanical/dock/maratus-rev-e-shell.stl), [çekmeceyi](mechanical/dock/maratus-rev-e-drawer.stl) ve [taban plakasını](mechanical/dock/maratus-rev-e-plate.stl) birlikte kullanın. Eski simetrik parçalar, güç ucunu USB hattına getirebilecek ters montaja izin verebilir. Önce [yön ve süreklilik denetimini](docs/rev-e-bringup.md) enerjisiz yapın.
 
 - Dock tabanı iki yüz otomatik dizgi ister. Ön yüzde 32, arka yüzde 16 yerleşim var. J2 ve J3 elle takılır.
-- Core'da TP501, U17'nin PHY_3V3 çıkışıdır. 2,20 mm yanındaki TP502 topraktır. **E1 dizgisinde** R708 31,6 kΩ, R709 3,92 kΩ, her ikisi %0,1 ve 25 ppm/K. R709 için Vishay TNPW04023K92BEED / C4000048 kullanın. PCB Rev E kaldı. Eski `5ddf2f8` malzeme listesini kullanmayın.
-- [Prototip imalat paketi](reports/rev-e/CAM.md) için doğrulama ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e1.zip` içinde üç ayrı Gerber, dizgi, şema PDF, STEP ve baskı seti var. Core Gerber'i boş bırakılacak üç parçanın açıklıkları çıkarılmış üst şablonu içerir. Sipariş için yalnız `out/fab/rev-e1/` altındaki kart arşivlerini kullanın.
+- **Core kartı E2 sürümüdür.** Dock tabanı ve temas kartı E kaldı. E2, E1'e üç uçlu J4 konektörünü, 5 V veri sürücüsü U18'i ve beş küçük parçayı ekler. Kasadaki programlanabilir LED şeridi buraya takılır. [Bağlantı ve yazılım sınırları](docs/design-spec.md#işık-çizgisi) · [E1 ile fark](reports/rev-e/delta.txt)
+- Core'da TP501, U17'nin PHY_3V3 çıkışıdır. 2,20 mm yanındaki TP502 topraktır. R708 31,6 kΩ, R709 3,92 kΩ, her ikisi %0,1 ve 25 ppm/K. R709 için Vishay TNPW04023K92BEED / C4000048 kullanın. Eski `5ddf2f8` malzeme listesini kullanmayın.
+- [Prototip imalat paketi](reports/rev-e/CAM.md) için doğrulama ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e2.zip` içinde üç ayrı Gerber, dizgi, şema PDF, STEP ve baskı seti var. Core Gerber'i boş bırakılacak üç parçanın açıklıkları çıkarılmış üst şablonu içerir. Sipariş için yalnız `out/fab/rev-e2/` altındaki kart arşivlerini kullanın.
 - [Değişiklikler ve testler](reports/rev-e/README.md) · [Üretim çıktısı kontrolü](reports/rev-e/revision.txt) · [Ters takma deneyi](reports/rev-e/keying.txt)
 
 ## Beş takımlık ilk sipariş
 
 [Üretim ve kabul kontrolü](reports/rev-e/pilot-5.md) • [Gerber bağlantı doğrulaması](reports/rev-e/cam-5.txt) • [Üretici talimatı](reports/rev-e/FABRICATION.md)
 
-E1 paketi üzerinden `tools/reve_cam.py` yeni IPC-D-356A dosyaları üretir. Kontroller geçerse `out/fab/maratus-rev-e1-5sets.zip` oluşturulur. Üç ayrı iş için yalnız üreticiye gereken dosyalar, elektrik testi listeleri ve pin yönleri bulunur. Gerber arşivlerini ayrı ayrı yükleyin. Her karttan beş bitmiş adet isteyin.
+E2 paketi üzerinden `tools/reve_cam.py` yeni IPC-D-356A dosyaları üretir. Kontroller geçerse `out/fab/maratus-rev-e2-5sets.zip` oluşturulur. Üç ayrı iş için yalnız üreticiye gereken dosyalar, elektrik testi listeleri ve pin yönleri bulunur. Gerber arşivlerini ayrı ayrı yükleyin. Her karttan beş bitmiş adet isteyin.
 
 ## Baskı öncesi karar
 
@@ -39,6 +40,7 @@ E1 paketi üzerinden `tools/reve_cam.py` yeni IPC-D-356A dosyaları üretir. Kon
 |---|---|
 | Besleme ve reset | U17, Ethernet PHY'sini ve P4 IO4/6'yı besler. Ana 3V3 ve PHY_3V3'ü ayrı ayrı yük ucunda izleyin. 2,93 V gözetmen 3,0 V ESP alt sınırını korumayı garanti etmez. |
 | Dock akımı | 1,5 A profili tam ışık ve ses birlikteyken sınıra girebilir. [Güç](hardware/firmware-reference/revd_dock.h) ve [ısı](hardware/firmware-reference/revd_thermal.h) örnekleri uygulamaya alınmalı. U5 EN açık kalır. |
+| Işık çizgisi | LED'lerin akımı yazılımla sınırlanmalı. Darbeli akım, ısı ve antenin yakınından geçen şeridin Wi-Fi'a etkisi ölçülecek. |
 | Sinyal ve yerleşim | Altı P4 güç çıkışındaki kısa dar kesimler, RMII yüksek seviyesi, HP yüksek frekans empedansı ve üretim yığını incelenecek. |
 | Panel ve kasa | J2.1 → panel 20 eşleşmesi çizimlerde tutarlı. Geniş FPC altında nominal 0,37 mm var. [Rev E çekmecesi](mechanical/dock/maratus-rev-e-drawer.stl) ve gerçek panelle kontrol edin. |
 | İmalat | Core 215 ve taban 60 via merkezi SMD pedi içinde. Dolgu, kapama, 0,20 mm pedler, 0201, maske ve arka yüz dizgisi için üretici onayı gerekiyor. |

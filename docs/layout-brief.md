@@ -1,6 +1,6 @@
 # Rev E · PCB yerleşim ve imalat incelemesi
 
-21 Aralık 2026 · [Doğrulanan PCB özetleri](../reports/rev-e/boards.sha256) · [Pim ve yol ölçümleri](../reports/rev-e/checks.txt) · [Yerleşim raporu](../reports/rev-e/layout.txt)
+23 Aralık 2026 · Core E2, Dock kartları E · [Doğrulanan PCB özetleri](../reports/rev-e/boards.sha256) · [Pim ve yol ölçümleri](../reports/rev-e/checks.txt) · [Yerleşim raporu](../reports/rev-e/layout.txt)
 
 ## Kartlar ve kaynak dosyaları
 
@@ -66,16 +66,17 @@ Rev C'deki yedi istisnadan altısı kapandı. PSRAM 72→59 ve MIPI 73→41 besl
 | RMII dış | 0,152 | 51,69 | 46,08–57,27 |
 | Dock MDI dış | 0,136 / 0,164 | 95,11 | 85,52–104,44 |
 
-Bazı koşullarda hedef aşılıyor. [Rev D openEMS çözümü](../reports/rev-d/em.txt), [Rev E giriş karşılaştırmasıyla](../reports/rev-e/model-inputs.txt) iki küçük geçişi kapsıyor. Gerçek via, kablo, ESD bileşenleri, lehim maskesi ve soketlerle tüm kanal için kupon, TDR ve göz diyagramı isteyin.
+Bazı koşullarda hedef aşılıyor. [openEMS çözümü](../reports/rev-e/em.txt) iki küçük geçişi kapsıyor. [Girdileri](../reports/rev-e/model-inputs.txt) son kartla aynı. Gerçek via, kablo, ESD bileşenleri, lehim maskesi ve soketlerle tüm kanal için kupon, TDR ve göz diyagramı isteyin.
 
 - [GCT USB4105](reference/GCT_USB4105_drawing.pdf) konum delikleri Ø0,65 mm. A1, A12, B1 ve B12 toprak pedlerinin merkezleri ile 0,60 × 1,15 mm boyutları korunarak köşelere 0,24 mm yarıçap verildi. Önceki 0,1944 mm açıklık için [0,20 mm ek tarama](../reports/rev-e/dfm.txt) üç kartta temiz. Deliğin bitmiş çapını, maskeyi ve lehimlenebilirliği üreticiye teyit ettirin.
 - Core 215, Dock tabanı 60 via merkezi SMD pedi içinde. Düzlemsel reçine dolgu ve bakır kapama, via çapı, şablon ve yüzey bitişi [üreticiyle](https://jlcpcb.com/capabilities/pcb-capabilities) kararlaştırılmalı. Açık via lehim çekebilir. Taban U6 DSG0008A için EP 0,9 × 1,6 mm, iki 0,9 × 0,7 mm pasta açıklığı. [TI çizimi](reference/tps2595.pdf) ve fiziksel pasta çıktısıyla karşılaştırın.
 - Core J2 merkezini, mandalını ve açısını, her iki USB-C gövdesini, RJ45 ve JST çıkıntılarını gerçek numunelerle kontrol edin. Kabuk, anten, ters FPC teması, kol mesafesi ve toleranslar için [mekanik rapor](../reports/rev-e/mechanical.txt) başlangıç noktasıdır.
 - [Fiziksel ped taraması](../reports/rev-e/factory.txt) aynı numarayı taşıyan parçalı termal pedleri ayrı sayar. JLCPCB genel 0,25 mm SMD ölçüsünün altında Core'da 186, tabanda 16 ped var. Bir kısmı P4'ün 0,35 mm adımlı paketindeki 0,20 mm terminaller. Bu şekilleri genişletmek açıklığı bozabilir. [İmalatçıdan](https://jlcpcb.com/capabilities/pcb-capabilities) dar ped, maske, 0201 yerleşimi ve [via dolgu/kapama](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) onayı istenmeli.
-- Core ve Dock tabanı için [Standard PCBA koşulları](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) geçerli. Çift taraflı taban tek başına minimum 70 × 70 mm alana ulaşmıyor. Üreticiden panel, taşıma kenarları ve referans işaretleri isteyin. [E1 imalat talimatı](../reports/rev-e/FABRICATION.md) tekil kart boyutlarını, işlenecek katmanları ve kupon hedeflerini belirtir.
+- Core ve Dock tabanı için [Standard PCBA koşulları](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) geçerli. Çift taraflı taban tek başına minimum 70 × 70 mm alana ulaşmıyor. Üreticiden panel, taşıma kenarları ve referans işaretleri isteyin. [İmalat talimatı](../reports/rev-e/FABRICATION.md) tekil kart boyutlarını, işlenecek katmanları ve kupon hedeflerini belirtir.
 
 ## Rev E için montaj ve bakır denetimi
 
 - **Temas kartı.** PCB ön yüzünden, sol üst köşeye göre M2 delik merkezleri (1,75 / 3,60) ve (36,00 / 4,50) mm. İki delik Ø2,20 mm. H1'in yanında arka baskıda üçgen var. Kartuşta 14 adet Ø1,70 mm kılavuz ve 1,15 mm yukarı kaydırılmış kulaklar bulunur. Gövde oyuğu ve vida yuvaları aynı kaymayı izler. [Geometrik test](../reports/rev-e/keying.txt) eğilme, baskı çekmesi ve zorlayarak montajı kapsamaz.
 - **Dock.** CHASSIS ile diğer bakırlar için dört katmanda 0,50 mm [proje kuralı](../hardware/dock-base/maratus-dock-base.kicad_dru) geçerli. Dolu bölgeler dahil [son kartın açıklıkları](../reports/rev-e/revision.txt) ön yüzde 0,512 mm, arka yüzde 0,523 mm ve iç katmanlarda en az 0,500 mm. 1206 R103 arka yüzde (28,00 / 17,60) mm. Çekmecede bu eleman için 1,4 mm derinlikte cep açıldı. İki yüz dizgisinde özellikle U7, Q3, D3 ve J1 yönlerini üreticinin önizlemesinde kontrol edin.
 - **Core.** TP501 ve TP502, (54,10 / 35,60) ve (54,10 / 37,80) mm'de Ø1 mm pedler. TP501 merkezi ile U17.5 arası 2,48 mm. TP502 merkezindeki via için dolgu ve kaplama şartı korunur. VDD_FLASH geometrisi değişmedi.
+- **Core E2, ışık çizgisi.** J4 (70,00 / 48,00) mm'de, ağzı sağ kenara bakar. Fişin ucu kart kenarına 0,8 mm kalır. U18 (62,40 / 47,50) mm. V_ACC, U9'dan TP103 üzerinden 0,5 mm ize geçer, x 59–62 arasını B.Cu'da alır ve C707'ye uğrayıp J4'e gelir. 0,638 A'de [bakır kaybı](../reports/rev-e/copper.txt) 8,5 mV. LIGHT_DATA TP219'dan In2.Cu ve B.Cu üzerinden U18'e gider. Yeni via'lar In2.Cu'daki Ethernet çiftlerinin iki yanında kalır. [E1 ile karşılaştırma](../reports/rev-e/delta.txt) başka hiçbir yolun ve yerin değişmediğini gösterir.

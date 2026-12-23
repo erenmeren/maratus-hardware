@@ -1,6 +1,6 @@
 # Maratus Rev E · Tasarım şartnamesi
 
-21 Aralık 2026 · KiCad 10 · Prototip için elektriksel ve mekanik hedefler
+23 Aralık 2026 · KiCad 10 · Core kartı E2, Dock kartları E · Prototip için elektriksel ve mekanik hedefler
 
 Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev haritasına](../hardware/inputs/rev-d-pin-functions.csv) ve [yerleşim ölçülerine](layout-brief.md) aittir. Sayısal varsayımlar [denetim raporunda](../reports/rev-e/README.md) ayrılmıştır. Rev B, Rev C, Rev D ve altı katmanlı sürüm belgeleri geçmiş revizyonlara aittir.
 
@@ -13,7 +13,8 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 | Ekran | Startek KD040WXFID017, 480 × 480, iki veri şeridi MIPI DSI. 20 kontaklı J2 Hirose FH34SRJ-20S-0.5SH(50) |
 | Kablolu ağ | Core U7 IP101GRI RMII, P1 → temas kartı → sekiz telli takım → Dock J2 Würth 7499010121A, 10/100 Mbit/s. RJ45 LED uçları kullanılmıyor |
 | USB-C | Core J1 servis ve güç. Dock J1 yalnız güç ve kaynak algılama. Her ikisinde GCT USB4105-GF-A |
-| Arka yüz | Core P1 yirmi düz hedef, Dock'ta on dört yay. Alternatif aksesuar için USB ve V_ACC, Dock ile birlikte kullanılmaz |
+| Arka yüz | Core P1 yirmi düz hedef, Dock'ta on dört yay. Alternatif aksesuar için USB ve V_ACC, Dock ile birlikte kullanılmaz. V_ACC ışık çizgisini de besler, ışık açıkken P1.b9 5 V taşır |
+| Işık çizgisi | Core J4 JST SM03B-SRSS-TB. Kasadaki adreslenebilir 5 V LED şeridi için GND, veri ve 5 V. Şerit ve kablosu Core dizgisine dahil değil |
 | Mekanik | Core 8 katman 1,2 mm, taban 4 katman 1,6 mm, temas kartı 2 katman 1,2 mm. [Rev E çekmecesinde](../mechanical/dock/maratus-rev-e-drawer.stl) C101, R103, USB gövdesi ve alt yüz elemanları için cepler var |
 
 ### Kaynak seçimi
@@ -25,7 +26,7 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 - Servis J1 VBUS için R708 [31,6 kΩ](reference/yageo_rt_series.pdf), R709 [3,92 kΩ](reference/vishay_tnpw_e3.pdf) kullanılır. İkisi de 0402, %0,1 ve 25 ppm/K. U15 B nominalde 3,62 V yükselişte U14 OE'yi aşağı çeker ve 3,57 V düşüşte serbest bırakır. [Üç koşulun hesabı ve kaynakları](../reports/rev-e/README.md#2-servis-portunun-vbus-algılaması) USB 2.0 oturum eşiğini, Type-C 5 V ayrılma hedefini ve D701 üzerinden geri besleme ihtimalini kapsar. GPIO24/25 USB Serial/JTAG anahtarı Type-C durum yönetimini üstlenmez.
 - Dock J2 kılıfı ve 8 numaralı uç CHASSIS hattında. GND'ye C105 1 nF ve paralel R103 1 MΩ %1 [RV1206](reference/yageo_rv_series.pdf) üzerinden bağlı. Direncin 500 V çalışma sınırı, sistemin darbe dayanımını belirlemez. Dokunulabilir gövde ve kablo ile ESD testi gerekir.
 - Core L401 sipariş kodu [LPS4018-472MRC](reference/coilcraft_lps4018.pdf), 4,7 µH. U17.5 ve C510.1 için ön yüzde TP501, yerel dönüş için TP502 bulunur.
-- U13 TPS62130RGTR ve L101 5V_SYS'den 3V3 üretir. R119 31,6 kΩ ve R120 10,1 kΩ, her ikisi ±%0,1. Nominal çıkış 3,303 V. U4 TLV62569DBVR VDD_HP üretir. P4'ün dahili LDO çıkışları FLASH, PSRAM ve MIPI yüklerine gider. Panel IOVCC 1,8 V. U8 TPS61169 arka ışığı, U9 TPS2553 aksesuar beslemesini sürer. R409 5,62 Ω ±%1 ile tam parlaklıkta nominal LED akımı 36,30 mA.
+- U13 TPS62130RGTR ve L101 5V_SYS'den 3V3 üretir. R119 31,6 kΩ ve R120 10,1 kΩ, her ikisi ±%0,1. Nominal çıkış 3,303 V. U4 TLV62569DBVR VDD_HP üretir. P4'ün dahili LDO çıkışları FLASH, PSRAM ve MIPI yüklerine gider. Panel IOVCC 1,8 V. U8 TPS61169 arka ışığı, U9 TPS2553 aksesuar ve ışık çizgisi beslemesi V_ACC'yi sürer. R409 5,62 Ω ±%1 ile tam parlaklıkta nominal LED akımı 36,30 mA.
 - U1.75 VDD_LDO girişinde C247, C226 ve C248 doğrudan üst katmandan bağlı. U1.71 VDDO_FLASH çıkışından U1.30 VDD_FLASH_IO'ya giden bağlantı iki via arasında In2.Cu ve B.Cu üzerinden paralel ilerler. U3.8 de VDD_FLASH üzerindedir. [Geometri hedefleri ve açık kalan mesafe](layout-brief.md) ayrı izleniyor.
 - U17 [TPS7A2033PDBVR](reference/tps7a20.pdf), 5V_SYS girişinden PHY_3V3 üretir. EN ana 3V3'ü izler. C509 4,7 µF, C510 22 µF. IP101GRI U7.13 ve U7.31 ile C501–504, R512 ve R514–517 bu kaynağa bağlı. RMII'nin iki ucundaki tolerans farkını azaltmak için P4 VDD_IO_4 (U1.62), VDD_IO_6 (U1.96), C220, C232 ve GPIO35/36 dirençleri R214/215 de PHY_3V3 üzerinde. Bu besleme her zaman gereklidir. Ethernet kullanılmasa bile U17 takılır. U1.51 VDD_USBPHY ana 3V3 üzerinde. Ana 3V3'e C306–308 toplam 66 µF, C309–310 ise toplam 200 nF ekler. Başlangıçta PHY reseti düşük tutulur. Her iki 3,3 V kaynağı kararlı olmadan P4 RMII sürücüleri ve MDIO çekmesi arasında kaçak beslemeyi ölçün.
 - P4_EN ve C5_EN için U10/U16 TLV803EA29DBZR, açık drenaj, nominal 2,93 V. Ana 3,3 V besleme çalışma aralığı her iki ESP için 3,0–3,6 V. U7.13 ve U7.31 için [IP101G R01 Tablo 10](reference/IP101G_preliminary_datasheet_lcsc.pdf) 3,135–3,465 V. Bu daha dar aralık yük ucunda ayrıca kontrol edilir. Gözetmen devresi tek başına besleme gözetim testini karşılamaz.
@@ -36,13 +37,21 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 
 [IP101G ön veri sayfasının](reference/IP101G_preliminary_datasheet_lcsc.pdf) 14, 17 ve 18 numaralı tabloları [test sırasına](rev-e-bringup.md) aktarılmıştır. R513, GPIO51'i aşağı çeker. PHY'nin tüm kaynakları ve 25 MHz kararlı olana kadar reseti düşük tutun. Uygulama ilk açılışta ve yeniden başlatmada PHY adresini, saati ve linki doğrulasın. 50 MHz clock gelmeden RMII başlatılmamalı. GPIO35 hem P4 strap hem TXD1 işlevindedir. Programlayıcı bu pini Ethernet çalışırken serbest bırakmalı.
 
+### Işık çizgisi
+
+- **J4** ön yüzde, kartın sağ kenarında. 1 GND, 2 veri, 3 5 V. Kartta sırasıyla −, D ve + yazar. [JST SH](reference/jst_sr_sz.pdf) fişi SHR-03V-S-B, krimp ucu SSH-003T-P0.2-H. Takılı yükseklik 2,95 mm, panelin altında kalır. Fişi kart gövdeye girmeden takın, sonra yer kalmaz.
+- **5 V** U9 üzerinden gelir. Akım sınırı 524–638 mA, J4 uçları 0,7 A. Arka yüze takılan aksesuar da aynı sınırı paylaşır. C707 10 µF ve C706 100 nF konektörün yanında. GPIO13 açılışta düşüktür, ışık kapalı başlar. J4'te veya P1.b9'da kısa devre olursa U9 akımı sınırlar ve GPIO14 düşer.
+- **Veri** GPIO33'ten çıkar. [SN74LVC1T45](reference/sn74lvc1t45.pdf) U18 seviyeyi 3,3 V'tan 5 V'a yükseltir, R710 470 Ω seridir. 5 V ile beslenen WS2812B türlerinin bir kısmı yüksek seviye için en az 3,5 V ister. V_ACC kapalıyken U18'in çıkışı yüksek empedanstadır ve P4 LED'leri veri hattından beslemez. R711 100 kΩ açılışta hattı düşük tutar. TP219 veri, TP103 5 V, TP502 GND ölçüm noktasıdır.
+- LED'ler tek tek programlanır. 50 LED tam beyazda yaklaşık 1,8 A ister. U9 ve kaynak bunu veremez. Yazılım LED'lerin toplam akımını sınırlamalıdır. Dock'taki sınır [aşağıda](#dock-uygulama-örneği).
+
 ## P4 yazılım bağlantıları
 
 | Sinyal | GPIO | İlk açılış ve kullanım |
 |---|---|---|
 | Ekran | 2, 3 | BL PWM ve aktif düşük panel reseti. Reset sırasında ışığı kapatın. LDO3'ü 2,5 V yapın. TP204, 1,8 V ve 3,3 V hazırken paneli üretici sırasıyla başlatın |
 | Buzzer ve tuş | 6, 9 | Buzzer için kısa 4 kHz, %50 görev. Tuş aktif düşük |
-| Aksesuar | 10/11, 12, 13, 14 | IO1/IO2, INT_N, PWR_EN, FLT_N. Dock'ta GPIO13 düşük kalır |
+| Aksesuar | 10/11, 12, 13, 14 | IO1/IO2, INT_N, PWR_EN, FLT_N. GPIO13 açılışta düşüktür. Dock'ta yalnız ışık çizgisi için ve aşağıdaki profille açılır |
+| Işık çizgisi | 33 | LED verisi, RMT ile (Espressif `led_strip`). 5 V için GPIO13. GPIO14 düşerse kapatın, kendiliğinden yeniden denemeyin |
 | Kaynak ve kimlik | 15, 16, 17 | ST, ACC_ID_ADC, VSYS_SENSE. 1 kΩ kimlik ve 10 kΩ çekme ile yaklaşık 0,30 V. VSYS için 200/100 kΩ bölücü ve 100 nF. ADC'leri kalibre edin |
 | Core USB-C | 18/19, 24/25 | CC1/CC2 ADC ve servis DM/DP. Kaynak izni kesinleşmeden yüksek yük açmayın |
 | C5 SDIO | 42/41/43/44/39/40 | CLK/CMD/D0/D1/D2/D3, slot 1, GPIO matrisi, 4 bit. R302–307 0 Ω, R308–312 ve R318 51 kΩ |
@@ -58,11 +67,12 @@ Bu sürümdeki referanslar [şema ve kart kaynaklarına](../hardware), [işlev h
 
 - Başlangıç için 50 ms boyunca 4,4–5,5 V, çalışma sırasında 4,2 V altı veya 5,5 V üstünde durdurma uygulanır. Bu eşikler geçici proje tercihleridir. Bölücünün yaklaşık 6,7 ms zaman sabiti mikrosaniyelik olayları gizler.
 - Başlangıçta aydınlatma en çok %80, ses sırasında %20'dir. 5V_SYS en az 100 ms kesintisiz 4,65 V veya üzerinde kalırsa sınırlar %100 ve %40'a çıkar. 4,55 V altına düşünce düşük profile dönülür. Ses istenince önce PWM düşürülür, 10 ms beklenir. Ses bırakılınca aydınlatma her ms en fazla bir puan artar. Ses, akım ve LCD limitlerini ölçün. Kaynak değişimi ve hata halinde uygulama kendi yüklerini de kapatmalıdır.
+- Işık çizgisi istenince ekran ışığı en çok %50 olur, 10 ms sonra V_ACC açılır. LED'lerin boştaki akım dahil toplam ortalaması en çok 100 mA'dir. Ses sırasında ekran ışığı %10, LED'ler 80 mA ile sınırlanır. Core Dock'un kaynak sınıfını okuyamaz. Bu yüzden sınırlar 1,5 A kaynağa göre [hesaplandı](../reports/rev-e/dock-paths.txt). LED'ler darbeli çalışır, tepe akımı ortalamanın üzerindedir ve ölçülmelidir.
 - Bu profil yükün dengeli bölündüğünü varsayar. Tek yayla çalışmayı veya her adaptörde tam parlaklığı desteklemez. Hızlı koruma ve akım paylaşımı donanım üzerinde ayrıca doğrulanır.
 
 ### Sıcaklık ve güç yönetimi
 
-[revd_thermal.h](../hardware/firmware-reference/revd_thermal.h) iki yonganın geçerli iç sıcaklığını saniyede bir değerlendirir. Uygulama değeri onda bir °C cinsinden verir. Eski, geçersiz veya eksik ölçümü işaretler. Durum kaynak geçişleri boyunca korunur. 65 °C'de ışık tavanı %50 olur, ses kapanır ve uygulamaya işlemci ile radyo yükünü azaltma isteği gider. 75 °C'de ışık kapanır ve gerekli olmayan işler bekletilir. 60 °C altında ardışık 20 ölçümle bir kademe geri dönülür. Bunlar prototip için seçilmiş eşiklerdir. Ürün limitleri, işlemci sıcaklığı ile cam, arka yüz ve panel sıcaklığı birlikte ölçülerek belirlenir.
+[revd_thermal.h](../hardware/firmware-reference/revd_thermal.h) iki yonganın geçerli iç sıcaklığını saniyede bir değerlendirir. Uygulama değeri onda bir °C cinsinden verir. Eski, geçersiz veya eksik ölçümü işaretler. Durum kaynak geçişleri boyunca korunur. 65 °C'de ekran ışığının tavanı %50 olur, ses ve ışık çizgisi kapanır ve uygulamaya işlemci ile radyo yükünü azaltma isteği gider. 75 °C'de ekran ışığı da kapanır ve gerekli olmayan işler bekletilir. 60 °C altında ardışık 20 ölçümle bir kademe geri dönülür. Bunlar prototip için seçilmiş eşiklerdir. Ürün limitleri, işlemci sıcaklığı ile cam, arka yüz ve panel sıcaklığı birlikte ölçülerek belirlenir.
 
 Örnek, gerçek sensör sürücüsünü, görev hızını veya Wi-Fi yayın sıklığını değiştirmez. Uygulama bu işlemleri üstlenmelidir. [P4](https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/peripherals/temp_sensor.html) ve [C5](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c5/api-reference/peripherals/temp_sensor.html) iç sensörleri ortam sıcaklığını doğrudan ölçmez.
 

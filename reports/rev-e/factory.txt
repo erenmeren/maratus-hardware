@@ -2,8 +2,8 @@ JLCPCB published general capabilities and filled/capped via guide. Review packag
 Via-centre count excludes partial overlaps. Retain resin filling, planarization and copper capping.
 core nominal via lands, drill and count in mm
   0.380/0.200  28
-  0.400/0.200  429
-  0.450/0.200  96
+  0.400/0.200  443
+  0.450/0.200  100
   via centres in numbered copper SMD lands 215
   REVIEW D501  8 x 0.2000 by 0.5650 mm
   REVIEW D602  8 x 0.2000 by 0.5650 mm
