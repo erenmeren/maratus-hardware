@@ -67,12 +67,11 @@ def main():
     print('Longest total time above 6 V %.3f us' % max(r[7] for r in rows))
     print('Max raw VIN from 149 us after step start to end of trace %.3f V' % max(r[5] for r in rows))
     print('TPS259531 IN absolute 20 V. EN %.3f V min at 4.75 V, %.3f V max at 9.2 V, 1%% R, 0.1 uA leakage.'%(en_min,en_max))
-    print('SLVSE57C. EN rising max 1.27 V, recommended max 6 V. RILM 1.54k, plus 4.02k in parallel only for CC 3 A. No limiting model.')
+    print('SLVSE57C. EN rising max 1.27 V, recommended max 6 V. RILM 1.54k, plus 1.5k in parallel only for CC 3 A. No limiting model.')
     print('At 5 V and open dVdt, typical delay 149 us, 21.9 V/ms. 1.3 uF nominal output bank draws ~28.5 mA on this slope.')
     print('TPS70933 IN and TPS2553 inputs are on VSAFE. Absolute maxima 32 V and 7 V respectively. EN of U5 is open per TI §7.4.')
     print('No eFuse transfer model. 5.5 to 5.9 V clamp onset is not a guaranteed peak. Check VSAFE under hot replug and bounce.')
-    print('BQ24392 remains on VIN, abs max 28 V, operating range 4.75 to 5.25 V. Verify detection after transient.')
-
+    print('Nothing but the TVS, C101, C114, the eFuse and the CC divider stands on VIN.')
 
 if __name__ == '__main__':
     main()

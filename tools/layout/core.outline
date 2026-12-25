@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "Maratus core")
-		(date "2026-12-23")
-		(rev "E4")
+		(date "2026-12-24")
+		(rev "E5")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -1183,7 +1183,7 @@
 		(layer "Edge.Cuts")
 		(uuid "fce396ea-a609-5540-b0f1-28e897eb63c8")
 	)
-	(gr_text "MARATUS CORE E4"
+	(gr_text "MARATUS CORE E5"
 		(at 55 47 0)
 		(layer "B.SilkS")
 		(uuid "bccb4ce1-bcc3-4176-ad92-0322d74235b1")
@@ -1193,50 +1193,6 @@
 				(thickness 0.15)
 			)
 			(justify mirror)
-		)
-	)
-	(gr_text "LIGHT 5V"
-		(at 69.6 52.3 0)
-		(layer "F.SilkS")
-		(uuid "6d1f59ec-37dc-5214-a20c-dc55a6777a06")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "+"
-		(at 73.35 47 0)
-		(layer "F.SilkS")
-		(uuid "989f9bbb-59ac-5dae-ae75-6086ead8803d")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "D"
-		(at 73.35 48 0)
-		(layer "F.SilkS")
-		(uuid "423da7f0-1a76-55cd-a140-ce0c44c12ad9")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "-"
-		(at 73.35 49 0)
-		(layer "F.SilkS")
-		(uuid "f0e7b7eb-dec1-5d30-bd2c-46ba7e29576a")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
 		)
 	)
 	(zone

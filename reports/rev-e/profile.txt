@@ -1,2 +1,2 @@
 PASS thermal policy. Both sensors, missing sample, immediate caps, hold and staged recovery.
-PASS host logic only. Qualification, start delay, ramp, voltage hysteresis, dim before beep, light line, dropout and recovery.
+PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.

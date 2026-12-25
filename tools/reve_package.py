@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release the verified boards, Core E4 and Dock E, with assembly and print set."""
+"""Release the verified boards, Core E5 and Dock E5, with assembly and print set."""
 import csv
 from hashlib import sha256
 import json
@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab/rev-e'
 REPORT = ROOT / 'reports/rev-e'
-JOBS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.2)}
+JOBS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.6)}
 PASTE = 'maratus-core-F_Paste.gtp'
 
 
@@ -86,21 +86,20 @@ def archive(folder, output):
 
 
 def assemble(stage):
-    for name in ('CAM.md', 'FABRICATION.md', 'sourcing.csv', 'contact-map.svg', 'assembly.csv', 'manual.csv'):
+    for name in ('CAM.md', 'FABRICATION.md', 'sourcing.csv', 'assembly.csv', 'manual.csv'):
         shutil.copyfile(REPORT / name, stage / name)
     drawings = stage / 'schematics'
     drawings.mkdir()
     for name in JOBS:
         prefix = f'maratus-{name}'
-        pdf = drawings / f'{prefix}-rev-e4.pdf'
+        pdf = drawings / f'{prefix}-rev-e5.pdf'
         subprocess.run(['kicad-cli', 'sch', 'export', 'pdf', '-o', pdf,
                         ROOT / 'hardware' / name / f'{prefix}.kicad_sch'], check=True)
         dest = stage / name
         dest.mkdir()
         gerbers(name, dest)
-        if name != 'dock-contact':
-            for suffix in ('bom.csv', 'cpl.csv'):
-                shutil.copy(FAB / f'{prefix}-{suffix}', dest)
+        for suffix in ('bom.csv', 'cpl.csv'):
+            shutil.copy(FAB / f'{prefix}-{suffix}', dest)
     (stage / 'model').mkdir()
     shutil.copyfile(ROOT / 'mechanical/dock-lens-tile/maratus-dock-lens-tile-assembly.step',
                     stage / 'model/maratus-rev-e.step')
@@ -118,14 +117,14 @@ def package():
     root = FAB.parent
     # Isolate the release from stale drawings, extra STLs or old Gerbers.
     with TemporaryDirectory(dir=root) as tmp:
-        stage = Path(tmp) / 'rev-e4'
+        stage = Path(tmp) / 'rev-e5'
         stage.mkdir()
         assemble(stage)
-        output = Path(tmp) / 'maratus-rev-e4.zip'
+        output = Path(tmp) / 'maratus-rev-e5.zip'
         archive(stage, output)
         for p in stage.rglob('*'):
             if p.is_file():
-                dest = root / 'rev-e4' / p.relative_to(stage)
+                dest = root / 'rev-e5' / p.relative_to(stage)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(p, dest)
         shutil.copyfile(stage / 'checks/print.txt', REPORT / 'print.txt')

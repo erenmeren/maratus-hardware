@@ -72,7 +72,7 @@
 		(uuid "8e3d547b-e9d8-593c-b207-ac8147a7cc07")
 	)
 	(fp_text user "+"
-		(at 7.6 -4.35 0)
+		(at 7.6 -6.2 0)
 		(layer "F.SilkS")
 		(uuid "800f2847-df91-593a-b5f1-9a1d02b18fba")
 		(effects

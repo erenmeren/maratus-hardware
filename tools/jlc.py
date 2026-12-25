@@ -19,7 +19,7 @@ BOARDS = {"maratus-core": ("core", 8, True),
           "maratus-dock-base": ("dock-base", 4, True),
           "maratus-dock-contact": ("dock-contact", 2, True)}       # folder, copper layers, assembled by JLCPCB
 NOT_PARTS = ("TestPoint:", "MountingHole:")                   # pads and holes of the board itself
-# Dock base uses both sides. Core and contact board still have manual operations.
+# Dock base uses both sides, the contact board its back only. Pin headers and the Core's back stay manual.
 BY_HAND = "back-side assembly, see manual.csv"
 
 
@@ -89,7 +89,7 @@ def bom(name, folder, parts, back=frozenset()):
         elif not parts[key]["JLCPCB part"]:
             left.append(f"{refs}: {key[0]}, {parts[key]['MPN']} - manual assembly, see manual.csv")
         else:
-            manual = set() if folder == 'dock-base' else back
+            manual = set() if folder != 'core' else back
             automated = [ref for ref in refs.split(",") if ref not in manual]
             left += [f"{ref}: {key[0]}, {parts[key]['MPN']} ({parts[key]['JLCPCB part']}) - {BY_HAND}"
                      for ref in refs.split(",") if ref in manual]

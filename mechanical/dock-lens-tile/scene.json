@@ -2,41 +2,49 @@
  "parts": {
   "shell": "body",
   "plate": "accent",
-  "contacts": "body",
-  "drawer": "body",
+  "light-ring": "clear",
+  "tray": "body",
+  "cable-usb": "dark",
+  "lan-plug": "body",
+  "filler-usb": "body",
+  "filler-lan": "body",
+  "led-strip": "dark",
   "core-body": "body",
   "core-panel": "glass",
   "core-magnets": "steel",
   "dock-magnets": "steel",
   "base-board": "dark",
   "dock-contact": "dark",
+  "lock-screw": "steel",
+  "core-socket": "dark",
+  "core-key": "body",
   "core-lens": "glass"
  },
  "screen": [
   [
    -35.93,
-   11.835483152077899,
-   29.378909490540785
+   11.835483152077897,
+   30.566172691558798
   ],
   [
    35.93,
-   11.835483152077899,
-   29.378909490540785
+   11.835483152077897,
+   30.566172691558798
   ],
   [
    35.93,
    75.44016364631,
-   59.03825909950307
+   60.225522300521085
   ],
   [
    -35.93,
    75.44016364631,
-   59.03825909950307
+   60.225522300521085
   ]
  ],
  "size": [
   86.6,
-  87.7,
-  62.0
+  129.9,
+  63.2
  ]
 }

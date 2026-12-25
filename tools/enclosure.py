@@ -11,12 +11,12 @@ border under the picture.
 
 Needs build123d (Python 3.12 environment in out/tools/cadenv). Dimensions come from tools/mech.py.
 CAD frame: X = PCB x (device seen from the front), Y = -PCB y, Z = 0 on the PCB's part side, +Z towards the display.
-Assembly: lock nut into its pocket (glue), the user key into its hole from the inside (key.stl, flange inwards),
+Assembly: the M4 insert into its hole from the rear (soldering iron), the magnets into their pockets (glue; which pole: tools/mech.py), the user key into its hole from the inside (key.stl, flange inwards),
 antenna onto the floor above the board, PCB tilted in: top edge up by 8 degrees, the USB-C receptacle's mouth into its
-hole in the bottom wall, then down onto the four bosses, the 20 rear contacts on its back into their holes
+hole in the bottom wall, then down onto the four bosses, the rear socket on its back into its opening
 (tools/check_insertion.py; M2 x 4 thread-forming screws from the part side; foam lies on the speaker chamber's wall
-before), the foam round the speaker, the tail into J2, panel folded down onto the taped shelf, lens taped over it. The rear shows 20 gold
-contacts in their own holes, the lock hole and the key.
+before), the foam round the speaker, the tail into J2, panel folded down onto the taped shelf, lens taped over it. The rear shows
+the socket (or its plug), the lock insert and the key.
 Not a tooling design: no draft angles, no sealing, wall strength not analysed, panel and lens are held by tape only.
 The STEP files open in FreeCAD (same OpenCascade kernel); the assembly's parts carry names.
 """
@@ -26,7 +26,7 @@ import pathlib
 import sys
 
 from build123d import (Align, Axis, Box, Circle, Compound, ExportDXF, FontStyle, Plane, Polygon, Pos, Rectangle,
-                       RectangleRounded, RegularPolygon, Rot, Sphere, Text, Unit, export_step, export_stl, extrude, fillet,
+                       RectangleRounded, Rot, Sphere, Text, Unit, export_step, export_stl, extrude, fillet,
                        import_step, loft)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -87,12 +87,6 @@ def across(x0, x1, outline):
     return Pos(x0, 0, 0) * extrude(face, amount=x1 - x0, dir=(1, 0, 0))     # the outline's turn sets no direction
 
 
-def lead_in(x, y, z0, z1, lead):
-    """A target's hole sheared by `lead` towards the top of the device between z0 and z1."""
-    disc = Circle(m.TARGET_HOLE / 2)
-    return loft([Pos(x, -y, z0) * disc, Pos(x, -y + lead, z1) * disc])
-
-
 def outline(points, z0, z1):
     """Prism of an outline given as PCB points."""
     return Pos(0, 0, z0) * extrude(Polygon(*[(x, -y) for x, y in points], align=None), amount=z1 - z0, dir=(0, 0, 1))
@@ -142,38 +136,37 @@ def body():
     for x, y in m.HOLES:                                                  # PCB bosses, pilot holes for M2 screws
         part += cyl(x, y, 5.5, Z_FLOOR, Z_PCB_BACK)
         part -= cyl(x, y, 1.7, Z_REAR + 0.5, Z_PCB_BACK)
-    # Lock point: an M4 thin nut pressed into a hexagonal pocket from the inside before the board goes in (glue it:
-    # it must not be able to drop onto the board, 1.29 mm above it). 0.8 mm of floor holds it against the pull.
-    # A bolt may reach 3.0 mm into the Core and no further.
-    flats, high = m.LOCK_NUT
-    for x, y in m.DOCK_LOCK:
-        part += cyl(x, y, 10.0, Z_FLOOR, Z_REAR + 0.8 + high + 0.2)
-        part -= cyl(x, y, 4.5, Z_REAR, Z_PCB_BACK)
-        part -= Pos(x, -y, Z_REAR + 0.8) * extrude(RegularPolygon(flats / math.sqrt(3), 6), amount=Z_PCB_BACK - Z_REAR)
+    for x, y in m.DOCK_LOCK:                                              # lock point: a blind hole for the brass insert
+        d, deep = m.LOCK_HOLE
+        part += cyl(x, y, m.LOCK_BOSS, Z_FLOOR, Z_REAR + deep + m.LOCK_ROOF)
+        part -= cyl(x, y, d, Z_REAR - 0.01, Z_REAR + deep)
     for x, y in m.DOCK_MAGNETS:                                           # glued in from the inside, a collar around each
         part += cyl(x, y, m.MAGNET_D + 2.2, Z_FLOOR, Z_REAR + MAGNET_SKIN + m.MAGNET_T)
         part -= cyl(x, y, m.MAGNET_D + 0.2, Z_REAR + MAGNET_SKIN, Z_PCB_BACK)
     ax, ay, al, aw = m.ANTENNA                                           # 0.4 mm recess that locates the antenna
     part -= block(ax - al / 2 - 0.5, ay - aw / 2 - 0.5, ax + al / 2 + 0.5, ay + aw / 2 + 0.5, Z_FLOOR - 0.4, Z_FLOOR)
-    # Rear contacts P1: a hole through the floor for each of the 20 targets standing on the board's
-    # back; their faces lie in them 0.10 mm behind the rear face, 0.16 mm play round the 1.78 mm face.
-    for x, y in m.TARGETS:
-        part -= cyl(x, y, m.TARGET_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
-        straight, lead = m.TARGET_LEAD
-        part -= lead_in(x, y, Z_REAR + straight, Z_FLOOR + 0.01, lead)
+    # Rear socket P1: one opening round it, wider towards the top at the floor's inside
+    (px, py), (sw, sh, _) = m.SOCKET_PLAY, m.SOCKET
+    x0, x1 = m.REAR_PADS[0] - sw / 2 - px, m.REAR_PADS[0] + sw / 2 + px
+    y0, y1 = m.REAR_PADS[1] - sh / 2 - py, m.REAR_PADS[1] + sh / 2 + py
+    part -= block(x0, y0, x1, y1, Z_REAR - 0.01, Z_FLOOR + 0.01)
+    part -= across(x0, x1, [(y0 + 0.01, Z_REAR + 0.6), (y0 + 0.01, Z_FLOOR + 0.01), (y0 - m.SOCKET_LEAD, Z_FLOOR + 0.01)])
     # User key (owner, 2026-12-12): a round hole through the floor; the key (key.stl) goes in from the inside, its
     # flange on the floor's inside face holds it.
     part -= cyl(*m.USER_KEY, m.KEY_HOLE, Z_REAR - 0.01, Z_FLOOR + 0.01)
     part -= cyl(*m.USER_KEY, m.KEY_FLANGE[0] + 0.4, Z_FLOOR - m.KEY_SEAT, Z_FLOOR + 0.01)   # the flange's seat
-    # Bottom wall: USB-C opening (owner, 2026-12-23: 0 mm, as on a phone). The receptacle's shell stands in it, its mouth
-    # level with the outer face.
-    assert abs(OY1 - m.USB_MOUTH) < 1e-6, "USB-C mouth not level with the outer face"
+    # Bottom wall: USB-C opening. The receptacle's shell stands in it, its mouth at the bottom of the plug's seat
+    # (owner, 2026-12-24).
+    deep = OY1 - m.USB_MOUTH
+    assert 0.5 < deep < 1.0 and OY1 - CY1 - deep > 0.5, "USB-C mouth against the wall"
+    sw, sh = m.USB_SEAT
+    part -= Pos(m.USB_X, -OY1 + deep, USB_Z) * Rot(90, 0, 0) * extrude(RectangleRounded(sw, sh, sh / 2 - 0.01), amount=deep + 1)
     w, h = (v + 2 * USB_PLAY for v in USB_SHELL)
     part -= Pos(m.USB_X, -(CY1 + OY1) / 2, USB_Z) * Rot(90, 0, 0) * extrude(
         RectangleRounded(w, h, h / 2 - 0.01), amount=WALL_BOTTOM / 2 + 0.3, both=True)
-    # 0.4 mm behind the outer face it widens towards the inside: the shell goes in tilted (tools/check_insertion.py)
+    # 0.1 mm behind the mouth it widens towards the inside: the shell goes in tilted (tools/check_insertion.py)
     part -= loft([Pos(m.USB_X, -y, USB_Z) * Rot(90, 0, 0) * RectangleRounded(w + 2 * g, h + 2 * g, h / 2 + g - 0.01)
-                  for y, g in ((OY1 - 0.4, 0), (CY1 - 0.01, USB_LEAD))])
+                  for y, g in ((m.USB_MOUTH - 0.1, 0), (CY1 - 0.01, USB_LEAD))])
     # Sound holes (bottom option A): a row of round holes either side of the USB-C opening, mirrored, at its height;
     # the speaker lies behind the left row.
     n, d, pitch = m.SOUND_HOLES
@@ -259,16 +252,12 @@ def dummies():
     for x, y in m.HOLES:     # so a printed stand-in can be screwed onto the bosses
         pcb -= cyl(x, y, m.HOLE_D, Z_PCB_BACK, 0)
     out["pcb-dummy"] = pcb
-    # the 20 rear contacts (millmax_1942-0-00-15-00-00-03-0.pdf p.1): face, knurl and body on the board's back, the
-    # tail through the board and out on the part side
-    fd, fh = m.TARGET_FACE
-    targets = []
-    for x, y in m.TARGETS:
-        z0 = Z_REAR + m.TARGET_RECESS
-        targets += [cyl(x, y, fd, z0, z0 + fh), cyl(x, y, m.TARGET_KNURL[0], z0 + fh, z0 + fh + m.TARGET_KNURL[1]),
-                    cyl(x, y, m.TARGET_BODY_D, z0 + fh + m.TARGET_KNURL[1], z0 + m.TARGET_BODY_L),
-                    cyl(x, y, m.TARGET_TAIL[0], z0 + m.TARGET_BODY_L, z0 + m.TARGET_BODY_L + m.TARGET_TAIL[1])]
-    out["targets-dummy"] = Compound(children=targets)
+    # the rear socket (kinghelm_kh-2.54fh-2x12p-h5.0.pdf): body on the board's back, tails through it to the part side
+    (sx, sy), (sw, sh, st) = m.REAR_PADS, m.SOCKET
+    td, tl = m.SOCKET_TAIL
+    out["targets-dummy"] = Compound(children=[
+        block(sx - sw / 2, sy - sh / 2, sx + sw / 2, sy + sh / 2, Z_PCB_BACK - st, Z_PCB_BACK),
+        *(cyl(x, y, td, Z_PCB_BACK, Z_PCB_BACK + tl) for x, y in m.TARGETS)])
     out["key"] = key()
     out["speaker-foam"] = foam()
     (x, y), (w, h, t) = m.SPEAKER, m.SPEAKER_SIZE
@@ -283,13 +272,22 @@ def dummies():
 
 
 def plugs():
-    """Silicone plugs (owner, 2026-11-14), as shapes to print in a soft material: one for the lock point when the
-    Core is used without a Dock, one for the USB-C opening when it is on one. Flange outside, neck in the hole,
-    tip in the nut's thread or in the receptacle's mouth (0.8 mm: the receptacle's tongue starts behind that).
+    """Plugs, as shapes to print in a soft material: one for the rear socket, its skin level with the rear face, six pegs in
+    the socket's contacts and a notch for a finger nail; one for the lock point; one for the USB-C opening.
     Sizes are a first guess: nothing is printed or tried."""
-    lock = cyl(0, 0, 8.0, 0, 0.8) + cyl(0, 0, 4.4, 0.8, 1.6) + cyl(0, 0, 3.5, 1.6, 3.6)
-    usb = slot(0, 0, 11.0, 5.0, 0, 0.8) + slot(0, 0, 8.2, 2.4, 0.8, 1.6)
-    return {"plug-lock": lock, "plug-usb": usb}
+    lock = cyl(0, 0, 8.0, 0, 0.8) + cyl(0, 0, 3.5, 0.8, 3.6)
+    (px, py), (sw, sh, _), g = m.SOCKET_PLAY, m.SOCKET, 0.1
+    w, h = sw + 2 * (px - g), sh + 2 * (py - g)
+    socket = Rectangle(w, h) - Pos(0, h / 2) * Circle(1.2)
+    socket = extrude(socket, amount=m.PLUG_SKIN)
+    for i in (0, 5, 11):
+        for y in (-1, 1):
+            socket += Pos((i - 5.5) * m.SOCKET_PITCH, y * m.SOCKET_PITCH / 2, m.PLUG_SKIN) * extrude(Rectangle(0.8, 0.8), amount=2.5)
+    # USB-C: a skin that fills the seat, a hollow stub in the mouth round the receptacle's tongue, a nail's notch at one end
+    sw, sh = (v - 0.2 for v in m.USB_SEAT)
+    usb = slot(0, 0, sw, sh, 0, m.PLUG_SKIN) + slot(0, 0, 8.2, 2.4, m.PLUG_SKIN, m.PLUG_SKIN + 2.5)
+    usb -= slot(0, 0, 7.2, 1.2, m.PLUG_SKIN, m.PLUG_SKIN + 3) + cyl(sw / 2, 0, 1.6, -1, 1)
+    return {"plug-lock": lock, "plug-usb": usb, "plug-socket": socket}
 
 
 def placeholders():

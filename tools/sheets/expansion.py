@@ -1,9 +1,8 @@
-"""expansion: rear contacts P1 (20 single Mill-Max 1942 flat targets since 2026-12-12) and their protection parts.
+"""expansion: rear socket P1 (2 x 12 at 2.54 mm) and its protection parts.
 
 Sources: docs/design-spec.md section 7 (pad table, ACC_ID network, series and pull-up values).
 Datasheets (docs/reference/, PDF page indexes): tpd4e05u06.pdf, tpd4e02b04.pdf, bat54s_onsemi.pdf.
-P1 footprint: tools/maratus_lib.py contact(), from millmax_1942-0-00-15-00-00-03-0.pdf p.1 (Promax NF9642-20PA until
-2026-12-12).
+P1 footprint: tools/maratus_lib.py socket(), from kinghelm_kh-2.54fh-2x12p-h5.0.pdf.
 Since 2026-12-14 (replan round, out/replan/maps/eth-esd.md section 8 and conclusion): the Ethernet pairs have their first
 ESD stage here, at the contacts (D604, D605), and the ESD arrays are drawn flow-through on TI's DQA land pattern.
 """
@@ -16,15 +15,16 @@ ESD_FP = "maratus:Texas_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
 
 def build(s):
     s.retire("R609")    # 1M on ACC_USB_DP, not fitted, taken off on 2026-12-14 (chip revision v3.x, HDG p.21)
-    s.group("P1 rear contacts - 20 Mill-Max 1942 targets, 2 x 10, row a / row b as in design-spec section 7")
-    s.part("P1", "Connector_Generic:Conn_02x10_Row_Letter_First", "20 x Mill-Max 1942-0-00-15-00-00-03-0", {
-        "a1": "GND", "a2": "ETH_TX_P", "a3": "ETH_TX_N", "a4": "GND", "a5": "ETH_RX_P", "a6": "ETH_RX_N",
-        "a7": "GND", "a8": "ACC_USB_DP", "a9": "ACC_USB_DN", "a10": "GND",
-        "b1": "VIN", "b2": "VIN", "b3": "GND", "b4": "ACC_ID", "b5": "ACC_IO1_PAD", "b6": "ACC_IO2_PAD",
-        "b7": "ACC_INT_N_PAD", "b8": "GND", "b9": "V_ACC", "b10": "GND",
-    }, "maratus:Targets_MillMax-1942_2x10_P3.00mm",
-        src="design-spec 7 pad table; millmax_1942-0-00-15-00-00-03-0.pdf p.1 (current: application specific; the "
-            "Dock's spring pin BWCD-L5.0W2.0H2.5 is rated 1.5 A, batwireless_BWCD-L5.0W2.0H2.5.pdf p.4). a10, b10: spare, GND")
+    s.group("P1 rear socket - 2 x 12 at 2.54 mm on the board's back, closed by a plug when nothing is in it")
+    # Put in turned by half a turn, a plug that carries 5 V on b1 and b2 meets GND (a12) and ACC_ID (a11, 10k in series).
+    s.part("P1", "Connector_Generic:Conn_02x12_Row_Letter_First", "KH-2.54FH-2X12P-H5.0", {
+        "a1": "GND", "a2": "ETH_TX_P", "a3": "ETH_TX_N", "a4": "GND", "a5": "3V3", "a6": "ETH_RX_P", "a7": "ETH_RX_N",
+        "a8": "GND", "a9": "ACC_USB_DP", "a10": "ACC_USB_DN", "a11": "ACC_ID", "a12": "GND",
+        "b1": "VIN", "b2": "VIN", "b3": "GPIO26_PAD", "b4": "GPIO27_PAD", "b5": "GPIO32_PAD", "b6": "ACC_IO1_PAD",
+        "b7": "ACC_IO2_PAD", "b8": "ACC_INT_N_PAD", "b9": "GPIO20_PAD", "b10": "GPIO21_PAD", "b11": "GPIO22_PAD",
+        "b12": "V_ACC",
+    }, "maratus:PinSocket_Kinghelm_KH-2.54FH-2X12P-H5.0",
+        src="kinghelm_kh-2.54fh-2x12p-h5.0.pdf: 3 A per contact, 20 mOhm max, body 30.98 x 5.0 x 5.0 mm, holes 1.02 mm")
 
     s.group("Accessory ID - 10k pull-up, 10k series, clamp to the rails; the 0.1 uF sits at the ADC pin on p4-core")
     s.R("10k 1%", "3V3", "ACC_ID", src="design-spec 7")
@@ -62,3 +62,11 @@ def build(s):
         }, ESD_FP, src="tpd4e02b04.pdf p.3 pins (1, 2, 4, 5 IO; 3, 8 GND; 6, 7, 9, 10 NC for straight-through "
                        "routing), p.4 IO -3.6 to 3.6 V, p.5 VBRF 5.5 V min, 0.25 pF typ, 8.8 V at 5 A TLP, p.15 as close "
                        "to the connector as possible; land pattern p.24. eth-esd.md section 7")
+
+    s.group("Free GPIO at the socket - 100R series and an ESD array on the socket's side, as the accessory IO")
+    for k, net in enumerate(("GPIO26", "GPIO27", "GPIO32", "GPIO20", "GPIO21", "GPIO22")):
+        s.R("100R", net, net + "_PAD", ref=f"R{610 + k}", src="as ACC_IO1")
+    for ref, a, b, c in (("D606", "GPIO26", "GPIO27", "GPIO32"), ("D607", "GPIO20", "GPIO21", "GPIO22")):
+        s.part(ref, ESD, "TPD4E05U06DQA", {
+            "D1+": a + "_PAD", "D1-": b + "_PAD", "D2+": c + "_PAD", "D2-": NC, "GND": "GND", "NC": NC,
+        }, ESD_FP, src="tpd4e05u06.pdf p.4 Table 4-2, as D602; the fourth line is not used")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and actual populated spring positions. The Core is revision E4."""
+"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. All three boards are revision E5."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,7 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
-REVISION = {'core': 'E4', 'dock-base': 'E', 'dock-contact': 'E'}
+REVISION = dict.fromkeys(('core', 'dock-base', 'dock-contact'), 'E5')
 
 
 def board(name):
@@ -27,19 +27,12 @@ def require(ok, detail):
 
 
 def contacts():
-    # PCB front view, x right/y down. The 3D test converts to its own u/v coordinates.
+    # PCB front view, x right/y down: M2 holes and the pin header of the contact board.
     b = board('dock-contact')
-    holes, pins = {}, {}
-    for f in b.GetFootprints():
-        ref = f.GetReference()
-        if ref in ('H1', 'H2'):
-            p, = f.Pads()
-            require(k.ToMM(p.GetDrillSize()) == (2.2, 2.2), ref)
-            holes[ref] = k.ToMM(p.GetPosition())
-        if ref.startswith('P'):
-            p, = f.Pads()
-            pins[ref] = [*k.ToMM(p.GetPosition()), not f.IsDNP()]
-    require(len(holes) == 2 and len(pins) == 20 and sum(p[2] for p in pins.values()) == 14, 'spring field')
+    holes = {f.GetReference(): k.ToMM(next(iter(f.Pads())).GetPosition()) for f in b.GetFootprints()
+             if re.fullmatch(r'H\d', f.GetReference())}
+    pins = {p.GetNumber(): k.ToMM(p.GetPosition()) for p in b.FindFootprintByReference('P1').Pads() if p.GetNumber()}
+    require(len(holes) == 4 and len(pins) == 24, 'contact board')
     return dict(holes=holes, pins=pins)
 
 
@@ -127,16 +120,18 @@ def service(core, upper, lower):
           f'detach {(3.67-fall[1])*1000:.1f}, D701 {(fall[0]-3.3495)*1000:.1f}.')
     # Direct J1 power with a suitably rated data source. Cable IR sensitivity
     # per Type-C 2.5 section 4.4.1. Exclude Dock control current and accessory.
-    from revd_limits import load
-    for source in (4.75, 5.0):
+    from revd_limits import AUDIO, CORE_LIMIT, load
+    # The Core reads its own source's class: full sound needs a 3 A source, at 1.5 A the firmware holds the level to -6 dB (0.15 A).
+    for source, rating, sound in [(4.75, 1.5, .150), (5.0, 1.5, .150), (4.75, 3., AUDIO), (5.0, 3., AUDIO)]:
+        need = lambda v: load(v, .85, 1., False) + sound
         vsys = source
-        for _ in range(30):
-            amps = load(vsys, .85, 1., True)
+        for _ in range(60):
+            amps = need(vsys)
             vbus = source - .25 * amps
             vsys = vbus - .085 * amps
-        require(abs(amps-load(vsys, .85, 1., True)) < 1e-6 and amps < 1.5 and
-                vbus > max(rise[1], fall[1]), (source, amps, vbus))
-        print(f'PASS J1 gate, {source:.2f} V source, {amps:.3f} A, VBUS {vbus:.3f} V, 5V_SYS {vsys:.3f} V.')
+        require(abs(amps-need(vsys)) < 1e-6 and amps < min(rating, CORE_LIMIT) and
+                vbus > max(rise[1], fall[1]), (source, rating, amps, vbus))
+        print(f'PASS J1 gate, {source:.2f} V {rating:g} A source, sound {sound:.2f} A, {amps:.3f} A, VBUS {vbus:.3f} V, 5V_SYS {vsys:.3f} V.')
     for wrong, expected in [(3010, {'session','detach'}), (3400, {'session','detach'}), (4990, {'D701'})]:
         require(violations(*thresholds(upper, wrong, 100)) == expected, ('negative case', wrong))
     print('PASS negative cases: 3010 and 3400 ohms rejected on both USB windows, 4990 on D701 guard.')
@@ -174,13 +169,13 @@ def cam(rows):
                     continue
                 data = pack.read(member).decode()
                 require(re.search(rf'%TF\.ProjectId,[^*]+,{REVISION[name]}\*%', data), (member, 'stale Gerber revision'))
-                if name == 'dock-base' and member.endswith(('.gtp', '.gbp')):
+                if name != 'core' and member.endswith(('.gtp', '.gbp')):
                     side = 'front' if member.endswith('.gtp') else 'back'
                     ids = set(re.findall(r'%TO\.C,([^*]+)\*%', data))
                     fitted = {r for (b,r), row in rows.items()
                               if b == name and row['fit']=='SMT' and row['side']==side}
                     require(ids == fitted, (side, ids ^ fitted))
-                    print(f'PASS Dock {side} paste Gerber references match {len(ids)} placements.')
+                    print(f'PASS {name} {side} paste Gerber references match {len(ids)} placements.')
             if name == 'core':
                 raw = stencil(pack.read('maratus-core-F_Paste.gtp').decode())
                 populated = stencil((ROOT / 'out/fab/rev-e/maratus-core-fitted-F_Paste.gtp').read_text())
@@ -193,12 +188,12 @@ def cam(rows):
             if name == 'dock-contact':
                 drill = pack.read('maratus-dock-contact-NPTH.drl').decode()
                 holes = {(float(x), -float(y)) for x,y in re.findall(r'X([0-9.]+)Y(-[0-9.]+)', drill)}
-                require('T1C2.200' in drill and holes == {(1.75, 3.60), (36., 4.50)}, 'keyed M2 drills')
-    print('PASS Core E4 and Dock E identifiers in all three Gerber sets and asymmetric M2 NPTH coordinates.')
+                require('T1C2.200' in drill and holes == {tuple(round(v, 3) for v in p) for p in contacts()['holes'].values()}, ('M2 drills', holes))
+    print('PASS E5 identifiers in all three Gerber sets, M2 holes of the contact board.')
 
 
 def check():
-    core, base = board('core'), board('dock-base')
+    core, base, contact = board('core'), board('dock-base'), board('dock-contact')
     with (ROOT / 'reports/rev-e/assembly.csv').open() as f:
         rows = {(r['board'], r['ref']): r for r in csv.DictReader(f)}
     cam(rows)
@@ -206,13 +201,13 @@ def check():
         ('core','R708','31.6k 0.1%','RT0402BRD0731K6L','C852720'),
         ('core','R709','3.92k 0.1%','TNPW04023K92BEED','C4000048'),
         ('core','L401','4.7uH LPS4018-472MRC','LPS4018-472MRC','C4153163'),
-        ('core','J4','SM03B-SRSS-TB','SM03B-SRSS-TB(LF)(SN)','C160403'),
-        ('core','U18','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
+        ('dock-contact','J2','SM03B-SRSS-TB','SM03B-SRSS-TB(LF)(SN)','C160403'),
+        ('dock-contact','U1','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
         ('dock-base','R103','1M 1% HV','RV1206FR-071ML','C706459')]:
         row = rows[name, ref]
-        fp = (core if name == 'core' else base).FindFootprintByReference(ref)
+        fp = {'core': core, 'dock-base': base, 'dock-contact': contact}[name].FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
-    print('PASS R708, R709, R103, L401, J4 and U18 fitted MPNs and codes.')
+    print('PASS R708, R709, R103, L401 and the light line J2 and U1 on the contact board: fitted MPNs and codes.')
     service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:

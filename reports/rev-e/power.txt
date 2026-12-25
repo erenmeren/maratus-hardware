@@ -13,41 +13,24 @@ R409 initial nominal at 100% duty 36.30 mA. Previous 5.1 ohm would allow 43.57 m
 Stress at +60 K and -200ppm/K TCR, ignoring other errors 40.02 mA. Measure at temperature.
 LED current at full duty 33.12..39.54 mA (TA >= 25 C)
 Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
-Dock TPS2553 IOS curve per path in A 1.07553 1.16368 1.26393
+Dock TPS2553 IOS curve per path in A 1.24737 1.34195 1.44971
 Dock source 1.5 A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. 1.2198..1.3387..1.4600 A, headroom to source 40.0 mA
-Full BL+tone 4.10 V, 85% efficiency 1.3978 A, margin to low estimate -178.0 mA
-Full BL+tone 4.40 V, 85% efficiency 1.3185 A, margin to low estimate -98.8 mA
-Full BL+tone 4.60 V, 85% efficiency 1.2714 A, margin to low estimate -51.6 mA
-Full BL+tone 4.80 V, 85% efficiency 1.2282 A, margin to low estimate -8.5 mA
-Full BL+tone 5.00 V, 85% efficiency 1.1885 A, margin to low estimate +31.3 mA
-Dock source 3 A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. 1.6729..1.8362..2.0027 A, headroom to source 997.3 mA
-Full BL+tone 4.10 V, 85% efficiency 1.3978 A, margin to low estimate +275.1 mA
-Full BL+tone 4.40 V, 85% efficiency 1.3185 A, margin to low estimate +354.4 mA
-Full BL+tone 4.60 V, 85% efficiency 1.2714 A, margin to low estimate +401.5 mA
-Full BL+tone 4.80 V, 85% efficiency 1.2282 A, margin to low estimate +444.7 mA
-Full BL+tone 5.00 V, 85% efficiency 1.1885 A, margin to low estimate +484.4 mA
+Dock source 3 A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. 2.4342..2.6720..2.9145 A, headroom to source 85.5 mA
+Full BL+sound peak 4.10 V, 85% efficiency 1.7478 A, margin to low estimate +686.4 mA
+Full BL+sound peak 4.40 V, 85% efficiency 1.6685 A, margin to low estimate +765.7 mA
+Full BL+sound peak 4.60 V, 85% efficiency 1.6214 A, margin to low estimate +812.8 mA
+Full BL+sound peak 4.80 V, 85% efficiency 1.5782 A, margin to low estimate +856.0 mA
+Full BL+sound peak 5.00 V, 85% efficiency 1.5385 A, margin to low estimate +895.7 mA
 Steady states only. Response to detach, CC changes, thermal cycling and overload requires measurement.
-Table 3 TI SLLSEQ8D, SLIS146G Tables 1 and 2. Q2 may pull ALLOW_N down, D3 isolates CC_OUT1.
-3A         BC_AL_N=0 BC_HIGH=0 enabled=1 boost=1
-3A         BC_AL_N=0 BC_HIGH=1 enabled=1 boost=1
-3A         BC_AL_N=1 BC_HIGH=0 enabled=1 boost=1
-3A         BC_AL_N=1 BC_HIGH=1 enabled=1 boost=1
-1.5A       BC_AL_N=0 BC_HIGH=0 enabled=1 boost=0
-1.5A       BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
-1.5A       BC_AL_N=1 BC_HIGH=0 enabled=1 boost=0
-1.5A       BC_AL_N=1 BC_HIGH=1 enabled=1 boost=0
-default    BC_AL_N=0 BC_HIGH=0 enabled=0 boost=0
-default    BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
-default    BC_AL_N=1 BC_HIGH=0 enabled=0 boost=0
-default    BC_AL_N=1 BC_HIGH=1 enabled=0 boost=0
-unattached BC_AL_N=0 BC_HIGH=0 enabled=0 boost=0
-unattached BC_AL_N=0 BC_HIGH=1 enabled=1 boost=0
-unattached BC_AL_N=1 BC_HIGH=0 enabled=0 boost=0
-unattached BC_AL_N=1 BC_HIGH=1 enabled=0 boost=0
-BC permission is independent of CC. A legacy DCP can have default Rp. Do not infer available power from a proprietary charger signature alone.
+Table 3 TI SLLSEQ8D, truth table of U7 (SN74LVC1G02): CC_3A = neither OUT1 nor OUT2.
+3A         paths on and eFuse raised=1
+1.5A       paths on and eFuse raised=0
+default    paths on and eFuse raised=0
+unattached paths on and eFuse raised=0
+A 1.5 A source, a default source, a BC1.2 port and an A-to-C cable leave the Dock switched off.
 Dock U5 SBVS186H §8.1.1. C107 estimated at 3.3 V 3.271 uF, stress 2.502 uF. Total nominal 4.90 uF. Verify effective 1.5..47 uF and ESR 0..0.2 ohm.
 U5 EN left open, SBVS186H §7.4. IN 2.7..30 V. TPS2553 now limits VSAFE to 6.5 V recommended and 7 V absolute.
-Check VSAFE >=4.3 V for line regulation test range. TPS70933 dropout 650 mV max at 50 mA. Test CC_3V3 startup with C107, GOOD_BAT sampling, attach and fast unplug.
+Check VSAFE >=4.3 V for line regulation test range. TPS70933 dropout 650 mV max at 50 mA. Test CC_3V3 startup with C107, attach and fast unplug.
 U17 TPS7A20 DBV. 3.6..6 V, 1..300 mA accuracy screen 3.2505..3.3495 V. IP101GRI R01 Table 10 DC margin 115.5 mV before copper and GND drop.
 U17 estimated capacitance under bias, C509 2.35 uF, all output 24.14 uF.
 Total nominal PHY 42.40 uF. At 120% 50.88 uF. Bias x0.80 x0.85 16.41 uF. SBVS338H effective 0.47..200 uF, ESR <=100 mOhm.
@@ -86,16 +69,16 @@ Last two C values use fitted biased parts and then add 50% of module nominal.
           66      25        10  3.1478 159.22 147.82
           66      25        15  3.1173 128.69 117.29
           66      25        20  3.0868 98.16 86.76
-     101.354      25         2  3.2009 212.33 200.93
-     101.354      25         5  3.1890 200.4 189.0
-     101.354      25        10  3.1691 180.52 169.12
-     101.354      25        15  3.1492 160.64 149.24
-     101.354      25        20  3.1294 140.76 129.36
-     118.059      25         2  3.2021 213.46 202.06
-     118.059      25         5  3.1918 203.21 191.81
-     118.059      25        10  3.1747 186.15 174.75
-     118.059      25        15  3.1577 169.08 157.68
-     118.059      25        20  3.1406 152.01 140.61
+     101.258      25         2  3.2009 212.32 200.92
+     101.258      25         5  3.1890 200.38 188.98
+     101.258      25        10  3.1691 180.48 169.08
+     101.258      25        15  3.1492 160.58 149.18
+     101.258      25        20  3.1293 140.68 129.28
+     117.963      25         2  3.2020 213.45 202.05
+     117.963      25         5  3.1918 203.2 191.8
+     117.963      25        10  3.1747 186.12 174.72
+     117.963      25        15  3.1576 169.04 157.64
+     117.963      25        20  3.1406 151.96 140.56
 Stress points below respective limits, not probabilities 3 3
 Voltage at a device can be lower due to copper, GND bounce, ESL and simultaneous loads.
 Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating
@@ -103,11 +86,11 @@ U6 TPS2121 1 A ohmic 0.100 W  +7.2 K
 U6 TPS2121 1.8 A ohmic 0.324 W  +23.5 K
 U6 TPS2121 2 A ohmic 0.400 W  +29.0 K
 Dock U6 TPS259531 1 A ohmic 0.053 W  +3.5 K
-Dock U6 TPS259531 1.46 A ohmic 0.113 W  +7.4 K
-Dock U6 TPS259531 2.003 A ohmic 0.213 W  +13.9 K
+Dock U6 TPS259531 1.83 A ohmic 0.177 W  +11.6 K
+Dock U6 TPS259531 2.91 A ohmic 0.449 W  +29.4 K
 Dock U2 or U3 TPS2553 0.555 A ohmic 0.042 W  +7.6 K
-Dock U2 or U3 TPS2553 0.75 A ohmic 0.076 W  +13.9 K
-Dock U2 or U3 TPS2553 1.264 A ohmic 0.216 W  +39.4 K
+Dock U2 or U3 TPS2553 0.92 A ohmic 0.114 W  +20.9 K
+Dock U2 or U3 TPS2553 1.45 A ohmic 0.284 W  +51.8 K
 U13 3V3 @2A 85% efficiency scenario 1.165 W  +52.4 K
 U13 3V3 @2A 90% efficiency scenario 0.733 W  +33.0 K
 U13 3V3 @2A 95% efficiency scenario 0.347 W  +15.6 K
@@ -115,10 +98,10 @@ U8 BL @40mA 85% efficiency scenario 0.131 W  +34.6 K
 U8 BL @40mA 90% efficiency scenario 0.083 W  +21.8 K
 U8 BL @40mA 95% efficiency scenario 0.039 W  +10.3 K
 Power-path example: 5V at dock, 150mOhm common loss incl cables/return & PCB,
-50mOhm per harness/contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.
+50mOhm per cable and socket contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.
 1 A  VIN 4.705 V  5V_SYS 4.605 V, I3V3 if 90% efficient and no direct loads 1.256 A
-1.11 A  VIN 4.672 V  5V_SYS 4.561 V, I3V3 if 90% efficient and no direct loads 1.381 A
-1.2 A  VIN 4.645 V  5V_SYS 4.525 V, I3V3 if 90% efficient and no direct loads 1.481 A
+1.5 A  VIN 4.557 V  5V_SYS 4.407 V, I3V3 if 90% efficient and no direct loads 1.803 A
+1.83 A  VIN 4.459 V  5V_SYS 4.276 V, I3V3 if 90% efficient and no direct loads 2.134 A
 ngspice switch-off scenario. Vmin at 5V_SYS, pre-step 4.60 V, ESR=20mOhm
 Ceff(uF)  I(A)   gap5us    gap10us   gap20us
       22   1.0   4.3527   4.1254   3.6709

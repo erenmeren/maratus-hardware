@@ -1,8 +1,8 @@
 PASS dsi-d1-inner. Stack, vias and port geometry match. Largest Cu/mask area discrepancy 0 mm² (screen 1e-6 mm²).
 PASS eth-tx-via. Stack, vias and port geometry match. Largest Cu/mask area discrepancy 0 mm² (screen 1e-6 mm²).
-PASS A1 3V3, 118.059 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
-PASS A3 3V3, 150.856 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
-PASS A4 3V3, 150.856 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
+PASS A1 3V3, 117.963 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
+PASS A3 3V3, 150.750 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
+PASS A4 3V3, 150.750 uF. Divider, inductor, DCR, SS or feedforward and peak 1.310 A match.
 PASS B1 VDD_HP, 37.486 uF. Divider, inductor, DCR, SS or feedforward and peak 1.160 A match.
 PASS B2 VDD_HP, 29.989 uF. Divider, inductor, DCR, SS or feedforward and peak 1.160 A match.
 PASS B3 VDD_HP, 44.943 uF. Divider, inductor, DCR, SS or feedforward and peak 1.160 A match.

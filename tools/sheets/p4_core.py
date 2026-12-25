@@ -12,9 +12,9 @@ import csv
 from sch import ROOT, C0402, C0603, C0805
 
 # GPIO54 (pad 98) has been open since 2026-12-14: its test pad's via stood 0.10 mm from the 40 MHz crystal's pin 99.
-# LIGHT_DATA (GPIO33, the light line's data to `misc`) keeps the test pad it had as a spare, TP219.
-SPARE = ("TP_GPIO1", "TP_GPIO20", "TP_GPIO21", "TP_GPIO22", "TP_GPIO26", "TP_GPIO27", "TP_GPIO32",
-         "LIGHT_DATA", "TP_GPIO53")
+# GPIO20 to 32 go on to the rear socket (`expansion`) and keep their test pads.
+SPARE = ("TP_GPIO1", "GPIO20", "GPIO21", "GPIO22", "GPIO26", "GPIO27", "GPIO32",
+         "TP_GPIO33", "TP_GPIO53")
 FLASH = {"FLASH_CS": "1", "FLASH_Q": "2", "FLASH_WP": "3", "FLASH_D": "5", "FLASH_CK": "6", "FLASH_HOLD": "7"}
 # Decoupling parts (value text, footprint); the part numbers behind the value texts are in jlcpcb-parts.csv
 C1U, C100N, C10N = ("1uF", C0402), ("100nF", C0402), ("10nF", C0402)     # CL05A105KA5NQNC, CL05B104KO5NNNC, CL05B103KB5NNNC

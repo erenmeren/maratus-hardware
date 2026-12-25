@@ -40,17 +40,6 @@ SYMBOLS = {
                ("8", "OUT2", "open_collector"), ("9", "ID", "open_collector")],
         bottom=[("10", "GND", "power_in")],
     ),
-    "BQ24392": dict(
-        description="BC1.2 charger detector with D+/D- switches",
-        footprint="Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm",
-        datasheet="https://www.ti.com/lit/ds/symlink/bq24392.pdf",
-        source="TI SLIS146G RSE pin functions, Tables 1 and 2",
-        left=[("9", "VBUS", "power_in"), ("7", "DP_CON", "passive"), ("8", "DM_CON", "passive"),
-              ("5", "GOOD_BAT", "input")],
-        right=[("1", "SW_OPEN", "open_collector"), ("2", "DM_HOST", "passive"), ("3", "DP_HOST", "passive"),
-               ("4", "CHG_AL_N", "open_collector"), ("10", "CHG_DET", "output")],
-        bottom=[("6", "GND", "power_in")],
-    ),
     "TPS70933DBV": dict(
         description="3.3 V logic supply",
         footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tps709.pdf",
@@ -249,8 +238,7 @@ def write():
     for side in ("12.655", "-3.765"):
         jack = jack.replace(f"19.8 {side})", f"17.02 {side})")
     (PRETTY / "RJ45_Wuerth_7499010121A_Edge.kicad_mod").write_text(jack)
-    (PRETTY / "BWCD_L5_Pogo.kicad_mod").write_text(spring())
-    (PRETTY / "Dock_Wires.kicad_mod").write_text(wires())
+    (PRETTY / "PinHeader_XFCN_PZ254V-12-24P.kicad_mod").write_text(header())
     (PRETTY / "TI_DSG0008A.kicad_mod").write_text(ti_dsg())
     (PRETTY / "TI_RWB0012A.kicad_mod").write_text(ti_rwb())
     (PRETTY / "TI_RSE0008A.kicad_mod").write_text(ti_rse())
@@ -260,7 +248,7 @@ def write():
     # KiCad's upgrade creates random object IDs for generated drawings and pads.
     # Limit normalisation to our own generated footprints. Imported USB and RJ45
     # parts keep the IDs from their upstream libraries.
-    for name in (CONTACT, FH34, SPEAKER, "BWCD_L5_Pogo", "Dock_Wires", "TI_DSG0008A",
+    for name in (CONTACT, FH34, SPEAKER, "PinHeader_XFCN_PZ254V-12-24P", "TI_DSG0008A",
                  "TI_RWB0012A", "TI_RSE0008A", DQA):
         path = PRETTY / f"{name}.kicad_mod"
         text = path.read_text()
@@ -274,38 +262,28 @@ def write():
 
 
 PRETTY = OUT.with_name("maratus.pretty")
-CONTACT = "Targets_MillMax-1942_2x10_P3.00mm"
+CONTACT = "PinSocket_Kinghelm_KH-2.54FH-2X12P-H5.0"
 
 
 def contact():
-    """P1, the Core's half of the Dock connector (owner, 2026-12-12: buy the contacts one by one and make a hole in the
-    case for each): 20 single Mill-Max 1942-0-00-15-00-00-03-0 flat targets
-    on the board's back, 2 rows of 10 at 3.00 mm, rows 3.00 mm apart (design-spec section 7).
-    docs/reference/millmax_1942-0-00-15-00-00-03-0.pdf p.1: face 1.78 mm x 0.76, knurl 1.47, body 1.35, 4.19 mm from
-    the face to the end of the body, tail 0.51 x 3.18; alternate mounting (used here) a soldertail in a 0.610 mm hole,
-    note 8: the hole at least 0.004 in (0.1 mm) over the tail. Drill 0.70 mm for the board maker's tolerance; 1.80 mm
-    pad, so the body's 1.35 mm end sits on copper. Each target stands on its pad with its face 4.19 mm off the board;
-    its tail comes through to the other side, 1.97 mm out of the copper there (soldered by hand from that side).
-    Pads numbered: row a at -y, pad 1 at -x (on the back: right, seen from the front)."""
+    """P1, the Core's rear socket: docs/reference/kinghelm_kh-2.54fh-2x12p-h5.0.pdf, 2 x 12 at 2.54 mm, body 30.98 x 5.0 mm,
+    5.0 mm high, tails 0.60 x 0.25 mm and 3.0 mm long in 1.02 mm holes: 1.8 mm come out on the part side of a 1.2 mm board
+    and are soldered there by hand. 1.6 mm pads: the USB-C data pair passes between two of them.
+    Pads numbered: row a at -y, pad 1 at -x (on the back: right, seen from the front); a1 is square."""
     text = lambda prop, value, y, layer: (
         f'\t(property "{prop}" "{value}" (at 0 {y:g} 0) (layer "{layer}") '
         f'(effects (font (size 1 1) (thickness 0.15))))\n')
-    xy = [(row, i, 3.0 * (i - 4.5), y) for row, y in (("a", -1.5), ("b", 1.5)) for i in range(10)]
-    pads = "".join(f'\t(pad "{row}{i + 1}" thru_hole circle (at {x:g} {y:g}) (size 1.8 1.8) (drill 0.7) '
-                   f'(layers "*.Cu" "*.Mask"))\n' for row, i, x, y in xy)
-    assert pads.count("(pad ") == 20
-    circ = lambda x, y, r, layer, w: (f'\t(fp_circle (center {x:g} {y:g}) (end {x + r:g} {y:g}) '
-                                      f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
-    fab = "".join(circ(x, y, 1.78 / 2, "F.Fab", 0.1) + circ(x, y, 1.35 / 2, "F.Fab", 0.05) for _, _, x, y in xy)
-    line = lambda x0, y0, x1, y1, layer, w: (f'\t(fp_rect (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) '
-                                             f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
+    pads = "".join(f'\t(pad "{row}{i + 1}" thru_hole {"rect" if row + str(i) == "a0" else "circle"} (at {2.54 * (i - 5.5):g} {y:g}) '
+                   f'(size 1.6 1.6) (drill 1.02) (layers "*.Cu" "*.Mask"))\n' for row, y in (("a", -1.27), ("b", 1.27)) for i in range(12))
+    line = lambda x, y, layer, w: (f'\t(fp_rect (start {-x:g} {-y:g}) (end {x:g} {y:g}) '
+                                   f'(stroke (width {w}) (type solid)) (fill no) (layer "{layer}"))\n')
     return (f'(footprint "{CONTACT}" (version 20241229) (generator "maratus_tools") (layer "F.Cu")\n'
-            '\t(descr "20 Mill-Max 1942-0-00-15-00-00-03-0 flat target contacts, 2 x 10 at 3.00 mm, rows 3.00 mm apart, '
-            'soldertail mount (0.61 mm minimum hole, 0.70 drilled). design-spec section 7")\n'
+            '\t(descr "Kinghelm KH-2.54FH-2X12P-H5.0 pin socket, 2 x 12 at 2.54 mm, 5.0 mm high")\n'
             + text("Reference", "REF**", -3.6, "F.SilkS") + text("Value", CONTACT, 3.6, "F.Fab")
             + '\t(attr through_hole exclude_from_pos_files)\n'
-            + line(-14.9, -2.9, 14.9, 2.9, "F.CrtYd", 0.05)
-            + fab + pads + ")\n")
+            + line(15.75, 2.8, "F.CrtYd", 0.05) + line(15.49, 2.5, "F.Fab", 0.1) + line(15.6, 2.65, "F.SilkS", 0.12)
+            + '\t(fp_text user "1" (at -16.4 -1.27 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
+            + pads + ")\n")
 
 
 SPEAKER = "Speaker_FUET_FS-1340_13x13mm"
@@ -325,7 +303,7 @@ def speaker():
             '(property "Reference" "REF**" (at 0 -0.6) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
             f'(property "Value" "{SPEAKER}" (at 0 0.9) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))\n'
             + rect(6.5, 6.5, "F.Fab", 0.1) + rect(6.85, 6.75, "F.CrtYd", 0.05)
-            + '(fp_text user "+" (at 7.6 -4.35 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
+            + '(fp_text user "+" (at 7.6 -6.2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
             + "".join(f'(pad "{n}" smd rect (at {x:g} {y:g}) (size 1.8 3.2) (layers "F.Cu" "F.Mask" "F.Paste"))\n' for n, x, y in lands)
             + "".join(f'(pad "" np_thru_hole oval (at {x:g} {y:g}) (size 1.6 2.4) (drill oval 1.6 2.4) (layers "*.Cu" "*.Mask"))\n'
                       for x in (-3.7, 3.7) for y in (-4.4, 4.4)) + ")\n")
@@ -464,18 +442,14 @@ def _dock_fp(name, pattern):
             + pattern + ')\n')
 
 
-def spring():
-    """BWCD-L5, 2 mm foot. Assembly jig controls tilt. Validate wetting on the first article."""
-    return _dock_fp("BWCD_L5_Pogo",
-                    '(fp_circle (center 0 0) (end 1 0) (stroke (width 0.07) (type solid)) (fill no) (layer "F.Fab"))\n'
-                    '(fp_circle (center 0 0) (end 1.25 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
-                    '(pad "1" smd circle (at 0 0) (size 2.2 2.2) (layers "F.Cu" "F.Mask"))\n')
+def header():
+    """The Dock's pin header: docs/reference/xfcn_pz254v-12-24p.pdf, 2 x 12 at 2.54 mm, insulator 30.48 x 5.0 x 2.5 mm, pins
+    0.64 mm square in 1.02 mm holes, 6.0 mm above the insulator. Contacts named as on the Core's P1: row a at -y, 1 at +x.
+    1.5 mm pads, so that each 5 V branch passes between two of them."""
+    pads = "".join(f'  (pad "{row}{i + 1}" thru_hole {"rect" if row + str(i) == "a0" else "circle"} (at {2.54 * (5.5 - i):g} {y:g}) '
+                   f'(size 1.5 1.5) (drill 1.02) (layers "*.Cu" "*.Mask"))\n' for row, y in (("a", -1.27), ("b", 1.27)) for i in range(12))
+    box = lambda x, y, layer, w: (f'  (fp_rect (start {-x:g} {-y:g}) (end {x:g} {y:g}) (stroke (width {w}) (type solid)) '
+                                  f'(fill no) (layer "{layer}"))\n')
+    return _dock_fp("PinHeader_XFCN_PZ254V-12-24P", box(15.5, 2.75, "F.CrtYd", 0.05) + box(15.24, 2.5, "F.Fab", 0.1)
+                    + pads).replace("(attr smd)", "(attr through_hole)")
 
-
-def wires():
-    """Mirror on B.Cu. Coordinates relative to the centre of the 38 mm contact board."""
-    centers = [(32.5, 6.45), (29.5, 6.45), (26.5, 6.45), (29.5, 2.55),
-               (26.5, 2.55), (23.5, 2.55), (20.5, 2.55), (17.5, 2.55)]
-    return _dock_fp("Dock_Wires", "".join(
-        f'(pad "{i}" smd roundrect (at {19-x} {y-4.5}) (size 1.65 2.25) (layers "F.Cu" "F.Mask") '
-        f'(roundrect_rratio 0.18))\n' for i, (x, y) in enumerate(centers, 1)))

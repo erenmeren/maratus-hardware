@@ -2,28 +2,29 @@ JLCPCB published general capabilities and filled/capped via guide. Review packag
 Via-centre count excludes partial overlaps. Retain resin filling, planarization and copper capping.
 core nominal via lands, drill and count in mm
   0.380/0.200  28
-  0.400/0.200  456
-  0.450/0.200  102
-  via centres in numbered copper SMD lands 220
+  0.400/0.200  478
+  0.450/0.200  98
+  via centres in numbered copper SMD lands 233
   REVIEW D501  8 x 0.2000 by 0.5650 mm
   REVIEW D602  8 x 0.2000 by 0.5650 mm
   REVIEW D603  8 x 0.2000 by 0.5650 mm
   REVIEW D604  8 x 0.2000 by 0.5650 mm
   REVIEW D605  8 x 0.2000 by 0.5650 mm
+  REVIEW D606  8 x 0.2000 by 0.5650 mm
+  REVIEW D607  8 x 0.2000 by 0.5650 mm
   REVIEW U1  104 x 0.2000 by 0.6500 mm
   REVIEW U14  2 x 0.2000 by 0.5500 mm
   REVIEW U6  8 x 0.2000 by 0.6000 mm
   REVIEW U7  32 x 0.2000 by 0.8000 mm
-  186 lands with a dimension under 0.25 mm, 9 footprints
+  202 lands with a dimension under 0.25 mm, 11 footprints
 dock-base nominal via lands, drill and count in mm
-  0.450/0.200  85
+  0.450/0.200  84
   0.480/0.240  6
-  via centres in numbered copper SMD lands 60
+  via centres in numbered copper SMD lands 55
   REVIEW U1  8 x 0.2000 by 0.5000 mm
   REVIEW U1  4 x 0.2000 by 0.7000 mm
-  REVIEW U4  4 x 0.2000 by 0.5500 mm
-  16 lands with a dimension under 0.25 mm, 2 footprints
+  12 lands with a dimension under 0.25 mm, 1 footprints
 dock-contact nominal via lands, drill and count in mm
-  0.550/0.250  18
+  0.600/0.300  17
   via centres in numbered copper SMD lands 0
   0 lands with a dimension under 0.25 mm, 0 footprints

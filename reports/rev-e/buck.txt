@@ -5,7 +5,7 @@ method      TPS62130: the data sheet's circuit against its Figures 9-20, 9-32 an
             load steps at 1 A/us; 3 mA at start-up and at rest; base 0.3 A on 3V3 and 0.2 A on VDD_HP (ASSUMED); capacitors as one with 1 mOhm
 
 == 3V3 (U13): 2.2 uH with 39 mOhm, divider 31.6 k / 10.1 k, soft start 3.3 nF
-A1: 3V3 as on the board, 5.0 V in, least capacitance: 118.1 uF, feed-forward none
+A1: 3V3 as on the board, 5.0 V in, least capacitance: 118.0 uF, feed-forward none
 PASS      S1  start-up at 3 mA: highest 3.306 V, limit 3.6 V (C5 p.32)
 PASS      S2  C5 starts to transmit (+403 mA): down 19 mV to 3.283 V (model 10 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
 PASS      S3  0.3 A to the budget's 1.31 A: down 48 mV to 3.255 V (model 24 mV x 2.00), limit 3.0 V
@@ -13,15 +13,15 @@ PASS      S4  the 1.31 A let go: up 37 mV to 3.339 V (model 24 mV x 1.55), limit
 INFO      PHY U17 runs from 5V_SYS. Its separate limits are evaluated in revd_power.py.
 INFO      S5  after the 1.31 A step the output comes back 16 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
 INFO      S6  3.302 V at 0.3 A, 1.71 MHz of switching pulses, ripple 0.3 mV, coil 0.30 A peak to peak; ripple at 3 mA (power save) 1.5 mV
-A3: 3V3 as on the board, 4.13 V in (low rail scenario), most capacitance: 150.9 uF, feed-forward none
+A3: 3V3 as on the board, 4.13 V in (low rail scenario), most capacitance: 150.7 uF, feed-forward none
 PASS      S1  start-up at 3 mA: highest 3.308 V, limit 3.6 V (C5 p.32)
 PASS      S2  C5 starts to transmit (+403 mA): down 18 mV to 3.284 V (model 9 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
-PASS      S3  0.3 A to the budget's 1.31 A: down 45 mV to 3.257 V (model 22 mV x 2.00), limit 3.0 V
+PASS      S3  0.3 A to the budget's 1.31 A: down 45 mV to 3.257 V (model 23 mV x 2.00), limit 3.0 V
 PASS      S4  the 1.31 A let go: up 35 mV to 3.337 V (model 23 mV x 1.55), limit 3.6 V
 INFO      PHY U17 runs from 5V_SYS. Its separate limits are evaluated in revd_power.py.
 INFO      S5  after the 1.31 A step the output comes back 21 % of the dip above its final value (0 % is no overshoot; the more, the less phase margin; no limit)
 INFO      S6  3.302 V at 0.3 A, 1.00 MHz of switching pulses, ripple 0.4 mV, coil 0.29 A peak to peak; ripple at 3 mA (power save) 3.8 mV
-A4: 3V3 as on the board, 5.5 V in, most capacitance: 150.9 uF, feed-forward none
+A4: 3V3 as on the board, 5.5 V in, most capacitance: 150.7 uF, feed-forward none
 PASS      S1  start-up at 3 mA: highest 3.308 V, limit 3.6 V (C5 p.32)
 PASS      S2  C5 starts to transmit (+403 mA): down 18 mV to 3.284 V (model 9 mV x 2.00), limit 3.0 V (C5 p.32, TLV803EA29 falling threshold)
 PASS      S3  0.3 A to the budget's 1.31 A: down 45 mV to 3.257 V (model 22 mV x 2.00), limit 3.0 V

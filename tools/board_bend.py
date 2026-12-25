@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""How far the board bends under the user key's switch (design-spec section 9, User button) and under the Dock's 20
-spring pins (section 7, Board support).
+"""How far the board bends under the user key's switch and under a push on the rear socket, as
+when the Core is put on the Dock's 24 pins.
 
   python3 tools/board_bend.py
 
 A Kirchhoff plate of bare FR4, free edges, each screw head clamping a 3.8 mm disc of the board (w = 0 at its centre
 and on its rim), solved by Rayleigh-Ritz on Legendre products. Checked against the beam formula for a narrow strip
-within 2 %. Parts and the module's shield stiffen the real board. The key's load is put at the switch, the pins' loads
-on the 20 targets.
+within 2 %. Parts and the module's shield stiffen the real board. The key's load is put at the switch, the push is
+spread over the 24 pins. The socket's data sheet gives no insertion force: the result is per 10 N, measure the force.
 """
 import math
 import pathlib
@@ -20,7 +20,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import mech as m  # noqa: E402
 
 FORCE = 3.0                                       # N, C&K KMR231G (ck_kmr2.pdf)
-PIN_G = (55, 75, 95)                              # gram per spring pin: BWCD, 75 +/- 20 g (batwireless_BWCD-L5.0W2.0H2.5.pdf p.5)
+SPEAKER = (21.1, 71.2)                            # LS701's corner nearest the socket (14.6, 64.7; 13 x 13 mm, 4 mm high)
+PUSH = 10.0                                       # N, on the whole socket
 
 
 def influence(holes, pts, E=18000.0, nu=0.15, N=18):
@@ -70,10 +71,14 @@ if __name__ == "__main__":
     for E in (18000.0, 25000.0):                  # FR4, the low and the high end
         print(f"key:  E {E / 1000:.0f} GPa: {plate(m.HOLES, root, E=E)[0]:.4f} mm under {FORCE:.0f} N at ({root[0][0]:.2f}, {root[0][1]:.2f})")
     pts = np.array(m.TARGETS)
-    for name, holes in (("four screws", m.HOLES),):
-        for E in (18000.0, 25000.0):
-            for g in PIN_G:
-                w = influence(holes, pts, E=E).sum(axis=1) * g * 9.81e-3      # every pin pushes with g gram
-                i = int(np.argmax(np.abs(w)))
-                print(f"pins: {name}, E {E / 1000:.0f} GPa, {g} g a pin ({20 * g * 9.81e-3:.1f} N): "
-                      f"most {w[i]:.3f} mm at ({pts[i][0]:.1f}, {pts[i][1]:.1f}), least {w[np.argmin(np.abs(w))]:.3f} mm")
+    # The USB-C shell stands in its hole in the body's bottom wall with 0.15 mm of play (USB_PLAY in tools/enclosure.py).
+    # After that it holds the board too: here two of the discs above, near the shell's ends.
+    n, play = len(pts), 0.15
+    spots = np.array([*m.TARGETS, (m.USB_X, m.USB_MOUTH - 3), SPEAKER])
+    for E in (18000.0, 25000.0):
+        free, held = (influence(m.HOLES + more, spots, E=E)[:, :n].sum(axis=1) * PUSH / n
+                      for more in ([], [(m.USB_X - 3.5, 70.9), (m.USB_X + 3.5, 70.9)]))
+        first = play / free[n]                    # x PUSH: the shell touches
+        print(f"socket: E {E / 1000:.0f} GPa, every {PUSH:.0f} N on {n} pins: {max(free[:n]):.3f} mm at the socket and {free[-1]:.3f} mm at "
+              f"the speaker's corner, until the USB-C shell touches the body at {first * PUSH:.0f} N; from there {max(held[:n]):.3f} and "
+              f"{abs(held[-1]):.3f} mm. Under 50 N the corner moves {first * free[-1] + (50 / PUSH - first) * abs(held[-1]):.2f} mm (0.37 mm are free)")

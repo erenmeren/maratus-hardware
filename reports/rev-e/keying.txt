@@ -1,4 +1,4 @@
-PASS 14 fitted barrels enter, six DNP locations closed. Blocked when reversed: P102 P104 P105 P106 P202 P203
-PASS M2 pilots aligned and 4 x 1.6 mm head envelopes clear. Minimum reversed centre offset 0.934 mm.
-PASS shell vs cartridge interference 0° 0.000 mm³, 180° 24.323 mm³.
-PASS ear pilot paths. Nominal geometry only. Check guides, stroke, fastening and harness on a sample.
+  usb: 32.5 mm from the port to the rear wall, 25.5 to the tie
+PASS 24 pins against the Core body: right way 0.000 mm3, turned by 180 degrees 19.0 mm3 (it cannot sit).
+PASS contact board turned in its 24 holes: screw holes off by up to 7.57 mm.
+The base board is an L and fits one way. The cable has a polarised housing at both ends: check pin 1 to pin 1.

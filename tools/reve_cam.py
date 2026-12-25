@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconstruct Rev E4 Gerber copper independently of the PCB editor.
+"""Reconstruct Rev E5 Gerber copper independently of the PCB editor.
 
 Run after reve_package.py. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
 Only positive KiCad plots, through barrels and IPC-D-356A CUST 0 are supported.
@@ -22,8 +22,8 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e4'
-JOBS = {'core': (8, 231, 0), 'dock-base': (4, 32, 16), 'dock-contact': (2, 0, 0)}
+KIT = FAB / 'rev-e5'
+JOBS = {'core': (8, 232, 0), 'dock-base': (4, 24, 14), 'dock-contact': (2, 0, 8)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -245,7 +245,7 @@ def inspect(board, folder, pin_table):
     schematic(board, points)
     layers, front, back = JOBS[board]
     parts = {r['ref']: r for r in table(KIT/'assembly.csv') if r['board'] == board and r['fit'] == 'SMT'}
-    for suffix in (['gerber.zip', 'bom.csv', 'cpl.csv'] if front else ['gerber.zip']):
+    for suffix in (['gerber.zip', 'bom.csv', 'cpl.csv']):
         filename = f'{prefix}-{suffix}'
         (dest/filename).write_bytes((KIT/board/filename).read_bytes())
     with ZipFile(dest / f'{prefix}-gerber.zip') as z:
@@ -257,9 +257,6 @@ def inspect(board, folder, pin_table):
         if board == 'core':
             negative_cases(points, physical)
             print('PASS two corrupted IPC copies rejected. Separate short and open comparison failures.')
-        if not front:
-            require(not parts, 'Unexpected contact-board auto assembly')
-            return
         cpl = table(dest / f'{prefix}-cpl.csv')
         bom = table(dest / f'{prefix}-bom.csv')
         placed = Counter((r['Designator'], r['Layer']) for r in cpl)
@@ -291,7 +288,7 @@ def build(folder):
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e4-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e5-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name
@@ -310,7 +307,7 @@ if __name__ == '__main__':
                     (KIT,'SHA256SUMS')]:
         subprocess.run(['sha256sum','--quiet','-c',f], cwd=root, check=True)
     require((ROOT/'reports/rev-e/FABRICATION.md').read_bytes() == (KIT/'FABRICATION.md').read_bytes(),
-            'Refresh the E4 release before running CAM tests')
+            'Refresh the E5 release before running CAM tests')
     with TemporaryDirectory(dir=FAB) as tmp:
         work = Path(tmp)/'pilot'
         work.mkdir()

@@ -27,9 +27,10 @@ import sch  # noqa: E402
 ROOT = sch.ROOT
 NET = ROOT / "out" / "maratus-core.net"
 # design-spec.md section 7
-P1 = {"a1": "GND", "a2": "ETH_TX_P", "a3": "ETH_TX_N", "a4": "GND", "a5": "ETH_RX_P", "a6": "ETH_RX_N",
-      "a7": "GND", "a8": "ACC_USB_DP", "a9": "ACC_USB_DN", "a10": "GND", "b1": "VIN", "b2": "VIN", "b3": "GND",
-      "b4": "ACC_ID", "b5": "ACC_IO1", "b6": "ACC_IO2", "b7": "ACC_INT_N", "b8": "GND", "b9": "V_ACC", "b10": "GND"}
+P1 = {"a1": "GND", "a2": "ETH_TX_P", "a3": "ETH_TX_N", "a4": "GND", "a5": "3V3", "a6": "ETH_RX_P", "a7": "ETH_RX_N",
+      "a8": "GND", "a9": "ACC_USB_DP", "a10": "ACC_USB_DN", "a11": "ACC_ID", "a12": "GND", "b1": "VIN", "b2": "VIN",
+      "b3": "GPIO26_PAD", "b4": "GPIO27_PAD", "b5": "GPIO32_PAD", "b6": "ACC_IO1_PAD", "b7": "ACC_IO2_PAD",
+      "b8": "ACC_INT_N_PAD", "b9": "GPIO20_PAD", "b10": "GPIO21_PAD", "b11": "GPIO22_PAD", "b12": "V_ACC"}
 
 
 def rows(name):
@@ -80,7 +81,7 @@ def pads(ref, table):
 for ref, label, table in (
         ("U1", "P4: all 105 pads on the gpio-map net", {r[0]: r[2] for r in rows("maratus-core-gpio-map.csv")}),
         ("U2", "C5: all 32 pads on the pin-map net", {r[0]: r[2] for r in rows("maratus-core-c5-pin-map.csv")}),
-        ("P1", "Rear contact part: all 20 contacts on the design-spec net", P1)):
+        ("P1", "Rear contact part: all 24 contacts on the design-spec net", P1)):
     if ref not in part_pins:
         notes.append(f"{ref} not drawn yet")
         continue

@@ -6,7 +6,7 @@ import io
 import math
 from pathlib import Path
 
-# Recommended operating ranges for samples at the devices. BQ24392 sees VIN,
+# Recommended operating ranges for samples at the devices. The Dock's VIN is held to USB's 5 V +/-5 %.
 # TPS70933 and TPS2553 see VSAFE. VSAFE min is a 1 V line-regulation headroom screen.
 # CC_3V3 range is a project target of ±5%. TPS2553 IN recommended max 6.5 V. EN thresholds refer to U10/U16 VDD, not the EN output.
 # ESP32-P4 Table 5-2. IO4 and IO6 can operate down to 1.65 V in isolation.

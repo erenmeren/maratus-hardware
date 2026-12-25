@@ -1,4 +1,4 @@
-"""Validate binary print meshes, including the four keyed Dock parts."""
+"""Validate binary print meshes, including the Dock's six parts."""
 from collections import Counter
 from pathlib import Path
 from struct import pack_into, unpack_from
@@ -47,5 +47,5 @@ def check(path, *, clean_key=False):
 
 
 if __name__ == '__main__':
-    for part in ('drawer', 'contacts-print', 'shell', 'plate'):
+    for part in ('tray', 'filler-usb', 'filler-lan', 'lan-plug', 'shell', 'plate', 'light-ring'):
         check(Path(sys.argv[1]) / (part + '.stl'))

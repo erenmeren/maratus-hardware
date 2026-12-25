@@ -3,7 +3,7 @@
 
   out/tools/cadenv/bin/python tools/check_insertion.py
 
-The board model with the 20 rear targets is moved out of the body along PATH: tilt about the USB-C mouth (degrees, top edge
+The board model with the rear socket is moved out of the body along PATH: tilt about the USB-C mouth (degrees, top edge
 up), shift towards the bottom wall and lift (mm). At every step the volume it shares with the body has to be 0.
 """
 import sys
@@ -30,7 +30,7 @@ def load():
     S["moving"] = Compound(children=[*solids, *e.placeholders().values(), *e.dummies()["targets-dummy"].solids()])
     # the body in tiles: a part is then cut only with what lies near it
     body, xs, ys = e.body(), (-7, 13, 23, 30, 44, 51, 61, 81), (-17, 15, 56, 66, 72.2, 75)
-    tiles = [body & e.block(x0, y0, x1, y1, -6, 8) for x0, x1 in zip(xs, xs[1:]) for y0, y1 in zip(ys, ys[1:])]
+    tiles = [body & e.block(x0, y0, x1, y1, -7, 8) for x0, x1 in zip(xs, xs[1:]) for y0, y1 in zip(ys, ys[1:])]
     S["body"] = Compound(children=[s for t in tiles if t for s in t.solids()])
 
 

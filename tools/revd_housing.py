@@ -19,15 +19,13 @@ if __name__ == '__main__':
            for label,w in [('thermal',base),('thermal-stress',stress)]):
         raise ValueError('Case loads differ from plate reports')
     print('Steady states, room 25 C. Rear factor scales exterior heat rejection, including radiation.')
-    print('0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added.')
+    print('0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added; its light line gives off up to 0.50 W there.')
     print('Dim uses half LED power and half boost loss. Limited also assumes U1/U2 return to 0.533/0.30 W.')
-    print('+lit adds the light line at the firmware limit, 0.10 A at 5 V, all of it on the board, with half LED power in the panel.')
     print('Other board losses held at stress values. Temperatures are estimates, board means are not junctions.')
     print('rear   case    boardW panelW  meanPCB  panel  rear  glass   C')
     for factor in (1,.5,.25):
         previous = 0.
         for name, board, panel in [('nominal',base,.84),('stress',stress,.84),
-                                   ('nom+lit',base+.5,.47),('str+lit',stress-.095+.5,.47),
                                    ('dim',stress-.095,.47),('limited',stress-.095-.883,.47)]:
             temps = housing(board,panel,rear_factor=factor)
             print(f'{factor:.2f} {name:>8} {board:6.2f} {panel:6.2f}  ',*(f'{25+t:5.1f}' for t in temps))

@@ -24,14 +24,10 @@ def build():
                            if b==board and r['fit']=='SMT')
         if required!=supplied:
             raise ValueError(f'{board} BOM count or order code mismatch')
-    # Physical quantity differs from placement count at P1. J1 is a solder
-    # termination for wire ends. PHR-8 and the crimps fit the J3 end only.
-    for key,mpn in [(('core','P1'),'1942-0-00-15-00-00-03-0'),
-                    (('dock-contact','J1'),'PHR-8'), (('dock-base','J3'),'B8B-PH-K-S(LF)(SN)')]:
+    for key,mpn in [(('core','P1'),'KH-2.54FH-2X12P-H5.0'), (('dock-contact','P1'),'PZ254V-12-24P'),
+                    (('dock-contact','J1'),'B8B-PH-K-S(LF)(SN)'), (('dock-base','J3'),'B8B-PH-K-S(LF)(SN)')]:
         if mounted[key]['MPN']!=mpn or mounted[key]['fit']!='manual':
             raise ValueError(f'Recheck manual assembly at {key}')
-    if sum(r['MPN']=='BWCD-L5.0W2.0H2.5' for r in mounted.values())!=14:
-        raise ValueError('Check spring population')
     manual = []
     for (board,ref),r in mounted.items():
         if r['fit']=='SMT':
@@ -41,14 +37,10 @@ def build():
         note = 'Omitted from automated assembly'
         qty = 1
         if (board,ref)==('core','P1'):
-            qty,note = 20,'One flat target at each position'
-        if (board,ref)==('dock-contact','J1'):
-            note = 'Wire ends soldered to J1. Housing goes on the Dock J3 end.'
+            note = '24-way socket on the back, level with the rear face: see docs/rear-socket.md'
         manual.append([board,ref,r['side'],r['MPN'],r['LCSC'],qty,note])
-    manual.extend([
-        ['harness','J3','crimp','SPH-002T-P0.5S','',8,'JST PH terminal option for PHR-8, insulation OD 0.8 to 1.5 mm'],
-        ['harness','J1 to J3','wire','TBD','',8,'Select gauge and cut length on sample. Preserve TX and RX pairs.'],
-    ])
+    manual.append(['cable','J3 to J1','cable','JST PH 8-way, straight through (pin 1 to pin 1), about 100 mm, AWG 24','',1,
+                   'Ready-made, a housing at both ends. Check pin 1 to pin 1 with a meter before the first power-up.'])
     with (REPORT/'manual.csv').open('w') as f:
         writer = csv.writer(f,lineterminator='\n')
         writer.writerow(['board','ref','side','part','LCSC','qty per unit','instruction'])
@@ -56,8 +48,8 @@ def build():
     for name in ('manual.csv','assembly.csv'):
         shutil.copyfile(REPORT/name,FAB/name)
     print('PASS automated BOM quantity, codes and MPN versus populated assembly.')
-    print('Review manual.csv. 20 flat targets, 14 spring pins, one PH housing and eight crimps per system.')
-    print('Not a purchase list. Verify wire, antenna, panel, magnets, hardware and assembly tolerances.')
+    print('Review manual.csv. One socket, one pin header, two PH headers and one ready-made cable per system.')
+    print('Not a purchase list. Verify cable, antenna, panel, magnets, hardware and assembly tolerances.')
 
 
 if __name__=='__main__':

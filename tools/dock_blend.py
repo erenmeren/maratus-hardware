@@ -6,8 +6,8 @@ tools/dock_print.py wrote.
   blender out/maratus-dock-lens-tile.blend                    #    out/maratus-dock-lens-tile.blend
 
 All STL files are in the Dock's frame (x right, y back, z up, table at z = 0). 1 Blender unit = 50 mm.
-Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards, the contact cartridge and the
-port drawer can be seen; `open` hides the Core, so the Dock's front with its pins and magnets can be seen.
+Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards and the tray can be
+seen; `open` hides the Core, so the Dock's front with its pins can be seen.
 The display shows out/dock-screen.png (written by tools/dock.py) when that file exists.
 """
 import json

@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "mechanical" / "core", ROOT / "out"
 PARTS = {"maratus-core-body": (0.08, 0.08, 0.09), "panel-dummy": (0.01, 0.01, 0.012), "pcb-dummy": (0.02, 0.25, 0.08),
          "lens-dummy": (0.012, 0.012, 0.014),        # the lens body's cover lens
-         "targets-dummy": (0.75, 0.55, 0.18),        # P1: 20 gold targets in the rear face
+         "targets-dummy": (0.75, 0.55, 0.18),        # P1: the 24-pin socket in the rear face
          "key": (0.08, 0.08, 0.09)}                  # the user key, printed in the body's colour
 PARTS = {name: colour for name, colour in PARTS.items() if (SRC / f"{name}.stl").exists()}
 CENTRE = Vector((37.0, -31.5, 2.0))

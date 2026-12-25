@@ -1,7 +1,7 @@
-60 checks, 0 failed; 272 parts, 216 nets
+65 checks, 0 failed; 273 parts, 230 nets
   ok   P4: all 105 pads on the gpio-map net
   ok   C5: all 32 pads on the pin-map net
-  ok   Rear contact part: all 20 contacts on the design-spec net
+  ok   Rear contact part: all 24 contacts on the design-spec net
   ok   Link p4-core <-> power: ACC_PWR_EN has 3 pins
   ok   Link p4-core <-> power: ACC_PWR_FLT_N has 3 pins
   ok   Link p4-core <-> power: PWR_SRC_ST has 4 pins
@@ -46,13 +46,18 @@
   ok   Link p4-core <-> misc: AUDIO_LRCLK has 2 pins
   ok   Link p4-core <-> misc: AUDIO_DIN has 2 pins
   ok   Link p4-core <-> misc: SERVICE_BTN_N has 5 pins
-  ok   Link p4-core <-> misc: LIGHT_DATA has 4 pins
   ok   Link p4-core <-> expansion: ACC_ID_ADC has 4 pins
   ok   Link p4-core <-> expansion: ACC_IO1 has 3 pins
   ok   Link p4-core <-> expansion: ACC_IO2 has 3 pins
   ok   Link p4-core <-> expansion: ACC_INT_N has 3 pins
   ok   Link p4-core <-> expansion: ACC_USB_DP has 4 pins
   ok   Link p4-core <-> expansion: ACC_USB_DN has 4 pins
+  ok   Link p4-core <-> expansion: GPIO20 has 3 pins
+  ok   Link p4-core <-> expansion: GPIO21 has 3 pins
+  ok   Link p4-core <-> expansion: GPIO22 has 3 pins
+  ok   Link p4-core <-> expansion: GPIO26 has 3 pins
+  ok   Link p4-core <-> expansion: GPIO27 has 3 pins
+  ok   Link p4-core <-> expansion: GPIO32 has 3 pins
   ok   Link power <-> misc: USBC_CONN_DP has 5 pins
   ok   Link power <-> misc: USBC_CONN_DN has 5 pins
   ok   Link ethernet <-> expansion: ETH_TX_P has 6 pins

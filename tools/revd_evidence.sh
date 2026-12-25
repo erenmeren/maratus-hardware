@@ -28,7 +28,7 @@ sha256sum hardware/*/*.kicad_sch hardware/*/*.kicad_pro hardware/inputs/*.csv \
     hardware/firmware-reference/revd_*.h tools/layout/*.place tools/layout/*.routes tools/layout/*.outline \
     > "$out/inputs.sha256"
 sha256sum out/fab/rev-e/maratus-* out/fab/rev-e/manual.csv out/fab/rev-e/assembly.csv > out/fab/rev-e/preview.sha256
-for part in drawer contacts-print shell plate; do
+for part in tray filler-usb filler-lan lan-plug shell plate light-ring; do
     cmp "mechanical/dock/maratus-rev-e-$part.stl" "mechanical/dock-lens-tile/$part.stl"
 done
 sha256sum mechanical/dock/maratus-rev-e-*.stl mechanical/dock-lens-tile/maratus-dock-lens-tile-*.step \

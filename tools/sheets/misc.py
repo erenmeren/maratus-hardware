@@ -1,8 +1,8 @@
-"""misc: speaker, user key (the service switch until 2026-12-12), USB-C data, light line. (The unfitted camera connector J3 was taken off on 2026-11-30.)
+"""misc: speaker, user key (the service switch until 2026-12-12), USB-C data. (The unfitted camera connector J3 was taken off on 2026-11-30.)
 
 Sources: docs/design-spec.md sections 4 and 9; SCH_ESP32-P4X_FUNCTION_EV_BOARD_V1.7_20260203.pdf p.3
 (CSI connector J9 pin order). Datasheets in docs/reference/ (PDF page indexes): usblc6-2.pdf,
-fuet_fs-1340.pdf, max98357a.pdf, ck_kmr2.pdf, pesd5v0s1ba.pdf, jst_sr_sz.pdf, sn74lvc1t45.pdf.
+fuet_fs-1340.pdf, max98357a.pdf, ck_kmr2.pdf, pesd5v0s1ba.pdf.
 """
 from sch import NC, C0805
 
@@ -58,20 +58,4 @@ def build(s):
     s.C("100nF", "3V3", ref="C704")
     s.R("31.6k 0.1%", "VBUS", "VBUS_DIV", ref="R708")
     s.R("3.92k 0.1%", "VBUS_DIV", "GND", ref="R709")
-
-    s.group("Light line J4 - 5 V addressable LEDs in the housing, supply from V_ACC (U9), data raised to 5 V")
-    # Pins 1 GND, 2 data, 3 5 V. U9 limits the supply to 0.638 A at most, the contacts carry 0.7 A.
-    s.part("J4", "Connector_Generic_MountingPin:Conn_01x03_MountingPin", "SM03B-SRSS-TB", {
-        "1": "GND", "2": "LIGHT_DOUT", "3": "V_ACC", "MP": "GND",
-    }, "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal",
-           src="jst_sr_sz.pdf p.1: 0.7 A, 50 V, land pattern, 2.95 mm high, 4.85 mm deep with the plug; p.3: SM03B-SRSS-TB")
-    s.part("U18", "Logic_LevelTranslator:SN74LVC1T45DRL", "SN74LVC1T45DRLR", {
-        "VCCA": "3V3", "GND": "GND", "A": "LIGHT_DATA", "B": "LIGHT_5V", "DIR": "3V3", "VCCB": "V_ACC",
-    }, "Package_TO_SOT_SMD:SOT-563",
-           src="sn74lvc1t45.pdf p.2 Table 4-1 (DRL), p.14 Table 7-1: DIR high = A to B. p.1: with V_ACC off both ports are "
-               "high impedance, so the P4 does not feed the LEDs. Same part as U12")
-    s.R("470R", "LIGHT_5V", "LIGHT_DOUT", ref="R710", src="series, 11 mA at 5 V into a short at J4")
-    s.R("100k", "LIGHT_DATA", "GND", ref="R711", src="data low while GPIO33 is an input")
-    s.C("100nF", "3V3", ref="C705", src="sn74lvc1t45.pdf p.17 section 8.4.1: bypass capacitors on both supplies")
-    s.C("100nF", "V_ACC", ref="C706", src="as C705")
-    s.C("10uF 10V", "V_ACC", fp=C0805, ref="C707", src="at the LEDs' supply pin: C113 stands at the rear contacts, 45 mm away")
+    s.retire("J4", "U18", "R710", "R711", "C705", "C706", "C707")        # the light line, on the Dock's contact board since Core E5

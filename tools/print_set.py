@@ -4,8 +4,8 @@
   python3 tools/print_set.py [dest]          (default out/print)
   -> dest/lens/*.stl, dest/README.md
 
-There is one Core body, the lens body with the Startek panel; its folder holds the Core body with its two plugs and
-the seven trial keys, and the Dock for it: D TILE (the owner's choice of 2026-12-13), with its contact cartridge.
+There is one Core body, the lens body with the Startek panel; its folder holds the Core body with its three plugs and
+the seven trial keys, and the Dock for it: D TILE (the owner's choice of 2026-12-13).
 Only parts to print; the stand-ins the scripts write for the interference checks (core-*, magnets, boards, pins) are
 left out. Run tools/enclosure.py and tools/dock_print.py first.
 """
@@ -23,36 +23,41 @@ PARTS = {
     "core-body.stl": ("core", "maratus-core-body.stl"),
     "core-plug-lock.stl": ("core", "plug-lock.stl"),
     "core-plug-usb.stl": ("core", "plug-usb.stl"),
+    "core-plug-socket.stl": ("core", "plug-socket.stl"),
     **{f"core-key-{h}.stl": ("core", f"key-set/key-{h}.stl") for h in (175, 180, 185, 190, 195, 200, 205)},
-    "dock-contacts.stl": ("tile", "contacts-print.stl"),
     "tile-shell.stl": ("tile", "shell.stl"),
     "tile-plate.stl": ("tile", "plate.stl"),
-    "tile-drawer.stl": ("tile", "drawer.stl"),
+    "tile-light-ring.stl": ("tile", "light-ring.stl"),
+    "tile-tray.stl": ("tile", "tray.stl"),
+    "tile-filler-usb.stl": ("tile", "filler-usb.stl"),
+    "tile-filler-lan.stl": ("tile", "filler-lan.stl"),
+    "tile-lan-plug.stl": ("tile", "lan-plug.stl"),
 }
 README = """# Maratus print files
 
-`lens/`: the Core (Startek panel, lens body, 13.29 mm thick, 20 gold contacts at the bottom of the back, USB-C in
-the middle of the bottom edge) and its Dock, D TILE. The optional rear-contact test fixture is generated separately
-by `tools/contact_test_print.py`.
+`lens/`: the Core E5 (Startek panel, lens body, 24-pin socket at the bottom of the back) and its Dock E5, D TILE.
+Nothing of it has been printed or tried.
 
 | File | Part | Notes |
 | --- | --- | --- |
-| `core-body.stl` | Core body | Two 10 x 2 mm magnets glued into its floor from the inside. |
-| `core-plug-lock.stl`, `core-plug-usb.stl` | Plugs | Soft material (TPU). |
+| `core-body.stl` | Core body | Four 10 x 2 mm magnets glued into its floor from the inside; an M4 brass insert melted into the lock hole. |
+| `core-plug-usb.stl`, `core-plug-socket.stl`, `core-plug-lock.stl` | Plugs | Soft material (TPU). |
 | `core-key-175.stl` ... `core-key-205.stl` | Rear key, seven trials | The first that does not rattle on the switch (the number is the switch height it is made for, in 1/100 mm). |
-| `dock-contacts.stl` | Contact cartridge | Print face down (as the file lies). Fit 14 BWCD spring pins. Leave P108, P109, P205, P206, P207 and P209 empty. Looking at the springs, H1 is on the left. Secure the board from behind with two M2 x 4 self-tapping screws and the keyed cartridge from the front with two countersunk M2 x 6 screws. |
-| `tile-shell.stl` | D TILE shell | Print standing on its open bottom; supports inside the sloped top. |
-| `tile-plate.stl` | D TILE base plate | Orange. Four countersunk M2 screws into the shell, two into the drawer. |
-| `tile-drawer.stl` | D TILE port drawer | |
+| `tile-shell.stl` | Dock shell | Black. Print standing on its open bottom; supports inside the sloped top. |
+| `tile-plate.stl` | Dock base plate | Orange. Four M3 x 8 countersunk screws, Torx (ISO 14581), into the shell. |
+| `tile-light-ring.stl` | Light ring, the Dock's upper rim | Clear or milky PETG. Its thin lip needs the slicer's Arachne mode. |
+| `tile-tray.stl` | Tray of the base board | Three M2 screws hold the board, four M2 x 8 hold the tray to the shell. |
+| `tile-filler-usb.stl`, `tile-filler-lan.stl` | Two fillers | Black. Glue their pegs into the holes at the rear of the orange plate. |
+| `tile-lan-plug.stl` | Plug of the LAN opening | Black, soft material (TPU). Only where no network cable is used. |
 
+The Dock is put together in this order: magnets (eight discs 10 x 2 mm N42, two in each pocket, glued in from the
+inside; check the pole against the Core before the glue sets), LED strip (WS2812B 0807, 5 V, 160 per metre, 2.7 mm
+wide, 50 LEDs) into the channel round the top with the LEDs outwards and its ends at the opening on the left side, wires through
+it to a JST SHR-03V-S-B plug (1 GND, 2 data, 3 5 V), light ring from above, contact board with four M2 x 4, both cables, tray
+with the base board. Then: the Core onto the pins, M4 x 10 lock screw from the inside, USB-C cable with a cable tie round the
+bridge, orange plate.
 Under the Dock: four clear self-adhesive bumpers, 3M Bumpon SJ5302 (7.9 mm across, 2.2 mm high), pressed into the
-four round recesses in its bottom; 1.0 mm stands out, so the Dock does not slide.
-
-The Dock takes four magnets 10 x 2 mm N42 (two stacks of two), glued into the pockets from the inside before
-the plate goes on, the same pole towards the Core as the Core's magnets need (check with the Core before the glue
-sets). A peg on its face goes into the Core's lock hole and puts the Core in place.
-The spring pins press 0.9 mm, as on the contact test's BW block: their stroke is not in the data sheet, so try the
-contact test first; if it needs another press, the cartridge is drawn again, nothing else.
+four round recesses in its bottom.
 Generated by tools/print_set.py from tools/enclosure.py and tools/dock_print.py.
 """
 

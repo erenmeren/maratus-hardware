@@ -40,35 +40,34 @@ FFC_MOUTH_Y = 47.0
 TAIL_FOLD_Y = (FFC_MOUTH_Y + 2.5 + PANEL_Y1 - TAIL_LEN + 5.0) / 2     # 37.5
 
 # M2 screws, 2.2 mm (design-spec sections 7 and 9), mirrored about the board's middle (owner, 2026-12-23): H1 and H2
-# below the user key's flange, H3 and H4 in the bottom corners. Four and no more (owner, 2026-12-23): how far the
-# Dock's pins bend the board between them is in tools/board_bend.py.
+# below the user key's flange, H3 and H4 in the bottom corners. Four and no more (owner, 2026-12-23): how far a
+# push on the rear socket bends the board between them is in tools/board_bend.py.
 HOLES = [(3.5, 10.5), (70.5, 10.5), (3.5, 68.5), (70.5, 68.5)]
 HOLE_D = 2.2
 
 # Positions the enclosure needs (PCB frame). Kept in step with FIXED in tools/pcb.py.
 USB_X = PCB_W / 2                                # USB-C receptacle centre on the bottom edge: in the middle
                                                  # (owner, 2026-12-13: bottom option A)
-USB_MOUTH = 74.59                                # its mouth is level with the body's outer face, as on a phone (owner,
-                                                 # 2026-12-23), so it reaches 1.39 mm over the board's edge and stands
-                                                 # in the bottom wall: no plug's overmould can meet the body
-REAR_PADS = (37.0, 61.5)                         # the rear contacts P1 on the BACK of the board, rows horizontal;
-                                                 # the USB-C receptacle stands below the field's middle, and its
-                                                 # pads escape through the 1.4 mm between them and row b
-# P1 (owner, 2026-12-12: buy the contacts one by one, a hole in the case for each): 20 single Mill-Max
-# 1942-0-00-15-00-00-03-0 flat targets soldered on the board's back, each through its own hole in the floor, faces
-# 0.10 mm behind the rear face (docs/reference/millmax_1942-0-00-15-00-00-03-0.pdf p.1).
-TARGET_PITCH, TARGET_ROWS = 3.0, 3.0             # along a row, between the rows
-TARGETS = [(REAR_PADS[0] + (i - 4.5) * TARGET_PITCH, REAR_PADS[1] + dy) for dy in (-TARGET_ROWS / 2, TARGET_ROWS / 2)
-           for i in range(10)]
-TARGET_FACE = (1.78, 0.76)                       # face (flange): diameter, height
-TARGET_KNURL = (1.47, 0.79)
-TARGET_BODY_D, TARGET_BODY_L = 1.35, 4.19        # body; face to the end of the body, which stands on the pad
-TARGET_TAIL = (0.51, 3.18)                       # through the board, soldered on the part side
-TARGET_HOLE, TARGET_RECESS = 2.1, 0.10           # its hole in the floor; face behind the rear face
-TARGET_LEAD = (0.4, 0.85)                        # the hole is round for this height from the rear face, then widens towards
-                                                 # the top of the device by this much at the floor's inside: the board is
-                                                 # tilted in, USB-C mouth first (tools/check_insertion.py)
-REAR_PADS_SIZE = (9 * TARGET_PITCH + 1.8, TARGET_ROWS + 1.8)     # their copper on the board: 1.8 mm pads
+USB_MOUTH = 73.99                                # its mouth stands 0.6 mm behind the body's outer face (owner, 2026-12-24): a
+                                                 # soft plug closes it level with the face when the Core lives on a Dock. A
+                                                 # cable's overmould stops on the face, 1.85 mm from the mouth at most
+                                                 # (GCT_USB4105_drawing.pdf p.1), so every plug still goes fully in
+USB_SEAT = (11.4, 5.4)                           # the plug's shallow oval seat in the outer face, as deep as the mouth lies
+REAR_PADS = (37.0, 61.5)                         # the rear socket P1 on the BACK of the board, rows horizontal, above the
+                                                 # USB-C receptacle, whose data pair passes between its middle columns
+# P1 (owner, 2026-12-24: a pin socket a developer can use, closed by a plug): Kinghelm KH-2.54FH-2X12P-H5.0, 2 x 12 at
+# 2.54 mm (docs/reference/kinghelm_kh-2.54fh-2x12p-h5.0.pdf). Its face lies PLUG_SKIN behind the rear face: the plug's
+# skin fills that and is level with the rear.
+SOCKET_PITCH = 2.54
+TARGETS = [(REAR_PADS[0] + (i - 5.5) * SOCKET_PITCH, REAR_PADS[1] + dy) for dy in (-SOCKET_PITCH / 2, SOCKET_PITCH / 2)
+           for i in range(12)]                   # its contacts
+SOCKET = (30.98, 5.0, 5.0)                       # +/-0.3, +/-0.15, +/-0.15
+SOCKET_TAIL = (0.6, 3.0)                         # through the board, soldered on the part side
+SOCKET_PLAY = (0.36, 0.30)                       # the opening in the floor round the socket: left and right, top and bottom
+SOCKET_LEAD = 1.0                                # it widens towards the top of the device by this at the floor's inside: the
+                                                 # board is tilted in, USB-C mouth first (tools/check_insertion.py)
+PLUG_SKIN = 0.6
+REAR_PADS_SIZE = (11 * SOCKET_PITCH + 1.6, SOCKET_PITCH + 1.6)   # its copper on the board: 1.6 mm pads
 # The user key: C&K KMR231G LFS on the board's back under a round key flush with the rear face, at the top right seen
 # from the back (owner, 2026-12-12), as far from the side as from the top of the outline (owner, 2026-12-13) and far
 # enough in for the switch to stand on the board inside its straight top edge (owner, 2026-12-23).
@@ -98,26 +97,27 @@ SOUND_HOLES = (6, 1.2, 1.55)                     # holes per row, diameter, pitc
 SPEAKER = (14.6, 64.7)                           # its middle; solder side of its contacts towards the top
 SPEAKER_SIZE = (13.0, 13.0, 4.0)                 # +/-0.2 each
 FOAM = 1.5                                       # width of the soft foam strips
-CHAMBER = ((0.2, 30.0), (6.9, 30.0), (6.9, 57.6), (22.2, 57.6), (22.2, 73.2), (0.2, 73.2))   # outside of its wall
+CHAMBER = ((0.2, 30.0), (6.9, 30.0), (6.9, 57.6), (21.0, 57.6), (21.0, 73.2), (0.2, 73.2))   # outside of its wall
 CHAMBER_WALL, CHAMBER_GAP = 1.0, 0.3             # the wall ends this far under the board: 0.5 mm foam, closed cells
 ANTENNA = (47.0, -4.9, 42.0, 7.0)                # centre x, centre y, length, width of the flex antenna on the floor
                                                  # (its lower edge 1.4 mm above the board; its end 8.8 mm from the
                                                  # key's face, which may be aluminium, 7.6 mm from its flange)
-# The lock point: one M4 thin nut in the floor, on the centre line above the pad window (owner, 2026-11-14: one
-# metal point, not screw holes; the Dock hides what goes into it, and other makers' stands can use the same
-# thread). Nothing is on the back of the board there. 11 mm above the field's centre.
+# The lock point: a brass insert with an M4 thread, melted into the body from the rear with a soldering iron, level with the
+# rear face (owner, 2026-12-24), on the centre line, 11 mm above the socket's middle. ruthex RX-M4Sx4.0, the maker's size table:
+# 6.3 mm outside, 4.0 mm long, hole 5.6 mm and at least 1 mm deeper than the insert, at least 2.1 mm of plastic round it.
 DOCK_LOCK = [(REAR_PADS[0], REAR_PADS[1] - 11.0)]
-LOCK_NUT = (7.0, 2.2)                            # M4 thin nut, ISO 4035: across flats, height
-# Magnets that hold the Core on a Dock (owner, 2026-11-12): one disc under a thin skin of the floor at each place, a
-# stack of two in the Dock's front opposite it. One pair, the same distance either side of the contact field (owner,
-# 2026-11-15), 10.5 mm above its centre. The speaker has a magnet of its own, its outline 2.2 mm from the left magnet's edge
-# in plan: test its sound with the magnets fitted.
+LOCK_INSERT = (6.3, 4.0)                         # outside diameter, length
+LOCK_HOLE = (5.6, 5.0)                           # diameter, depth. A screw may reach 5 mm into the Core and no further
+LOCK_BOSS, LOCK_ROOF = 10.0, 0.4                 # boss round it; plastic left between the hole's end and the board
+# Magnets that hold the Core on a Dock: four discs (owner, 2026-12-24), each under a thin skin of the floor: a pair either side
+# above the socket and a pair 33 mm higher, clear of the user key and 13 mm from the antenna. The lower pair with the north
+# pole outwards, the upper with the south pole: a Core turned by half a turn is pushed away. The speaker has a magnet of its
+# own near the lower left one: test its sound with the magnets fitted.
 MAGNET_D, MAGNET_T = 10.0, 2.0                   # N42 disc, magnetised through its thickness
-DOCK_MAGNETS = [(REAR_PADS[0] - 23.5, REAR_PADS[1] - 10.5), (REAR_PADS[0] + 23.5, REAR_PADS[1] - 10.5)]  # (13.5, 51.0), (60.5, 51.0)
+DOCK_MAGNETS = [(REAR_PADS[0] + dx, y) for y in (51.0, 18.0) for dx in (-23.5, 23.5)]
 
 # Stack. Z = 0 on the PCB's part side, +Z towards the display.
 FLOOR_T = 1.6
-STANDOFF = TARGET_BODY_L + TARGET_RECESS - FLOOR_T   # PCB back to the floor: 2.69 (the targets' faces 0.10 mm
-                                                 # behind the rear face)
+STANDOFF = SOCKET[2] + PLUG_SKIN - FLOOR_T       # PCB back to the floor: 4.0
 PART_H = 4.0                                     # tallest part (speaker, fuet_fs-1340.pdf p.6)
 GAP_PARTS_PANEL = 0.5

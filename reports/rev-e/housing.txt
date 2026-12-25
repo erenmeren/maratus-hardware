@@ -1,25 +1,18 @@
 Steady states, room 25 C. Rear factor scales exterior heat rejection, including radiation.
-0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added.
+0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added; its light line gives off up to 0.50 W there.
 Dim uses half LED power and half boost loss. Limited also assumes U1/U2 return to 0.533/0.30 W.
-+lit adds the light line at the firmware limit, 0.10 A at 5 V, all of it on the board, with half LED power in the panel.
 Other board losses held at stress values. Temperatures are estimates, board means are not junctions.
 rear   case    boardW panelW  meanPCB  panel  rear  glass   C
-1.00  nominal   1.48   0.84    53.7  45.3  40.5  43.9
-1.00   stress   2.88   0.84    73.6  54.2  50.6  52.1
-1.00  nom+lit   1.98   0.47    58.5  44.7  43.0  43.3
-1.00  str+lit   3.28   0.47    77.0  53.0  52.2  51.0
-1.00      dim   2.78   0.47    70.0  49.9  48.7  48.1
-1.00  limited   1.90   0.47    57.4  44.2  42.4  42.9
-0.50  nominal   1.48   0.84    59.3  47.9  48.7  46.2
-0.50   stress   2.88   0.84    82.9  58.3  64.2  55.8
-0.50  nom+lit   1.98   0.47    65.0  47.7  52.5  46.1
-0.50  str+lit   3.28   0.47    87.0  57.4  66.9  55.0
-0.50      dim   2.78   0.47    78.6  53.8  61.4  51.6
-0.50  limited   1.90   0.47    63.7  47.1  51.6  45.5
-0.25  nominal   1.48   0.84    65.6  50.7  58.0  48.8
-0.25   stress   2.88   0.84    93.6  63.0  79.9  60.0
-0.25  nom+lit   1.98   0.47    72.4  51.0  63.3  49.1
-0.25  str+lit   3.28   0.47    98.4  62.4  83.6  59.6
-0.25      dim   2.78   0.47    88.5  58.1  76.0  55.6
-0.25  limited   1.90   0.47    70.9  50.3  62.1  48.5
+1.00  nominal   1.48   0.84    55.2  46.0  39.8  44.5
+1.00   stress   2.88   0.84    76.3  55.4  49.3  53.1
+1.00      dim   2.78   0.47    72.4  51.0  47.6  49.1
+1.00  limited   1.90   0.47    59.1  45.0  41.6  43.6
+0.50  nominal   1.48   0.84    60.3  48.3  47.8  46.6
+0.50   stress   2.88   0.84    84.7  59.1  62.7  56.5
+0.50      dim   2.78   0.47    80.3  54.5  60.0  52.3
+0.50  limited   1.90   0.47    64.8  47.6  50.6  46.0
+0.25  nominal   1.48   0.84    66.2  50.9  57.0  49.0
+0.25   stress   2.88   0.84    94.6  63.4  78.2  60.4
+0.25      dim   2.78   0.47    89.4  58.5  74.4  56.0
+0.25  limited   1.90   0.47    71.5  50.6  61.0  48.7
 Repeat on the finished assembly, in free air and docked. At 40 C ambient add about 15 K in this linearized model.

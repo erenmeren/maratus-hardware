@@ -1,24 +1,9 @@
 board,ref,side,part,LCSC,qty per unit,instruction
 core,D703,back,"PESD5V0S1BA,115",C19224,1,Omitted from automated assembly
-core,P1,back,1942-0-00-15-00-00-03-0,,20,One flat target at each position
+core,P1,back,KH-2.54FH-2X12P-H5.0,,1,"24-way socket on the back, level with the rear face: see docs/rear-socket.md"
 core,SW701,back,KMR231GLFS,C99271,1,Omitted from automated assembly
 dock-base,J2,front,7499010121A,,1,Omitted from automated assembly
 dock-base,J3,front,B8B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
-dock-contact,J1,back,PHR-8,,1,Wire ends soldered to J1. Housing goes on the Dock J3 end.
-dock-contact,P101,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P102,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P103,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P104,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P105,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P106,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P107,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P110,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P201,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P202,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P203,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P204,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P208,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,P210,front,BWCD-L5.0W2.0H2.5,,1,Omitted from automated assembly
-dock-contact,R101,back,0402WGF1001TCE,C11702,1,Omitted from automated assembly
-harness,J3,crimp,SPH-002T-P0.5S,,8,"JST PH terminal option for PHR-8, insulation OD 0.8 to 1.5 mm"
-harness,J1 to J3,wire,TBD,,8,Select gauge and cut length on sample. Preserve TX and RX pairs.
+dock-contact,J1,back,B8B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
+dock-contact,P1,front,PZ254V-12-24P,,1,Omitted from automated assembly
+cable,J3 to J1,cable,"JST PH 8-way, straight through (pin 1 to pin 1), about 100 mm, AWG 24",,1,"Ready-made, a housing at both ends. Check pin 1 to pin 1 with a meter before the first power-up."

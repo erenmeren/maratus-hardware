@@ -37,7 +37,7 @@ PLATING = 0.018     # copper in a hole wall, mm. ASSUMED: not read from the fabr
 WARN_K = 10.0       # project figure
 
 # net (last part of the name), sources, {sink part: amperes}, where the current comes from.
-# A part named here stands for all its pads on that net; they share its current equally. "J4.1" names one pad.
+# A part named here stands for all its pads on that net; they share its current equally. "J2.1" names one pad.
 # U13 is the 3.3 V converter: 0.91 A at 90 % (ASSUMED; tps62130.pdf p.20 Figure 9-10, read off the graph, gives about
 # 94 % at 1 A from 5 V, so it draws a little less).
 SPEC = "Rev E stress case at 5 V, including a separate accessory scenario"
@@ -46,12 +46,11 @@ CASES = [
     ("VBUS", ["J1"], {"U6": 1.78}, f"{SPEC}: the same budget from the USB-C port"),
     ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U9": 0.638, "U19": 0.15},
      f"{SPEC}: 3V3 peak at the 5 V side, V_ACC at the TPS2553's highest limit, "
-     "U19 at -6 dB: the firmware's limit while V_ACC is on or on a Dock"),
+     "U19 at -6 dB: the firmware's limit while a device on the rear socket draws from V_ACC"),
     ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U19": 0.50},
      "V_ACC off, U19's peak at full level into 6.8 ohm (efficiency 0.88 assumed)"),
-    ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit"),
-    ("V_ACC", ["U9"], {"J4": 0.638}, "the light line at the TPS2553's highest limit"),
-    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050},
+    ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit; the Dock's light line hangs on it"),
+    ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050, "P1": 0.3},
      f"{SPEC}: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; "
      "ASSUMED: HP input 430 mA, flash and other 50 mA lumped at U1"),
     ("PHY_3V3", ["U17"], {"U7": 0.060, "U1": 0.020}, "U17, assumed 60 mA with straps plus 20 mA in P4 IO4/6"),
@@ -61,7 +60,6 @@ CASES = [
     ("LED_K", ["J2"], {"R409": 0.03955}, "as LED_A, the return through the sense resistor"),
     ("GND", ["P1"], {"U1": 0.45, "U2": 0.403, "U8": 0.31, "U9": 0.638, "U7": 0.060},
      "return of the cases above to the rear contacts; ASSUMED split, shows the size of the ground drop only"),
-    ("GND", ["P1"], {"J4.1": 0.638}, "return of the light line to the rear contacts at the TPS2553's highest limit"),
 ]
 
 

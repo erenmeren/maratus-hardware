@@ -41,7 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORE = ROOT / "hardware" / "core"
 PROJECT = "maratus-core"
 TITLE = "Maratus Core"      # tools/dock_sch.py swaps PROJECT, TITLE, REV, DATE, CORE, SHEETS and LINKS for the Dock boards
-REV, DATE = "E4", "2026-12-23"
+REV, DATE = "E5", "2026-12-24"
 NS = uuid.UUID("6d617261-7475-732d-636f-726500000001")
 KICAD_SYM = pathlib.Path(os.environ.get("KICAD10_SYMBOL_DIR", "/usr/share/kicad/symbols"))
 KICAD_FP = pathlib.Path(os.environ.get("KICAD10_FOOTPRINT_DIR", "/usr/share/kicad/footprints"))
@@ -68,10 +68,10 @@ LINKS = [(n, "p4-core", a, s, b) for s, rows in {
     "display": [("DSI_CLK_P", O, I), ("DSI_CLK_N", O, I), ("DSI_D0_P", B, B), ("DSI_D0_N", B, B),
                 ("DSI_D1_P", O, I), ("DSI_D1_N", O, I), ("LCD_RST_N", O, I), ("LCD_BL_PWM", O, I)],
     "misc": [("USBC_DP", B, B), ("USBC_DN", B, B), ("AUDIO_SD_N", O, I), ("AUDIO_BCLK", O, I),
-             ("AUDIO_LRCLK", O, I), ("AUDIO_DIN", O, I), ("SERVICE_BTN_N", I, O),
-             ("LIGHT_DATA", O, I)],
+             ("AUDIO_LRCLK", O, I), ("AUDIO_DIN", O, I), ("SERVICE_BTN_N", I, O)],
     "expansion": [("ACC_ID_ADC", I, O), ("ACC_IO1", B, B), ("ACC_IO2", B, B), ("ACC_INT_N", B, B),
-                  ("ACC_USB_DP", B, B), ("ACC_USB_DN", B, B)],
+                  ("ACC_USB_DP", B, B), ("ACC_USB_DN", B, B)]
+                 + [(f"GPIO{n}", B, B) for n in (20, 21, 22, 26, 27, 32)],
 }.items() for n, a, b in rows] + [
     # Not P4 pin nets, so not in the gpio map. J1 sits on `power`; its data pair goes to `misc`.
     ("USBC_CONN_DP", "power", B, "misc", B), ("USBC_CONN_DN", "power", B, "misc", B),

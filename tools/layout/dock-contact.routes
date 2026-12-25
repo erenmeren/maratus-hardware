@@ -1,45 +1,95 @@
 # net layer diameter_mm x_mm y_mm [drill_mm | end_x_mm end_y_mm]
-GND F.Cu 0.58 26.5 6.0 27.03 4.5
-GND F.Cu 0.3 23.5 3.0 23.5 1.2
-GND F.Cu 0.58 26.5 6.0 25.97 4.5
-GND via 0.55 5.5 1.39 0.25
-GND via 0.55 18.97 6.35 0.25
-GND via 0.55 25.97 4.5 0.25
-GND via 0.55 23.5 1.2 0.25
-GND via 0.55 27.03 4.5 0.25
-GND via 0.55 32.5 1.39 0.25
-GND via 0.55 5.5 7.61 0.25
-GND via 0.55 11.5 7.61 0.25
-GND via 0.55 14.5 1.39 0.25
-GND B.Cu 0.3 23.5 2.55 23.5 1.2
-GND B.Cu 0.58 26.5 6.45 25.97 4.5
-GND B.Cu 0.58 26.5 6.45 27.03 4.5
-GND B.Cu 0.24 19.74 6.35 18.97 6.35
-/dock-contact/PATH_A F.Cu 0.58 32.5 6.0 33.03 4.5
-/dock-contact/PATH_A F.Cu 0.58 32.5 6.0 31.97 4.5
-/dock-contact/PATH_A via 0.55 31.97 4.5 0.25
-/dock-contact/PATH_A via 0.55 33.03 4.5 0.25
-/dock-contact/PATH_A B.Cu 0.58 32.5 6.45 31.97 4.5
-/dock-contact/PATH_A B.Cu 0.58 32.5 6.45 33.03 4.5
-/dock-contact/DOCK_ID F.Cu 0.24 23.5 6.0 23.5 7.7
-/dock-contact/DOCK_ID via 0.55 23.5 7.7 0.25
-/dock-contact/DOCK_ID B.Cu 0.24 22.15 6.35 20.76 6.35
-/dock-contact/DOCK_ID B.Cu 0.24 23.5 7.7 22.15 6.35
-/dock-contact/PATH_B F.Cu 0.58 29.5 6.0 30.03 4.5
-/dock-contact/PATH_B F.Cu 0.58 29.5 6.0 28.97 4.5
-/dock-contact/PATH_B via 0.55 28.97 4.5 0.25
-/dock-contact/PATH_B via 0.55 30.03 4.5 0.25
-/dock-contact/PATH_B B.Cu 0.58 29.5 6.45 30.03 4.5
-/dock-contact/PATH_B B.Cu 0.58 29.5 6.45 28.97 4.5
-/dock-contact/ETH_TX_N F.Cu 0.3 26.5 3.0 26.5 1.2
-/dock-contact/ETH_TX_N via 0.55 26.5 1.2 0.25
-/dock-contact/ETH_TX_N B.Cu 0.3 26.5 2.55 26.5 1.2
-/dock-contact/ETH_RX_P F.Cu 0.3 20.5 3.0 20.5 1.2
-/dock-contact/ETH_RX_P via 0.55 20.5 1.2 0.25
-/dock-contact/ETH_RX_P B.Cu 0.3 20.5 2.55 20.5 1.2
-/dock-contact/ETH_RX_N F.Cu 0.3 17.5 3.0 17.5 1.2
-/dock-contact/ETH_RX_N via 0.55 17.5 1.2 0.25
-/dock-contact/ETH_RX_N B.Cu 0.3 17.5 2.55 17.5 1.2
-/dock-contact/ETH_TX_P F.Cu 0.3 29.5 3.0 29.5 1.2
-/dock-contact/ETH_TX_P via 0.55 29.5 1.2 0.25
-/dock-contact/ETH_TX_P B.Cu 0.3 29.5 2.55 29.5 1.2
+/dock-contact/ETH_TX_P F.Cu 0.25 22 1.8 22 3.0
+/dock-contact/ETH_TX_P F.Cu 0.25 22 3.0 22.5 3.5
+/dock-contact/ETH_TX_P F.Cu 0.25 22.5 3.5 31.3 3.5
+/dock-contact/ETH_TX_P F.Cu 0.25 31.3 3.5 32.43 4.63
+/dock-contact/ETH_TX_P F.Cu 0.25 32.43 4.63 32.43 5.93
+/dock-contact/ETH_TX_N F.Cu 0.25 20 1.8 20 3.2
+/dock-contact/ETH_TX_N F.Cu 0.25 20 3.2 20.75 3.95
+/dock-contact/ETH_TX_N F.Cu 0.25 20.75 3.95 28.4 3.95
+/dock-contact/ETH_TX_N F.Cu 0.25 28.4 3.95 29.89 5.44
+/dock-contact/ETH_TX_N F.Cu 0.25 29.89 5.44 29.89 5.93
+/dock-contact/ETH_RX_P F.Cu 0.25 16 1.8 16 3.9
+/dock-contact/ETH_RX_P F.Cu 0.25 16 3.9 16.5 4.4
+/dock-contact/ETH_RX_P F.Cu 0.25 16.5 4.4 21.0 4.4
+/dock-contact/ETH_RX_P F.Cu 0.25 21.0 4.4 22.27 5.67
+/dock-contact/ETH_RX_P F.Cu 0.25 22.27 5.67 22.27 5.93
+/dock-contact/ETH_RX_N F.Cu 0.25 14 1.8 14 4.32
+/dock-contact/ETH_RX_N F.Cu 0.25 14 4.32 14.5 4.82
+/dock-contact/ETH_RX_N F.Cu 0.25 14.5 4.82 18.8 4.82
+/dock-contact/ETH_RX_N F.Cu 0.25 18.8 4.82 19.73 5.75
+/dock-contact/ETH_RX_N F.Cu 0.25 19.73 5.75 19.73 5.93
+/dock-contact/PATH_A B.Cu 0.6 28 1.8 29.9 3.7
+/dock-contact/PATH_A B.Cu 0.6 29.9 3.7 31.9 3.7
+/dock-contact/PATH_A B.Cu 0.6 31.9 3.7 32.85 4.65
+/dock-contact/PATH_A B.Cu 0.6 32.85 4.65 33.4 4.65
+/dock-contact/PATH_A B.Cu 0.6 33.4 4.65 33.7 4.95
+/dock-contact/PATH_A B.Cu 0.6 33.7 4.95 33.7 7.2
+/dock-contact/PATH_A B.Cu 0.6 33.7 7.2 34.97 8.47
+/dock-contact/PATH_B B.Cu 0.6 26 1.8 26 3.2
+/dock-contact/PATH_B B.Cu 0.6 26 3.2 27.4 4.6
+/dock-contact/PATH_B B.Cu 0.6 27.4 4.6 30.8 4.6
+/dock-contact/PATH_B B.Cu 0.6 30.8 4.6 31.16 4.96
+/dock-contact/PATH_B B.Cu 0.6 31.16 4.96 31.16 7.2
+/dock-contact/PATH_B B.Cu 0.6 31.16 7.2 32.43 8.47
+/dock-contact/DOCK_ID B.Cu 0.2 9.57 5.93 10.84 7.2
+/dock-contact/DOCK_ID B.Cu 0.2 10.84 7.2 10.84 10.0
+GND B.Cu 0.3 12.01 10.1 13.0 10.1
+GND via 0.6 13.0 10.1 0.3
+GND via 0.6 24 9.9 0.3
+GND via 0.6 40.5 4.6 0.3
+GND via 0.6 1.4 4.6 0.3
+GND via 0.6 24.0 0.8 0.3
+V_ACC F.Cu 0.4 7.03 8.47 8.3 7.2
+V_ACC F.Cu 0.4 8.3 7.2 8.3 4.7
+V_ACC F.Cu 0.4 8.3 4.7 10.6 2.4
+V_ACC F.Cu 0.5 10.6 2.4 10.6 -4.0
+V_ACC F.Cu 0.5 10.6 -4.0 12.9 -6.3
+V_ACC F.Cu 0.3 10.6 -4.0 10.3 -4.3
+V_ACC F.Cu 0.3 10.3 -4.3 8.0 -4.3
+V_ACC via 0.6 12.9 -6.3 0.3
+V_ACC via 0.6 8.0 -4.3 0.3
+V_ACC B.Cu 0.5 11.5 -7.3 12.9 -6.3
+V_ACC B.Cu 0.5 12.9 -6.3 12.65 -4.9
+V_ACC B.Cu 0.3 8.0 -4.3 8.0 -3.38
+V_ACC B.Cu 0.2 8.0 -3.38 9.787 -3.4
+/dock-contact/LIGHT_DATA F.Cu 0.2 9.57 8.47 10.84 7.2
+/dock-contact/LIGHT_DATA F.Cu 0.2 10.84 7.2 10.84 4.9
+/dock-contact/LIGHT_DATA F.Cu 0.2 10.84 4.9 11.5 4.24
+/dock-contact/LIGHT_DATA F.Cu 0.2 11.5 4.24 11.5 0.2
+/dock-contact/LIGHT_DATA F.Cu 0.2 11.5 0.2 11.35 -1.4
+/dock-contact/LIGHT_DATA F.Cu 0.2 11.35 -1.4 12.9 -1.6
+/dock-contact/LIGHT_DATA F.Cu 0.2 12.9 -1.6 13.9 -1.6
+/dock-contact/LIGHT_DATA via 0.6 11.35 -1.4 0.3
+/dock-contact/LIGHT_DATA via 0.6 13.9 -1.6 0.3
+/dock-contact/LIGHT_DATA B.Cu 0.2 11.35 -1.4 11.213 -2.4
+/dock-contact/LIGHT_DATA B.Cu 0.2 13.9 -1.6 14.4 -2.39
+3V3 F.Cu 0.25 24.81 5.93 23.54 7.2
+3V3 F.Cu 0.25 23.54 7.2 13.38 7.2
+3V3 F.Cu 0.25 13.38 7.2 13.38 5.1
+3V3 F.Cu 0.25 13.38 5.1 12.4 4.12
+3V3 F.Cu 0.25 12.4 4.12 12.4 -0.2
+3V3 F.Cu 0.25 12.4 -0.2 12.6 -0.4
+3V3 via 0.6 12.6 -0.4 0.3
+3V3 B.Cu 0.2 12.6 -0.4 12.45 -0.8
+3V3 B.Cu 0.2 12.45 -0.8 12.45 -3.46
+3V3 B.Cu 0.2 12.45 -3.46 11.213 -3.46
+3V3 B.Cu 0.2 12.45 -3.46 13.3 -3.38
+3V3 B.Cu 0.2 12.6 -0.4 8.9 -0.4
+3V3 B.Cu 0.2 8.9 -0.4 8.9 -2.6
+3V3 B.Cu 0.2 8.9 -2.6 9.2 -2.9
+3V3 B.Cu 0.2 9.2 -2.9 9.787 -2.9
+/dock-contact/LIGHT_5V B.Cu 0.2 9.787 -2.4 10.5 -2.4
+/dock-contact/LIGHT_5V B.Cu 0.2 10.5 -2.4 10.5 -3.9
+/dock-contact/LIGHT_5V B.Cu 0.2 10.5 -3.9 9.99 -4.41
+/dock-contact/LIGHT_5V B.Cu 0.2 9.99 -4.41 9.99 -4.6
+/dock-contact/LIGHT_DOUT B.Cu 0.2 11.01 -4.6 10.5 -5.2
+/dock-contact/LIGHT_DOUT B.Cu 0.2 10.5 -5.2 10.5 -7.3
+GND via 0.6 6 -11.9 0.3
+GND via 0.6 11.85 -2.9 0.3
+GND B.Cu 0.2 11.213 -2.9 11.85 -2.9
+GND via 0.6 6.2 -2.4 0.3
+GND via 0.6 15.4 -6.4 0.3
+GND via 0.6 15.3 -0.2 0.3
+GND via 0.6 6.2 -6.5 0.3
+GND via 0.6 15.3 -11.9 0.3

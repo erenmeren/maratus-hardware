@@ -20,9 +20,9 @@ core,U1,18,ADC1_CH1/G17,VSYS_SENSE,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,19,ADC1_CH2/G18,USBC_CC1_SENSE,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,20,ADC1_CH3/G19,USBC_CC2_SENSE,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,21,VDD_IO_0,3V3,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,22,GPIO20,TP_GPIO20,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,23,GPIO21,TP_GPIO21,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,24,GPIO22,TP_GPIO22,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,22,GPIO20,GPIO20,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,23,GPIO21,GPIO21,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,24,GPIO22,GPIO22,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,25,GPIO23,ETH_REFCLK_ALT,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,26,VDD_HP_0,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,27,FLASH_CS,FLASH_CS,"P4 §2, Tab. 2-3 / 2-8"
@@ -53,16 +53,16 @@ core,U1,51,VDD_USBPHY,3V3,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,52,GPIO24/DM,USBC_DN,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,53,GPIO25/DP,USBC_DP,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,54,VDD_HP_1,VDD_HP,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,55,GPIO26,TP_GPIO26,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,56,GPIO27,TP_GPIO27,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,55,GPIO26,GPIO26,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,56,GPIO27,GPIO27,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,57,GPIO28/RXDV,RMII_CRS_DV,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,58,GPIO29/RXD0,RMII_RXD0,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,59,VDD_PSRAM_0,VDD_PSRAM,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,60,GPIO30/RXD1,RMII_RXD1,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,61,GPIO31,ETH_MDC,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,62,VDD_IO_4,PHY_3V3,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,63,GPIO32,TP_GPIO32,"P4 §2, Tab. 2-3 / 2-8"
-core,U1,64,GPIO33,LIGHT_DATA,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,63,GPIO32,GPIO32,"P4 §2, Tab. 2-3 / 2-8"
+core,U1,64,GPIO33,TP_GPIO33,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,65,GPIO34/TXD0,RMII_TXD0,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,66,GPIO35/TXD1,RMII_TXD1,"P4 §2, Tab. 2-3 / 2-8"
 core,U1,67,VDD_PSRAM_1,VDD_PSRAM,"P4 §2, Tab. 2-3 / 2-8"
@@ -276,26 +276,50 @@ core,J2,18,FPC3,-,Startek v1.2 §3
 core,J2,19,FPC2,LED_K,Startek v1.2 §3
 core,J2,20,FPC1,-,Startek v1.2 §3
 core,J2,MP,MP,GND,Startek v1.2 §3
-core,P1,a1,GND,GND,Core to Dock interface
-core,P1,a2,TX+,ETH_TX_P,Core to Dock interface
-core,P1,a3,TX-,ETH_TX_N,Core to Dock interface
-core,P1,a4,GND,GND,Core to Dock interface
-core,P1,a5,RX+,ETH_RX_P,Core to Dock interface
-core,P1,a6,RX-,ETH_RX_N,Core to Dock interface
-core,P1,a7,GND,GND,Core to Dock interface
-core,P1,a8,D+,ACC_USB_DP,Core to Dock interface
-core,P1,a9,D-,ACC_USB_DN,Core to Dock interface
-core,P1,a10,GND,GND,Core to Dock interface
-core,P1,b1,VIN,VIN,Core to Dock interface
-core,P1,b2,VIN,VIN,Core to Dock interface
-core,P1,b3,GND,GND,Core to Dock interface
-core,P1,b4,ID,ACC_ID,Core to Dock interface
-core,P1,b5,IO1,ACC_IO1_PAD,Core to Dock interface
-core,P1,b6,IO2,ACC_IO2_PAD,Core to Dock interface
-core,P1,b7,INT,ACC_INT_N_PAD,Core to Dock interface
-core,P1,b8,GND,GND,Core to Dock interface
-core,P1,b9,V_ACC,V_ACC,Core to Dock interface
-core,P1,b10,GND,GND,Core to Dock interface
+core,P1,a1,GND,GND,docs/rear-socket.md
+core,P1,a2,ETH_TX_P,ETH_TX_P,docs/rear-socket.md
+core,P1,a3,ETH_TX_N,ETH_TX_N,docs/rear-socket.md
+core,P1,a4,GND,GND,docs/rear-socket.md
+core,P1,a5,3V3,3V3,docs/rear-socket.md
+core,P1,a6,ETH_RX_P,ETH_RX_P,docs/rear-socket.md
+core,P1,a7,ETH_RX_N,ETH_RX_N,docs/rear-socket.md
+core,P1,a8,GND,GND,docs/rear-socket.md
+core,P1,a9,ACC_USB_DP,ACC_USB_DP,docs/rear-socket.md
+core,P1,a10,ACC_USB_DN,ACC_USB_DN,docs/rear-socket.md
+core,P1,a11,ACC_ID,ACC_ID,docs/rear-socket.md
+core,P1,a12,GND,GND,docs/rear-socket.md
+core,P1,b1,VIN,VIN,docs/rear-socket.md
+core,P1,b2,VIN,VIN,docs/rear-socket.md
+core,P1,b3,GPIO26_PAD,GPIO26_PAD,docs/rear-socket.md
+core,P1,b4,GPIO27_PAD,GPIO27_PAD,docs/rear-socket.md
+core,P1,b5,GPIO32_PAD,GPIO32_PAD,docs/rear-socket.md
+core,P1,b6,ACC_IO1_PAD,ACC_IO1_PAD,docs/rear-socket.md
+core,P1,b7,ACC_IO2_PAD,ACC_IO2_PAD,docs/rear-socket.md
+core,P1,b8,ACC_INT_N_PAD,ACC_INT_N_PAD,docs/rear-socket.md
+core,P1,b9,GPIO20_PAD,GPIO20_PAD,docs/rear-socket.md
+core,P1,b10,GPIO21_PAD,GPIO21_PAD,docs/rear-socket.md
+core,P1,b11,GPIO22_PAD,GPIO22_PAD,docs/rear-socket.md
+core,P1,b12,V_ACC,V_ACC,docs/rear-socket.md
+core,D606,1,IO1,GPIO26_PAD,TI TPD4E05U06 DQA
+core,D606,2,IO2,GPIO27_PAD,TI TPD4E05U06 DQA
+core,D606,3,GND,GND,TI TPD4E05U06 DQA
+core,D606,4,IO3,GPIO32_PAD,TI TPD4E05U06 DQA
+core,D606,5,IO4,-,TI TPD4E05U06 DQA
+core,D606,6,NC,-,TI TPD4E05U06 DQA
+core,D606,7,NC,-,TI TPD4E05U06 DQA
+core,D606,8,GND,GND,TI TPD4E05U06 DQA
+core,D606,9,NC,-,TI TPD4E05U06 DQA
+core,D606,10,NC,-,TI TPD4E05U06 DQA
+core,D607,1,IO1,GPIO20_PAD,TI TPD4E05U06 DQA
+core,D607,2,IO2,GPIO21_PAD,TI TPD4E05U06 DQA
+core,D607,3,GND,GND,TI TPD4E05U06 DQA
+core,D607,4,IO3,GPIO22_PAD,TI TPD4E05U06 DQA
+core,D607,5,IO4,-,TI TPD4E05U06 DQA
+core,D607,6,NC,-,TI TPD4E05U06 DQA
+core,D607,7,NC,-,TI TPD4E05U06 DQA
+core,D607,8,GND,GND,TI TPD4E05U06 DQA
+core,D607,9,NC,-,TI TPD4E05U06 DQA
+core,D607,10,NC,-,TI TPD4E05U06 DQA
 core,D701,1,IO1,USBC_CONN_DP,ST USBLC6-2SC6
 core,D701,2,GND,GND,ST USBLC6-2SC6
 core,D701,3,IO2,USBC_CONN_DN,ST USBLC6-2SC6
@@ -399,16 +423,16 @@ core,D103,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
 dock-base,J1,A1,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,A4,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,A5,CC1,USBC_CC1,GCT USB4105 / USB Type-C
-dock-base,J1,A6,D+,BC_DP,GCT USB4105 / USB Type-C
-dock-base,J1,A7,D-,BC_DM,GCT USB4105 / USB Type-C
+dock-base,J1,A6,D+,-,GCT USB4105 / USB Type-C
+dock-base,J1,A7,D-,-,GCT USB4105 / USB Type-C
 dock-base,J1,A8,SBU1,-,GCT USB4105 / USB Type-C
 dock-base,J1,A9,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,A12,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,B1,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,B4,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,B5,CC2,USBC_CC2,GCT USB4105 / USB Type-C
-dock-base,J1,B6,D+,BC_DP,GCT USB4105 / USB Type-C
-dock-base,J1,B7,D-,BC_DM,GCT USB4105 / USB Type-C
+dock-base,J1,B6,D+,-,GCT USB4105 / USB Type-C
+dock-base,J1,B7,D-,-,GCT USB4105 / USB Type-C
 dock-base,J1,B8,SBU2,-,GCT USB4105 / USB Type-C
 dock-base,J1,B9,VBUS,VIN,GCT USB4105 / USB Type-C
 dock-base,J1,B12,GND,GND,GCT USB4105 / USB Type-C
@@ -458,26 +482,30 @@ dock-contact,J1,5,TD-,ETH_TX_N,Dock base J3
 dock-contact,J1,6,GND,GND,Dock base J3
 dock-contact,J1,7,RD+,ETH_RX_P,Dock base J3
 dock-contact,J1,8,RD-,ETH_RX_N,Dock base J3
-dock-contact,P101,1,a1,GND,Core P1 physical map
-dock-contact,P102,1,a2,ETH_TX_P,Core P1 physical map
-dock-contact,P103,1,a3,ETH_TX_N,Core P1 physical map
-dock-contact,P104,1,a4,GND,Core P1 physical map
-dock-contact,P105,1,a5,ETH_RX_P,Core P1 physical map
-dock-contact,P106,1,a6,ETH_RX_N,Core P1 physical map
-dock-contact,P107,1,a7,GND,Core P1 physical map
-dock-contact,P108,1,a8,-,Core P1 physical map
-dock-contact,P109,1,a9,-,Core P1 physical map
-dock-contact,P110,1,a10,GND,Core P1 physical map
-dock-contact,P201,1,b1,PATH_A,Core P1 physical map
-dock-contact,P202,1,b2,PATH_B,Core P1 physical map
-dock-contact,P203,1,b3,GND,Core P1 physical map
-dock-contact,P204,1,b4,DOCK_ID,Core P1 physical map
-dock-contact,P205,1,b5,-,Core P1 physical map
-dock-contact,P206,1,b6,-,Core P1 physical map
-dock-contact,P207,1,b7,-,Core P1 physical map
-dock-contact,P208,1,b8,GND,Core P1 physical map
-dock-contact,P209,1,b9,-,Core P1 physical map
-dock-contact,P210,1,b10,GND,Core P1 physical map
+dock-contact,P1,a1,a1,GND,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a2,a2,ETH_TX_P,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a3,a3,ETH_TX_N,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a4,a4,GND,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a5,a5,3V3,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a6,a6,ETH_RX_P,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a7,a7,ETH_RX_N,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a8,a8,GND,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a9,a9,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a10,a10,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a11,a11,DOCK_ID,Core P1 (docs/rear-socket.md)
+dock-contact,P1,a12,a12,GND,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b1,b1,PATH_A,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b2,b2,PATH_B,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b3,b3,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b4,b4,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b5,b5,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b6,b6,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b7,b7,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b8,b8,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b9,b9,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b10,b10,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b11,b11,LIGHT_DATA,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b12,b12,V_ACC,Core P1 (docs/rear-socket.md)
 dock-base,U1,1,CC1,USBC_CC1,TI TUSB320LAI pin functions / Table 3
 dock-base,U1,2,CC2,USBC_CC2,TI TUSB320LAI pin functions / Table 3
 dock-base,U1,3,PORT,GND,TI TUSB320LAI pin functions / Table 3
@@ -492,52 +520,26 @@ dock-base,U1,11,EN#,GND,TI TUSB320LAI pin functions / Table 3
 dock-base,U1,12,VDD,CC_3V3,TI TUSB320LAI pin functions / Table 3
 dock-base,U2,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
 dock-base,U2,2,GND,GND,TI TPS2553 Table 5-1 DBV
-dock-base,U2,3,EN,PATH_EN,TI TPS2553 Table 5-1 DBV
+dock-base,U2,3,EN,CC_3A,TI TPS2553 Table 5-1 DBV
 dock-base,U2,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
 dock-base,U2,5,ILIM,LIMIT_A,TI TPS2553 Table 5-1 DBV
 dock-base,U2,6,OUT,PATH_A,TI TPS2553 Table 5-1 DBV
 dock-base,U3,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
 dock-base,U3,2,GND,GND,TI TPS2553 Table 5-1 DBV
-dock-base,U3,3,EN,PATH_EN,TI TPS2553 Table 5-1 DBV
+dock-base,U3,3,EN,CC_3A,TI TPS2553 Table 5-1 DBV
 dock-base,U3,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
 dock-base,U3,5,ILIM,LIMIT_B,TI TPS2553 Table 5-1 DBV
 dock-base,U3,6,OUT,PATH_B,TI TPS2553 Table 5-1 DBV
-dock-base,U4,1,SW_OPEN,-,TI BQ24392 §5 RSE
-dock-base,U4,2,DM_HOST,-,TI BQ24392 §5 RSE
-dock-base,U4,3,DP_HOST,-,TI BQ24392 §5 RSE
-dock-base,U4,4,CHG_AL_N,BC_ALLOWED_N,TI BQ24392 §5 RSE
-dock-base,U4,5,GOOD_BAT,CC_3V3,TI BQ24392 §5 RSE
-dock-base,U4,6,GND,GND,TI BQ24392 §5 RSE
-dock-base,U4,7,DP_CON,BC_DP,TI BQ24392 §5 RSE
-dock-base,U4,8,DM_CON,BC_DM,TI BQ24392 §5 RSE
-dock-base,U4,9,VBUS,VIN,TI BQ24392 §5 RSE
-dock-base,U4,10,CHG_DET,BC_HIGH,TI BQ24392 §5 RSE
 dock-base,U5,1,IN,VSAFE,TI TPS709 DBV Tab.5-1 §7.4
 dock-base,U5,2,GND,GND,TI TPS709 DBV Tab.5-1 §7.4
 dock-base,U5,3,EN,-,TI TPS709 DBV Tab.5-1 §7.4
 dock-base,U5,4,NC,-,TI TPS709 DBV Tab.5-1 §7.4
 dock-base,U5,5,OUT,CC_3V3,TI TPS709 DBV Tab.5-1 §7.4
-dock-base,Q1,1,G,ALLOW_N,AOS AO3401A
-dock-base,Q1,2,S,CC_3V3,AOS AO3401A
-dock-base,Q1,3,D,PATH_EN,AOS AO3401A
-dock-base,Q2,1,G,BC_HIGH,AOS AO3400A
-dock-base,Q2,2,S,BC_ALLOWED_N,AOS AO3400A
-dock-base,Q2,3,D,ALLOW_N,AOS AO3400A
 core,U17,1,IN,5V_SYS,TI TPS7A20 DBV Fig 4-4
 core,U17,2,GND,GND,TI TPS7A20 DBV Fig 4-4
 core,U17,3,EN,3V3,TI TPS7A20 DBV Fig 4-4
 core,U17,4,NC,-,TI TPS7A20 DBV Fig 4-4
 core,U17,5,OUT,PHY_3V3,TI TPS7A20 DBV Fig 4-4
-core,U18,1,VCCA,3V3,SN74LVC1T45 Tab. 4-1
-core,U18,2,GND,GND,SN74LVC1T45 Tab. 4-1
-core,U18,3,A,LIGHT_DATA,SN74LVC1T45 Tab. 4-1
-core,U18,4,B,LIGHT_5V,SN74LVC1T45 Tab. 4-1
-core,U18,5,DIR,3V3,SN74LVC1T45 Tab. 4-1
-core,U18,6,VCCB,V_ACC,SN74LVC1T45 Tab. 4-1
-core,J4,1,GND,GND,Light line connector
-core,J4,2,DATA,LIGHT_DOUT,Light line connector
-core,J4,3,5V,V_ACC,Light line connector
-core,J4,MP,MP,GND,Light line connector
 dock-base,U7,1,A,CC_OUT1,TI SN74LVC1G02 DBV
 dock-base,U7,2,B,CC_OUT2,TI SN74LVC1G02 DBV
 dock-base,U7,3,GND,GND,TI SN74LVC1G02 DBV
@@ -546,13 +548,6 @@ dock-base,U7,5,VCC,CC_3V3,TI SN74LVC1G02 DBV
 dock-base,Q3,1,G,CC_3A,AOS AO3400A
 dock-base,Q3,2,S,GND,AOS AO3400A
 dock-base,Q3,3,D,ILM_BOOST,AOS AO3400A
-dock-base,D4,1,NC,-,TI TPD2E2U06 DRL
-dock-base,D4,2,NC,-,TI TPD2E2U06 DRL
-dock-base,D4,3,IO1,BC_DP,TI TPD2E2U06 DRL
-dock-base,D4,4,GND,GND,TI TPD2E2U06 DRL
-dock-base,D4,5,IO2,BC_DM,TI TPD2E2U06 DRL
-dock-base,D3,1,K,CC_OUT1,Diodes DS30098
-dock-base,D3,2,A,ALLOW_N,Diodes DS30098
 core,U19,1,DIN,AUDIO_DIN,ADI MAX98357A TQFN s.15
 core,U19,2,GAIN_SLOT,5V_SYS,ADI MAX98357A TQFN s.15
 core,U19,3,GND,GND,ADI MAX98357A TQFN s.15
@@ -574,3 +569,13 @@ core,LS701,1,+,SPK_N,FUET s.6 / Same Sky s.2
 core,LS701,2,-,SPK_P,FUET s.6 / Same Sky s.2
 core,LS701,3,GND,GND,FUET s.6 / Same Sky s.2
 core,LS701,4,NC,-,FUET s.6 / Same Sky s.2
+dock-contact,U1,1,VCCA,3V3,SN74LVC1T45 Tab. 4-1
+dock-contact,U1,2,GND,GND,SN74LVC1T45 Tab. 4-1
+dock-contact,U1,3,A,LIGHT_DATA,SN74LVC1T45 Tab. 4-1
+dock-contact,U1,4,B,LIGHT_5V,SN74LVC1T45 Tab. 4-1
+dock-contact,U1,5,DIR,3V3,SN74LVC1T45 Tab. 4-1
+dock-contact,U1,6,VCCB,V_ACC,SN74LVC1T45 Tab. 4-1
+dock-contact,J2,1,GND,GND,Light line connector
+dock-contact,J2,2,DATA,LIGHT_DOUT,Light line connector
+dock-contact,J2,3,5V,V_ACC,Light line connector
+dock-contact,J2,MP,MP,GND,Light line connector

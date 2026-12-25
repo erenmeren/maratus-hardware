@@ -20,9 +20,9 @@ P4 pin,P4 pin name,Net,Group,Notes
 19,GPIO18/ADC1_CHANNEL2,USBC_CC1_SENSE,power,CC1 through divider: lets firmware read the source current advertisement.
 20,GPIO19/ADC1_CHANNEL3,USBC_CC2_SENSE,power,CC2 through divider.
 21,VDD_IO_0,3V3,power,100 nF at pin.
-22,GPIO20/ADC1_CHANNEL4,TP_GPIO20,spare,Test pad (ADC capable). Candidate for ambient light sensor on outdoor variant.
-23,GPIO21/ADC1_CHANNEL5,TP_GPIO21,spare,Test pad.
-24,GPIO22/ADC1_CHANNEL6,TP_GPIO22,spare,Test pad.
+22,GPIO20/ADC1_CHANNEL4,GPIO20,expansion,"Free GPIO at the rear socket P1, proposed use TX, ADC1 capable. 100R series + ESD. Test pad."
+23,GPIO21/ADC1_CHANNEL5,GPIO21,expansion,"Free GPIO at the rear socket P1, proposed use RX, ADC1 capable. 100R series + ESD. Test pad."
+24,GPIO22/ADC1_CHANNEL6,GPIO22,expansion,"Free GPIO at the rear socket P1, proposed use CS, ADC1 capable. 100R series + ESD. Test pad."
 25,GPIO23/ADC1_CHANNEL7,ETH_REFCLK_ALT,ethernet,DNP 0R link to PHY clock input. REF_50M_CLK output option if the PHY crystal is removed later.
 26,VDD_HP_0,VDD_HP,power,4.7 uF + 0.1 uF at the pin (2026-12-14; 10 uF + 0.1 uF until then). From external DCDC.
 27,FLASH_CS,FLASH_CS,flash,10k pull-up to VDD_FLASH. 0R series footprint.
@@ -53,16 +53,16 @@ P4 pin,P4 pin name,Net,Group,Notes
 52,GPIO24/USB1P1_N0,USBC_DN,usb-c,"USB-Serial-JTAG D-. Flashing, console and JTAG on the service port. 22R series and VBUS-controlled U14."
 53,GPIO25/USB1P1_P0,USBC_DP,usb-c,USB-Serial-JTAG D+. 22R series and VBUS-controlled U14.
 54,VDD_HP_1,VDD_HP,power,Chip revision v3.x: pin 54 is a core supply pin. 4.7 uF + 0.1 uF (2026-12-14; 0.1 uF until then).
-55,GPIO26/USB1P1_N1,TP_GPIO26,spare,Second full-speed PHY (FS OTG D-). Test pad.
-56,GPIO27/USB1P1_P1,TP_GPIO27,spare,Second full-speed PHY (FS OTG D+). Test pad.
+55,GPIO26/USB1P1_N1,GPIO26,expansion,"Free GPIO at the rear socket P1, proposed use CLK. 100R series + ESD. Test pad."
+56,GPIO27/USB1P1_P1,GPIO27,expansion,"Free GPIO at the rear socket P1, proposed use MOSI. 100R series + ESD. Test pad."
 57,GPIO28,RMII_CRS_DV,ethernet,IO MUX function 3.
 58,GPIO29,RMII_RXD0,ethernet,IO MUX function 3.
 59,VDD_PSRAM_0,VDD_PSRAM,power,Fed from VDDO_PSRAM. 0.1 uF + 1 uF.
 60,GPIO30,RMII_RXD1,ethernet,IO MUX function 3.
 61,GPIO31,ETH_MDC,ethernet,SMI clock (GPIO matrix).
 62,VDD_IO_4,PHY_3V3,power,100 nF at pin.
-63,GPIO32,TP_GPIO32,spare,Test pad.
-64,GPIO33,LIGHT_DATA,light,"Data of the light line's addressable LEDs (RMT over the GPIO matrix), to 5 V through U18, out at J4 pin 2. 100k pull-down. Test pad TP219."
+63,GPIO32,GPIO32,expansion,"Free GPIO at the rear socket P1, proposed use MISO. 100R series + ESD. Test pad."
+64,GPIO33,TP_GPIO33,spare,Test pad.
 65,GPIO34,RMII_TXD0,ethernet,"IO MUX function 3. Strapping pin: PHY input only, no pull fitted."
 66,GPIO35,RMII_TXD1,ethernet,"IO MUX function 3. Strapping pin BOOT: 10k pull-up, no capacitor, BOOT test pad."
 67,VDD_PSRAM_1,VDD_PSRAM,power,1 uF + 0.1 uF (2026-12-14; 0.1 uF until then).

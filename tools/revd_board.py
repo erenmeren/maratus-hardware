@@ -104,7 +104,7 @@ def build(name, target, place_only=False):
         stable_id(zone, 'core/PHY_3V3')
     if name == 'dock-base':
         for layer in (k.In1_Cu, k.In2_Cu):
-            zone = pcb.zone(b, 'GND', layer, (0, 0, 46.2, 25), name='GND reference')
+            zone = pcb.zone(b, 'GND', layer, (0, 0, 46.2, 53.7), name='GND reference')
             zone.SetPadConnection(k.ZONE_CONNECTION_FULL)
         zone = pcb.zone(b, 'VIN', k.In2_Cu, (0, 0, 21.4, 24.9), priority=2, name='VBUS')
         zone.SetPadConnection(k.ZONE_CONNECTION_FULL)

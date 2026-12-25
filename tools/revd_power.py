@@ -59,8 +59,8 @@ def thermal():
     print('Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating')
     for device, theta, resistance, currents in [
             ('U6 TPS2121',72.5,.1,[1.,1.8,2.]),
-            ('Dock U6 TPS259531',65.6,.053,[1.,1.46,2.003]),
-            ('Dock U2 or U3 TPS2553',182.6,.135,[.555,.75,1.264])]:
+            ('Dock U6 TPS259531',65.6,.053,[1.,1.83,2.91]),
+            ('Dock U2 or U3 TPS2553',182.6,.135,[.555,.92,1.45])]:
         for i in currents:
             loss = i*i*resistance
             print(f'{device} {i:g} A ohmic {loss:.3f} W  +{theta*loss:.1f} K')
@@ -69,8 +69,8 @@ def thermal():
             loss = pout*(1/eff-1)
             print(f'{device} {eff:.0%} efficiency scenario {loss:.3f} W  +{theta*loss:.1f} K')
     print('Power-path example: 5V at dock, 150mOhm common loss incl cables/return & PCB,')
-    print('50mOhm per harness/contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.')
-    for load in [1.,1.11,1.2]:
+    print('50mOhm per cable and socket contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.')
+    for load in [1.,1.5,1.83]:
         vin=5-load*(.15+.053+(.135+.05)/2)
         print(f'{load:g} A  VIN {vin:.3f} V  5V_SYS {vin-load*.1:.3f} V, '
               f'I3V3 if 90% efficient and no direct loads {load*(vin-load*.1)*.90/3.3:.3f} A')
@@ -79,8 +79,8 @@ def thermal():
 def dock():
     low, typ, high = limits.spring_limits()
     print('Dock TPS2553 IOS curve per path in A', *(round(x,5) for x in (low,typ,high)))
-    if high >= 1.5 or not (855 <= 899*.99 < 899*1.01 <= 920):
-        raise ValueError('Spring current or TUSB320 VBUS_DET bound')
+    if high >= 2. or not (855 <= 899*.99 < 899*1.01 <= 920):
+        raise ValueError('Cable contact current (JST PH, 2 A) or TUSB320 VBUS_DET bound')
     for boost, rating in [(False,1.5),(True,3.)]:
         imin,inom,imax=limits.source_limits(boost)
         print(f'Dock source {rating:g} A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. '
@@ -89,18 +89,17 @@ def dock():
             raise ValueError('Source budget')
         for v in (4.1,4.4,4.6,4.8,5.):
             i=limits.load(v,.85,1,True)+limits.QUIESCENT
-            print(f'Full BL+tone {v:.2f} V, 85% efficiency {i:.4f} A, margin to low estimate {(imin-i)*1e3:+.1f} mA')
+            if boost:
+                print(f'Full BL+sound peak {v:.2f} V, 85% efficiency {i:.4f} A, margin to low estimate {(imin-i)*1e3:+.1f} mA')
     print('Steady states only. Response to detach, CC changes, thermal cycling and overload requires measurement.')
-    print('Table 3 TI SLLSEQ8D, SLIS146G Tables 1 and 2. Q2 may pull ALLOW_N down, D3 isolates CC_OUT1.')
-    for out1,out2,allowed_n,high_det in product((0,1),repeat=4):
-        enabled=not out1 or (not allowed_n and high_det)
-        boosted=not (out1 or out2)
+    print('Table 3 TI SLLSEQ8D, truth table of U7 (SN74LVC1G02): CC_3A = neither OUT1 nor OUT2.')
+    for out1,out2 in product((0,1),repeat=2):
+        enabled=not (out1 or out2)
         mode={(1,1):'unattached',(1,0):'default',(0,1):'1.5A',(0,0):'3A'}[out1,out2]
-        if enabled != (mode in ('1.5A','3A') or (allowed_n,high_det)==(0,1)) or boosted!=(mode=='3A'):
+        if enabled!=(mode=='3A'):
             raise ValueError('Source decode')
-        print(f'{mode:10} BC_AL_N={allowed_n} BC_HIGH={high_det} enabled={int(enabled)} boost={int(boosted)}')
-    print('BC permission is independent of CC. A legacy DCP can have default Rp. '
-          'Do not infer available power from a proprietary charger signature alone.')
+        print(f'{mode:10} paths on and eFuse raised={int(enabled)}')
+    print('A 1.5 A source, a default source, a BC1.2 port and an A-to-C cable leave the Dock switched off.')
     base = ct.load(ROOT/'hardware/dock-base/maratus-dock-base.kicad_pcb')
     c107 = [r for r in base if r[0]=='C107']
     outcap = ct.rail_c(c107,'CC_3V3',True)*1e6
@@ -114,7 +113,7 @@ def dock():
           f'Total nominal {total:.2f} uF. Verify effective 1.5..47 uF and ESR 0..0.2 ohm.')
     print('U5 EN left open, SBVS186H §7.4. IN 2.7..30 V. TPS2553 now limits VSAFE to 6.5 V recommended and 7 V absolute.')
     print('Check VSAFE >=4.3 V for line regulation test range. TPS70933 dropout 650 mV max at 50 mA. '
-          'Test CC_3V3 startup with C107, GOOD_BAT sampling, attach and fast unplug.')
+          'Test CC_3V3 startup with C107, attach and fast unplug.')
     parts = ct.load(ROOT/'hardware/core/maratus-core.kicad_pcb')
     co = ct.rail_c(parts,'PHY_3V3',True)*1e6
     cin = ct.rail_c([r for r in parts if r[0]=='C509'],'5V_SYS',True)*1e6
