@@ -13,9 +13,9 @@ PASS 24 released STL files. Closed oriented edges.
 The contact board's own codes were looked up by part number on 2026-12-25 and 2026-12-26 (sourcing.csv). Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
 SHA256 of the local E8 handoff, 2026-12-26. Regeneration can change KiCad timestamps.
-6cf9e82a7dec8c010c84d43cd8930659f479d3a24e9052c538a3dbb71da25e00  out/fab/maratus-rev-e8.zip
-938ae9d8890f5ef86e6905cf510ea17d1b5b3fee6912d900fd212a6b68fb7549  out/fab/maratus-rev-e8-5sets.zip
-42885d685bdd8caede9e2af2736195d3945693bced3dbc5109856127eff45b6b  out/fab/rev-e8/core/maratus-core-gerber.zip
-cbb03316f42b9042b65bca4afe594503d1167dbde5216da227efd54eb19b48da  out/fab/rev-e8/dock-base/maratus-dock-base-gerber.zip
-baea8e15552f12bb358ae592e8736865e03ade1952903752f292f3fa9320c756  out/fab/rev-e8/dock-contact/maratus-dock-contact-gerber.zip
+9351cffc5e9e3a9792656f5679515b3228513490233a063780abf92c875d224b  out/fab/maratus-rev-e8.zip
+69bc6f09be12032d0aaa854419f1783db2e0e462a9487e2f21b550f241dace97  out/fab/maratus-rev-e8-5sets.zip
+f5f192c8905b61d5a9db4ebf1e728a8be7963e81d42b3dbc9c625285270f97ac  out/fab/rev-e8/core/maratus-core-gerber.zip
+ba5d9a4c8155efb93b2be41986b569caf709229ddfbabe178a2d38c82ca55945  out/fab/rev-e8/dock-base/maratus-dock-base-gerber.zip
+2ff5cf5ee2574ce4eaec93e4dbb97c3232d1212dd895bced4854103a190a8643  out/fab/rev-e8/dock-contact/maratus-dock-contact-gerber.zip
 ccd596d63184a836d753e46f39d961e4a916bfd631c0f20d605302b132703bed  out/fab/dock-panel/maratus-dock-panel-gerber.zip

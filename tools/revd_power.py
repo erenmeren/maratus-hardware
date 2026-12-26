@@ -206,8 +206,8 @@ def plot():
     graph = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="414" viewBox="0 0 900 414">',
              '<rect width="900" height="414" fill="#fff"/>',
              '<g font-family="DejaVu Sans,sans-serif" fill="#182943" font-size="14">',
-             '<text x="35" y="36" font-size="22" font-weight="bold">5V_SYS • Besleme geçişinde gerilim</text>',
-             '<text x="35" y="62">ngspice  /  1,8 A sabit yük  /  33 µF  /  ESR 20 mΩ  /  Başlangıç 4,60 V</text>']
+             '<text x="35" y="36" font-size="22" font-weight="bold">5V_SYS • Voltage during the supply transfer</text>',
+             '<text x="35" y="62">ngspice  /  1.8 A constant load  /  33 µF  /  ESR 20 mΩ  /  start at 4.60 V</text>']
     def xy(t,v):
         return (75 + 19*t, 331 - (v-3.3)*160)
     for j in range(7):
@@ -226,7 +226,7 @@ def plot():
         graph.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="2.6"/>')
         x,y=xy(tmin,vmin)
         graph.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="4" fill="{color}"/>')
-        graph.append(f'<text fill="{color}" font-weight="bold" x="{85+index*265}" y="386">{gap} µs kesinti • {vmin:.3f} V</text>')
+        graph.append(f'<text fill="{color}" font-weight="bold" x="{85+index*265}" y="386">{gap} µs gap • {vmin:.3f} V</text>')
     graph.append('</g></svg>')
     (ROOT/'reports/rev-e/transfer.svg').write_text('\n'.join(graph)+'\n')
 

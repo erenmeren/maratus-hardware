@@ -1,5 +1,5 @@
 /* Line charts: 2 px lines, one axis, crosshair with all series, legend for two or more. */
-const nf = (v, d = 2) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const nf = (v, d = 2) => Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const Chart = (() => {
   const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   function ticks(lo, hi, n) { const s = (hi - lo) / n, m = Math.pow(10, Math.floor(Math.log10(s))), q = [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= s * .999), r = []; for (let v = Math.ceil(lo / q - 1e-9) * q; v <= hi + q * 1e-6; v += q) r.push(+v.toFixed(10)); r.step = q; return r; }

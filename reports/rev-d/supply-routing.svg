@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1318" viewBox="0 0 1340 1318"><rect width="100%" height="100%" fill="#f2f5f6"/>
-<text x="44" y="49" fill="#132b40" font-size="30" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Maratus Core   /   Rev D     •     P4 besleme yolları</text>
-<text x="44" y="81" fill="#456070" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">KiCad bakır verileri   ·   Üstten görünüş   ·   Dolgular gizli   ·   İki sütunda aynı ölçek</text>
-<text x="44" y="129" fill="#132b40" font-size="22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Önce   /   a681800</text>
+<text x="44" y="49" fill="#132b40" font-size="30" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Maratus Core   /   Rev D     •     P4 supply paths</text>
+<text x="44" y="81" fill="#456070" font-size="17" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">KiCad copper data   ·   Top view   ·   Zones hidden   ·   Same scale in both columns</text>
+<text x="44" y="129" fill="#132b40" font-size="22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Before   /   a681800</text>
 <text x="656" y="129" fill="#456070" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="end">PCB   49da135016c7</text>
 <text x="44" y="180" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.75   /   C248     ·     F.Cu</text>
 <svg x="44" y="194" width="614" height="442" viewBox="44.48 12.96 8.98 6.46442996742671" overflow="hidden"><rect x="44.48" y="12.96" width="8.98" height="6.46442996742671" fill="#10293b"/>
@@ -304,9 +304,9 @@
 <rect x="48.185" y="18.095999999999997" width=".69" height=".223" fill="#fff3d8" rx=".03"/>
 <text x="48.53" y="18.266" fill="#172638" font-size="0.137" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="middle">C247</text>
 </svg>
-<text x="44" y="666" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">5,04 mm   ·   Düzlem üzerinden iki via</text>
-<text x="44" y="692" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">C248, U1.75’in sol üstündeydi.</text>
-<text x="44" y="740" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.71 → U1.30     ·     B.Cu ve uçlardaki F.Cu</text>
+<text x="44" y="666" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">5.04 mm   ·   Two vias through the plane</text>
+<text x="44" y="692" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">C248 was upper left of U1.75.</text>
+<text x="44" y="740" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.71 → U1.30     ·     B.Cu and F.Cu at the ends</text>
 <svg x="44" y="754" width="614" height="442" viewBox="37.4 18.51 11.98 8.624039087947882" overflow="hidden"><rect x="37.4" y="18.51" width="11.98" height="8.624039087947882" fill="#10293b"/>
 <path d="M46.1 25.65L45.16 27.74" stroke="#35526a" stroke-width="0.3" stroke-linecap="round"/>
 <path d="M52.3 21.8L52.75 21.8" stroke="#35526a" stroke-width="0.152" stroke-linecap="round"/>
@@ -599,9 +599,9 @@
 <rect x="47.755" y="19.424999999999997" width=".86" height=".29" fill="#ebfff7" rx=".04"/>
 <text x="48.185" y="19.654999999999998" fill="#172638" font-size="0.22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="middle">U1.71</text>
 </svg>
-<text x="44" y="1226" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">13,00 mm   ·   Tek kol   ·   12,06 mΩ</text>
-<text x="44" y="1252" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">VDD_FLASH iki via arasında B.Cu üzerinden geçiyordu.</text>
-<text x="682" y="129" fill="#132b40" font-size="22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Son çizim</text>
+<text x="44" y="1226" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">13.00 mm   ·   One branch   ·   12.06 mΩ</text>
+<text x="44" y="1252" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">VDD_FLASH ran on B.Cu between two vias.</text>
+<text x="682" y="129" fill="#132b40" font-size="22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">Final drawing</text>
 <text x="1294" y="129" fill="#456070" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="end">PCB   97b13c40f41a</text>
 <text x="682" y="180" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.75   /   C248     ·     F.Cu</text>
 <svg x="682" y="194" width="614" height="442" viewBox="44.48 12.96 8.98 6.46442996742671" overflow="hidden"><rect x="44.48" y="12.96" width="8.98" height="6.46442996742671" fill="#10293b"/>
@@ -912,9 +912,9 @@
 <rect x="48.185" y="18.095999999999997" width=".69" height=".223" fill="#fff3d8" rx=".03"/>
 <text x="48.53" y="18.266" fill="#172638" font-size="0.137" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="middle">C247</text>
 </svg>
-<text x="682" y="666" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">2,89 mm   ·   Doğrudan üst katman</text>
-<text x="682" y="692" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">C247, C226 ve C248 birlikte V5 hedefleri içinde.</text>
-<text x="682" y="740" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.71 → U1.30     ·     B.Cu ve uçlardaki F.Cu</text>
+<text x="682" y="666" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">2.89 mm   ·   Direct on the top layer</text>
+<text x="682" y="692" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">C247, C226 and C248 all within the V5 targets.</text>
+<text x="682" y="740" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">U1.71 → U1.30     ·     B.Cu and F.Cu at the ends</text>
 <svg x="682" y="754" width="614" height="442" viewBox="37.4 18.51 11.98 8.624039087947882" overflow="hidden"><rect x="37.4" y="18.51" width="11.98" height="8.624039087947882" fill="#10293b"/>
 <path d="M46.1 25.65L45.16 27.74" stroke="#35526a" stroke-width="0.3" stroke-linecap="round"/>
 <path d="M52.3 21.8L52.75 21.8" stroke="#35526a" stroke-width="0.152" stroke-linecap="round"/>
@@ -1210,7 +1210,7 @@
 <rect x="47.755" y="19.424999999999997" width=".86" height=".29" fill="#ebfff7" rx=".04"/>
 <text x="48.185" y="19.654999999999998" fill="#172638" font-size="0.22" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="middle">U1.71</text>
 </svg>
-<text x="682" y="1226" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">11,32 mm   ·   İki paralel kol   ·   6,77 mΩ</text>
-<text x="682" y="1252" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">In2.Cu üzerindeki ikinci kol B.Cu ile aynı izdüşümde.</text>
-<text x="44" y="1292" fill="#3e5565" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">V5 ped kenarları, V8 ped merkezleri arasında ölçülür. DC dirençler 20 °C için model sonucudur. Via boyu yol ölçüsüne eklenmez.</text>
+<text x="682" y="1226" fill="#132b40" font-size="18" font-family="DejaVu Sans,sans-serif" font-weight="700" text-anchor="start">11.32 mm   ·   Two parallel branches   ·   6.77 mΩ</text>
+<text x="682" y="1252" fill="#425c6b" font-size="15" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">The second branch on In2.Cu is in B.Cu’s projection.</text>
+<text x="44" y="1292" fill="#3e5565" font-size="16" font-family="DejaVu Sans,sans-serif" font-weight="400" text-anchor="start">V5 is measured between pad edges, V8 between pad centres. DC resistances are model results for 20 °C. Via length is not added to the path.</text>
 </svg>

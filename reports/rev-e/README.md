@@ -1,100 +1,100 @@
-# Maratus Rev E · Core ve Dock denetimi
+# Maratus Rev E · Review of Core and Dock
 
-**26 Aralık 2026 · Core E5, Dock tabanı ve temas kartı E8 · Prototip adayı. Seri üretim onayı bekliyor.** Hiçbir şey üretilmedi, basılmadı veya ölçülmedi. Buradaki sonuçlar hesap ve çizim kontrolüdür. Üç kartın bakır katman sayısı 8 / 4 / 2.
+**26 December 2026 · Core E5, Dock base board and contact board E8 · A candidate for a prototype. Approval for series production is pending.** Nothing has been fabricated, printed or measured. The results here are calculations and checks of the drawings. The three boards have 8 / 4 / 2 copper layers.
 
-[Şartname](../../docs/design-spec.md) · [Yerleşim](../../docs/layout-brief.md) · [Arka soket](../../docs/rear-socket.md) · [Numune planı](../../docs/rev-e-bringup.md) · [E5 ile fark](delta.txt) · [PCB özetleri](boards.sha256) · [Mekanik dosya özetleri](mechanical.sha256)
+[Specification](../../docs/design-spec.md) · [Layout](../../docs/layout-brief.md) · [Rear socket](../../docs/rear-socket.md) · [Prototype plan](../../docs/rev-e-bringup.md) · [Difference from E5](delta.txt) · [PCB hashes](boards.sha256) · [Hashes of the mechanical files](mechanical.sha256)
 
-**Sipariş dosyaları.** [Arşiv doğrulama kaydı](release.txt) paketteki dosyaları bu üç kartın yeni dışa aktarımıyla karşılaştırır. [İngilizce üretici talimatı](FABRICATION.md) ve [Türkçe sipariş notları](CAM.md) aynı setle kullanılmalı. Panel tasarımını ve üretici onayını bekleyin. [Baskı kontrolü](print.txt) 24 STL dosyasını kapsar. Yedi tuş deneme kopyasının her birinden çakışan iki köşesi olan sıfır alanlı tek üçgen çıkarıldı. CAD katıları değişmedi.
+**Order files.** The [record of the archive's verification](release.txt) compares the files in the kit with a new export of these three boards. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) have to be used with the same set. Wait for the panel drawing and the factory's approval. The [print check](print.txt) covers 24 STL files. One zero-area triangle with two coinciding corners was removed from each of the seven trial copies of the key. The CAD solids have not changed.
 
-[Beş takımın kabul tablosu](pilot-5.md) ve [Gerber bağlantı doğrulaması](cam-5.txt) sipariş öncesi son kontroldür. Gerber bakırından yeniden kurulan bağlantılar şema ve IPC-D-356 listesiyle eşleşti: Core 877, Dock tabanı 108, temas kartı 51, iki kartın [levhası](../../tools/dock_panel.py) 162 SMD test noktası; açık devre veya kısa devre yok.
+The [acceptance table for five sets](pilot-5.md) and the [Gerber connectivity check](cam-5.txt) are the last check before an order. The connections rebuilt from the Gerber copper matched the schematic and the IPC-D-356 list: Core 877, Dock base board 108, contact board 51, the two boards' [panel](../../tools/dock_panel.py) 162 SMD test points; no open or short circuit.
 
-## 1. Dock bağlantısı ve beslemesi
+## 1. Connection and supply of the Dock
 
-- **Soket.** Core P1, Dock'un temas kartındaki 24 pinle birebir eşleşir. [Katı model testinde](keying.txt) doğru yönde çakışma 0,000 mm³, 180° çevrilince 19,0 mm³. Core ters oturmaz. Temas kartı ters çevrilirse vida delikleri en çok 7,57 mm şaşar. Taban kartı L biçimindedir ve tek yönde oturur. Kablo iki ucunda kutuplu gövde taşır. Uçtan uca 1–1 olduğu yine de ölçülmeli.
-- **Kaynak.** Dock 9 V'ta en az 2 A veren bir USB-C PD adaptörüyle açılır. U8 [HUSB238](../../docs/reference/husb238.pdf) bunu ister, iki [TPS62933](../../docs/reference/tps62933.pdf) 5,1 V üretir: U9 Core için, U10 yalnız LED'ler için. [Açılma eşiği](power.txt) nominal 7,31 V, en çok 7,94 V, kapanma eşiği nominal 6,93 V, en az 6,18 V: 5 V'ta kalan kaynak Dock'u hiç açmaz. R120 açık kalırsa U8 20 V ister, ilk enerjiden önce ölçülmeli.
-- **Akım.** [90 statik senaryoda](dock-paths.txt) tam ekran ışığı, tam ses ve 1 A'lik ışık çizgisi birlikte sınırların altında, tellerden biri kopuk olsa da. En küçük paylar: tek tel ve Core girişi 325 mA, Core dönüştürücüsü 1,3 A, 2 A'lik adaptör 128 mA. LED anahtarı arızada en üst sınırına (1,21 A) dayanırsa adaptör akımı 2 A'i 33 mA aşar. En düşük 5V_SYS 4,36 V. Dönüştürücü verimi %90, adaptör 8,55 V ve kablo 0,25 Ω varsayıldı. Döngü, açılış ve yük adımları benzetilmedi. [Isı tahmini](power.txt) U9 için 1,7 A'de 0,96 W ve 58 °C artış.
-- **Mekanik.** [Bütün Dock parçaları](mechanical.txt) arasında çakışma yok. Ölçüler 86,6 × 129,8 × 63,2 mm, kablo payı dahil. [Baskı dosyalarında](mesh.txt) her kenar ters yönlü eşiyle kapanıyor. Taban kartı dört M2 vidayla gövdeye asılır, tepsi yok. Taban plakası vidasızdır: önde iki kanca, yanlarda iki yaylı kol. Kollarda hesaplanan gerinim yaklaşık %0,5, malzeme PETG. USB-C fişini bir kilit parçası arka duvara yaslar, sekiz boyu var. Plaka çıkınca tuşa 16 mm'lik delikten ulaşılır, kilit vidası açılmaz.
-- **Takma kuvveti.** Kart, Core Dock'a bastırılırken her 10 N için soketin yanında 0,17 mm eğilir. Yaklaşık 9 N'da USB-C gövdesi kasadaki yuvasına dayanır ve kartı tutar. 50 N'da hoparlörün köşesi 0,08 mm oynar, 0,37 mm boşluk var. Kuvvetin kalanını J1'in lehimleri taşır. Soketin veri sayfası takma kuvveti vermiyor. `python3 tools/board_bend.py`
+- **Socket.** The Core's P1 matches the 24 pins on the Dock's contact board one to one. In the [test with solid models](keying.txt) the overlap is 0.000 mm³ in the right orientation and 19.0 mm³ when turned by 180°. The Core does not sit the wrong way round. If the contact board is turned over, the screw holes miss by up to 7.57 mm. The base board is L-shaped and fits one way only. The cable has polarized housings at both ends. That it is 1–1 from end to end still has to be measured.
+- **Source.** The Dock starts on a USB-C PD charger that gives at least 2 A at 9 V. U8 [HUSB238](../../docs/reference/husb238.pdf) asks for it, two [TPS62933](../../docs/reference/tps62933.pdf) make 5.1 V: U9 for the Core, U10 for the LEDs only. The [turn-on threshold](power.txt) is 7.31 V nominal and 7.94 V at most, the turn-off threshold 6.93 V nominal and 6.18 V at least: a source that stays at 5 V never starts the Dock. If R120 is open, U8 asks for 20 V; it has to be measured before the first power-up.
+- **Current.** In [90 static scenarios](dock-paths.txt) full backlight, full sound and the 1 A light line together stay below the limits, even with one of the wires broken. The smallest margins: single wire and Core input 325 mA, the Core's converter 1.3 A, a 2 A charger 128 mA. If the LED switch runs at its highest limit (1.21 A) in a fault, the charger's current exceeds 2 A by 33 mA. The lowest 5V_SYS is 4.36 V. Converter efficiency 90 %, charger 8.55 V and cable 0.25 Ω are assumed. The control loop has not been simulated; start-up and load steps have been, for the [simulator](../../simulator/README.md) only. The [heat estimate](power.txt) for U9 at 1.7 A is 0.96 W and a rise of 58 °C.
+- **Mechanics.** There is no overlap between [all parts of the Dock](mechanical.txt). The size is 86.6 × 129.8 × 63.2 mm, the allowance for the cable included. In the [print files](mesh.txt) every edge closes with a reversed mate. The base board hangs on the shell with four M2 screws, there is no tray. The base plate has no screws: two hooks in front, two spring arms at the sides. The calculated strain in the arms is about 0.5 %, the material is PETG. A locking part supports the USB-C plug against the rear wall; it comes in eight lengths. With the plate off the key is reached through a 16 mm hole; the lock screw stays shut.
+- **Plugging force.** While the Core is pressed onto the Dock, the board bends by 0.17 mm beside the socket for every 10 N. At about 9 N the USB-C shell rests on its seat in the body and holds the board. At 50 N the speaker's corner moves by 0.08 mm, with a gap of 0.37 mm. J1's solder joints carry the rest of the force. The socket's data sheet gives no plugging force. `python3 tools/board_bend.py`
 
-## 2. Servis portunun VBUS algılaması
+## 2. VBUS detection of the service port
 
-R708 [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 31,6 kΩ, R709 [Vishay TNPW04023K92BEED](../../docs/reference/vishay_tnpw_e3.pdf) 3,92 kΩ (C4000048). İkisi de 0402, %0,1 ve 25 ppm/K. [TPS3700 s.6](../../docs/reference/tps3700.pdf#page=6) B karşılaştırıcısı yükselirken 396–404 mV, düşerken 387–400 mV sınırlarına sahip. [TS3USB31E](../../docs/reference/ts3usb31e.pdf) U14 veri yolunu OE düşükken bağlar.
+R708 is a [Yageo RT](../../docs/reference/yageo_rt_series.pdf) 31.6 kΩ, R709 a [Vishay TNPW04023K92BEED](../../docs/reference/vishay_tnpw_e3.pdf) 3.92 kΩ (C4000048). Both are 0402, 0.1 % and 25 ppm/K. By the [TPS3700 p. 6](../../docs/reference/tps3700.pdf#page=6) comparator B has limits of 396–404 mV rising and 387–400 mV falling. The [TS3USB31E](../../docs/reference/ts3usb31e.pdf) U14 connects the data path while OE is low.
 
-Hesap `VBUS = VIT × (1 + R708/R709) + IIN × R708`. [Testler](revision.txt) iki direncin başlangıç toleransı ve sıcaklık sapmalarını bağımsız ele alır. ±15 nA giriş akımı 0,1 V'ta belirtildiği için eşikte duyarlılık varsayımıdır. 100 K sapma bir sınır hesabıdır.
+The calculation is `VBUS = VIT × (1 + R708/R709) + IIN × R708`. The [tests](revision.txt) take the initial tolerance and the temperature drift of the two resistors independently. The input current of ±15 nA is specified at 0.1 V, so at the threshold it is an assumption for sensitivity. The drift over 100 K is a calculation of the limit.
 
-| Koşul | Veri bağlanır | Veri ayrılır |
+| Condition | Data connects | Data disconnects |
 |---|---|---|
-| Başlangıç toleransı ve giriş akımı | 3,581–3,668 V | 3,500–3,631 V |
-| Ek olarak 100 K sıcaklık farkı | 3,566–3,684 V | 3,484–3,648 V |
+| Initial tolerance and input current | 3.581–3.668 V | 3.500–3.631 V |
+| In addition 100 K of temperature difference | 3.566–3.684 V | 3.484–3.648 V |
 
-1. [USB 2.0 Connect Timing ECN](https://www.usb.org/document-library/usb-20-specification) Tablo 7-7 oturum eşiği 0,8–4,0 V. Yükselişte üst sınıra 316 mV kalır. 3,01 kΩ ve 3,40 kΩ bu hedefi kaçırır.
-2. [USB Type-C 2.5](https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25) Tablo 4-3 ve §4.5.2.2.5.2 uyarınca 5 V alıcısının 0,8–3,67 V ayrılma aralığı veri anahtarı için de proje hedefi seçildi. En dar pay **22 mV**. U15'in tek görevi veri anahtarını sürmek. Type-C durum geçişleri ve zamanlama ayrıca ölçülmeli.
-3. Dock beslemesinde [P4 GPIO25](../../docs/reference/esp32-p4_datasheet_en.pdf) D+ üzerinden [D701.5](../../docs/reference/usblc6-2.pdf) VBUS'a akım verebilir. Diyot düşümü sıfır varsayıldığında bile ayrılma alt sınırı U17'nin 3,3495 V statik üst sınırını 135 mV geçer. 4,99 kΩ bu payı sağlamaz. Bu hesap başka kaçakları, çınlamayı veya [TPS2121](../../docs/reference/tps2121.pdf) geçişlerini sınırlamaz. USB 2.0 §7.2.1 için geri akım ayrıca ölçülmeli.
+1. The [USB 2.0 Connect Timing ECN](https://www.usb.org/document-library/usb-20-specification) Table 7-7 sets the session threshold to 0.8–4.0 V. When rising, 316 mV are left to the upper limit. 3.01 kΩ and 3.40 kΩ miss this target.
+2. By [USB Type-C 2.5](https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25) Table 4-3 and §4.5.2.2.5.2 the 5 V sink's disconnect range of 0.8–3.67 V was chosen as the project's target for the data switch too. The smallest margin is **22 mV**. U15's only task is to drive the data switch. The Type-C state transitions and the timing have to be measured separately.
+3. When the Dock feeds the Core, the [P4's GPIO25](../../docs/reference/esp32-p4_datasheet_en.pdf) can give current to VBUS through D+ and [D701.5](../../docs/reference/usblc6-2.pdf). Even with a diode drop of zero assumed, the lower limit for disconnecting is 135 mV above U17's static upper limit of 3.3495 V. 4.99 kΩ does not give this margin. This calculation does not bound other leakage, ringing or the [TPS2121's](../../docs/reference/tps2121.pdf) transfers. The reverse current has to be measured separately for USB 2.0 §7.2.1.
 
-Yalnız J1 ile tam ışık örneği, 4,75 V kaynak, 0,25 Ω kablo, 85 mΩ seçici ve %85 verim varsayımıyla:
+An example with J1 alone and full backlight, assuming a 4.75 V source, a 0.25 Ω cable, an 85 mΩ mux and 85 % efficiency:
 
-| Kaynak ilanı | Ses | Akım | J1 | 5V_SYS |
+| Source advertises | Sound | Current | J1 | 5V_SYS |
 |---|---|---|---|---|
-| 1,5 A | en çok −6 dB | 1,338 A | 4,415 V | 4,302 V |
-| 3 A | tam | 1,722 A | 4,319 V | 4,173 V |
+| 1.5 A | −6 dB at most | 1.338 A | 4.415 V | 4.302 V |
+| 3 A | full | 1.722 A | 4.319 V | 4.173 V |
 
-Core kaynağın ilanını CC uçlarından okur ve sesi buna göre sınırlar. [Numune planı](../../docs/rev-e-bringup.md) bağlantı ve kablo çıkarma testlerini kapsar.
+The Core reads what the source advertises from the CC pins and limits the sound by it. The [prototype plan](../../docs/rev-e-bringup.md) covers the tests of connecting and unplugging the cable.
 
-## 3. Kılıf, ölçüm ve sipariş
+## 3. Shell, measurement and order
 
-| Konu | Sonuç |
+| Subject | Result |
 |---|---|
-| Dock R103 | [Yageo RV1206FR-071ML](../../docs/reference/yageo_rv_series.pdf), 1 MΩ %1, 0,25 W, en fazla 500 V. C105 1 nF 2 kV ile paralel. 2 kV dayanım veya izolasyon iddiası yok. |
-| [Würth RJ45](../../docs/reference/wurth_7499010121A.pdf) | Dört katmanda CHASSIS için 0,50 mm proje kuralı. KiCad bakır geometrisinde dört katmanda en az 0,500 mm. [Taban](checks.txt) TX 23,94 mm, RX 25,11 mm. Kablo dahil bütün kanal için numune testi gerekiyor. |
-| Çift uzunlukları | Core ve temas kartında soket pinleri çiftin iki yanına farklı uzaklıkta. Ethernet için sınır kart başına 1 mm, USB için 1,27 mm. En büyük farklar 0,90 mm (temas kartı TX) ve 1,12 mm (Core aksesuar USB). Sınırlar projeye aittir. |
-| U17 | Ön yüzde TP501 PHY_3V3 ve TP502 GND arası 2,20 mm. U17.5 ile TP501 merkezleri 2,48 mm. U17 çıkışı ile U7 ve P4 yük uçlarını ayrı ölçün. |
-| L401 | Şema ve BOM aynı [Coilcraft LPS4018-472MRC](https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/lps/lps4018/lps4018-472/) ve C4153163 kodunu taşır. [Yerel veri sayfası](../../docs/reference/coilcraft_lps4018.pdf). |
-| Dizgi | [BOM ve CPL](handoff.txt) ile [pasta Gerber dosyası kontrolü](revision.txt) tabanda 35 ön yerleşimi kapsar. Tabanda J2/J3 elle takılır. Core 232 otomatik ve 3 manuel parça, temas kartı arkada 18 otomatik ve 2 manuel parça. [Dizgi](assembly.csv) ve [manuel montaj](manual.csv) birlikte kullanılmalı. |
+| Dock R103 | [Yageo RV1206FR-071ML](../../docs/reference/yageo_rv_series.pdf), 1 MΩ 1 %, 0.25 W, 500 V at most. In parallel with C105 1 nF 2 kV. No claim of 2 kV strength or isolation. |
+| [Würth RJ45](../../docs/reference/wurth_7499010121A.pdf) | A project rule of 0.50 mm for CHASSIS on four layers. At least 0.500 mm on four layers in KiCad's copper geometry. [Base board](checks.txt) TX 23.94 mm, RX 25.11 mm. The whole channel, cable included, needs a test on the prototype. |
+| Pair lengths | On the Core and the contact board the socket's pins are at different distances from the two sides of a pair. The limit is 1 mm per board for Ethernet and 1.27 mm for USB. The largest differences are 0.90 mm (contact board TX) and 1.12 mm (the Core's accessory USB). The limits are the project's own. |
+| U17 | On the front TP501 PHY_3V3 and TP502 GND are 2.20 mm apart. From U17.5 to TP501 it is 2.48 mm between centres. Measure U17's output and the loads at U7 and the P4 separately. |
+| L401 | Schematic and BOM carry the same [Coilcraft LPS4018-472MRC](https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/lps/lps4018/lps4018-472/) and the code C4153163. [Local data sheet](../../docs/reference/coilcraft_lps4018.pdf). |
+| Assembly | The check of [BOM and CPL](handoff.txt) and of the [paste Gerber file](revision.txt) covers the 35 placements on the front of the base board. On the base board J2/J3 are fitted by hand. The Core has 232 machine parts and 3 manual ones, the contact board 18 machine parts on the back and 2 manual ones. The [assembly list](assembly.csv) and the [manual assembly](manual.csv) have to be used together. |
 
-[Katalog kaydı](sourcing.csv) stok garantisi vermez. **ESP32-P4NRW32X C54540373, R111/R113 C20014212 ve R120 C4306675** 21 Aralık'ta, **Dock'un ısı kesicisi TPS3700DSER C2876175** 26 Aralık'ta stokta görünmedi. İşlemci revizyonu, direnç toleransı veya sıcaklık katsayısını doğrulamadan muadil kullanmayın.
+The [catalogue record](sourcing.csv) does not guarantee stock. **ESP32-P4NRW32X C54540373, R111/R113 C20014212 and R120 C4306675** showed no stock on 21 December, **the Dock's heat cut-off TPS3700DSER C2876175** none on 26 December. Use no substitute without verifying the processor's revision and the resistor's tolerance and temperature coefficient.
 
-Core R314, R315 ve R508 boş kalacak. Standart ön yüz pasta Gerber'inde bu üç ayak izine açıklık var. [Ek üst yüz şablonu](revision.txt) yalnız bu altı açıklığı çıkarır. Dizilecek 232 parça için 842 açıklık standart çıktıyla karşılaştırıldı. Sipariş arşivinde [doğrulanan şablon](CAM.md) doğrudan standart katmanın yerini alır.
+The Core's R314, R315 and R508 stay empty. The standard paste Gerber of the front has openings for these three footprints. The [additional top stencil](revision.txt) removes only these six openings. The 842 openings for the 232 parts to be placed were compared with the standard output. In the order archive the [verified stencil](CAM.md) takes the place of the standard layer directly.
 
-[Üretici incelemesi](factory.txt) için Core 233 ve tabanda 4 via merkezi SMD bakırı içinde. Düzlemsel dolgu ve kapama, gerçek yığın, empedans kuponları, maske ve dar pedler için CAM onayı alın. [Ek delik taraması](dfm.txt) üç kartta temiz. [KiCad çıkışıyla](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) konumlar, açılar ve yüzler eşleştirildi. Üreticinin fiziksel pin 1 ve polarite önizlemesini ayrıca kontrol edin.
+For the [factory's review](factory.txt): 233 via centres on the Core and 4 on the base board lie in SMD copper. Get CAM approval for planar filling and capping, the real stack-up, the impedance coupons, the mask and the narrow pads. The [additional hole screen](dfm.txt) is clean on all three boards. Positions, angles and sides were matched [with KiCad's output](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad). Also check the factory's preview of the physical pin 1 and the polarity.
 
-### Işık çizgisi
+### Light line
 
-| Konu | Sonuç |
+| Subject | Result |
 |---|---|
-| Devre | Tabandaki U10 kendi teliyle 5 V verir. Temas kartında [U2](../../docs/reference/tps2553.pdf) onu V_ACC ile (GPIO13, R107 üzerinden) açar ve 1,02–1,21 A'de sınırlar, C104 470 µF darbeleri karşılar. J2 JST S3B-PH-SM4-TB: 1 5 V, 2 veri, 3 GND, uç başına 2 A. Veri GPIO22'den P1.b11 ile gelir, [U1](../../docs/reference/sn74lvc1t45.pdf) 5 V'a yükseltir ve R102 470 Ω üzerinden çıkar. |
-| Bakır | LED akımının yolu J1'den J2'ye 1,21 A'de [hesaplandı](dock-paths.txt). |
-| Dock akımı | LED'ler toplam 1 A ortalama, her durumda. Tek renk 0,6 A ve gökkuşağı 0,9 A ile tam parlak. Beyaz ısı yüzünden sabit %56. Bütün LED'ler aynı anda yanıp sönerse C104 4 kHz'te 0,3 V, 2 kHz'te 0,6 V, 400 Hz'te 2,9 V düşer: şeridin darbe frekansı ölçülmeli. [Rapor](light.txt), [örnek yazılım](../../hardware/firmware-reference/revd_dock.h) |
-| Isı | 1 A'de 5,1 W, metrede 15 W, Core'da değil Dock'ta. [Tahmin](light.txt): şerit alüminyum bantla odanın 38–50 °C, bantsız 67–84 °C üstünde. Kabuk ASA, halka şeffaf PC olmalı, PETG sınırdadır. Kasa modeli Dock'un ısısını içermez. |
-| Isı kesicisi | Termistör TH101 ve [U3](../../docs/reference/tps3700.pdf), temas kartı 80,9 °C'a ulaşınca U2'yi yazılımsız kapatır, bütün toleranslarla [77,7–84,2 °C](dock-heat.txt). Aynı sıcaklığı Core P1.b9'dan okur ve [ısı kuralını](../../docs/design-spec.md#sıcaklık-ve-güç-yönetimi) uygular. |
-| Mekanik | Kanal, halka ve şerit hiçbir parçayla çakışmıyor. Halkanın dudağı ile Core arasında 0,15 mm boşluk var. [Rapor](mechanical.txt). Şeridin 1,30 mm kalınlığı varsayımdır. |
-| Ölçülecek | LED'lerin akımı ve darbe frekansı, şeridin ve kabuğun sıcaklığı, eşit aydınlanma, kısa devrede U2, şeritle Wi-Fi menzili ve ESD. [Plan](../../docs/rev-e-bringup.md#ışık-çizgisi) |
+| Circuit | U10 on the base board gives 5 V over a wire of its own. On the contact board [U2](../../docs/reference/tps2553.pdf) turns it on with V_ACC (GPIO13, over R107) and limits it to 1.02–1.21 A; C104 470 µF carries the pulses. J2 is a JST S3B-PH-SM4-TB: 1 5 V, 2 data, 3 GND, 2 A per contact. The data come from GPIO22 over P1.b11, [U1](../../docs/reference/sn74lvc1t45.pdf) raises them to 5 V, and they leave through R102 470 Ω. |
+| Copper | The path of the LED current from J1 to J2 has been [calculated](dock-paths.txt) at 1.21 A. |
+| Dock current | The LEDs average 1 A in total, in every case. One colour with 0.6 A and the rainbow with 0.9 A are at full brightness. White is fixed at 56 % because of its heat. If all LEDs turn on and off together, C104 falls by 0.3 V at 4 kHz, 0.6 V at 2 kHz and 2.9 V at 400 Hz: the strip's pulse frequency has to be measured. [Report](light.txt), [example firmware](../../hardware/firmware-reference/revd_dock.h) |
+| Heat | 5.1 W at 1 A, 15 W per metre, in the Dock and not in the Core. [Estimate](light.txt): the strip is 38–50 °C above the room with the aluminium tape and 67–84 °C without it. The shell has to be ASA and the ring clear PC, PETG is at its limit. The model of the body does not include the Dock's heat. |
+| Heat cut-off | The thermistor TH101 and [U3](../../docs/reference/tps3700.pdf) turn U2 off without software when the contact board reaches 80.9 °C, [77.7–84.2 °C](dock-heat.txt) with all tolerances. The Core reads the same temperature at P1.b9 and applies the [heat rule](../../docs/design-spec.md#temperature-and-power-management). |
+| Mechanics | Channel, ring and strip overlap with no part. There is a gap of 0.15 mm between the ring's lip and the Core. [Report](mechanical.txt). The strip's thickness of 1.30 mm is an assumption. |
+| To be measured | The LEDs' current and pulse frequency, the temperature of strip and shell, even light, U2 at a short circuit, the Wi-Fi range with the strip, and ESD. [Plan](../../docs/rev-e-bringup.md#light-line) |
 
-Şerit takılmazsa ışık çizgisi dışında her şey çalışır.
+Without the strip everything but the light line works.
 
-### Hoparlör
+### Speaker
 
-| Konu | Sonuç |
+| Subject | Result |
 |---|---|
-| Parçalar | [FUET FS-1340](../../docs/reference/fuet_fs-1340.pdf), C482342, 8 Ω, 1,0 W, yüzeye lehimli. [MAX98357AETE+T](../../docs/reference/max98357a.pdf), C910544. Şemadaki 6 dB kazançla tam seviyede yaklaşık 0,8 W. |
-| Akım | Tam seviye 0,5 A tepe ister. Dock'ta serbesttir. Core kendi USB-C'sinden 3 A'den zayıf kaynakla beslenirken veya arka sokete takılan aygıt P1.b12'den akım çekerken en çok −6 dB. En yüksek kazanç, 6,8 Ω, 4,2 V ve varsayılan %88 verimle −6 dB'de tepe 149 mA. |
-| Mekanik | Hoparlör, gövde, panel, kuyruk ve kontaklar arasında çakışma yok. Hoparlörle ekran kuyruğu arasında nominal 0,37 mm kalır. Hava odası ve kartın gövdeye giriş yolu [denendi](insertion.txt). |
-| Ölçülecek | Fırın lehimi, ses kalitesi ve düzeyi, köpüğün sızdırmazlığı, mıknatısların etkisi, akım tepesi. Hiçbiri denenmedi. [Plan](../../docs/rev-e-bringup.md#hoparlör) |
+| Parts | [FUET FS-1340](../../docs/reference/fuet_fs-1340.pdf), C482342, 8 Ω, 1.0 W, surface-mounted. [MAX98357AETE+T](../../docs/reference/max98357a.pdf), C910544. About 0.8 W at full level with the schematic's gain of 6 dB. |
+| Current | Full level needs a peak of 0.5 A. In the Dock it is free. −6 dB at most when the Core is fed over its own USB-C by a source weaker than 3 A, or when a device in the rear socket draws current from P1.b12. With the highest gain, 6.8 Ω, 4.2 V and an assumed efficiency of 88 % the peak at −6 dB is 149 mA. |
+| Mechanics | There is no overlap between speaker, body, panel, tail and contacts. 0.37 mm nominal are left between the speaker and the panel's tail. The air chamber and the board's way into the body have been [tried](insertion.txt). |
+| To be measured | Reflow soldering, quality and level of the sound, tightness of the foam, effect of the magnets, peak current. None has been tried. [Plan](../../docs/rev-e-bringup.md#speaker) |
 
-## 4. Sonuçlar ve açık işler
+## 4. Results and open work
 
-- [KiCad 10.0.9](checks.txt) üç kartta sıfır ERC/DRC bulgusu, sıfır kopuk bağlantı ve sıfır şema farkı verdi. Raporda etkin olmayan kategoriler de listeleniyor. Core, taban ve temas kartında 882 / 132 / 84 şema ucu karşılaştırıldı. [GPIO](pinmap.txt), [bağlantı](netlist.txt) ve [FPC](fpc.txt) kontrolleri geçti. [Sıfırdan kurulum](rebuild.txt) birebir eşleşti.
-- [Yerleşim](layout.txt) 191 başarılı kontrol, 0 hata, 0 uyarı, 1 açık proje istisnası ve 76 bilgi. [Kasıtlı hatalar](negative.txt) reddedildi. P4'teki altı kısa güç çıkışı için ince ped ve üretilebilirlik değerlendirmesi devam ediyor.
-- [Ani takma hesabında](hotplug.txt) 108 varsayımsal durumda J1 hattı 5 V'luk takmada en çok 9,71 V, 9 V altında kontak sekmesinde 14,33 V oldu. Giriş kondansatörlerinin sınırı 25 V, dönüştürücülerin 30 V. Takma anında J1'de yaklaşık 23 µF vardır, USB Type-C sözleşmeden önce 10 µF'a izin verir. [Örnek yazılım](profile.txt) sınandı.
-- [Bakır](copper.txt), [statik toleranslar](power.txt), [geçiş](transient.txt), [PDN](pdn.txt), [empedans](impedance.txt) ve [kesit duyarlılığı](sections.txt) yeniden hesaplandı. Ortak beslemeye rağmen RMII yüksek seviye kağıt üzerindeki en kötü durumda sıfır marjlı. [Panel akımı](panel.txt) R409 5,62 Ω ile başlangıç toleransında 33,12–39,54 mA. Soğuk/sıcak parlaklığı, 3V3 çökmesini, RF yayını ve resetleri kontrol edin.
-- [Normal](thermal.txt) ve [yüksek yük](thermal-stress.txt) tahminleri ile [kasa modeli](housing.txt) yenilendi. 25 °C ortamda 2,88 W kart kaybı ve arka ısı atımının dörtte bire düştüğü varsayımında PCB ortalaması 94,6 °C. Bu bir duyarlılık senaryosu. Gerçek sıcaklık, yarı iletken birleşim sıcaklığı ve dokunma güvenliği ölçülmedi. Akım ekranı, sesi veya ışığı kısmaz. [Örnek yazılım](profile.txt) çok sıcak odada ışığı kapatır ve ekranı %40'a indirir, soğuyunca ikisini geri getirir. 95 °C'de koruma için her şeyi kapatır. Isı sınırını ölçmeden tam yükü uzun süre sürdürmeyin.
-- [Ölçüm dosyası](scope-selftest.txt) ve [zamanlama](timing-selftest.txt) araçları sentetik verilerle sınandı. Fiziksel ölçüm yapılmadı.
+- [KiCad 10.0.9](checks.txt) gave zero ERC/DRC findings, zero broken connections and zero differences from the schematic on three boards. The report also lists the categories that are not active. 882 / 132 / 84 schematic pins were compared on the Core, the base board and the contact board. The checks of [GPIO](pinmap.txt), [connections](netlist.txt) and [FPC](fpc.txt) passed. The [build from scratch](rebuild.txt) matched exactly.
+- [Layout](layout.txt): 191 checks passed, 0 errors, 0 warnings, 1 open project exception and 76 lines of information. [Deliberate faults](negative.txt) were rejected. The judgement of narrow pads and manufacturability goes on for the P4's six short power exits.
+- In the [calculation of sudden plugging](hotplug.txt) with 108 assumed cases J1's line reached 9.71 V at most when plugged at 5 V, and 14.33 V with contact bounce at 9 V. The input capacitors' limit is 25 V, the converters' 30 V. At the moment of plugging about 23 µF hang on J1, while USB Type-C allows 10 µF before the contract. The [example firmware](profile.txt) was tested.
+- [Copper](copper.txt), [static tolerances](power.txt), [transfer](transient.txt), [PDN](pdn.txt), [impedance](impedance.txt) and [sensitivity of the cross-sections](sections.txt) were calculated again. In spite of the common supply RMII's high level has zero margin in the worst case on paper. The [panel current](panel.txt) with R409 5.62 Ω is 33.12–39.54 mA within the initial tolerance. Check the brightness when cold and hot, the dips of 3V3, the RF transmission and the resets.
+- The [normal](thermal.txt) and [high-load](thermal-stress.txt) estimates and the [model of the body](housing.txt) were renewed. At an ambient of 25 °C, with 2.88 W lost on the board and the assumption that the rear gives off only a quarter of its heat, the PCB's average is 94.6 °C. This is a scenario for sensitivity. The real temperature, the semiconductors' junction temperature and the safety to touch have not been measured. Current does not dim screen, sound or light. The [example firmware](profile.txt) turns the light off and the screen down to 40 % in a very hot room and brings both back when it cools. At 95 °C it turns everything off as a protection. Do not keep up the full load for long before the thermal limit is measured.
+- The tools for [measurement files](scope-selftest.txt) and [timing](timing-selftest.txt) were tested with synthetic data. No physical measurement has been made.
 
-### FLASH beslemesi
+### FLASH supply
 
-**V8 açık.** U1.71–U1.30 için proje hedefi 10 mm, merkezler arası düz mesafe 10,65 mm ve iz uzunluğu 11,32 mm. İki paralel kol değiştirilmedi. [DC hesabı](flash.txt) 20 °C'de 0,0125 mm ağ ile 6,765 mΩ verdi. Bu sonuç RF ve flaş yükünde besleme gürültüsünü açıklamaz. C222, C209 ve U3.8 üzerinde ölçün.
+**V8 is open.** For U1.71–U1.30 the project's target is 10 mm, the straight distance between the centres 10.65 mm and the track length 11.32 mm. The two parallel branches were not changed. The [DC calculation](flash.txt) gave 6.765 mΩ at 20 °C with a mesh of 0.0125 mm. This result does not explain the supply noise under RF and flash load. Measure at C222, C209 and U3.8.
 
-### Model sınırı ve tekrar üretim
+### Limits of the models, and repeating the work
 
-[openEMS](em.txt) ile iki Core alan kesiti ve [ngspice](buck.txt) ile altı dönüştürücü senaryosu Core E5 kartıyla çözüldü. [Girdileri](model-inputs.txt) son kartla karşılaştırıldı. [Dalga pencereleri](waveforms.txt) bakır kayıplarıyla değerlendirildi. Bu alan kesitleri Dock kartlarını kapsamaz. Kablo ve soket üzerinden 100BASE-TX doğrulaması açık.
+Two field sections of the Core with [openEMS](em.txt) and six converter scenarios with [ngspice](buck.txt) were solved with the board Core E5. Their [inputs](model-inputs.txt) were compared with the final board. The [waveform windows](waveforms.txt) were judged with the copper losses. These field sections do not cover the Dock's boards. The verification of 100BASE-TX through cable and socket is open.
 
-[Yeniden üretim komutları](../../README.md) ana sayfada. Tam çalışma iki uzun çözümü de üretir. `python3 tools/reve_delta.py` için E5'in (`07f80b0`) Git geçmişi gerekir. [Yön kontrolü](../../tools/reve_keying.py) STEP ve baskı seti üretilirken çalışır. [Çıkış denetimi](../../tools/reve_checks.py) hızlı çalışmaya da dahildir.
+The [commands to rebuild](../../README.md) are on the main page. The full run also makes the two long solutions. `python3 tools/reve_delta.py` needs E5 (`07f80b0`) in the Git history. The [orientation check](../../tools/reve_keying.py) runs while the STEP and print set is made. The [check of the output](../../tools/reve_checks.py) is part of the fast run too.

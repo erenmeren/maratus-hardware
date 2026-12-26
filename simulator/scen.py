@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 H = pathlib.Path(__file__).parent
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/chromium'); g = b.new_page(viewport=dict(width=1200, height=900)); errs = []; g.on('pageerror', lambda e: errs.append(str(e)))
-    g.goto((H/'site/index.html').as_uri()+'#kontroller'); g.wait_for_timeout(1200); g.add_script_tag(content=(H/'lib/jsqr.js').read_text())
+    g.goto((H/'site/index.html').as_uri()+'#checks'); g.wait_for_timeout(1200); g.add_script_tag(content=(H/'lib/jsqr.js').read_text())
     read = """() => { const c = document.querySelector('#flat'), d = c.getContext('2d').getImageData(0, 0, 480, 480), q = jsQR(d.data, 480, 480); return { st: SIM.S.name, power: SIM.C.power, docked: SIM.C.docked, qr: q && q.data, v: document.querySelector('#verdict').innerText.replace(/\\n/g, ' | '), log: [...document.querySelectorAll('#log li span')].slice(0, 4).map(x => x.textContent) } }"""
     ids = g.evaluate("[...document.querySelectorAll('#presets button')].map(b => b.dataset.id)")
     for i in ids:

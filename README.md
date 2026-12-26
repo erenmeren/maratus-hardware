@@ -4,64 +4,64 @@
 
 # Maratus hardware · Rev E
 
-**Prototip adayı. Seri baskı beklesin.** [Rev E denetimi](reports/rev-e/README.md) • [Tasarım şartnamesi](docs/design-spec.md) • [Yerleşim kuralları](docs/layout-brief.md) • [Dizgi listesi](reports/rev-e/assembly.csv)
+**A candidate for a prototype. Series production has to wait.** [Rev E review](reports/rev-e/README.md) • [Design specification](docs/design-spec.md) • [Layout rules](docs/layout-brief.md) • [Assembly list](reports/rev-e/assembly.csv)
 
-ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1U-N8R8 dört bit SDIO ile bağlıdır ve harici anten ister. IP101GRI, Core üzerindedir. 10/100 Ethernet, arka soket ve on telli bir kabloyla Dock tabanındaki manyetikli RJ45'e ulaşır. Dock yokken aynı soket geliştiricilere açıktır: [uç listesi](docs/rear-socket.md).
+An ESP32-P4NRW32X drives a 480 × 480 Startek panel over two lanes. The ESP32-C5-WROOM-1U-N8R8 is connected over four-bit SDIO and needs an external antenna. The IP101GRI is on the Core. 10/100 Ethernet reaches the RJ45 with magnetics on the Dock base board through the rear socket and a ten-wire cable. Without the Dock the same socket is open to developers: [pin list](docs/rear-socket.md).
 
-[Simülatör](simulator/README.md) cihazı, iki yollu Wi-Fi kurulumunu, kaynak ve arıza durumlarını ve ısıyı tek sayfada gösterir. `simulator/site/index.html` dosyasını tarayıcıda açın. Bütün değerler hesaptır, ölçüm yoktur.
+The [simulator](simulator/README.md) shows the device, the two ways of the Wi-Fi set-up, the states of supply and faults, and the heat on one page. Open `simulator/site/index.html` in a browser. All values are calculated, none is measured.
 
-| KiCad 10 | Kart | İşlev |
+| KiCad 10 | Board | Function |
 |---|---|---|
-| [Core](hardware/core/maratus-core.kicad_pro) | 8 katman · 1,2 mm | İşlemci, Wi-Fi, ekran, PHY, USB-C servis ve besleme, iki kaynak seçimi, hoparlör |
-| [Dock tabanı](hardware/dock-base/maratus-dock-base.kicad_pro) | 4 katman · 1,6 mm | USB-C 9 V girişi, Core ve LED'ler için iki ayrı 5,1 V dönüştürücü, RJ45 ve J3 |
-| [Temas kartı](hardware/dock-contact/maratus-dock-contact.kicad_pro) | 2 katman · 1,6 mm | 24 pinli başlık, kimlik direnci, kablo başlığı, ışık çizgisinin sürücüsü, sıcaklık sensörü ve ısı kesicisi |
+| [Core](hardware/core/maratus-core.kicad_pro) | 8 layers · 1.2 mm | Processor, Wi-Fi, display, PHY, USB-C for service and supply, choice between two sources, speaker |
+| [Dock base board](hardware/dock-base/maratus-dock-base.kicad_pro) | 4 layers · 1.6 mm | USB-C 9 V input, two separate 5.1 V converters for the Core and the LEDs, RJ45 and J3 |
+| [Contact board](hardware/dock-contact/maratus-dock-contact.kicad_pro) | 2 layers · 1.6 mm | 24-pin header, identity resistor, cable header, the light line's driver, temperature sensor and heat cut-off |
 
-**Dock bağlantısı** için Ethernet veri, USB-C güç taşır. Kartta PoE güç alma devresi yok. Tek uzun PoE hattı için uyumlu, izole aktif ayırıcı ve iki kısa çıkış gerekir. Pasif PoE bağlamayın. Dock, 9 V veren bir USB-C PD adaptörü ister, 9 V'ta en az 2 A (18 W ve üzeri). 9 V vermeyen 5 V adaptörde, bilgisayar portunda ve A–C kabloda kapalı kalır. Kablodaki kayıp Core'a yansımaz, çünkü 5,1 V Dock'un içinde üretilir. Core'un ve ışık çizgisinin ayrı dönüştürücüsü var, bu yüzden ekran, ses ve ışık birbirini kısmaz. USB-C kapağın altındadır, fişi bir kilit parçası tutar, kablo dışarıdan çekilip çıkarılamaz. Ethernet isteğe bağlıdır, ağzı arka duvardadır ve tıpası var. Dock USB-C veri portu sağlamaz.
+**Connection of the Dock:** Ethernet carries data, USB-C carries power. The board has no PoE circuit to take power. A single long PoE line needs a compatible, isolated active splitter and two short outputs. Do not connect passive PoE. The Dock needs a USB-C PD charger that gives 9 V, with at least 2 A at 9 V (18 W and more). On a 5 V charger without 9 V, on a computer's port and on an A–C cable it stays off. The loss in the cable does not reach the Core, because the 5.1 V are made inside the Dock. The Core and the light line have a converter each, so screen, sound and light do not dim one another. The USB-C socket is under the cover, a locking part holds its plug, and the cable cannot be pulled out from outside. Ethernet is optional; its opening is in the rear wall and has a plug. The Dock gives no USB-C data port.
 
-## Montaj
+## Assembly
 
-Core'un arkasındaki 24 uçlu sokete Dock'un pinleri girer, içeriden bir M4 vida kilitler. [Gövde](mechanical/dock/maratus-rev-e-shell.stl), [taban plakası](mechanical/dock/maratus-rev-e-plate.stl), [USB-C kilidi](mechanical/dock/maratus-rev-e-usb-lock.stl), [LAN dolgusu](mechanical/dock/maratus-rev-e-filler-lan.stl) ve [LAN tıpası](mechanical/dock/maratus-rev-e-lan-plug.stl) aynı setten olmalı. Taban plakası vidasızdır: önde iki kanca, yanlarda iki yaylı kol tutar. Plaka çıkınca kablo ve Core'un tuşu erişilir olur, kilit açılmaz. Önce [yön ve süreklilik denetimini](docs/rev-e-bringup.md) enerjisiz yapın.
+The Dock's pins go into the 24-way socket on the Core's back, and an M4 screw locks it from inside. [Shell](mechanical/dock/maratus-rev-e-shell.stl), [base plate](mechanical/dock/maratus-rev-e-plate.stl), [USB-C lock](mechanical/dock/maratus-rev-e-usb-lock.stl), [LAN filler](mechanical/dock/maratus-rev-e-filler-lan.stl) and [LAN plug](mechanical/dock/maratus-rev-e-lan-plug.stl) have to come from the same set. The base plate has no screws: two hooks in front and two spring arms at the sides hold it. With the plate off, the cable and the Core's key can be reached; the lock does not open. First do the [check of orientation and continuity](docs/rev-e-bringup.md) without power.
 
-- Dock tabanı yalnız ön yüzden otomatik dizilir, 35 yerleşim var. J2 ve J3 elle takılır. Temas kartında P1 ve J1 elle lehimlenir. Siparişte iki Dock kartı tek levhadadır: `python3 tools/dock_panel.py` köprülü levhayı `out/fab/dock-panel` altına yazar ve iki kartla karşılaştırır.
-- Programlanabilir ışık çizgisi Dock'un üst kenarındadır ve Core ile Dock arasındaki boşluğu kapatır. Core tek başınayken ışık yoktur. Konuşma ve melodi için 1 W hoparlör ve I2S yükselteci var. [Işık çizgisi](docs/design-spec.md#işık-çizgisi) · [Hoparlör](docs/design-spec.md#hoparlör)
-- Core'da TP501, U17'nin PHY_3V3 çıkışıdır. 2,20 mm yanındaki TP502 topraktır. R708 31,6 kΩ, R709 3,92 kΩ, her ikisi %0,1 ve 25 ppm/K. R709 için Vishay TNPW04023K92BEED / C4000048 kullanın.
-- [Prototip imalat paketi](reports/rev-e/CAM.md) için doğrulama ve mekanik çıktılarından sonra `python3 tools/reve_package.py` çalıştırın. `out/fab/maratus-rev-e8.zip` içinde üç ayrı Gerber, dizgi, şema PDF, STEP ve baskı seti var. Core Gerber'i boş bırakılacak üç parçanın açıklıkları çıkarılmış üst şablonu içerir. Sipariş için yalnız `out/fab/rev-e5/` altındaki kart arşivlerini kullanın.
-- [Testler](reports/rev-e/README.md) · [Üretim çıktısı kontrolü](reports/rev-e/revision.txt) · [Ters takma deneyi](reports/rev-e/keying.txt) · [E4 ile fark](reports/rev-e/delta.txt)
+- The Dock base board is assembled by machine on the front only, with 35 placements. J2 and J3 are fitted by hand. On the contact board P1 and J1 are soldered by hand. For the order both Dock boards are on one panel: `python3 tools/dock_panel.py` writes the panel with its tabs into `out/fab/dock-panel` and compares it with the two boards.
+- The programmable light line is on the Dock's upper rim and closes the gap between Core and Dock. The Core alone has no light. A 1 W speaker and an I2S amplifier are there for speech and melodies. [Light line](docs/design-spec.md#light-line) · [Speaker](docs/design-spec.md#speaker)
+- On the Core TP501 is the PHY_3V3 output of U17. TP502, 2.20 mm beside it, is ground. R708 is 31.6 kΩ and R709 3.92 kΩ, both 0.1 % and 25 ppm/K. Use Vishay TNPW04023K92BEED / C4000048 for R709.
+- For the [prototype's fabrication kit](reports/rev-e/CAM.md) run `python3 tools/reve_package.py` after the verification and the mechanical outputs. `out/fab/maratus-rev-e8.zip` holds three separate sets of Gerbers, assembly files, schematic PDF, STEP and print files. The Core's Gerber contains the top stencil without the openings of the three parts that stay empty. For an order use only the board archives under `out/fab/rev-e8/`.
+- [Tests](reports/rev-e/README.md) · [Check of the fabrication output](reports/rev-e/revision.txt) · [Test of wrong orientation](reports/rev-e/keying.txt) · [Difference from E5](reports/rev-e/delta.txt)
 
-## Beş takımlık ilk sipariş
+## First order of five sets
 
-[Üretim ve kabul kontrolü](reports/rev-e/pilot-5.md) • [Gerber bağlantı doğrulaması](reports/rev-e/cam-5.txt) • [Üretici talimatı](reports/rev-e/FABRICATION.md)
+[Fabrication and acceptance check](reports/rev-e/pilot-5.md) • [Connectivity of the Gerbers](reports/rev-e/cam-5.txt) • [Instructions for the factory](reports/rev-e/FABRICATION.md)
 
-Sipariş paketi üzerinden `tools/reve_cam.py` yeni IPC-D-356A dosyaları üretir. Kontroller geçerse `out/fab/maratus-rev-e8-5sets.zip` oluşturulur. Core ve Dock levhası için yalnız üreticiye gereken dosyalar, elektrik testi listeleri ve pin yönleri bulunur. Gerber arşivlerini ayrı ayrı yükleyin. Her karttan beş bitmiş adet isteyin.
+`tools/reve_cam.py` makes new IPC-D-356A files from the order kit. If the checks pass, it writes `out/fab/maratus-rev-e8-5sets.zip`, which holds only the files the factory needs for the Core and the Dock's panel, the lists for the electrical test and the pin orientations. Upload the Gerber archives one by one. Ask for five finished pieces of each board.
 
-## Baskı öncesi karar
+## To decide before the order
 
-[Denetim ve ham sonuçlar](reports/rev-e/README.md) • [İlk enerji ve kabul planı](docs/rev-e-bringup.md) • [Tedarik kaydı](reports/rev-e/sourcing.csv)
+[Review and raw results](reports/rev-e/README.md) • [First power-up and acceptance plan](docs/rev-e-bringup.md) • [Sourcing record](reports/rev-e/sourcing.csv)
 
-| Konu | Kalan iş |
+| Subject | What is left |
 |---|---|
-| Besleme ve reset | U17, Ethernet PHY'sini ve P4 IO4/6'yı besler. Ana 3V3 ve PHY_3V3'ü ayrı ayrı yük ucunda izleyin. 2,93 V gözetmen 3,0 V ESP alt sınırını korumayı garanti etmez. |
-| Dock beslemesi | Hesapta tam ışık, tam ses ve ışık çizgisi birlikte sınırların altında kalıyor, 5V_SYS en az 4,36 V. İki dönüştürücünün açılışı, ısısı ve yük adımları ile farklı PD adaptörleri ölçülecek. [Güç](hardware/firmware-reference/revd_dock.h) ve [ısı](hardware/firmware-reference/revd_thermal.h) örnekleri uygulamaya alınmalı. |
-| Işık çizgisi | Toplam ortalama akım 1 A: tek renk ve gökkuşağı tam parlak, beyaz ısı yüzünden sabit olarak yaklaşık yarım. 5 W ısı üretir, kabuk ASA basılmalı, PLA yumuşar. Çok sıcak odada ışık kapanır ve ekran kısılır, [ikisi de kendiliğinden geri gelir](docs/design-spec.md#sıcaklık-ve-güç-yönetimi). Temas kartındaki sensör 78–84 °C'ta ışığı yazılımsız keser. Bunlar hesaptır. Darbeli akım, sıcaklık, halkanın eşit aydınlanması ve şeridin Wi-Fi'a etkisi ölçülecek. |
-| Hoparlör | Core kendi USB-C'sinden zayıf kaynakla beslenirken yazılım sesi −6 dB ile sınırlamalı. Fırın lehimi, hava odasının sızdırmazlığı, ses kalitesi ve mıknatısların etkisi denenecek. |
-| Dock mekaniği | 24 pinin takma kuvveti, LAN tıpasının sıkılığı, USB-C fişinin boyu ve plakanın yaylı kolları ölçülmedi. Hiçbir parça basılmadı. |
-| Sinyal ve yerleşim | Altı P4 güç çıkışındaki kısa dar kesimler, RMII yüksek seviyesi, HP yüksek frekans empedansı ve üretim yığını incelenecek. |
-| Panel ve kasa | J2.1 → panel 20 eşleşmesi çizimlerde tutarlı. Geniş FPC altında nominal 0,37 mm var. Gerçek panelle kontrol edin. |
-| İmalat | Core 233 ve taban 55 via merkezi SMD pedi içinde. Dolgu, kapama, 0,20 mm pedler, 0201, maske ve arka yüz dizgisi için üretici onayı gerekiyor. |
-| Tedarik | P4NRW32X, R111/R113, R120 ve temas kartındaki U3 için dört kodun [katalog kaydında](reports/rev-e/sourcing.csv) stok görülmedi. Uyumlu revizyon ve miktarı teyit edin. |
+| Supply and reset | U17 feeds the Ethernet PHY and the P4's IO4/6. Watch the main 3V3 and PHY_3V3 separately, each at its load. The 2.93 V supervisor does not guarantee that the ESP's lower limit of 3.0 V is kept. |
+| Dock supply | In the calculation full light, full sound and the light line together stay below the limits, with 5V_SYS at 4.36 V or more. The start-up, heat and load steps of the two converters and different PD chargers are to be measured. The examples for [power](hardware/firmware-reference/revd_dock.h) and [heat](hardware/firmware-reference/revd_thermal.h) have to go into the application. |
+| Light line | Total average current 1 A: one colour and the rainbow at full brightness, white fixed at about half because of its heat. It makes 5 W of heat; the shell has to be printed in ASA, PLA softens. In a very hot room the light goes off and the screen dims, and [both come back by themselves](docs/design-spec.md#temperature-and-power-management). The sensor on the contact board cuts the light at 78–84 °C without software. These are calculations. Pulsed current, temperature, the even light of the ring and the strip's effect on Wi-Fi are to be measured. |
+| Speaker | When the Core runs from a weak source on its own USB-C, the firmware has to limit the sound to −6 dB. Reflow soldering, the tightness of the air chamber, the quality of the sound and the effect of the magnets are to be tried. |
+| Dock mechanics | The force to plug 24 pins, the fit of the LAN plug, the length of the USB-C plug and the plate's spring arms are not measured. No part has been printed. |
+| Signals and layout | The short narrow sections at six power exits of the P4, RMII's high level, the high-frequency impedance of HP and the fabrication stack-up are to be examined. |
+| Panel and body | The match J2.1 → panel 20 agrees in the drawings. Under the wide FPC there are 0.37 mm nominal. Check it with a real panel. |
+| Fabrication | 233 via centres on the Core and 4 on the base board lie in SMD pads. The factory has to approve filling, capping, 0.20 mm pads, 0201, solder mask and the assembly of the back. |
+| Sourcing | The [catalogue record](reports/rev-e/sourcing.csv) shows no stock for four codes: P4NRW32X, R111/R113, R120 and U3 on the contact board. Confirm a compatible revision and the quantity. |
 
-### Yerleşim ve kalan istisna
+### Layout and the exception that is left
 
-[Yerleşim denetiminde](reports/rev-e/layout.txt) 191 kontrol geçti. Bir proje istisnası açık kaldı. Hata ve uyarı yok, 76 bilgi satırı var. KiCad DRC için bu bağlantıya muafiyet tanımlanmadı. [Altı kısa besleme çıkışı](docs/layout-brief.md) için üretici incelemesi gerekiyor.
+In the [layout check](reports/rev-e/layout.txt) 191 checks passed. One project exception stays open. There are no errors and no warnings, and 76 lines of information. No waiver for this connection is defined in the KiCad DRC. The factory has to review [six short supply exits](docs/layout-brief.md).
 
-| Kural | Konum | Sonuç |
+| Rule | Place | Result |
 |---|---|---|
-| V5 | U1.75 VDD_LDO | **Kapandı.** C247, C226 ve C248 için pedler arası bakır sırasıyla 0,55 / 2,47 / 2,89 mm. Üçü de doğrudan F.Cu üzerinden bağlı |
-| V8 | U1.71 → 30 VDD_FLASH | **Açık.** Merkezler arası düz mesafe 10,65 mm. 10 mm proje hedefi korunuyor. Yeni yol 11,32 mm. Ortak iki via arasında B.Cu ve In2.Cu paralel. [DC modeli](reports/rev-e/flash.txt) ve [numune planı](docs/rev-e-bringup.md) |
+| V5 | U1.75 VDD_LDO | **Closed.** Copper from pad to pad is 0.55 / 2.47 / 2.89 mm for C247, C226 and C248. All three are connected directly on F.Cu |
+| V8 | U1.71 → 30 VDD_FLASH | **Open.** The straight distance between the centres is 10.65 mm. The project target of 10 mm stays. The new path is 11.32 mm. B.Cu and In2.Cu run in parallel between two shared vias. [DC model](reports/rev-e/flash.txt) and [prototype plan](docs/rev-e-bringup.md) |
 
-## Yeniden üretme
+## Rebuilding
 
-KiCad 10, standart kütüphaneler, sistem Python'unda pcbnew ve NumPy gerekir. Analiz için C11 derleyicisi, ngspice, SciPy, build123d ve openEMS/CSXCAD kullanılır. [Alan çözümleyicisinin](tools/check_em.py) ortamını ayrıca hazırlayın. `SCIENCE_PYTHON` verilmezse araçlar SciPy ve CAD için önce `out/tools/cadenv/bin/python`, sonra `python3` arar. Alan çözümü için `out/tools/openems/venv/bin/python`, dönüştürücü grafikleri için Matplotlib içeren `PLOT_PYTHON` veya `out/tools/emenv/bin/python` kullanılır. Bakır ve ısı betikleri `out/tools/cadenv/bin/python` içinde SciPy ile Pillow gerektirir. Model ve malzeme dosyaları ilk çalıştırmada internet gerektirebilir.
+It needs KiCad 10, its standard libraries, and pcbnew and NumPy in the system's Python. The analysis uses a C11 compiler, ngspice, SciPy, build123d and openEMS/CSXCAD. Prepare the environment of the [field solver](tools/check_em.py) separately. Without `SCIENCE_PYTHON` the tools look for SciPy and CAD first in `out/tools/cadenv/bin/python`, then in `python3`. The field solution uses `out/tools/openems/venv/bin/python`, the converter's plots use a `PLOT_PYTHON` with Matplotlib or `out/tools/emenv/bin/python`. The copper and heat scripts need SciPy and Pillow in `out/tools/cadenv/bin/python`. Model and material files may need the internet on the first run.
 
 ```sh
 git submodule update --init --recursive
@@ -70,11 +70,11 @@ tools/test_revd_rebuild.sh
 tools/check_all.sh all
 ```
 
-İlk kontrol ERC, DRC, şema–PCB, pin, kablo, dizgi, imalat geometrisi ve yerleşim içindir. [Temiz üretim testi](reports/rev-e/rebuild.txt) Git kapsamındaki kaynaklardan yeni bir klasörde şemaları, kartları ve yerel kütüphaneyi kurup dosyaları karşılaştırır. Tam çalışma ayrıca bakır, ısı, PDN, geçiş, dönüştürücü, empedans, alan, örnek yazılım ve mekanik kontrollerini yürütür. Makineye göre birkaç saat sürebilir. Raporlar `reports/rev-e`, üretim önizlemeleri `out/fab/rev-e` altındadır. Bir komutun sıfırla bitmesi açık riskleri kapatmaz. [Manuel montaj dosyasını](reports/rev-e/manual.csv) da izleyin. Gerilim, açılış sırası ve zamanlama için [ölçüm komutları](docs/rev-e-bringup.md) ayrı çalışır.
+The first check covers ERC, DRC, schematic against PCB, pins, cable, assembly, fabrication geometry and layout. The [clean build test](reports/rev-e/rebuild.txt) builds the schematics, the boards and the local library in a new folder from the sources in Git and compares the files. The full run adds copper, heat, PDN, transients, converters, impedance, fields, the example firmware and the mechanics. Depending on the machine it can take several hours. The reports are in `reports/rev-e`, the fabrication previews in `out/fab/rev-e`. A command that ends with zero does not close the open risks. Also follow the [file of manual assembly](reports/rev-e/manual.csv). The [measurement commands](docs/rev-e-bringup.md) for voltages, start-up order and timing run separately.
 
-### Kaynak dosyaları değiştirme
+### Changing the sources
 
-Şemayı `tools/sheets`, pin haritaları ve `tools/maratus_lib.py` üzerinden değiştirin. [Yerleşim kaynakları](tools/layout) kart sınırlarını, bölgeleri, konumları ve açıkça tarif edilmiş yolları içerir. `.kicad_pcb` üzerindeki tek başına elle değişiklikler yeniden üretimde kaybolur. Yeni bağlantıya yol çizmek gerekir. Aşağıdaki sıra şemaları, sonra üç PCB'yi yeniden yazar.
+Change the schematic through `tools/sheets`, the pin maps and `tools/maratus_lib.py`. The [layout sources](tools/layout) hold the board outlines, zones, positions and explicitly described tracks. Changes made by hand in a `.kicad_pcb` alone are lost at the next build. A new connection needs its track drawn. The following order rewrites the schematics, then the three PCBs.
 
 ```sh
 python3 tools/dock_sch.py
@@ -84,9 +84,9 @@ python3 tools/dock_pcb.py finish
 tools/check_all.sh digital
 ```
 
-`place` bakırsız yerleşim önizlemesini `out/pcb` altına yazar. `route` ve `finish` kayıtlı yolları yeniden kurar, kartı değiştirmeden önce DRC ve şema karşılaştırması yapar. `fab` ayrıca üç kartın kontrolünü ve önizleme dışa aktarımını çağırır. Dizgi listesi oluşturulduktan sonra `tools/revd_step.sh` STEP dosyalarını, altı baskı parçasını, ters takma testini ve mekanik raporu yeniler. Tasarım değişince [beklenen pin işlevlerini](hardware/inputs/rev-d-pin-functions.csv) üretici belgeleriyle tekrar karşılaştırın.
+`place` writes a placement preview without copper into `out/pcb`. `route` and `finish` rebuild the recorded tracks, and run DRC and the comparison with the schematic before they replace the board. `fab` also calls the check of the three boards and the export of the previews. Once the assembly list exists, `tools/revd_step.sh` renews the STEP files, the six printed parts, the test of wrong orientation and the mechanical report. When the design changes, compare the [expected pin functions](hardware/inputs/rev-d-pin-functions.csv) with the makers' documents again.
 
-`reports/rev-b`, `reports/rev-c` ve `reports/rev-d` geçmiş sürümlere aittir. İlgili uygulama depoları erenmeren/maratus-firmware ve erenmeren/maratus-admin. Bu depo güç ve sıcaklık yönetimi için bağımsız C örnekleri içerir. Uygulama yazılımı ayrı depodadır.
+`reports/rev-b`, `reports/rev-c` and `reports/rev-d` belong to earlier versions. The application repositories are erenmeren/maratus-firmware and erenmeren/maratus-admin. This repository holds independent C examples for power and temperature management. The application firmware is in a separate repository.
 
 ## Licence
 

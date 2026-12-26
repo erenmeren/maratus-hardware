@@ -2,7 +2,6 @@
 
 One page that shows the Core and the Dock at work: the device in 3D with a live screen, messages to QR codes, the two ways of the Wi-Fi set-up, every
 power source, load and fault, heat over time with the hot-room rule, the boards with their heat and copper maps, and waveforms.
-Its labels are Turkish.
 
 Open `site/index.html` in a browser. It is one file and needs no network.
 

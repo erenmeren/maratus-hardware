@@ -1,51 +1,51 @@
-# Maratus • Beş takımın üretim kontrolü
+# Maratus • Fabrication check for five sets
 
-**Üreticiye teklif ve CAM incelemesi için verilecek dosya** `out/fab/maratus-rev-e8-5sets.zip`. Beş Core ve beş Dock levhası (her levhada bir taban ve bir temas kartı): Core E5, taban ve temas kartı E8. [İmalat talimatı](FABRICATION.md) ve [Türkçe notlar](CAM.md) bu siparişe göre hazırlandı. Üreticiden teyit alınmadan üretime geçilmemeli.
+**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e8-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E8. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
 
-## 1. Siparişin içeriği
+## 1. What the order holds
 
-| Tekil kart | Son adet | Her kartta SMT | Toplam SMT | Sonraki işlem |
+| Single board | Final quantity | SMT per board | SMT in total | Work that follows |
 |---|---:|---|---:|---|
-| Core | 5 | 232 ön | 1.160 | Arka D703, SW701 ve P1 soketi |
-| Dock levhası (taban ve temas kartı) | 5 | 53 üst | 265 | Köprülerden ayırın, kenarı eğeleyin; J2, J3, J1K, P1K elle |
+| Core | 5 | 232 front | 1,160 | Back: D703, SW701 and the socket P1 |
+| Dock panel (base board and contact board) | 5 | 53 top | 265 | Separate at the tabs, file the edge; J2, J3, J1K, P1K by hand |
 
-- Arşivi açın. Her iş için yalnız o işin Gerber ZIP dosyası kullanılır. İki dizgi işinde BOM ve CPL bir Core ve bir levha içindir. Birim listelerini tekrar beşle çarpmayın. [JLCPCB](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq) taşıma kenarlarıyla asgari işleme boyutuna ulaşabiliyor. Levha için 82,6 × 71,7 mm bitmiş ölçüyü ve toplam beş adedi yazılı teyit edin.
-- İş başına `.d356` dosyasını üreticiye elektriksel karşılaştırma için verin. Test sonucu 10/10 (beş Core, beş levha) isteniyor. `pin-reference.csv` tablosundaki 44 işaretin koordinatları yukarıdan bakışla ve CPL ile aynı eksendedir. Arka yüzden görüntülendiğinde işaretleri yalnız bir kez aynalayın. USB-C için A1, diğer satırlarda 1 numaralı ped işaretlenir. Her diyotta pin 1 katot olmayabilir. Özellikle U7 ve Q3 yönlerini paket çizimiyle karşılaştırın.
-- Core'da U1 için 5 adet ESP32-P4NRW32X, R111/R113 için toplam 10 adet ERA-2VEB2262X ve R120 için 5 adet TNPW040210K1BYTD, temas kartında U3 için 5 adet TPS3700DSER gerekir. [Katalog kaydı](sourcing.csv) bunları stok dışı gösteriyor. R709 için 5 adet TNPW04023K92BEED kullanılır. Adetler fire ve besleyici payını içermez. Üretici revizyonu, makara etiketi ve alternatifleri önceden onaylanmalı.
-- [Elle takılan malzemeler](manual.csv) beş takımda 5 soket (KH-2.54FH-2X12P-H5.0), 5 başlık (PZ254V-12-24P), 10 PH başlık, 5 RJ45, 5 hazır kablo ve küçük parçalar gerektirir. Kablo sırası için [ilk enerji planını](../../docs/rev-e-bringup.md) uygulayın.
+- Open the archive. Each job uses only its own Gerber ZIP file. In the two assembly jobs BOM and CPL are for one Core and one panel. Do not multiply the unit lists by five again. [JLCPCB](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq) can reach its minimum processing size with process rails. Have the finished size of the panel, 82.6 × 71.7 mm, and the total of five pieces confirmed in writing.
+- Give the factory the `.d356` file of each job for the electrical comparison. The wanted test result is 10/10 (five Cores, five panels). The coordinates of the 44 marks in the table `pin-reference.csv` are seen from above and in the CPL's axes. When you look at the back, mirror the marks once only. For USB-C A1 is marked, in the other rows pad number 1. Pin 1 is not the cathode on every diode. Compare above all the orientation of U7 and Q3 with the package drawing.
+- The Core needs 5 ESP32-P4NRW32X for U1, 10 ERA-2VEB2262X in total for R111/R113 and 5 TNPW040210K1BYTD for R120; the contact board needs 5 TPS3700DSER for U3. The [catalogue record](sourcing.csv) shows them out of stock. R709 takes 5 TNPW04023K92BEED. The quantities do not include losses and feeder leader. The maker's revision, the reel label and alternatives have to be approved in advance.
+- The [parts fitted by hand](manual.csv) for five sets are 5 sockets (KH-2.54FH-2X12P-H5.0), 5 headers (PZ254V-12-24P), 10 PH headers, 5 RJ45, 5 ready-made cables and small parts. For the order of the cable follow the [first power-up plan](../../docs/rev-e-bringup.md).
 
-## 2. Üretim öncesi karar
+## 2. To decide before fabrication
 
-- [ ] Üretici yığını, empedans kuponu, dolgu ve bakır kapama, 0,20 mm pedler, 0201, panel çizimi ve taşıyıcıdan ayırmayı onayladı. Altı kısa P4 güç çıkışı ve [V8 için 11,32 mm yol](layout.txt) ayrıca incelendi. 10 mm proje hedefi aşılıyor.
-- [ ] Dizgi önizlemesi ve yön kontrol edildi. Core R314, R315 ve R508 boş. Şablon 842 ön açıklık içeriyor. Dock levhasında yalnız üst yüz seçildi. Gerçek tedarik planı teyit edildi.
-- [ ] Üretici ilk kartı ayırabiliyorsa kalan dördünden önce AOI, röntgen ve mümkünse işlev testi yapıldı. Bu seçenek yoksa beş kartın aynı tasarım veya dizgi hatasını paylaşabileceği kabul edildi.
+- [ ] The factory has approved the stack-up, the impedance coupon, filling and copper capping, 0.20 mm pads, 0201, the panel drawing and the separation from the carrier. The six short P4 power exits and the [11.32 mm path for V8](layout.txt) have been reviewed separately. The project target of 10 mm is exceeded.
+- [ ] The assembly preview and the orientation have been checked. R314, R315 and R508 on the Core are empty. The stencil has 842 openings on the front. On the Dock panel only the top side is selected. The real sourcing plan is confirmed.
+- [ ] If the factory can separate the first board, AOI, X-ray and, if possible, a functional test were done before the other four. If this option does not exist, it is accepted that all five boards may share the same design or assembly fault.
 
-## 3. Teslimde her takım için ayrı kayıt
+## 3. A separate record for every set at delivery
 
-Hiçbir fiziksel test henüz tamamlanmadı. Her sütuna ölçüm dosyasını ve sonucu kaydedin. Herhangi bir anormallikte aynı aşamayı diğer kartlara uygulamadan önce nedenini bulun.
+No physical test has been completed yet. Record the measurement file and the result in every column. If anything is abnormal, find its cause before you do the same step on the other boards.
 
-| Kontrol | 01 | 02 | 03 | 04 | 05 |
+| Check | 01 | 02 | 03 | 04 | 05 |
 |---|---|---|---|---|---|
-| Seri no, PCB elektrik testi, U1/U2 işaretleri ve AOI | | | | | |
-| Enerjisiz polarite, kısa devre, J3–J1, ters takma | | | | | |
-| Akım sınırlı ilk açılış, U17 ve P4 güç sırası | | | | | |
-| P4 ve C5 yükleme, SDIO, Wi-Fi, reset | | | | | |
-| USB iki yön, Dock takılıyken kablo çıkarma ve geri akım | | | | | |
-| 9 V PD adaptörde tam yük, 5 V kaynakta kapalı kalma, VBUS_9V/5V_DOCK/5V_LED tepesi | | | | | |
-| 24 pinin takma kuvveti, kilit vidası, kablo bağı, tıpalar | | | | | |
-| Işık çizgisi, temas kartı J2 uç sırası, 5 V, veri, kısa devre, akım sınırı, 2 saat sonra sıcaklık | | | | | |
-| Hoparlör lehimi, ses seviyesi ve akımı, hava odası | | | | | |
-| Ethernet, RMII, ekran, VDD_FLASH ve ısıl yük | | | | | |
+| Serial number, electrical test of the PCB, markings of U1/U2 and AOI | | | | | |
+| Without power: polarity, short circuits, J3–J1, wrong orientation | | | | | |
+| First start with a current limit, order of U17's and the P4's supplies | | | | | |
+| Programming of P4 and C5, SDIO, Wi-Fi, reset | | | | | |
+| USB in both orientations, unplugging the cable while in the Dock, and reverse current | | | | | |
+| Full load on a 9 V PD charger, staying off on a 5 V source, peaks of VBUS_9V/5V_DOCK/5V_LED | | | | | |
+| Force to plug 24 pins, lock screw, cable tie, plugs | | | | | |
+| Light line: pin order of the contact board's J2, 5 V, data, short circuit, current limit, temperature after 2 hours | | | | | |
+| Speaker: soldering, sound level and current, air chamber | | | | | |
+| Ethernet, RMII, display, VDD_FLASH and thermal load | | | | | |
 
-## 4. Gerber doğrulaması
+## 4. Verification of the Gerbers
 
-[Ham kontrol sonucu](cam-5.txt) • [Kod](../../tools/reve_cam.py) • [Şema ve kart özetleri](boards.sha256)
+[Raw result of the check](cam-5.txt) • [Code](../../tools/reve_cam.py) • [Hashes of schematics and boards](boards.sha256)
 
-Bağlantılar gerçek Gerber poligonlarından yeniden oluşturuldu. Delikler bakırdan çıkarıldı. Yalnız metalize deliklerin kenarına değen bakır katmanlar elektriksel olarak birleştirildi. Elde edilen bağlantı grupları KiCad IPC-D-356A koordinatları ve şema pinleriyle karşılaştırıldı. Testte bir açık ve bir kısa devre senaryosu yalnız IPC kopyalarına uygulandı.
+The connections were rebuilt from the real Gerber polygons. The holes were taken out of the copper. Copper layers were joined electrically only where they touch the rim of a plated hole. The resulting groups of connections were compared with KiCad's IPC-D-356A coordinates and the schematic's pins. In the test one open circuit and one short circuit were applied to copies of the IPC files only.
 
-Bu kontrol nominal çizim geometrisini değerlendirir. Gerçek kaplama, üretim toleransları, dizgi makinesinin yön tanımları ve ürünün yük altındaki davranışı üretici ve numune doğrulaması gerektirir. Pasta örtüşmesi lehim hacmi veya baskı kalitesi ölçümü değildir. [Ölçüm sırası ve sınırlar](../../docs/rev-e-bringup.md) geçerlidir.
+This check judges the nominal geometry of the drawing. The real plating, the fabrication tolerances, the assembly machine's definitions of orientation and the product's behaviour under load need verification by the factory and on the prototype. The overlap of the paste is not a measurement of solder volume or print quality. The [order of measurements and the limits](../../docs/rev-e-bringup.md) apply.
 
-KiCad 10 ile tam paket üretildikten sonra isteğe bağlı bağımsız kontrolü çalıştırın. Dosyalar yerel `out/fab` dizinine yazılır.
+After the full kit has been made with KiCad 10, run the optional independent check. The files are written into the local folder `out/fab`.
 
 ```sh
 uv run --no-project --with gerbonara==1.6.3 --with shapely==2.2.0 python tools/reve_cam.py
