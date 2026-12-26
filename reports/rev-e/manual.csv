@@ -3,7 +3,7 @@ core,D703,back,"PESD5V0S1BA,115",C19224,1,Omitted from automated assembly
 core,P1,back,KH-2.54FH-2X12P-H5.0,,1,"24-way socket on the back, level with the rear face: see docs/rear-socket.md"
 core,SW701,back,KMR231GLFS,C99271,1,Omitted from automated assembly
 dock-base,J2,front,7499010121A,,1,Omitted from automated assembly
-dock-base,J3,front,B8B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
-dock-contact,J1,back,B8B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
+dock-base,J3,front,B10B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
+dock-contact,J1,back,B10B-PH-K-S(LF)(SN),,1,Omitted from automated assembly
 dock-contact,P1,front,PZ254V-12-24P,,1,Omitted from automated assembly
-cable,J3 to J1,cable,"JST PH 8-way, straight through (pin 1 to pin 1), about 100 mm, AWG 24",,1,"Ready-made, a housing at both ends. Check pin 1 to pin 1 with a meter before the first power-up."
+cable,J3 to J1,cable,"JST PH 10-way, straight through (pin 1 to pin 1), about 100 mm, AWG 24",,1,"Ready-made, a housing at both ends. Check pin 1 to pin 1 with a meter before the first power-up."

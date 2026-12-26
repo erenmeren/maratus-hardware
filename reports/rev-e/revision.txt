@@ -1,10 +1,10 @@
 PASS Core separate stencil 232 parts, 842 flashes, only six DNP apertures omitted.
-PASS dock-base back paste Gerber references match 14 placements.
-PASS dock-base front paste Gerber references match 24 placements.
-PASS dock-contact back paste Gerber references match 8 placements.
+PASS dock-base back paste Gerber references match 0 placements.
+PASS dock-base front paste Gerber references match 35 placements.
+PASS dock-contact back paste Gerber references match 18 placements.
 PASS dock-contact front paste Gerber references match 0 placements.
-PASS E5 identifiers in all three Gerber sets, M2 holes of the contact board.
-PASS R708, R709, R103, L401 and the light line J2 and U1 on the contact board: fitted MPNs and codes.
+PASS revision identifiers in all three Gerber sets, M2 holes of the contact board.
+PASS R708, R709, R103, L401 and J2, U1, U3, TH101 of the light line on the contact board: fitted MPNs and codes.
 PASS J1, D701, U15 comparator B, U14 active-low OE, USB D+/D- and P4 IO4 supply.
 PASS U15 |dT| 0 K, attach 3.58139..3.66773 V, detach 3.49999..3.63142 V.
 PASS U15 |dT| 65 K, attach 3.57106..3.67835 V, detach 3.48989..3.64194 V.
@@ -18,8 +18,8 @@ PASS negative cases: 3010 and 3400 ohms rejected on both USB windows, 4990 on D7
 Static sensitivity only. 0.1%, 25 ppm/K, ±15 nA. Check actual current permission, rail dynamics,
 USB enumeration, reverse current and Type-C state transitions with a prototype.
 PASS U17.5 to TP501 2.480 mm, TP501 to GND TP502 2.200 mm.
-PASS shield to other copper F.Cu 0.940000 mm. Project minimum 0.500 mm.
+PASS shield to other copper F.Cu 0.500500 mm. Project minimum 0.500 mm.
 PASS shield to other copper In1.Cu 0.500499 mm. Project minimum 0.500 mm.
-PASS shield to other copper In2.Cu 0.500498 mm. Project minimum 0.500 mm.
-PASS shield to other copper B.Cu 0.550000 mm. Project minimum 0.500 mm.
+PASS shield to other copper In2.Cu 0.500499 mm. Project minimum 0.500 mm.
+PASS shield to other copper B.Cu 0.500500 mm. Project minimum 0.500 mm.
 No voltage withstand, IEC ESD or insulation qualification inferred.

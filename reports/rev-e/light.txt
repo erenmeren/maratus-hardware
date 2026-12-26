@@ -1,0 +1,13 @@
+50 LEDs, 12 mA per colour. Supply for all LEDs together 1.00 A on average, limit 1.02 to 1.21 A.
+look                      A     W    W/m   strip above the room, K (film 12 / 8 W/m2K), with the aluminium tape
+one colour, full        0.60   3.1    9.1     40 /  50        23 /  30
+rainbow, full           0.90   4.6   13.7     60 /  75        34 /  45
+white, 1.00 A (56 %)    1.00   5.1   15.2     67 /  84        38 /  50
+0.5 A                   0.50   2.5    7.6     34 /  42        19 /  25
+0.3 A                   0.30   1.5    4.6     20 /  25        11 /  15
+LEDs pulse. If all pulse together, C104 delivers what the switch does not (white at 1.00 A on average, 1.80 A in the pulse):
+  4000 Hz: C104 falls by 0.30 V
+  2000 Hz: C104 falls by 0.59 V
+  400 Hz: C104 falls by 2.88 V
+Lowest voltage at J2 at 1.00 A 4.71 V (switch 135 mOhm, tps2553.pdf; wires and contacts assumed 35 mOhm each way).
+No statement on the bought strip: its current, its pulse rate, its limit in degrees and the shell are to be measured.

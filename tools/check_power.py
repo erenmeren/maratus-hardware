@@ -49,7 +49,7 @@ CASES = [
      "U19 at -6 dB: the firmware's limit while a device on the rear socket draws from V_ACC"),
     ("5V_SYS", ["U6"], {"U13": 0.91, "U17": 0.080, "U19": 0.50},
      "V_ACC off, U19's peak at full level into 6.8 ohm (efficiency 0.88 assumed)"),
-    ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit; the Dock's light line hangs on it"),
+    ("V_ACC", ["U9"], {"P1": 0.638}, f"{SPEC}: the TPS2553's highest limit; a device on the rear socket; the Dock's light line has its own supply"),
     ("3V3", ["L101"], {"U2": 0.403, "L401": 0.31, "J2": 0.030, "U11": 0.005, "U4": 0.43, "U1": 0.050, "P1": 0.3},
      f"{SPEC}: C5 transmit, backlight boost worst case, panel logic (IDD typical), ASSUMED 5 mA of IOVCC; "
      "ASSUMED: HP input 430 mA, flash and other 50 mA lumped at U1"),

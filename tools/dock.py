@@ -19,7 +19,7 @@ BIG = 400.0
 PLUG_THT = 8.0                               # mated height of a PH plug on its THT header (jst_ePH.pdf p.1)
 MAG_POCKET = 2 * m.MAGNET_T + 0.1            # a stack of two discs, 0.1 mm under the Dock's front face
 BASE = dict(t=1.6)                           # the base board
-SHELF_H = 3.5                                # the tray under it: the jack's pins are 3.05 mm long (wurth_7499010121A.pdf p.1)
+SHELF_H = 3.5                                # its height over the plate: the jack's pins are 3.05 mm long (wurth_7499010121A.pdf p.1)
 
 
 def box(u0, v0, w0, u1, v1, w1):

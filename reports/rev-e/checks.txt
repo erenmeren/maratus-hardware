@@ -27,23 +27,23 @@ core SDIO_D2+SDIO_D2_C5 total track mm incl branches 36.4139
 core SDIO_D3+SDIO_D3_C5 total track mm incl branches 37.696
 dock-base erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
 dock-base drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
-dock-base placement and track/via records 40 375
-dock-base 4 1.6 layers/mm, schematic pins = PCB pins: 147 pin functions: 91 isolated NC: 22
-dock-base 90 vias, 55 centres in SMD lands
+dock-base placement and track/via records 37 216
+dock-base 4 1.6 layers/mm, schematic pins = PCB pins: 132 pin functions: 74 isolated NC: 20
+dock-base 71 vias, 4 centres in SMD lands
 dock-base ETH_TX_ copper mm P/N 23.9415 23.9414
 dock-base ETH_RX_ copper mm P/N 25.1104 25.1104
 dock-contact erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter
 dock-contact drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
-dock-contact placement and track/via records 10 94
-dock-contact 2 1.6 layers/mm, schematic pins = PCB pins: 54 pin functions: 42 isolated NC: 10
-dock-contact 17 vias, 0 centres in SMD lands
+dock-contact placement and track/via records 20 178
+dock-contact 2 1.6 layers/mm, schematic pins = PCB pins: 84 pin functions: 56 isolated NC: 11
+dock-contact 36 vias, 0 centres in SMD lands
 dock-contact ETH_TX_ copper mm P/N 13.6052 12.7078
 dock-contact ETH_RX_ copper mm P/N 9.3632 9.0223
 Shared RMII supply verified at P4 IO4/6, IP101GRI VDDIO/AVDD and strap resistors
-Harness 8/8, header pins over the Core socket 24/24, J2 stencil 20/20, critical passives checked
+Harness 10/10, header pins over the Core socket 24/24, J2 stencil 20/20, critical passives checked
 core 8 Gerber copper layers, BOM=CPL {'SMT': 232, 'manual': 3, 'DNP': 3}
-Dock base both sides, including 14 back placements. Coordinates and angles match KiCad.
-dock-base 4 Gerber copper layers, BOM=CPL {'SMT': 38, 'manual': 2}
-Contact board: eight placements, all on the back.
-dock-contact 2 Gerber copper layers, BOM=CPL {'SMT': 8, 'manual': 2}
+Dock base: all placements on the front. Coordinates and angles match KiCad.
+dock-base 4 Gerber copper layers, BOM=CPL {'SMT': 35, 'manual': 2}
+Contact board: eighteen placements, all on the back.
+dock-contact 2 Gerber copper layers, BOM=CPL {'SMT': 18, 'manual': 2}
 Digital checks complete. No electrical or manufacturing sign-off.

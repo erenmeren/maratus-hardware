@@ -14,40 +14,6 @@ import uuid
 OUT = pathlib.Path(__file__).resolve().parent.parent / "hardware" / "lib" / "maratus" / "maratus.kicad_sym"
 
 SYMBOLS = {
-    "SN74LVC1G02DBV": dict(
-        description="Single two-input NOR, DBV",
-        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
-        source="TI SN74LVC1G02 DBV pin functions",
-        left=[("1", "A", "input"), ("2", "B", "input")],
-        right=[("4", "Y", "output")], top=[("5", "VCC", "power_in")], bottom=[("3", "GND", "power_in")],
-    ),
-    "TPS259531": dict(
-        description="5.7 V clamp eFuse with active-high enable and auto retry",
-        footprint="maratus:TI_DSG0008A", datasheet="https://www.ti.com/lit/ds/symlink/tps2595.pdf",
-        source="TI SLVSE57C section 6, TPS259531, DSG0008A",
-        left=[("3", "IN", "power_in"), ("4","IN","power_in"), ("2","EN_UVLO","input")],
-        right=[("5","OUT","power_out"), ("6","FLT_N","open_collector"), ("7","ILM","passive"),
-               ("1","dVdt","passive")],
-        bottom=[("8","GND","power_in"), ("9","EP","power_in")],
-    ),
-    "TUSB320LAI": dict(
-        description="Type-C sink in GPIO mode, active-low enable with dead battery Rd",
-        footprint="maratus:TI_RWB0012A", datasheet="https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
-        source="TI SLLSEQ8D pin functions and Table 3, LA version",
-        left=[("12", "VDD", "power_in"), ("1", "CC1", "bidirectional"), ("2", "CC2", "bidirectional"),
-              ("3", "PORT", "input"), ("4", "VBUS_DET", "input"), ("5", "ADDR", "passive"), ("11", "EN_N", "input")],
-        right=[("6", "OUT3", "open_collector"), ("7", "OUT1", "open_collector"),
-               ("8", "OUT2", "open_collector"), ("9", "ID", "open_collector")],
-        bottom=[("10", "GND", "power_in")],
-    ),
-    "TPS70933DBV": dict(
-        description="3.3 V logic supply",
-        footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tps709.pdf",
-        source="TI TPS709 SBVS186H Table 5-1, DBV. Leave EN open per section 7.4",
-        left=[("1", "IN", "power_in"), ("3", "EN", "input")],
-        right=[("5", "OUT", "power_out"), ("4", "NC", "passive")],
-        bottom=[("2", "GND", "power_in")],
-    ),
     "TPS7A2033DBV": dict(
         description="3.3 V PHY supply",
         footprint="Package_TO_SOT_SMD:SOT-23-5", datasheet="https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
@@ -55,6 +21,15 @@ SYMBOLS = {
         left=[("1", "IN", "power_in"), ("3", "EN", "input")],
         right=[("5", "OUT", "power_out"), ("4", "NC", "passive")],
         bottom=[("2", "GND", "power_in")],
+    ),
+    "TPS3700DSE": dict(
+        description="400 mV window comparator with two open drain outputs, 1.5 mm WSON",
+        footprint="Package_SON:WSON-6_1.5x1.5mm_P0.5mm",
+        datasheet="https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+        source="TI TPS3700, Pin Functions, DSE",
+        left=[("2", "VDD", "power_in"), ("4", "INA+", "input"), ("3", "INB-", "input")],
+        right=[("6", "OUTA", "open_collector"), ("1", "OUTB", "open_collector")],
+        bottom=[("5", "GND", "power_in")],
     ),
     "TPS3700DDC": dict(
         description="400 mV window comparator with two open drain outputs",
@@ -239,8 +214,6 @@ def write():
         jack = jack.replace(f"19.8 {side})", f"17.02 {side})")
     (PRETTY / "RJ45_Wuerth_7499010121A_Edge.kicad_mod").write_text(jack)
     (PRETTY / "PinHeader_XFCN_PZ254V-12-24P.kicad_mod").write_text(header())
-    (PRETTY / "TI_DSG0008A.kicad_mod").write_text(ti_dsg())
-    (PRETTY / "TI_RWB0012A.kicad_mod").write_text(ti_rwb())
     (PRETTY / "TI_RSE0008A.kicad_mod").write_text(ti_rse())
     (PRETTY / f"{DQA}.kicad_mod").write_text(uson10_dqa())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
@@ -248,8 +221,7 @@ def write():
     # KiCad's upgrade creates random object IDs for generated drawings and pads.
     # Limit normalisation to our own generated footprints. Imported USB and RJ45
     # parts keep the IDs from their upstream libraries.
-    for name in (CONTACT, FH34, SPEAKER, "PinHeader_XFCN_PZ254V-12-24P", "TI_DSG0008A",
-                 "TI_RWB0012A", "TI_RSE0008A", DQA):
+    for name in (CONTACT, FH34, SPEAKER, "PinHeader_XFCN_PZ254V-12-24P", "TI_RSE0008A", DQA):
         path = PRETTY / f"{name}.kicad_mod"
         text = path.read_text()
         identifiers = re.findall(r'\(uuid "([0-9a-f-]{36})"\)', text)
@@ -388,37 +360,6 @@ def uson10_dqa():
             + '\t(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/USON-10_2.5x1.0mm_P0.5mm.step"\n'
               '\t\t(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n'
             + ")\n")
-
-def ti_dsg():
-    """TI DSG0008A, SLVSE57C package addendum 4218900/E. 87.5% exposed-pad paste."""
-    pads = [(-.95, y) for y in (-.75,-.25,.25,.75)] + [(.95,y) for y in (.75,.25,-.25,-.75)]
-    return _dock_fp("TI_DSG0008A",
-                    '(fp_rect (start -1.45 -1.25) (end 1.45 1.25) (stroke (width .05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
-                    '(fp_rect (start -1 -1) (end 1 1) (stroke (width .08) (type solid)) (fill no) (layer "F.Fab"))\n'
-                    '(fp_line (start -1 -.5) (end -.5 -1) (stroke (width .08) (type solid)) (layer "F.Fab"))\n'
-                    '(fp_line (start -1.15 -1.15) (end -.85 -1.15) (stroke (width .12) (type solid)) (layer "F.SilkS"))\n'
-                    + "".join(f'(pad "{i}" smd roundrect (at {x} {y}) (size .5 .25) '
-                              '(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.2))\n'
-                              for i, (x,y) in enumerate(pads, 1))
-                    + '(pad "9" smd rect (at 0 0) (size .9 1.6) (layers "F.Cu" "F.Mask"))\n'
-                    + "".join(f'(pad "" smd rect (at 0 {y}) (size .9 .7) (layers "F.Paste"))\n'
-                              for y in (-.45,.45)))
-
-
-def ti_rwb():
-    """TI RWB0012A, SLLSEQ8D board layout and stencil, view from above."""
-    pads = [(-.65, -.2, .7, .2), (-.65, .2, .7, .2)]
-    pads.extend((x, .75, .2, .5) for x in (-.6, -.2, .2, .6))
-    pads.extend([(.65, .2, .7, .2), (.65, -.2, .7, .2)])
-    pads.extend((x, -.75, .2, .5) for x in (.6, .2, -.2, -.6))
-    return _dock_fp("TI_RWB0012A",
-                    '(fp_rect (start -1.25 -1.25) (end 1.25 1.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
-                    '(fp_rect (start -.8 -.8) (end .8 .8) (stroke (width .08) (type solid)) (fill no) (layer "F.Fab"))\n'
-                    '(fp_line (start -.8 -.3) (end -.3 -.8) (stroke (width .08) (type solid)) (layer "F.Fab"))\n'
-                    + "".join(f'(pad "{i}" smd roundrect (at {x} {y}) (size {w} {h}) '
-                              '(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))\n'
-                              for i, (x, y, w, h) in enumerate(pads, 1)))
-
 
 def ti_rse():
     """TI TS3USB31E RSE0008A, land pattern and stencil examples, mm."""

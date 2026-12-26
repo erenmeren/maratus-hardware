@@ -1,322 +1,3 @@
-/dock-base/ETH_TCT B.Cu 0.27 40.085 38.8 41.68 40.395
-/dock-base/ETH_TCT B.Cu 0.27 41.68 40.395 41.68 40.62
-/dock-base/ETH_RCT B.Cu 0.27 36.275 36.26 36.275 34.555
-/dock-base/ETH_RCT B.Cu 0.27 36.275 34.555 36.77 34.06
-GND via 0.45 40.72 40.62 0.2
-GND via 0.45 35.81 34.06 0.2
-GND via 0.45 36.235 42.31 0.2
-GND via 0.45 28 47.7625 0.2
-/dock-base/CHASSIS B.Cu 0.48 29.01 42.1 28 43.11
-/dock-base/CHASSIS B.Cu 0.48 28 43.11 28 44.8375
-/dock-base/CHASSIS B.Cu 0.5 32.465 38.8 32.465 41.49
-/dock-base/CHASSIS B.Cu 0.5 32.465 41.49 33.285 42.31
-/dock-base/CHASSIS B.Cu 0.48 29.01 42.1 32.465 42.1
-/dock-base/CHASSIS B.Cu 0.48 32.465 42.1 33.815 40.62
-/dock-base/CHASSIS B.Cu 0.48 33.815 40.62 38.795 40.62
-/dock-base/CHASSIS B.Cu 0.48 38.795 40.62 40.275 42.1
-/dock-base/CHASSIS B.Cu 0.48 40.275 42.1 44.81 42.1
-VIN via 0.48 4.2 17.38 0.24
-VIN via 0.48 4.2 17.94 0.24
-VIN via 0.48 9.0 17.38 0.24
-VIN via 0.48 9.0 17.94 0.24
-GND via 0.48 3.4 17.4 0.24
-GND via 0.48 9.8 17.4 0.24
-/dock-base/VSAFE via 0.45 11.64 14.94 0.2
-/dock-base/VSAFE via 0.45 17.14 16.99 0.2
-/dock-base/VSAFE via 0.45 13.1625 14.98 0.2
-/dock-base/VSAFE via 0.45 18.8125 15.449999 0.2
-/dock-base/VSAFE F.Cu 0.57 11.64 14.94 13.1625 14.98
-/dock-base/VSAFE F.Cu 0.27 18.8125 15.449999 17.721 15.45
-/dock-base/VSAFE F.Cu 0.27 17.721 15.45 17.721 16.409
-/dock-base/VSAFE F.Cu 0.27 17.721 16.409 17.14 16.99
-/dock-base/LIMIT_A F.Cu 0.2 15.4375 15.93 16.32 15.93
-/dock-base/LIMIT_A F.Cu 0.2 16.32 15.93 16.32 17.61
-/dock-base/LIMIT_A F.Cu 0.2 16.32 17.61 15.78 18.15
-/dock-base/LIMIT_A F.Cu 0.2 15.78 18.15 14.98 18.15
-/dock-base/LIMIT_B F.Cu 0.2 21.0875 16.399999 19.975 16.4
-/dock-base/LIMIT_B F.Cu 0.2 19.975 16.4 19.975 18.369
-/dock-base/LIMIT_B F.Cu 0.2 19.975 18.369 20.316 18.71
-/dock-base/PATH_A F.Cu 0.58 15.4375 14.98 16.97 14.92
-/dock-base/PATH_A via 0.45 15.24 14.98 0.2
-/dock-base/PATH_A via 0.45 15.81 14.98 0.2
-/dock-base/PATH_A B.Cu 0.78 15.4375 14.98 15.81 14.98
-/dock-base/PATH_A B.Cu 0.78 15.81 14.98 16.14 14.65
-/dock-base/PATH_A B.Cu 0.78 16.14 14.65 19.57 14.65
-/dock-base/PATH_A B.Cu 0.78 19.57 14.65 22.65 17.73
-/dock-base/PATH_A B.Cu 0.78 22.65 17.73 22.65 20.18
-/dock-base/PATH_A B.Cu 0.78 22.65 20.18 23.47 21
-/dock-base/PATH_B F.Cu 0.62 21.0875 15.449999 21.84 15.45
-/dock-base/PATH_B F.Cu 0.62 21.84 15.45 22.47 16.08
-/dock-base/PATH_B F.Cu 0.62 22.47 16.08 22.47 18.04
-/dock-base/PATH_B F.Cu 0.38 21.52 18.35 22.16 18.35
-/dock-base/PATH_B F.Cu 0.38 22.16 18.35 22.47 18.04
-GND via 0.45 11.64 15.9 0.2
-GND via 0.45 16.97 15.88 0.2
-GND via 0.45 17.14 17.95 0.2
-GND via 0.45 21.52 19.31 0.2
-GND via 0.45 13.96 18.15 0.2
-GND via 0.45 19.296 18.71 0.2
-GND via 0.45 13.1625 15.93 0.2
-GND via 0.45 18.8125 16.399999 0.2
-VIN via 0.45 9.87 16.04 0.2
-GND via 0.45 9.87 15.08 0.2
-GND via 0.45 3.0475 14.92 0.2
-GND via 0.45 9.68 11.7 0.2
-/dock-base/CC_3A via 0.45 13.1625 16.88 0.2
-/dock-base/CC_3A via 0.45 18.8125 17.349999 0.2
-/dock-base/CC_3A B.Cu 0.16 13.1625 16.88 13.1625 17.2
-/dock-base/CC_3A B.Cu 0.16 13.1625 17.2 14.65 17.2
-/dock-base/CC_3A B.Cu 0.16 14.65 17.2 15.95 18.5
-/dock-base/CC_3A B.Cu 0.16 15.95 18.5 18.23 18.5
-/dock-base/CC_3A B.Cu 0.16 18.23 18.5 18.8125 17.9175
-/dock-base/CC_3A B.Cu 0.16 18.8125 17.9175 18.8125 17.349999
-/dock-base/VSAFE via 0.45 5.34 3.675 0.2
-GND via 0.45 5.34 5.225 0.2
-GND via 0.45 5.34 8.50 0.2
-GND via 0.45 5.24 6.48 0.2
-GND via 0.45 7.1125 4.75 0.2
-VIN via 0.45 1.31 5.9 0.2
-GND via 0.45 1.31 1.9 0.2
-VIN via 0.45 2.01 5.9 0.2
-GND via 0.45 2.01 1.9 0.2
-/dock-base/VSAFE F.Cu 0.37 7.1125 3.8 5.34 3.675
-/dock-base/VSAFE via 0.45 7.1125 3.8 0.2
-GND via 0.45 8.265 3.82 0.2
-/dock-base/CC_3V3 via 0.45 9.815 3.82 0.2
-/dock-base/CC_3V3 F.Cu 0.3 9.3875 3.8 9.815 3.82
-GND F.Cu 0.16 6.61 8.079999 6.61 8.479999
-GND F.Cu 0.16 6.61 8.079999 6.14 8.16
-GND via 0.45 6.14 8.16 0.2
-GND F.Cu 0.14 8.11 8.879999 8.11 9.54
-GND via 0.45 8.11 9.54 0.2
-/dock-base/CC_3V3 F.Cu 0.2 6.61 8.879999 5.67 8.88
-/dock-base/CC_3V3 F.Cu 0.2 5.67 8.88 5.09 9.46
-GND F.Cu 0.18 6.46 12.995 6.46 13.03
-GND via 0.45 6.46 13.03 0.2
-/dock-base/DET_A F.Cu 0.17 10.31 7.64 10.31 8.67
-/dock-base/DET_B F.Cu 0.17 9.29 8.67 9.8 9.18
-/dock-base/DET_B F.Cu 0.17 9.8 9.18 10.31 9.7
-VIN B.Cu 0.25 6.86 15.20 7.06 15.31
-VIN via 0.45 7.06 15.31 0.2
-/dock-base/USBC_CC1 F.Cu 0.15 7.16 8.929999 7.16 9.78
-/dock-base/USBC_CC1 F.Cu 0.15 7.16 9.78 5.30 11.64
-/dock-base/USBC_CC1 F.Cu 0.15 5.30 11.64 5.35 15.72
-/dock-base/USBC_CC1 F.Cu 0.15 5.35 15.72 5.43 16.04
-/dock-base/USBC_CC1 F.Cu 0.15 5.43 16.04 5.35 17.645
-/dock-base/USBC_CC1 F.Cu 0.15 4.4725 14.92 5.34 14.92
-/dock-base/USBC_CC2 F.Cu 0.15 7.56 8.929999 7.56 10.35
-/dock-base/USBC_CC2 via 0.45 7.56 10.35 0.2
-/dock-base/USBC_CC2 via 0.45 8.96 14.42 0.2
-/dock-base/USBC_CC2 B.Cu 0.15 7.56 10.35 8.96 11.75
-/dock-base/USBC_CC2 B.Cu 0.15 8.96 11.75 8.96 14.42
-/dock-base/USBC_CC2 F.Cu 0.15 8.35 17.645 8.35 15.03
-/dock-base/USBC_CC2 F.Cu 0.15 8.35 15.03 8.96 14.42
-/dock-base/USBC_CC2 via 0.45 3.0475 15.92 0.2
-/dock-base/USBC_CC2 via 0.45 8.35 16.43 0.2
-/dock-base/USBC_CC2 In2.Cu 0.15 3.0475 15.92 3.0475 16.33
-/dock-base/USBC_CC2 In2.Cu 0.15 3.0475 16.33 3.37 16.6525
-/dock-base/USBC_CC2 In2.Cu 0.15 3.37 16.6525 8.1275 16.6525
-/dock-base/USBC_CC2 In2.Cu 0.15 8.1275 16.6525 8.35 16.43
-/dock-base/CC_3V3 F.Cu 0.16 1.4125 7.15 1.49 8.43
-/dock-base/VBUS_DET F.Cu 0.15 9.3 9.7 8.8 9.2
-/dock-base/VBUS_DET F.Cu 0.15 8.8 9.2 8.8 8.9
-/dock-base/VBUS_DET F.Cu 0.15 8.8 8.9 8.4 8.5
-/dock-base/VBUS_DET F.Cu 0.15 8.4 8.5 8.1 8.5
-GND via 0.45 12.67 21.2 0.2
-GND via 0.45 13.77 21.2 0.2
-GND via 0.45 12.47 20.25 0.2
-GND via 0.45 12.49 18.2 0.2
-GND via 0.45 13.49 19.18 0.2
-GND via 0.45 13.62 24.33 0.2
-GND via 0.45 14.76 24.26 0.2
-VIN via 0.45 12.54 24.33 0.2
-VIN via 0.45 14.76 23.3 0.2
-VIN via 0.45 13.64 22.62 0.2
-VIN via 0.45 14.12 22.78 0.2
-VIN F.Cu 0.25 13.47 22.15 13.47 22.45
-VIN F.Cu 0.25 13.47 22.45 13.64 22.62
-VIN F.Cu 0.25 13.97 22.15 13.97 22.63
-VIN F.Cu 0.25 13.97 22.63 14.12 22.78
-VIN F.Cu 0.38 13.64 22.62 14.12 22.78
-VIN F.Cu 0.38 14.12 22.78 14.24 22.78
-VIN F.Cu 0.38 14.24 22.78 14.76 23.3
-/dock-base/FUSE_EN F.Cu 0.17 12.97 22.15 12.97 22.88
-/dock-base/FUSE_EN F.Cu 0.17 12.97 22.88 12.54 23.31
-/dock-base/FUSE_EN F.Cu 0.17 12.54 23.31 13.62 23.31
-/dock-base/FUSE_ILM F.Cu 0.2 12.97 20.25 12.97 19.64
-/dock-base/FUSE_ILM F.Cu 0.2 12.97 19.64 12.49 19.22
-/dock-base/VSAFE via 0.45 14.45 19.18 0.2
-/dock-base/VSAFE via 0.45 14.43 19.83 0.2
-/dock-base/VSAFE F.Cu 0.25 13.97 20.25 13.97 19.83
-/dock-base/VSAFE F.Cu 0.25 13.97 19.83 14.43 19.83
-/dock-base/VSAFE F.Cu 0.42 14.43 19.83 14.45 19.81
-/dock-base/VSAFE F.Cu 0.42 14.45 19.81 14.45 19.18
-/dock-base/VSAFE In2.Cu .27 7.1125 3.8 6.46 4.4525
-/dock-base/VSAFE In2.Cu .27 6.46 4.4525 6.46 5.0475
-/dock-base/VSAFE In2.Cu .27 6.46 5.0475 6.74 5.7
-/dock-base/VSAFE In2.Cu .27 5.34 3.675 7.1125 3.8
-/dock-base/VSAFE In2.Cu .27 6.74 5.7 8.38 5.7
-/dock-base/VSAFE In2.Cu .27 8.38 5.7 10.4 7.72
-/dock-base/VSAFE In2.Cu .27 10.4 7.72 10.4 14.42
-/dock-base/VSAFE In2.Cu .27 10.4 14.42 10.92 14.94
-/dock-base/VSAFE In2.Cu .27 10.92 14.94 11.64 14.94
-GND via 0.45 7.3125 20.48 0.2
-GND via 0.45 5.48 20.79 0.2
-GND via 0.45 4.22 3.14 0.2
-VIN F.Cu 0.25 9.29 7.64 8.86 7.35
-VIN via 0.45 8.86 7.35 0.2
-GND B.Cu 0.23 8.98 9.17 8.11 9.54
-/dock-base/FUSE_ILM F.Cu 0.25 12.49 19.22 12.63 19.4
-/dock-base/FUSE_ILM via 0.45 12.63 19.4 0.2
-/dock-base/FUSE_ILM B.Cu 0.2 12.86 19.59 12.63 19.4
-GND F.Cu 0.25 7.7925 15.44 7.86 15.44
-GND via 0.45 7.86 15.44 0.2
-GND F.Cu 0.18 5.09 8.5 5.34 8.5
-GND B.Cu 0.32 4.96 15.2 3.0475 14.92
-/dock-base/CC_3V3 B.Cu 0.2 9.95 9.15 10.05 9.05
-/dock-base/CC_3V3 B.Cu 0.2 10.05 9.05 10.05 7.85
-GND B.Cu 0.18 8.25 3.8 7.75 4.3
-GND B.Cu 0.18 7.75 4.3 7.75 5.95
-/dock-base/ILM_BOOST B.Cu 0.18 9.2 21.45 10.0 21.45
-/dock-base/ILM_BOOST B.Cu 0.18 10.0 21.45 11.85 19.6
-/dock-base/CC_3A B.Cu 0.15 5.5 21.8 6.1 22.4
-/dock-base/CC_3A B.Cu 0.15 6.1 22.4 7.3 22.4
-/dock-base/CC_3V3 F.Cu 0.15 5.1 9.45 5.1 9.95
-/dock-base/CC_3V3 via 0.45 5.1 9.95 0.2
-/dock-base/CC_3V3 B.Cu 0.15 5.1 9.95 5.8 10.65
-/dock-base/CC_OUT2 B.Cu 0.12 7.75 6.9 7.5 7.15
-/dock-base/CC_OUT2 B.Cu 0.12 7.5 7.15 6.9 7.15
-/dock-base/CC_OUT2 via 0.45 6.9 7.15 0.2
-/dock-base/CC_OUT2 F.Cu 0.12 6.9 7.15 7.15 7.4
-/dock-base/CC_OUT2 F.Cu 0.12 7.15 7.4 7.15 7.65
-/dock-base/CC_OUT1 B.Cu 0.12 7.75 7.85 7.0 7.85
-/dock-base/CC_OUT1 B.Cu 0.12 7.0 7.85 6.3 7.15
-/dock-base/CC_OUT1 via 0.45 6.3 7.15 0.2
-/dock-base/CC_OUT1 F.Cu 0.12 6.3 7.15 6.75 6.7
-/dock-base/CC_OUT1 F.Cu 0.12 6.75 6.7 7.05 6.7
-/dock-base/CC_OUT1 F.Cu 0.12 7.05 6.7 7.55 7.2
-/dock-base/CC_OUT1 F.Cu 0.12 7.55 7.2 7.55 7.65
-/dock-base/CC_OUT1 B.Cu 0.125 6.7 9.95 6.7 10.1
-/dock-base/CC_OUT1 B.Cu 0.125 6.7 10.1 7.9 11.3
-/dock-base/CC_OUT1 B.Cu 0.125 7.9 11.3 7.9 13.95
-/dock-base/CC_OUT1 B.Cu 0.125 7.9 13.95 8.8 14.85
-/dock-base/CC_OUT1 B.Cu 0.125 8.8 14.85 9.15 14.85
-/dock-base/CC_OUT1 B.Cu 0.125 9.15 14.85 9.4 14.6
-/dock-base/CC_OUT1 B.Cu 0.125 9.4 14.6 9.4 14.25
-/dock-base/CC_OUT1 B.Cu 0.125 9.4 14.25 9.25 14.1
-/dock-base/CC_OUT1 B.Cu 0.125 9.25 14.1 9.25 11.5
-/dock-base/CC_OUT1 B.Cu 0.125 9.25 11.5 9.45 11.3
-/dock-base/CC_OUT1 B.Cu 0.125 9.45 11.3 9.45 8.75
-/dock-base/CC_OUT1 B.Cu 0.125 9.45 8.75 9.35 8.65
-/dock-base/CC_OUT1 B.Cu 0.125 9.35 8.65 8.55 8.65
-/dock-base/CC_OUT1 B.Cu 0.125 8.55 8.65 7.75 7.85
-/dock-base/CC_OUT2 B.Cu 0.12 6.7 11.0 7.45 11.75
-/dock-base/CC_OUT2 B.Cu 0.12 7.45 11.75 7.45 12.65
-/dock-base/CC_OUT2 B.Cu 0.12 7.45 12.65 6.65 13.45
-/dock-base/CC_OUT2 B.Cu 0.12 6.65 13.45 5.25 13.45
-/dock-base/CC_OUT2 B.Cu 0.12 5.25 13.45 4.85 13.85
-/dock-base/CC_OUT2 via 0.45 4.85 13.85 0.2
-/dock-base/CC_OUT2 F.Cu 0.12 4.85 13.85 4.85 10.4
-/dock-base/CC_OUT2 F.Cu 0.12 4.85 10.4 4.55 10.1
-/dock-base/CC_OUT2 F.Cu 0.12 4.55 10.1 4.55 9.3
-/dock-base/CC_OUT2 F.Cu 0.12 4.55 9.3 4.0 8.75
-/dock-base/CC_OUT2 via 0.45 4.0 8.75 0.2
-/dock-base/CC_OUT2 B.Cu 0.12 4.0 8.75 4.0 8.5
-/dock-base/CC_OUT2 B.Cu 0.12 4.0 8.5 5.8 6.7
-/dock-base/CC_OUT2 B.Cu 0.12 5.8 6.7 6.45 6.7
-/dock-base/CC_OUT2 B.Cu 0.12 6.45 6.7 6.65 6.9
-/dock-base/CC_OUT2 B.Cu 0.12 6.65 6.9 7.75 6.9
-/dock-base/CC_3V3 B.Cu 0.15 5.7 11.0 5.7 9.95
-/dock-base/CC_3V3 F.Cu 0.15 5.1 9.45 5.3 9.65
-/dock-base/CC_3V3 F.Cu 0.15 5.3 9.65 5.3 10.45
-/dock-base/CC_3V3 via 0.45 5.3 10.45 0.2
-/dock-base/CC_3V3 B.Cu 0.15 5.3 10.45 5.3 10.35
-/dock-base/CC_3V3 B.Cu 0.15 5.3 10.35 5.7 9.95
-/dock-base/CC_3V3 F.Cu 0.175 5.1 9.45 4.55 8.9
-/dock-base/CC_3V3 F.Cu 0.175 4.55 8.9 4.55 8.65
-/dock-base/CC_3V3 F.Cu 0.175 4.55 8.65 3.8 7.9
-/dock-base/CC_3V3 F.Cu 0.175 3.8 7.9 2.05 7.9
-/dock-base/CC_3V3 F.Cu 0.175 2.05 7.9 1.5 8.45
-/dock-base/CC_3V3 B.Cu 0.16 9.8 3.8 9.15 4.45
-/dock-base/CC_3V3 B.Cu 0.16 9.15 4.45 9.15 6.35
-/dock-base/CC_3V3 B.Cu 0.16 9.15 6.35 9.95 7.15
-/dock-base/CC_3V3 B.Cu 0.16 9.95 7.15 9.95 9.15
-/dock-base/CC_3V3 B.Cu 0.16 9.8 3.8 9.1 3.1
-/dock-base/CC_3V3 B.Cu 0.16 9.1 3.1 5.45 3.1
-/dock-base/CC_3V3 B.Cu 0.16 5.45 3.1 5.1 2.75
-/dock-base/CC_3V3 B.Cu 0.16 5.1 2.75 5.1 2.15
-/dock-base/CC_3V3 B.Cu 0.16 5.1 2.15 4.3 1.35
-/dock-base/CC_3V3 via 0.45 4.3 1.35 0.2
-/dock-base/CC_3V3 F.Cu 0.16 4.3 1.35 4.4 1.35
-/dock-base/CC_3V3 F.Cu 0.16 4.4 1.35 4.8 0.95
-/dock-base/CC_3A F.Cu 0.13 13.15 16.9 12.9 16.9
-/dock-base/CC_3A F.Cu 0.13 12.9 16.9 11.95 17.85
-/dock-base/CC_3A F.Cu 0.13 11.95 17.85 11.95 19.05
-/dock-base/CC_3A F.Cu 0.13 11.95 19.05 11.45 19.55
-/dock-base/CC_3A F.Cu 0.13 11.45 19.55 10.15 19.55
-/dock-base/CC_3A via 0.45 10.15 19.55 0.2
-/dock-base/CC_3A B.Cu 0.13 10.15 19.55 7.1 19.55
-/dock-base/CC_3A B.Cu 0.13 7.1 19.55 6.4 18.85
-/dock-base/CC_3A B.Cu 0.13 6.4 18.85 6.4 18.65
-/dock-base/CC_3A B.Cu 0.13 6.4 18.65 3.25 15.5
-/dock-base/CC_3A B.Cu 0.13 3.25 15.5 3.0 15.5
-/dock-base/CC_3A B.Cu 0.13 3.0 15.5 0.7 13.2
-/dock-base/CC_3A B.Cu 0.13 0.7 13.2 0.7 4.45
-/dock-base/CC_3A B.Cu 0.13 0.7 4.45 0.8 4.35
-/dock-base/CC_3A B.Cu 0.13 0.8 4.35 2.8 4.35
-/dock-base/CC_3A B.Cu 0.13 2.8 4.35 3.1 4.65
-/dock-base/CC_3A via 0.45 3.1 4.65 0.2
-/dock-base/CC_3A B.Cu 0.13 7.3 22.4 4.6 22.4
-/dock-base/CC_3A B.Cu 0.13 4.6 22.4 0.4 18.2
-/dock-base/CC_3A B.Cu 0.13 0.4 18.2 0.4 4.35
-/dock-base/CC_3A B.Cu 0.13 0.4 4.35 0.7 4.05
-/dock-base/CC_3A B.Cu 0.13 0.7 4.05 3.1 4.05
-/dock-base/CC_3A B.Cu 0.13 3.1 4.05 3.7 4.65
-/dock-base/CC_3A B.Cu 0.13 3.7 4.65 3.7 4.8
-/dock-base/CC_3A via 0.45 3.7 4.8 0.2
-/dock-base/CC_3A F.Cu 0.13 3.7 4.8 4.8 5.9
-/dock-base/CC_3A F.Cu 0.13 4.8 5.9 5.3 5.9
-/dock-base/CC_3A F.Cu 0.13 5.3 5.9 5.6 6.2
-/dock-base/CC_3A F.Cu 0.13 5.6 6.2 6.85 6.2
-/dock-base/CC_3A F.Cu 0.13 6.85 6.2 7.1 6.45
-/dock-base/CC_3A F.Cu 0.13 7.1 6.45 9.9 6.45
-/dock-base/CC_3A via 0.45 9.9 6.45 0.2
-/dock-base/CC_3A B.Cu 0.13 9.9 6.45 10.05 6.3
-/dock-base/CC_3A B.Cu 0.13 10.05 6.3 10.05 5.95
-/dock-base/CC_3V3 F.Cu 0.13 4.8 0.95 4.7 0.85
-/dock-base/CC_3V3 F.Cu 0.13 4.7 0.85 4.25 0.85
-/dock-base/CC_3V3 via 0.45 4.25 0.85 0.2
-/dock-base/CC_3V3 B.Cu 0.13 4.25 0.85 4.25 1.9
-/dock-base/CC_3V3 B.Cu 0.13 4.25 1.9 5.15 2.8
-/dock-base/CC_3V3 B.Cu 0.13 5.15 2.8 8.45 2.8
-/dock-base/CC_3V3 B.Cu 0.13 8.45 2.8 8.95 3.3
-/dock-base/CC_3V3 B.Cu 0.13 8.95 3.3 8.95 6.1
-/dock-base/CC_3V3 B.Cu 0.13 8.95 6.1 10.3 7.45
-/dock-base/CC_3V3 B.Cu 0.13 10.3 7.45 10.3 15.2
-/dock-base/CC_3V3 B.Cu 0.13 10.3 15.2 13.95 18.85
-/dock-base/CC_3V3 B.Cu 0.13 13.95 18.85 13.95 19.4
-/dock-base/CC_3V3 B.Cu 0.13 13.95 19.4 12.65 20.7
-/dock-base/CC_3V3 B.Cu 0.13 12.65 20.7 12.25 20.7
-/dock-base/CC_3V3 B.Cu 0.13 12.25 20.7 11.85 20.3
-/dock-base/CC_3V3 via 0.45 11.85 20.3 0.2
-/dock-base/CC_3V3 F.Cu 0.13 11.85 20.3 11.6 20.05
-/dock-base/CC_3V3 F.Cu 0.13 11.6 20.05 2.25 20.05
-/dock-base/CC_3V3 F.Cu 0.13 2.25 20.05 1.2 19.0
-/dock-base/CC_3V3 F.Cu 0.13 1.2 19.0 1.2 10.35
-/dock-base/CC_3V3 F.Cu 0.13 1.2 10.35 1.3 10.25
-/dock-base/CC_3V3 F.Cu 0.13 1.3 10.25 1.8 10.25
-/dock-base/CC_3V3 F.Cu 0.13 1.8 10.25 3.45 8.6
-/dock-base/CC_3V3 F.Cu 0.13 3.45 8.6 3.45 8.3
-/dock-base/CC_3V3 F.Cu 0.13 3.45 8.3 3.05 7.9
-/dock-base/CC_3V3 F.Cu 0.13 3.05 7.9 2.15 7.9
-/dock-base/CC_3V3 F.Cu 0.13 2.15 7.9 1.4 7.15
-/dock-base/CC_3A F.Cu 0.13 3.1 4.65 3.55 4.65
-/dock-base/CC_3A F.Cu 0.13 3.55 4.65 3.7 4.8
-/dock-base/PATH_A B.Cu 0.78 23.47 21 26.15 21
-/dock-base/PATH_B F.Cu 0.62 22.47 18.04 23.53 19.1
-/dock-base/PATH_B F.Cu 0.62 23.53 19.1 27.1 19.1
-/dock-base/PATH_B F.Cu 0.62 27.1 19.1 28.15 20.15
-/dock-base/PATH_B F.Cu 0.62 28.15 20.15 28.15 21
 /dock-base/ETH_TX_P B.Cu 0.136 32.15 21 32.15 19.9
 /dock-base/ETH_TX_P B.Cu 0.136 32.15 19.9 32.55 19.5
 /dock-base/ETH_TX_P B.Cu 0.136 32.55 19.5 34.75 19.5
@@ -365,11 +46,171 @@ GND B.Cu 0.18 7.75 4.3 7.75 5.95
 /dock-base/ETH_RX_N F.Cu 0.136 36.9 29.75 36.9 31.9
 /dock-base/ETH_RX_N F.Cu 0.136 36.9 31.9 35.005 33.795
 /dock-base/ETH_RX_N F.Cu 0.136 35.005 33.795 35.005 38.8
-GND via 0.45 37.15 23.2 0.2
-GND via 0.45 31.2 23.0 0.2
-GND via 0.45 29 30 0.2
-GND via 0.45 43.5 27 0.2
-GND via 0.45 16 45 0.2
-GND via 0.45 16 32 0.2
-GND via 0.45 25 51.5 0.2
-GND via 0.45 43.8 50.8 0.2
+GND via 0.45 9.85 3.2 0.2
+GND via 0.45 9.85 4 0.2
+GND via 0.45 2.6 11.1 0.2
+GND via 0.45 2.9 7.9 0.2
+GND via 0.45 3.8 7.9 0.2
+GND via 0.45 2.9 9.1 0.2
+GND via 0.45 3.8 9.1 0.2
+GND via 0.45 3.15 5.5 0.2
+GND via 0.45 7.75 10.8 0.2
+GND via 0.45 1 14.5 0.2
+GND via 0.45 1 7.5 0.2
+GND via 0.45 6 6.5 0.2
+GND via 0.45 6 1.2 0.2
+GND F.Cu 0.2 7.11 10.8 7.75 10.8
+GND F.Cu 0.2 1.98 11.1 2.6 11.1
+GND F.Cu 0.3 2.66 5.5 3.64 5.5
+/dock-base/VBUS_9V via 0.45 1.02 10.2 0.2
+/dock-base/VBUS_9V B.Cu 0.4 3.2 10.2 1.02 10.2
+/dock-base/VBUS_9V F.Cu 0.3 1.02 11.1 1.02 10.2
+/dock-base/VBUS_9V F.Cu 0.25 1.02 10.2 1.25 9.97
+/dock-base/VBUS_9V F.Cu 0.25 1.25 9.97 2.35 9.97
+/dock-base/USBC_CC1 F.Cu 0.15 5.35 12.645 5.35 11.14
+/dock-base/USBC_CC1 F.Cu 0.15 5.35 11.14 5.69 10.8
+/dock-base/USBC_CC1 F.Cu 0.15 5.69 10.8 5.3 10.8
+/dock-base/USBC_CC1 F.Cu 0.15 5.3 10.8 5.09 10.59
+/dock-base/USBC_CC1 F.Cu 0.15 5.09 10.59 4.04 10.59
+/dock-base/USBC_CC1 F.Cu 0.15 4.04 10.59 3.85 10.4
+/dock-base/USBC_CC1 F.Cu 0.15 3.85 10.4 3.85 9.975
+/dock-base/PD_VSET F.Cu 0.15 3.35 7.025 3.35 6.6
+/dock-base/PD_VSET F.Cu 0.15 3.35 6.6 3.75 6.2
+/dock-base/PD_VSET F.Cu 0.15 3.75 6.2 4.35 6.2
+/dock-base/PD_VSET F.Cu 0.15 4.35 6.2 4.66 5.89
+/dock-base/PD_VSET F.Cu 0.15 4.66 5.89 4.66 5.5
+/dock-base/PD_ISET F.Cu 0.15 2.85 7.025 2.85 6.7
+/dock-base/PD_ISET F.Cu 0.15 2.85 6.7 2.35 6.2
+/dock-base/PD_ISET F.Cu 0.15 2.35 6.2 1.95 6.2
+/dock-base/PD_ISET F.Cu 0.15 1.95 6.2 1.64 5.89
+/dock-base/PD_ISET F.Cu 0.15 1.64 5.89 1.64 5.5
+/dock-base/CHASSIS B.Cu 0.48 29.01 42.1 32.465 42.1
+/dock-base/CHASSIS B.Cu 0.48 32.465 42.1 33.815 40.62
+/dock-base/CHASSIS B.Cu 0.48 33.815 40.62 38.795 40.62
+/dock-base/CHASSIS B.Cu 0.48 38.795 40.62 40.275 42.1
+/dock-base/CHASSIS B.Cu 0.48 40.275 42.1 44.81 42.1
+/dock-base/CHASSIS B.Cu 0.5 32.465 38.8 32.465 42.1
+/dock-base/CHASSIS F.Cu 0.5 29.01 42.1 27.3 43.81
+/dock-base/CHASSIS F.Cu 0.5 27.3 43.81 27.3 46.08
+/dock-base/CHASSIS F.Cu 0.5 27.3 46.08 22.6 46.08
+GND F.Cu 0.5 22.6 43.14 25.6 43.14
+GND via 0.45 23.9 43.14 0.2
+GND via 0.45 24.5 43.14 0.2
+GND via 0.45 33.88 28.05 0.2
+GND F.Cu 0.2 33.88 27.4 33.88 28.05
+/dock-base/VBUS_9V F.Cu 0.4 4.2 12.4 4.2 11.4
+/dock-base/VBUS_9V B.Cu 0.8 4.2 11.75 9.2 11.75
+/dock-base/VBUS_9V via 0.45 4.2 11.4 0.2
+/dock-base/VBUS_9V via 0.45 8.95 11.75 0.2
+/dock-base/VBUS_9V via 0.45 9.5 11.75 0.2
+/dock-base/VBUS_9V B.Cu 0.4 4.2 11.4 3.2 10.4
+/dock-base/VBUS_9V B.Cu 0.4 3.2 10.4 1.22 10.4
+/dock-base/VBUS_9V B.Cu 0.4 1.22 10.4 1.02 10.2
+/dock-base/USBC_CC2 F.Cu 0.15 8.35 12.645 8.35 10.6
+/dock-base/USBC_CC2 F.Cu 0.15 8.35 10.6 7.55 9.8
+/dock-base/USBC_CC2 F.Cu 0.15 7.55 9.8 7.11 9.8
+/dock-base/USBC_CC2 F.Cu 0.15 7.11 9.8 6.6 9.29
+/dock-base/USBC_CC2 F.Cu 0.15 6.6 9.29 5.25 9.29
+/dock-base/USBC_CC2 F.Cu 0.15 5.25 9.29 4.75 9.79
+/dock-base/USBC_CC2 F.Cu 0.15 4.75 9.79 4.35 9.875
+GND F.Cu 0.2 29.92 27.4 29.92 28.05
+GND via 0.45 29.92 28.05 0.2
+/dock-base/ETH_RCT B.Cu 0.27 36.275 36.26 36.275 30.2
+/dock-base/ETH_RCT B.Cu 0.27 36.275 30.2 35.405 29.33
+/dock-base/ETH_RCT B.Cu 0.27 35.405 29.33 34.3 29.33
+/dock-base/ETH_RCT B.Cu 0.27 34.3 29.33 33.17 28.2
+/dock-base/ETH_RCT B.Cu 0.27 33.17 28.2 32.92 28.2
+/dock-base/ETH_RCT via 0.45 32.92 28.2 0.2
+/dock-base/ETH_RCT F.Cu 0.27 32.92 28.2 32.92 27.4
+/dock-base/ETH_TCT B.Cu 0.27 40.085 38.8 38.815 37.53
+/dock-base/ETH_TCT B.Cu 0.27 38.815 37.53 35.0 37.53
+/dock-base/ETH_TCT B.Cu 0.27 35.0 37.53 35.0 33.2
+/dock-base/ETH_TCT B.Cu 0.27 35.0 33.2 34.5 32.7
+/dock-base/ETH_TCT B.Cu 0.27 34.5 32.7 32.72 32.7
+/dock-base/ETH_TCT B.Cu 0.27 32.72 32.7 32.72 30.0
+/dock-base/ETH_TCT B.Cu 0.27 32.72 30.0 30.92 28.2
+/dock-base/ETH_TCT B.Cu 0.27 30.92 28.2 30.88 28.2
+/dock-base/ETH_TCT via 0.45 30.88 28.2 0.2
+/dock-base/ETH_TCT F.Cu 0.27 30.88 28.2 30.88 27.4
+/dock-base/CORE_BST F.Cu 0.25 19.14 7.95 20.5 7.95
+/dock-base/CORE_BST F.Cu 0.25 20.5 7.95 21 7.82
+/dock-base/CORE_SS F.Cu 0.2 19.14 7.45 20.1 7.45
+/dock-base/CORE_SS F.Cu 0.2 20.1 7.45 20.7 6.85
+/dock-base/CORE_SS F.Cu 0.2 20.7 6.85 21.02 6.85
+/dock-base/CORE_FB F.Cu 0.2 19.14 6.95 19.11 5.6
+/dock-base/CORE_FB F.Cu 0.2 19.11 5.6 20.12 5.6
+/dock-base/5V_DOCK F.Cu 0.2 21.08 5.6 21.73 6.25
+/dock-base/5V_DOCK F.Cu 0.2 21.73 6.25 22.5 6.25
+/dock-base/5V_DOCK F.Cu 0.2 22.5 6.25 23.1 6.85
+/dock-base/5V_DOCK F.Cu 0.2 23.1 6.85 23.1 14.2
+/dock-base/CORE_EN F.Cu 0.2 17.66 7.45 17.15 7.45
+/dock-base/CORE_EN F.Cu 0.2 17.15 7.45 17.01 7.31
+/dock-base/CORE_EN F.Cu 0.2 17.01 7.31 17.01 5.8
+/dock-base/CORE_EN F.Cu 0.2 17.01 5.8 17.01 4.75
+/dock-base/LED_BST F.Cu 0.25 19.64 27.85 21 27.85
+/dock-base/LED_BST F.Cu 0.25 21 27.85 21.5 27.72
+/dock-base/LED_SS F.Cu 0.2 19.64 27.35 20.6 27.35
+/dock-base/LED_SS F.Cu 0.2 20.6 27.35 21.2 26.75
+/dock-base/LED_SS F.Cu 0.2 21.2 26.75 21.52 26.75
+/dock-base/LED_FB F.Cu 0.2 19.64 26.85 19.61 25.5
+/dock-base/LED_FB F.Cu 0.2 19.61 25.5 20.62 25.5
+/dock-base/5V_LED F.Cu 0.2 21.58 25.5 22.23 26.15
+/dock-base/5V_LED F.Cu 0.2 22.23 26.15 23 26.15
+/dock-base/5V_LED F.Cu 0.2 23 26.15 23.6 26.75
+/dock-base/5V_LED F.Cu 0.2 23.6 26.75 23.6 34.1
+/dock-base/LED_EN F.Cu 0.2 18.16 27.35 17.65 27.35
+/dock-base/LED_EN F.Cu 0.2 17.65 27.35 17.51 27.21
+/dock-base/LED_EN F.Cu 0.2 17.51 27.21 17.51 25.7
+/dock-base/LED_EN F.Cu 0.2 17.51 25.7 17.51 24.65
+GND via 0.45 16.3 29.4 0.2
+GND via 0.45 16.9 29.4 0.2
+GND via 0.45 17.6 29.4 0.2
+GND via 0.45 18.2 29.4 0.2
+GND via 0.45 14.6 29.95 0.2
+GND via 0.45 15.4 29.95 0.2
+GND via 0.45 22.6 27.5 0.2
+GND via 0.45 18.59 24.7 0.2
+GND via 0.45 15.8 25.7 0.2
+/dock-base/VBUS_9V F.Cu 0.25 14.5 7.25 14.5 4.75
+/dock-base/VBUS_9V F.Cu 0.25 14.5 4.75 15.99 4.75
+/dock-base/VBUS_9V F.Cu 0.25 15 25.4 15 24.65
+/dock-base/VBUS_9V F.Cu 0.25 15 24.65 16.49 24.65
+/dock-base/VBUS_9V via 0.45 9 11 0.2
+/dock-base/VBUS_9V via 0.45 9.5 11 0.2
+/dock-base/VBUS_9V via 0.45 10 11 0.2
+/dock-base/VBUS_9V via 0.45 9.5 10.4 0.2
+/dock-base/VBUS_9V via 0.45 10 10.4 0.2
+/dock-base/VBUS_9V via 0.45 14.4 25.5 0.2
+/dock-base/VBUS_9V via 0.45 15 25.5 0.2
+/dock-base/VBUS_9V via 0.45 14.4 26.1 0.2
+/dock-base/VBUS_9V via 0.45 15 26.1 0.2
+/dock-base/VBUS_9V via 0.45 14.4 24.9 0.2
+GND via 0.45 18.6 39.4 0.2
+GND via 0.45 19.2 39.4 0.2
+GND via 0.45 20.9 39.4 0.2
+GND via 0.45 21.5 39.4 0.2
+GND via 0.45 20.05 38.3 0.2
+GND via 0.45 22.6 10 0.2
+GND via 0.45 27.5 25 0.2
+GND via 0.45 27.5 30 0.2
+GND via 0.45 27.5 35 0.2
+GND via 0.45 24 40 0.2
+GND via 0.45 15 34 0.2
+GND via 0.45 15 38 0.2
+GND via 0.45 15.8 9.5 0.2
+GND via 0.45 16.4 9.5 0.2
+GND via 0.45 17.1 9.5 0.2
+GND via 0.45 17.7 9.5 0.2
+GND via 0.45 13.4 9.15 0.2
+GND via 0.45 22.1 7.6 0.2
+GND via 0.45 18.09 4.75 0.2
+GND via 0.45 15.3 5.8 0.2
+GND via 0.45 17.25 18.2 0.2
+GND via 0.45 17.25 18.9 0.2
+GND via 0.45 16.1 19.4 0.2
+GND via 0.45 18.4 19.4 0.2
+GND via 0.45 17.5 1.2 0.2
+GND via 0.45 20.5 2 0.2
+GND via 0.45 10.4 1 0.2
+GND via 0.45 12.4 8.95 0.2
+GND via 0.45 22.6 2.5 0.2

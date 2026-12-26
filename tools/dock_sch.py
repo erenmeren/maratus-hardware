@@ -14,7 +14,7 @@ BOARDS = {"dock-base": "Maratus Dock base board", "dock-contact": "Maratus Dock 
 def use(name):
     """Points the generator's globals at one Dock board."""
     sch.PROJECT, sch.TITLE = f"maratus-{name}", BOARDS[name]
-    sch.REV, sch.DATE = "E5", "2026-12-24"
+    sch.REV, sch.DATE = "E8", "2026-12-26"
     sch.CORE, sch.SHEETS, sch.LINKS = sch.ROOT / "hardware" / name, [name], []
     sch.CORE.mkdir(exist_ok=True)
     for table in ("sym-lib-table", "fp-lib-table"):     # same relative library paths as the Core project

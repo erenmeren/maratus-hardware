@@ -1,2 +1,2 @@
-PASS thermal policy. Both sensors, missing sample, immediate caps, hold and staged recovery.
+PASS thermal policy. Both chips and the Dock, missing samples, light off and screen at 40 % when hot, both back by themselves, hold and staged recovery.
 PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.

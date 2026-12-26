@@ -17,6 +17,8 @@ import sch
 
 LAYOUT = Path(__file__).parent / 'layout'
 BOARDS = ['core', 'dock-base', 'dock-contact']
+# Switching node of a Dock converter, from its SW pin to the coil and the bootstrap capacitor.
+SW = [(15.62, 6.3), (16.5, 6.3), (16.7, 6.5), (18.15, 6.5), (18.15, 9.5), (14.1, 9.5), (14.1, 8.4), (15.62, 8.4)]
 
 
 def rows(path):
@@ -106,12 +108,29 @@ def build(name, target, place_only=False):
         for layer in (k.In1_Cu, k.In2_Cu):
             zone = pcb.zone(b, 'GND', layer, (0, 0, 46.2, 53.7), name='GND reference')
             zone.SetPadConnection(k.ZONE_CONNECTION_FULL)
-        zone = pcb.zone(b, 'VIN', k.In2_Cu, (0, 0, 21.4, 24.9), priority=2, name='VBUS')
-        zone.SetPadConnection(k.ZONE_CONNECTION_FULL)
-        zone = pcb.zone(b, '/dock-base/VSAFE', k.In2_Cu, (10.6, 14., 21.4, 20.54), priority=3, name='Protected 5 V')
-        zone.SetPadConnection(k.ZONE_CONNECTION_FULL)
+        # The input and the two converters: copper areas on the front, ground round them on both sides.
+        for layer in (k.F_Cu, k.B_Cu):
+            zone = pcb.zone(b, 'GND', layer, name='GND power',
+                            polys=[[(0, 0), (23.6, 0), (23.6, 17), (28.8, 17), (28.8, 41), (13.6, 41), (13.6, 20), (0, 20)]])
+            zone.SetPadConnection(k.ZONE_CONNECTION_THT_THERMAL)
+        for net, layer, name_, polys in (
+                ('VBUS_9V', k.F_Cu, '9 V', [
+                    [(7.1, 6.5), (16.95, 6.5), (16.95, 7.75), (18.0, 7.75), (18.0, 8.12), (13.0, 8.12), (13.0, 8.45), (7.1, 8.45)],
+                    [(8.3, 8.4), (10.5, 8.4), (10.5, 12.0), (9.4, 13.3), (8.75, 13.3), (8.75, 9.6), (8.3, 9.6)]]),
+                ('VBUS_9V', k.F_Cu, '9 V at the LED converter', [
+                    [(14.0, 24.6), (15.3, 24.6), (15.3, 26.5), (17.45, 26.5), (17.45, 27.65), (18.5, 27.65), (18.5, 28.02), (14.0, 28.02)]]),
+                ('VBUS_9V', k.B_Cu, '9 V to the LED converter', [
+                    [(8.7, 9.9), (14.8, 9.9), (15.4, 10.5), (15.4, 28.0), (14.0, 28.0), (14.0, 21.3), (12.0, 19.3), (12.0, 11.9), (8.7, 11.9)]]),
+                ('CORE_SW', k.F_Cu, 'Core SW', [[(x + 3.2, y + 2) for x, y in SW]]),
+                ('LED_SW', k.F_Cu, 'LED SW', [[(x + 3.7, y + 21.9) for x, y in SW]]),
+                ('5V_DOCK', k.F_Cu, '5.1 V', [
+                    [(15.3, 13.6), (23.2, 13.6), (23.2, 17.4), (29.0, 17.4), (29.0, 22.0), (25.25, 22.0), (25.25, 19.6), (19.8, 19.6), (19.8, 17.1), (15.3, 17.1)]]),
+                ('5V_LED', k.F_Cu, '5.1 V LEDs', [
+                    [(17.7, 33.5), (24.0, 33.5), (24.0, 24.2), (20.6, 24.2), (20.6, 19.9), (23.0, 19.9), (23.0, 22.3), (26.2, 22.3), (26.2, 37.0), (17.7, 37.0)]])):
+            zone = pcb.zone(b, '/dock-base/' + net, layer, priority=3, name=name_, polys=polys)
+            zone.SetPadConnection(k.ZONE_CONNECTION_THT_THERMAL)
         for z in b.Zones():
-            stable_id(z, f'{name}/{z.GetLayer()}/{z.GetNetname()}')
+            stable_id(z, f'{name}/{z.GetLayer()}/{z.GetZoneName()}')
     if not place_only:
         route(b, source.with_suffix('.routes'))
     if not k.SaveBoard(str(target), b):

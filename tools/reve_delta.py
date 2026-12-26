@@ -1,4 +1,4 @@
-"""Compare the three boards of E5 with E4 in the local Git history: parts, pad nets, copper."""
+"""Compare the three boards with the release E5 in the local Git history: parts, pad nets, copper."""
 from collections import Counter
 from pathlib import Path
 import subprocess
@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from reve_checks import ROOT, board, k, require
 
-BASE = '507098d'
+BASE = '07f80b0'
 
 
 def footprints(b):
@@ -43,7 +43,7 @@ def compare(name):
     pins = lambda q: Counter({p: n for p, n in pinmap(q).items() if p[0] in kept and p[0] not in value})
     rewired = sorted({f'{p[0]}.{p[1]}' for p in (pins(old) - pins(new)) + (pins(new) - pins(old))})
     out, drawn = tracks(old) - tracks(new), tracks(new) - tracks(old)
-    print(f'== {name}: {len(a)} footprints in E4, {len(b)} in E5')
+    print(f'== {name}: {len(a)} footprints in E5, {len(b)} now')
     for label, items in (('removed', gone), ('added', added), ('another value or footprint', value), ('moved or turned', moved),
                          ('pads on another net', rewired), ('nets with changed copper', sorted({q[0] for q in out + drawn}))):
         print(f'  {label} ({len(items)}):', *(items or ['none']))
@@ -52,6 +52,6 @@ def compare(name):
 
 
 if __name__ == '__main__':
-    print('Core E4 and Dock E, commit', BASE, 'compared with the saved PCB files. Zone fills and graphics excluded.')
+    print('Release E5, commit', BASE, 'compared with the saved PCB files. Zone fills and graphics excluded.')
     for name in ('core', 'dock-base', 'dock-contact'):
         compare(name)

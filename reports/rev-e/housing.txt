@@ -1,5 +1,5 @@
 Steady states, room 25 C. Rear factor scales exterior heat rejection, including radiation.
-0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added; its light line gives off up to 0.50 W there.
+0.50 and 0.25 are sensitivity assumptions, not measured dock coverage. No heat from the Dock added; its light line gives off up to 5.1 W there, its converters about 1.5 W (tools/revd_light.py, revd_power.py).
 Dim uses half LED power and half boost loss. Limited also assumes U1/U2 return to 0.533/0.30 W.
 Other board losses held at stress values. Temperatures are estimates, board means are not junctions.
 rear   case    boardW panelW  meanPCB  panel  rear  glass   C

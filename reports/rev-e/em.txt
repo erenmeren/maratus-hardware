@@ -1,5 +1,5 @@
 Layer changes in 3D, hardware/core/maratus-core.kicad_pcb: an openEMS field calculation of cut-outs, lossless, a calculation
-method      a strip of 0.1509 mm on 0.0994 mm prepreg, no thickness, at 1 GHz: 58.87 ohm, formula 59.00 ohm, -0.2 %
+method      a strip of 0.1509 mm on 0.0994 mm prepreg, no thickness, at 1 GHz: 58.89 ohm, formula 59.00 ohm, -0.2 %
 
 == dsi-d1-inner: the DSI D1 pair goes from F.Cu south of the P4 down to In2.Cu through two vias, a ground via on each side
 INFO      E1  cut-out 4.6 x 4.9 mm, 4 vias, 3.45 million cells; the pair itself reads 101 ohm at the driven end and 95 ohm at the far end (with the copper's thickness and an assumed mask; tools/check_impedance.py is the check of the width)

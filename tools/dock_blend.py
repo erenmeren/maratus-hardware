@@ -2,12 +2,12 @@
 tools/dock_print.py wrote.
 
   out/tools/cadenv/bin/python tools/dock_print.py             # writes mechanical/dock-lens-tile/*.stl, scene.json
-  blender -b -P tools/dock_blend.py [-- draft]                # -> out/dock-lens-tile-{hero,open,side,rear,inside}.png,
+  blender -b -P tools/dock_blend.py [-- draft SHOT ...]                # -> out/dock-lens-tile-{hero,open,side,rear,inside}.png,
   blender out/maratus-dock-lens-tile.blend                    #    out/maratus-dock-lens-tile.blend
 
 All STL files are in the Dock's frame (x right, y back, z up, table at z = 0). 1 Blender unit = 50 mm.
-Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards and the tray can be
-seen; `open` hides the Core, so the Dock's front with its pins can be seen.
+Transparent pictures with a soft shadow; `inside` hides the Dock's outer part, so the boards can be
+seen; `under` looks at the bottom with the plate off, `plate` at the plate alone, `bottom` at the closed bottom; `open` hides the Core, so the Dock's front with its pins can be seen.
 The display shows out/dock-screen.png (written by tools/dock.py) when that file exists.
 """
 import json
@@ -27,15 +27,18 @@ PALETTE = {       # the Core and the Dock's body are printed in the same materia
     "lens-tile": {"body": dict(color=(0.028, 0.028, 0.031), rough=0.46), "accent": ORANGE},
 }
 COMMON = {"glass": dict(color=(0.004, 0.004, 0.005), rough=0.07), "dark": dict(color=(0.02, 0.05, 0.03), rough=0.6),
-          "steel": dict(color=(0.55, 0.55, 0.57), rough=0.3)}
+          "clear": dict(color=(0.75, 0.75, 0.75), rough=0.5), "steel": dict(color=(0.55, 0.55, 0.57), rough=0.3)}
 # What a picture leaves out: `inside` the Dock's outer part, `open` the Core (the Dock as it stands when the Core is off).
-HIDE = {"inside": {"shell"}, "open": {"core-body", "core-panel", "core-lens", "core-magnets", "screen"}}
+HIDE = {"inside": {"shell"}, "under": {"plate", "filler-lan", "screen"}, "open": {"core-body", "core-panel", "core-lens", "core-magnets", "screen"}}
 # Camera offset from the target in mm, lens in mm (None: orthographic side view), key light offset.
 SHOTS = {"hero": ((175, -330, 135), 85, (-260, -330, 420)),
          "open": ((175, -330, 135), 85, (-260, -330, 420)),
          "side": ((600, 0, 0), None, (420, -300, 380)),
          "rear": ((-185, 330, 150), 85, (-330, 240, 400)),
-         "inside": ((-150, 300, 190), 85, (-330, 240, 400))}
+         "inside": ((-150, 300, 190), 85, (-330, 240, 400)),
+         "under": ((-60, -150, -350), 85, (-300, -60, -420)),
+         "bottom": ((-60, -150, -350), 85, (-300, -60, -420)),
+         "plate": ((-190, -250, 260), 85, (-330, -240, 400))}
 
 
 def material(name, color, rough, image=None):
@@ -76,7 +79,8 @@ def build(key):
     objs["screen"] = bpy.data.objects.new("screen", mesh)
     scene.collection.objects.link(objs["screen"])
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -0.0005))
-    bpy.context.active_object.is_shadow_catcher = True
+    ground = bpy.context.active_object
+    ground.is_shadow_catcher = True
 
     world = bpy.data.worlds.new("w")                    # even ambient light, so the only shadows are the two lamps'
     world.use_nodes = True
@@ -95,10 +99,10 @@ def build(key):
     scene.camera = cam
 
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 12 if DRAFT else 96
+    scene.cycles.samples = 12 if DRAFT else 48
     scene.cycles.use_adaptive_sampling, scene.cycles.adaptive_threshold = True, 0.02
     scene.cycles.use_denoising = True
-    scale = 0.4 if DRAFT else 1.0
+    scale = 0.7 if DRAFT else 1.0
     scene.render.resolution_x, scene.render.resolution_y = int(1600 * scale), int(1300 * scale)
     scene.render.film_transparent = True
     scene.render.image_settings.color_mode = "RGBA"
@@ -107,6 +111,8 @@ def build(key):
     target = Vector((0, spec["size"][1] / 2 - 2, spec["size"][2] / 2 - 2)) * S
     aim = lambda obj: setattr(obj, "rotation_euler", (obj.location - target).to_track_quat("Z", "Y").to_euler())
     for shot, (offset, lens, light) in SHOTS.items():
+        if set(ARGS) & set(SHOTS) and shot not in ARGS:
+            continue
         cam.location = target + Vector(offset) * S
         aim(cam)
         if lens:
@@ -118,7 +124,8 @@ def build(key):
         aim(key_light)
         aim(fill_light)
         for part, obj in objs.items():
-            obj.hide_render = part in HIDE.get(shot, ())
+            obj.hide_render = part not in ("plate", "filler-lan") if shot == "plate" else part in HIDE.get(shot, ())
+        ground.hide_render = offset[2] < 0
         scene.render.filepath = str(OUT / f"dock-{key}-{shot}.png")
         bpy.ops.render.render(write_still=True)
     cam.location = target + Vector(SHOTS["hero"][0]) * S    # the saved scene opens on the front view

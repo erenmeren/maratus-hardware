@@ -1,18 +1,23 @@
-PASS core / 902 unique pad identifiers checked against schematic.
-PASS core / 8 layers / 898 SMD test lands (165 centres over plated holes) / 664 plated and unplated drills / 232 electrical groups including isolated lands.
+PASS core / 882 unique pad identifiers checked against schematic.
+PASS core / 8 layers / 877 SMD test lands (165 centres over plated holes) / 646 plated and unplated drills / 230 electrical groups including isolated lands.
 No opens, shorts, unmatched drills or unassigned islands in the reconstructed copper.
 PASS two corrupted IPC copies rejected. Separate short and open comparison failures.
-PASS core top / 239 placements / 863 apertures / minimum overlap with intended exposed lands 99.630%.
-PASS 36 pin-reference coordinates matched to pick-and-place faces. Review supplier preview.
-PASS dock-base / 147 unique pad identifiers checked against schematic.
-PASS dock-base / 4 layers / 125 SMD test lands (38 centres over plated holes) / 123 plated and unplated drills / 48 electrical groups including isolated lands.
+PASS core top / 232 placements / 842 apertures / minimum overlap with intended exposed lands 99.630%.
+PASS 34 pin-reference coordinates matched to pick-and-place faces. Review supplier preview.
+PASS dock-base / 132 unique pad identifiers checked against schematic.
+PASS dock-base / 4 layers / 108 SMD test lands (0 centres over plated holes) / 107 plated and unplated drills / 45 electrical groups including isolated lands.
 No opens, shorts, unmatched drills or unassigned islands in the reconstructed copper.
-PASS dock-base top / 24 placements / 98 apertures / minimum overlap with intended exposed lands 100.000%.
-PASS dock-base bottom / 14 placements / 32 apertures / minimum overlap with intended exposed lands 100.000%.
-PASS 10 pin-reference coordinates matched to pick-and-place faces. Review supplier preview.
-PASS dock-contact / 34 unique pad identifiers checked against schematic.
-PASS dock-contact / 2 layers / 2 SMD test lands (0 centres over plated holes) / 42 plated and unplated drills / 21 electrical groups including isolated lands.
+PASS dock-base top / 35 placements / 115 apertures / minimum overlap with intended exposed lands 100.000%.
+PASS 6 pin-reference coordinates matched to pick-and-place faces. Review supplier preview.
+PASS dock-contact / 84 unique pad identifiers checked against schematic.
+PASS dock-contact / 2 layers / 51 SMD test lands (0 centres over plated holes) / 74 plated and unplated drills / 30 electrical groups including isolated lands.
 No opens, shorts, unmatched drills or unassigned islands in the reconstructed copper.
+PASS dock-contact bottom / 18 placements / 51 apertures / minimum overlap with intended exposed lands 100.000%.
+PASS 4 pin-reference coordinates matched to pick-and-place faces. Review supplier preview.
+PASS dock-panel / the pins of 75 nets grouped as in the two schematics.
+PASS dock-panel / 4 layers / 162 SMD test lands / 243 plated and unplated drills / 78 electrical groups. No opens or shorts.
+PASS dock-panel top / 53 placements / 166 apertures / minimum overlap with intended exposed lands 100.000%.
+PASS 10 pin-reference coordinates on the panel.
 Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.
 No assessment of actual plating, solder transfer, in-service behaviour or supplier rotations.
-Verified package maratus-rev-e5-5sets.zip 29f0e74f6aaa9da8dde9158c59a2b11d5b230e5498863e605cae5462fc1e82e8
+Verified package maratus-rev-e8-5sets.zip 938ae9d8890f5ef86e6905cf510ea17d1b5b3fee6912d900fd212a6b68fb7549

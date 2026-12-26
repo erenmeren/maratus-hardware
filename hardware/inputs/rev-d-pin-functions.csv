@@ -421,20 +421,20 @@ core,D103,3,IO1,USBC_CC1,TI TPD2E2U06 DRL Pin Functions
 core,D103,4,GND,GND,TI TPD2E2U06 DRL Pin Functions
 core,D103,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
 dock-base,J1,A1,GND,GND,GCT USB4105 / USB Type-C
-dock-base,J1,A4,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,A4,VBUS,VBUS_9V,GCT USB4105 / USB Type-C
 dock-base,J1,A5,CC1,USBC_CC1,GCT USB4105 / USB Type-C
 dock-base,J1,A6,D+,-,GCT USB4105 / USB Type-C
 dock-base,J1,A7,D-,-,GCT USB4105 / USB Type-C
 dock-base,J1,A8,SBU1,-,GCT USB4105 / USB Type-C
-dock-base,J1,A9,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,A9,VBUS,VBUS_9V,GCT USB4105 / USB Type-C
 dock-base,J1,A12,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,B1,GND,GND,GCT USB4105 / USB Type-C
-dock-base,J1,B4,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,B4,VBUS,VBUS_9V,GCT USB4105 / USB Type-C
 dock-base,J1,B5,CC2,USBC_CC2,GCT USB4105 / USB Type-C
 dock-base,J1,B6,D+,-,GCT USB4105 / USB Type-C
 dock-base,J1,B7,D-,-,GCT USB4105 / USB Type-C
 dock-base,J1,B8,SBU2,-,GCT USB4105 / USB Type-C
-dock-base,J1,B9,VBUS,VIN,GCT USB4105 / USB Type-C
+dock-base,J1,B9,VBUS,VBUS_9V,GCT USB4105 / USB Type-C
 dock-base,J1,B12,GND,GND,GCT USB4105 / USB Type-C
 dock-base,J1,SH,Shield,GND,GCT USB4105 / USB Type-C
 dock-base,J2,1,TD+,ETH_TX_P,Würth 7499010121A s.2
@@ -450,38 +450,13 @@ dock-base,J2,10,LED,-,Würth 7499010121A s.2
 dock-base,J2,11,LED,-,Würth 7499010121A s.2
 dock-base,J2,12,LED,-,Würth 7499010121A s.2
 dock-base,J2,SH,SH,CHASSIS,Würth 7499010121A s.2
-dock-base,J3,1,VIN,PATH_A,JST PH / bağlantı amacı
-dock-base,J3,2,VIN,PATH_B,JST PH / bağlantı amacı
-dock-base,J3,3,GND,GND,JST PH / bağlantı amacı
-dock-base,J3,4,TD+,ETH_TX_P,JST PH / bağlantı amacı
-dock-base,J3,5,TD-,ETH_TX_N,JST PH / bağlantı amacı
-dock-base,J3,6,GND,GND,JST PH / bağlantı amacı
-dock-base,J3,7,RD+,ETH_RX_P,JST PH / bağlantı amacı
-dock-base,J3,8,RD-,ETH_RX_N,JST PH / bağlantı amacı
-dock-base,D1,1,TVS-A,VIN,Vishay SMAJ CA
+dock-base,D1,1,TVS-A,VBUS_9V,Vishay SMAJ CA
 dock-base,D1,2,TVS-B,GND,Vishay SMAJ CA
 dock-base,D2,1,NC,-,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,2,NC,-,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,3,IO1,USBC_CC1,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,4,GND,GND,TI TPD2E2U06 DRL Pin Functions
 dock-base,D2,5,IO2,USBC_CC2,TI TPD2E2U06 DRL Pin Functions
-dock-base,U6,1,dVdt,-,TI SLVSE57C section 6 DSG
-dock-base,U6,2,EN_UVLO,FUSE_EN,TI SLVSE57C section 6 DSG
-dock-base,U6,3,IN,VIN,TI SLVSE57C section 6 DSG
-dock-base,U6,4,IN,VIN,TI SLVSE57C section 6 DSG
-dock-base,U6,5,OUT,VSAFE,TI SLVSE57C section 6 DSG
-dock-base,U6,6,FLT_N,-,TI SLVSE57C section 6 DSG
-dock-base,U6,7,ILM,FUSE_ILM,TI SLVSE57C section 6 DSG
-dock-base,U6,8,GND,GND,TI SLVSE57C section 6 DSG
-dock-base,U6,9,EP,GND,TI SLVSE57C section 6 DSG
-dock-contact,J1,1,A,PATH_A,Dock base J3
-dock-contact,J1,2,B,PATH_B,Dock base J3
-dock-contact,J1,3,GND,GND,Dock base J3
-dock-contact,J1,4,TD+,ETH_TX_P,Dock base J3
-dock-contact,J1,5,TD-,ETH_TX_N,Dock base J3
-dock-contact,J1,6,GND,GND,Dock base J3
-dock-contact,J1,7,RD+,ETH_RX_P,Dock base J3
-dock-contact,J1,8,RD-,ETH_RX_N,Dock base J3
 dock-contact,P1,a1,a1,GND,Core P1 (docs/rear-socket.md)
 dock-contact,P1,a2,a2,ETH_TX_P,Core P1 (docs/rear-socket.md)
 dock-contact,P1,a3,a3,ETH_TX_N,Core P1 (docs/rear-socket.md)
@@ -502,52 +477,21 @@ dock-contact,P1,b5,b5,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b6,b6,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b7,b7,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b8,b8,-,Core P1 (docs/rear-socket.md)
-dock-contact,P1,b9,b9,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b9,b9,DOCK_TEMP,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b10,b10,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b11,b11,LIGHT_DATA,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b12,b12,V_ACC,Core P1 (docs/rear-socket.md)
-dock-base,U1,1,CC1,USBC_CC1,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,2,CC2,USBC_CC2,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,3,PORT,GND,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,4,VBUS_DET,VBUS_DET,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,5,ADDR,-,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,6,INT#/OUT3,-,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,7,SDA/OUT1,CC_OUT1,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,8,SCL/OUT2,CC_OUT2,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,9,ID,-,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,10,GND,GND,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,11,EN#,GND,TI TUSB320LAI pin functions / Table 3
-dock-base,U1,12,VDD,CC_3V3,TI TUSB320LAI pin functions / Table 3
-dock-base,U2,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
-dock-base,U2,2,GND,GND,TI TPS2553 Table 5-1 DBV
-dock-base,U2,3,EN,CC_3A,TI TPS2553 Table 5-1 DBV
-dock-base,U2,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
-dock-base,U2,5,ILIM,LIMIT_A,TI TPS2553 Table 5-1 DBV
-dock-base,U2,6,OUT,PATH_A,TI TPS2553 Table 5-1 DBV
-dock-base,U3,1,IN,VSAFE,TI TPS2553 Table 5-1 DBV
-dock-base,U3,2,GND,GND,TI TPS2553 Table 5-1 DBV
-dock-base,U3,3,EN,CC_3A,TI TPS2553 Table 5-1 DBV
-dock-base,U3,4,FAULT#,-,TI TPS2553 Table 5-1 DBV
-dock-base,U3,5,ILIM,LIMIT_B,TI TPS2553 Table 5-1 DBV
-dock-base,U3,6,OUT,PATH_B,TI TPS2553 Table 5-1 DBV
-dock-base,U5,1,IN,VSAFE,TI TPS709 DBV Tab.5-1 §7.4
-dock-base,U5,2,GND,GND,TI TPS709 DBV Tab.5-1 §7.4
-dock-base,U5,3,EN,-,TI TPS709 DBV Tab.5-1 §7.4
-dock-base,U5,4,NC,-,TI TPS709 DBV Tab.5-1 §7.4
-dock-base,U5,5,OUT,CC_3V3,TI TPS709 DBV Tab.5-1 §7.4
+dock-contact,U3,1,OUTB,-,TI TPS3700 DSE Pin Functions
+dock-contact,U3,2,VDD,3V3,TI TPS3700 DSE Pin Functions
+dock-contact,U3,3,INB-,GND,TI TPS3700 DSE Pin Functions
+dock-contact,U3,4,INA+,HEAT_SENSE,TI TPS3700 DSE Pin Functions
+dock-contact,U3,5,GND,GND,TI TPS3700 DSE Pin Functions
+dock-contact,U3,6,OUTA,LED_EN,TI TPS3700 DSE Pin Functions
 core,U17,1,IN,5V_SYS,TI TPS7A20 DBV Fig 4-4
 core,U17,2,GND,GND,TI TPS7A20 DBV Fig 4-4
 core,U17,3,EN,3V3,TI TPS7A20 DBV Fig 4-4
 core,U17,4,NC,-,TI TPS7A20 DBV Fig 4-4
 core,U17,5,OUT,PHY_3V3,TI TPS7A20 DBV Fig 4-4
-dock-base,U7,1,A,CC_OUT1,TI SN74LVC1G02 DBV
-dock-base,U7,2,B,CC_OUT2,TI SN74LVC1G02 DBV
-dock-base,U7,3,GND,GND,TI SN74LVC1G02 DBV
-dock-base,U7,4,Y,CC_3A,TI SN74LVC1G02 DBV
-dock-base,U7,5,VCC,CC_3V3,TI SN74LVC1G02 DBV
-dock-base,Q3,1,G,CC_3A,AOS AO3400A
-dock-base,Q3,2,S,GND,AOS AO3400A
-dock-base,Q3,3,D,ILM_BOOST,AOS AO3400A
 core,U19,1,DIN,AUDIO_DIN,ADI MAX98357A TQFN s.15
 core,U19,2,GAIN_SLOT,5V_SYS,ADI MAX98357A TQFN s.15
 core,U19,3,GND,GND,ADI MAX98357A TQFN s.15
@@ -574,8 +518,61 @@ dock-contact,U1,2,GND,GND,SN74LVC1T45 Tab. 4-1
 dock-contact,U1,3,A,LIGHT_DATA,SN74LVC1T45 Tab. 4-1
 dock-contact,U1,4,B,LIGHT_5V,SN74LVC1T45 Tab. 4-1
 dock-contact,U1,5,DIR,3V3,SN74LVC1T45 Tab. 4-1
-dock-contact,U1,6,VCCB,V_ACC,SN74LVC1T45 Tab. 4-1
-dock-contact,J2,1,GND,GND,Light line connector
+dock-contact,U1,6,VCCB,LED_5V,SN74LVC1T45 Tab. 4-1
+dock-base,U8,1,VIN,VBUS_9V,HUSB238 Rev. 2.5 p.4
+dock-base,U8,2,D+,-,HUSB238 Rev. 2.5 p.4
+dock-base,U8,3,D-,-,HUSB238 Rev. 2.5 p.4
+dock-base,U8,4,CC1,USBC_CC1,HUSB238 Rev. 2.5 p.4
+dock-base,U8,5,CC2,USBC_CC2,HUSB238 Rev. 2.5 p.4
+dock-base,U8,6,SDA,-,HUSB238 Rev. 2.5 p.4
+dock-base,U8,7,SCL,-,HUSB238 Rev. 2.5 p.4
+dock-base,U8,8,VSET,PD_VSET,HUSB238 Rev. 2.5 p.4
+dock-base,U8,9,ISET,PD_ISET,HUSB238 Rev. 2.5 p.4
+dock-base,U8,10,GATE,-,HUSB238 Rev. 2.5 p.4
+dock-base,U8,11,GND,GND,HUSB238 Rev. 2.5 p.4
+dock-base,J3,1,5V,5V_LED,JST PH
+dock-contact,J1,1,5V,5V_LED,JST PH
+dock-base,J3,2,GND,GND,JST PH
+dock-contact,J1,2,GND,GND,JST PH
+dock-base,J3,3,5V,5V_DOCK,JST PH
+dock-contact,J1,3,5V,PATH_A,JST PH
+dock-base,J3,4,5V,5V_DOCK,JST PH
+dock-contact,J1,4,5V,PATH_B,JST PH
+dock-base,J3,5,GND,GND,JST PH
+dock-contact,J1,5,GND,GND,JST PH
+dock-base,J3,6,TD+,ETH_TX_P,JST PH
+dock-contact,J1,6,TD+,ETH_TX_P,JST PH
+dock-base,J3,7,TD-,ETH_TX_N,JST PH
+dock-contact,J1,7,TD-,ETH_TX_N,JST PH
+dock-base,J3,8,GND,GND,JST PH
+dock-contact,J1,8,GND,GND,JST PH
+dock-base,J3,9,RD+,ETH_RX_P,JST PH
+dock-contact,J1,9,RD+,ETH_RX_P,JST PH
+dock-base,J3,10,RD-,ETH_RX_N,JST PH
+dock-contact,J1,10,RD-,ETH_RX_N,JST PH
+dock-base,U9,1,RT,-,TI SLUSEA4D p.3
+dock-base,U9,2,EN,CORE_EN,TI SLUSEA4D p.3
+dock-base,U9,3,VIN,VBUS_9V,TI SLUSEA4D p.3
+dock-base,U9,4,GND,GND,TI SLUSEA4D p.3
+dock-base,U9,5,SW,CORE_SW,TI SLUSEA4D p.3
+dock-base,U9,6,BST,CORE_BST,TI SLUSEA4D p.3
+dock-base,U9,7,SS,CORE_SS,TI SLUSEA4D p.3
+dock-base,U9,8,FB,CORE_FB,TI SLUSEA4D p.3
+dock-base,U10,1,RT,-,TI SLUSEA4D p.3
+dock-base,U10,2,EN,LED_EN,TI SLUSEA4D p.3
+dock-base,U10,3,VIN,VBUS_9V,TI SLUSEA4D p.3
+dock-base,U10,4,GND,GND,TI SLUSEA4D p.3
+dock-base,U10,5,SW,LED_SW,TI SLUSEA4D p.3
+dock-base,U10,6,BST,LED_BST,TI SLUSEA4D p.3
+dock-base,U10,7,SS,LED_SS,TI SLUSEA4D p.3
+dock-base,U10,8,FB,LED_FB,TI SLUSEA4D p.3
+dock-contact,U2,1,IN,5V_LED,TI SLVS841G p.4
+dock-contact,U2,2,GND,GND,TI SLVS841G p.4
+dock-contact,U2,3,EN,LED_EN,TI SLVS841G p.4
+dock-contact,U2,4,FAULT,-,TI SLVS841G p.4
+dock-contact,U2,5,ILIM,LED_ILIM,TI SLVS841G p.4
+dock-contact,U2,6,OUT,LED_5V,TI SLVS841G p.4
+dock-contact,J2,1,5V,LED_5V,Light line connector
 dock-contact,J2,2,DATA,LIGHT_DOUT,Light line connector
-dock-contact,J2,3,5V,V_ACC,Light line connector
+dock-contact,J2,3,GND,GND,Light line connector
 dock-contact,J2,MP,MP,GND,Light line connector

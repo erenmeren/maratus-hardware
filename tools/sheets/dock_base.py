@@ -1,8 +1,10 @@
-"""dock-base: the Dock's base board. USB-C power input, RJ45 jack with magnetics, harness to the contact board.
+"""dock-base: the Dock's base board. USB-C input at 9 V, two converters to 5.1 V (Core and LEDs), RJ45 jack with magnetics, harness to the
+contact board. All small parts are on the front.
 
-Sources (docs/reference/): GCT_USB4105_drawing.pdf, smaj5.0a_vishay.pdf, wurth_7499010121A.pdf p.1 (pins: 1 TD+,
-2 CTD, 3 TD-, 4 RD+, 5 CRD, 6 RD-, 8 chassis side of the 1 nF / 2 kV capacitor, 9-12 LEDs; 1:1 turns ratio),
-jst_ePH.pdf, IP101G_preliminary_datasheet_lcsc.pdf p.7 and p.55 (centre taps go to capacitors, not to a supply).
+Sources (docs/reference/): GCT_USB4105_drawing.pdf, smaj5.0a_vishay.pdf, husb238.pdf (Hynetek, Rev. 2.5, Chinese),
+tps62933.pdf, wurth_7499010121A.pdf p.1 (pins: 1 TD+, 2 CTD, 3 TD-, 4 RD+, 5 CRD, 6 RD-, 8 chassis side of the 1 nF / 2 kV
+capacitor, 9-12 LEDs; 1:1 turns ratio), jst_ePH.pdf, IP101G_preliminary_datasheet_lcsc.pdf p.7 and p.55 (centre taps go to
+capacitors, not to a supply).
 The PHY sits in the Core; this board only carries the magnetics. No LED signals come over the rear socket, so the
 jack's LEDs stay dark.
 """
@@ -12,19 +14,50 @@ SMA = "Diode_SMD:D_SMA"
 
 
 def build(s):
-    s.group("USB-C power input - 5 V only, no data")
+    s.group("USB-C power input - 9 V from a USB PD charger, no data")
     s.part("J1", "Connector:USB_C_Receptacle_USB2.0_16P", "USB4105-GF-A", {
-        "VBUS": "VIN", "GND": "GND", "SHIELD": "GND", "CC1": "USBC_CC1", "CC2": "USBC_CC2",
+        "VBUS": "VBUS_9V", "GND": "GND", "SHIELD": "GND", "CC1": "USBC_CC1", "CC2": "USBC_CC2",
         "D+": NC, "D-": NC, "SBU1": NC, "SBU2": NC,
-    }, "maratus:USB4105_GF_A_R024",
-        src="GCT_USB4105_drawing.pdf p.1. The Core's own mux and TVS follow on its VIN pads")
-    s.retire("R101", "R102")  # Rd is inside TUSB320LAI.
-    s.part("D1", "Diode:SMAJ5.0CA", "SMAJ5.0CA", {"1": "VIN", "2": "GND"}, SMA,
-           src="smaj5.0a_vishay.pdf p.2: stand-off 5.0 V, clamp 9.2 V at 43.5 A")
-    s.C("4.7uF 16V", "VIN", fp=C0805, src="Type-C input before the controlled output stages")
-    s.C("100nF", "VIN")
-    s.flag("VIN")
+    }, "maratus:USB4105_GF_A_R024", src="GCT_USB4105_drawing.pdf p.1")
+    s.part("D1", "Diode:SMAJ10CA", "SMAJ10CA", {"1": "VBUS_9V", "2": "GND"}, SMA,
+           src="smaj5.0a_vishay.pdf p.2: stand-off 10 V, clamp 17.0 V at 23.5 A; U8, U9 and U10 stand 30 V")
+    s.part("D2", "Power_Protection:TPD2E2U06DRL", "TPD2E2U06DRLR", {
+        "1": NC, "2": NC, "3": "USBC_CC1", "4": "GND", "5": "USBC_CC2",
+    }, "Package_TO_SOT_SMD:SOT-553", src="TI SLLSEG9C pin functions, DRL package")
+    s.flag("VBUS_9V")
     s.flag("GND")
+
+    s.group("USB PD sink. Asks the charger for 9 V and at least 2 A; what offers no 9 V stays at 5 V and U9, U10 stay off")
+    s.part("U8", "Interface_USB:HUSB238_xxxDD", "HUSB238_002DD", {
+        "VIN": "VBUS_9V", "D+": NC, "D-": NC, "CC1": "USBC_CC1", "CC2": "USBC_CC2", "SDA": NC, "SCL": NC,
+        "VSET": "PD_VSET", "ISET": "PD_ISET", "GATE": NC, "GND": "GND",
+    }, "Package_DFN_QFN:WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm", src="husb238.pdf p.4 pins, p.13 package, p.15 order code")
+    s.C("1uF", "VBUS_9V", ref="C117", src="husb238.pdf p.4: 1 uF close to VIN; 25 V part")
+    s.R("6.04k 1%", "PD_VSET", "GND", ref="R120", src="husb238.pdf p.9 Table 6: 9 V")
+    s.R("10.5k 1%", "PD_ISET", "GND", ref="R121", src="husb238.pdf p.10 Table 7: 2 A")
+
+    # Two equal converters: what the LEDs draw never comes out of the Core's share.
+    for note, out, tag, u, l, hf, cin, bst, ss, cout, en, fb in (
+            ("Converter for the Core: screen, sound, radio", "5V_DOCK", "CORE", "U9", "L1", "C118", "C119", "C130", "C121", ("C122", "C123"),
+             ("R122", "R123"), ("R124", "R125")),
+            ("Converter for the LEDs", "5V_LED", "LED", "U10", "L2", "C124", "C125", "C126", "C127", ("C128", "C129"),
+             ("R126", "R127"), ("R128", "R129"))):
+        s.group(note + ". 5.1 V, 3 A. Its enable needs about 7.2 V, so a 5 V source never starts it")
+        s.part(u, "Regulator_Switching:TPS62933", "TPS62933DRLR", {
+            "RT": NC, "EN": f"{tag}_EN", "VIN": "VBUS_9V", "GND": "GND", "SW": f"{tag}_SW", "BST": f"{tag}_BST", "SS": f"{tag}_SS",
+            "FB": f"{tag}_FB"}, "Package_TO_SOT_SMD:SOT-583-8", src="tps62933.pdf p.3 pins; RT open: 500 kHz; 30 V, 3 A (p.5)")
+        s.part(l, "Device:L", "4.7uH XAL5030-472MEC", {"1": f"{tag}_SW", "2": out}, "Inductor_SMD:L_Coilcraft_XAL5030-XXX",
+               src="4.7 uH, 6.7 A saturation, above the 5.8 A limit of the converter (tps62933.pdf p.6); TI's typical value is 6.8 uH (p.32)")
+        s.C("100nF 50V", "VBUS_9V", ref=hf, src="tps62933.pdf p.32: 0.1 uF at VIN and GND")
+        s.C("22uF 25V", "VBUS_9V", fp=C0805, ref=cin, src="tps62933.pdf p.32: 10 uF; this one keeps about 6 uF at 9 V")
+        s.C("100nF", f"{tag}_BST", f"{tag}_SW", ref=bst, src="tps62933.pdf p.29: 0.1 uF, 16 V")
+        s.C("33nF", f"{tag}_SS", ref=ss, src="tps62933.pdf p.29: about 5 ms soft start")
+        for ref in cout:
+            s.C("22uF 25V", out, fp=C0805, ref=ref, src="tps62933.pdf p.32 Table 10-2: 20 uF effective, two keep 21 uF at 5 V")
+        s.R("100k 1%", "VBUS_9V", f"{tag}_EN", ref=en[0], src="tps62933.pdf p.6: on at 1.21 V, off at 1.17 V")
+        s.R("19.6k 1%", f"{tag}_EN", "GND", ref=en[1], src="on at 7.2 V, off at 6.7 V nominal, never on at 5.5 V")
+        s.R("53.6k 1%", out, f"{tag}_FB", ref=fb[0], src="tps62933.pdf p.29 equation 14: 0.8 V x (1 + 53.6 / 10) = 5.09 V")
+        s.R("10k 1%", f"{tag}_FB", "GND", ref=fb[1])
 
     s.group("RJ45 with 10/100 magnetics - pairs from the Core's PHY, centre taps to capacitors")
     s.part("J2", "Connector:RJ45_Wuerth_7499010121A", "7499010121A", {
@@ -32,67 +65,14 @@ def build(s):
         "8": "CHASSIS", "9": NC, "10": NC, "11": NC, "12": NC, "SH": "CHASSIS",
     }, "maratus:RJ45_Wuerth_7499010121A_Edge",
         src="wurth_7499010121A.pdf p.1 schematic. Transmit pair of the Core's PHY on TD, receive pair on RD")
-    s.C("100nF", "ETH_TCT", src="IP101G datasheet p.7, p.55: centre tap to a capacitor, no supply")
-    s.C("100nF", "ETH_RCT")
-    s.R("1M 1% HV", "CHASSIS", "GND", fp="Resistor_SMD:R_1206_3216Metric",
+    s.C("100nF", "ETH_TCT", ref="C103", src="IP101G datasheet p.7, p.55: centre tap to a capacitor, no supply")
+    s.C("100nF", "ETH_RCT", ref="C104")
+    s.R("1M 1% HV", "CHASSIS", "GND", fp="Resistor_SMD:R_1206_3216Metric", ref="R103",
         src="Yageo RV1206 500 V max. Shield bleed only. No isolation rating implied.")
-    s.C("1nF 2kV", "CHASSIS", fp="Capacitor_SMD:C_1206_3216Metric", src="assumption, same reason")
+    s.C("1nF 2kV", "CHASSIS", fp="Capacitor_SMD:C_1206_3216Metric", ref="C105", src="assumption, same reason")
     s.flag("CHASSIS")
 
-    s.group("Cable to the contact board - ready-made 8-way JST PH, straight through")
-    s.part("J3", "Connector_Generic:Conn_01x08", "B8B-PH-K-S", {
-        "1": "PATH_A", "2": "PATH_B", "3": "GND", "4": "ETH_TX_P", "5": "ETH_TX_N", "6": "GND", "7": "ETH_RX_P", "8": "ETH_RX_N",
-    }, "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical", src="jst_ePH.pdf p.1; same pin order as the contact board")
-
-    s.group("Hot plug. Input clamp and controlled turn-on for U2, U3 and U5.")
-    s.part("U6", "maratus:TPS259531", "TPS259531DSGR", {
-        "1": NC, "2": "FUSE_EN", "3": "VIN", "4": "VIN", "5": "VSAFE", "6": NC,
-        "7": "FUSE_ILM", "8": "GND", "9": "GND",
-    }, "maratus:TI_DSG0008A", src="TI SLVSE57C sections 6, 7, 8.3, 11. dVdt open, FLT unused")
-    s.R("10k", "VIN", "FUSE_EN", ref="R113", src="EN divider keeps pin below 6 V at 9.2 V TVS clamp")
-    s.R("10k", "FUSE_EN", "GND", ref="R114")
-    s.R("1.54k 1%", "FUSE_ILM", "GND", ref="R115", src="TI TPS2595 equation 4. Limit before a 3 A source is recognised; the branches are off then.")
-    s.C("100nF", "VIN", ref="C114")
-    s.C("100nF", "VSAFE", ref="C115")
-    s.group("3.3 V for CC detection. No MCU needed. Keep VDD below the TUSB320LAI 5 V operating ceiling.")
-    s.part("U5", "maratus:TPS70933DBV", "TPS70933DBVR", {
-        "1": "VSAFE", "2": "GND", "3": NC, "4": NC, "5": "CC_3V3",
-    }, "Package_TO_SOT_SMD:SOT-23-5", src="TPS709 SBVS186H DBV Table 5-1. EN open per section 7.4. C107 per section 8.1.1")
-    s.C("1uF 25V", "VSAFE", fp="Capacitor_SMD:C_0603_1608Metric", ref="C106")
-    s.C("4.7uF 10V", "CC_3V3", fp="Capacitor_SMD:C_0603_1608Metric", ref="C107")
-    s.C("100nF", "CC_3V3", ref="C108")
-    s.group("Type-C UFP. OUT1 low for either 1.5 or 3 A, high impedance for default current or detach.")
-    s.part("U1", "maratus:TUSB320LAI", "TUSB320LAIRWBR", {
-        "1": "USBC_CC1", "2": "USBC_CC2", "3": "GND", "4": "VBUS_DET", "5": NC, "6": NC,
-        "7": "CC_OUT1", "8": "CC_OUT2", "9": NC, "10": "GND", "11": "GND", "12": "CC_3V3",
-    }, "maratus:TI_RWB0012A", src="TI SLLSEQ8D Tables 1 and 3. PORT and EN_N low. ADDR floating.")
-    s.R("499k 1%", "VIN", "DET_A", ref="R104", src="899k total, 890.01..907.99k at 1%, TI range 855..920k")
-    s.R("200k 1%", "DET_A", "DET_B", ref="R109")
-    s.R("200k 1%", "DET_B", "VBUS_DET", ref="R110")
-    # BC1.2 detection (U4, D4) and the gate on 1.5 A sources (Q1, Q2, D3) went with Rev E5: only a 3 A source is accepted.
-    s.retire("U4", "D4", "C113", "Q1", "Q2", "D3", "R105", "R106", "R111", "R112")
-    s.group("Two current-limited branches, one for each 5 V pin of the Core's socket. On only with a 3 A source (CC_3A).")
-    for ref, side in (("U2", "A"), ("U3", "B")):
-        s.part(ref, "maratus:TPS2553DBV", "TPS2553DBVR", {
-            "1": "VSAFE", "2": "GND", "3": "CC_3A", "4": NC, "5": "LIMIT_" + side, "6": "PATH_" + side,
-        }, "Package_TO_SOT_SMD:SOT-23-6", src="TI TPS2553 DBV active high, equations 1-3, no QOD")
-        s.R("19.1k 1%", "LIMIT_" + side, "GND", ref="R107" if side == "A" else "R108")
-        s.C("100nF", "VSAFE", ref="C109" if side == "A" else "C111")
-        s.C("100nF", "PATH_" + side, ref="C110" if side == "A" else "C112")
-
-    s.group("J1 configuration channel protection")
-    s.part("D2", "Power_Protection:TPD2E2U06DRL", "TPD2E2U06DRLR", {
-        "1": NC, "2": NC, "3": "USBC_CC1", "4": "GND", "5": "USBC_CC2",
-    }, "Package_TO_SOT_SMD:SOT-553", src="TI SLLSEG9C pin functions, DRL package")
-
-    s.group("Three ampere advertisement only: CC_3A opens both branches and raises the eFuse's limit")
-    s.R("10k", "CC_3V3", "CC_OUT1", ref="R116")
-    s.R("10k", "CC_3V3", "CC_OUT2", ref="R117")
-    s.part("U7", "maratus:SN74LVC1G02DBV", "SN74LVC1G02DBVR", {
-        "A": "CC_OUT1", "B": "CC_OUT2", "GND": "GND", "VCC": "CC_3V3", "Y": "CC_3A",
-    }, "Package_TO_SOT_SMD:SOT-23-5", src="TI TUSB320LAI Table 3, OUT1 and OUT2 both low. TI SN74LVC1G02 DBV.")
-    s.C("100nF", "CC_3V3", ref="C116")
-    s.part("Q3", "Transistor_FET:AO3400A", "AO3400A", {"G": "CC_3A", "S": "GND", "D": "ILM_BOOST"},
-           "Package_TO_SOT_SMD:SOT-23", src="Switch a parallel setting resistor only when U7 detects 3 A")
-    s.R("100k", "CC_3A", "GND", ref="R118")
-    s.R("1.5k 1%", "FUSE_ILM", "ILM_BOOST", ref="R119", src="TI TPS2595 equation 4 with R115 beside it: 2.67 A nominal, below the source's 3 A")
+    s.group("Cable to the contact board - ready-made 10-way JST PH, straight through. Wire 1 feeds the LEDs, 3 and 4 the Core")
+    s.part("J3", "Connector_Generic:Conn_01x10", "B10B-PH-K-S", {
+        "1": "5V_LED", "2": "GND", "3": "5V_DOCK", "4": "5V_DOCK", "5": "GND", "6": "ETH_TX_P", "7": "ETH_TX_N", "8": "GND", "9": "ETH_RX_P", "10": "ETH_RX_N",
+    }, "Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical", src="jst_ePH.pdf p.1; same pin order as the contact board")

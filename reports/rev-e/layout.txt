@@ -1,5 +1,5 @@
 Layout check of hardware/core/maratus-core.kicad_pcb
-File date 2026-12-24 17:41; run 2026-12-24 17:48; zone fills as saved in the file
+File date 2026-12-25 17:41; run 2026-12-26 14:56; zone fills as saved in the file
 Stack-up: JLCPCB JLC08121H-3313, 8 layers, 1.2 mm: F.Cu over In1.Cu (GND), B.Cu over In6.Cu (GND), 0.0994 mm; In2.Cu between In1.Cu and In3.Cu (GND);
                 50 ohm 0.1509 mm, 90 ohm pair 0.1356/0.1501 mm, 100 ohm pair 0.1041/0.1501 mm on the outer layers; on In2.Cu 0.1080 mm, 0.1384/0.2080
                 mm, 0.1000/0.2080 mm

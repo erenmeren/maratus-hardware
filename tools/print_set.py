@@ -28,34 +28,38 @@ PARTS = {
     "tile-shell.stl": ("tile", "shell.stl"),
     "tile-plate.stl": ("tile", "plate.stl"),
     "tile-light-ring.stl": ("tile", "light-ring.stl"),
-    "tile-tray.stl": ("tile", "tray.stl"),
-    "tile-filler-usb.stl": ("tile", "filler-usb.stl"),
+    **{f"tile-usb-lock-{n}.stl": ("tile", f"usb-lock-set/lock-{n}.stl") for n in range(24, 32)},
     "tile-filler-lan.stl": ("tile", "filler-lan.stl"),
     "tile-lan-plug.stl": ("tile", "lan-plug.stl"),
 }
 README = """# Maratus print files
 
-`lens/`: the Core E5 (Startek panel, lens body, 24-pin socket at the bottom of the back) and its Dock E5, D TILE.
+`lens/`: the Core E5 (Startek panel, lens body, 24-pin socket at the bottom of the back) and its Dock, D TILE.
 Nothing of it has been printed or tried.
 
 | File | Part | Notes |
 | --- | --- | --- |
-| `core-body.stl` | Core body | Four 10 x 2 mm magnets glued into its floor from the inside; an M4 brass insert melted into the lock hole. |
+| `core-body.stl` | Core body | Four 10 x 2 mm magnets glued into its floor from the inside; an M4 brass insert melted into the lock hole. Behind the board a soft, not conducting thermal pad, 34 x 35 x 4 mm, on the floor: `design/maratus-thermal-pads.pdf` shows the place. |
 | `core-plug-usb.stl`, `core-plug-socket.stl`, `core-plug-lock.stl` | Plugs | Soft material (TPU). |
 | `core-key-175.stl` ... `core-key-205.stl` | Rear key, seven trials | The first that does not rattle on the switch (the number is the switch height it is made for, in 1/100 mm). |
-| `tile-shell.stl` | Dock shell | Black. Print standing on its open bottom; supports inside the sloped top. |
-| `tile-plate.stl` | Dock base plate | Orange. Four M3 x 8 countersunk screws, Torx (ISO 14581), into the shell. |
-| `tile-light-ring.stl` | Light ring, the Dock's upper rim | Clear or milky PETG. Its thin lip needs the slicer's Arachne mode. |
-| `tile-tray.stl` | Tray of the base board | Three M2 screws hold the board, four M2 x 8 hold the tray to the shell. |
-| `tile-filler-usb.stl`, `tile-filler-lan.stl` | Two fillers | Black. Glue their pegs into the holes at the rear of the orange plate. |
+| `tile-shell.stl` | Dock shell | Black, **ASA** (or ABS): beside the LEDs it may reach about 75 C. PETG is at its limit and fine for a fit test, PLA softens. Print standing on its open bottom; supports inside the sloped top. |
+| `tile-plate.stl` | Dock base plate | Orange, PETG (PLA may break at the spring arms). Print it flat. No screws: two hooks in front, two spring arms. |
+| `tile-light-ring.stl` | Light ring, the Dock's upper rim | Clear polycarbonate; clear or milky PETG for a fit test. Its thin lip needs the slicer's Arachne mode. |
+| `tile-usb-lock-24.stl` ... `-31.stl` | Lock of the USB-C cable, eight lengths | Black. The number is the length of the cable's plug in mm, from the socket's face to its back: take the longest that goes in. |
+| `tile-filler-lan.stl` | Filler under the LAN opening | Black. Glue its pegs into the holes at the rear of the orange plate. |
 | `tile-lan-plug.stl` | Plug of the LAN opening | Black, soft material (TPU). Only where no network cable is used. |
 
 The Dock is put together in this order: magnets (eight discs 10 x 2 mm N42, two in each pocket, glued in from the
 inside; check the pole against the Core before the glue sets), LED strip (WS2812B 0807, 5 V, 160 per metre, 2.7 mm
-wide, 50 LEDs) into the channel round the top with the LEDs outwards and its ends at the opening on the left side, wires through
-it to a JST SHR-03V-S-B plug (1 GND, 2 data, 3 5 V), light ring from above, contact board with four M2 x 4, both cables, tray
-with the base board. Then: the Core onto the pins, M4 x 10 lock screw from the inside, USB-C cable with a cable tie round the
-bridge, orange plate.
+wide, 50 LEDs) into the channel round the top with the LEDs outwards and its ends at the opening on the right side (seen from
+the front), wires (AWG 24 for 5 V and GND) through it to a JST PHR-3 plug (1 5 V, 2 data, 3 GND). Before the strip goes in: six pieces
+of aluminium tape, 0.1 mm thick, 25 mm wide, about 35 mm long, on the channel's inner wall, through the six slots in its floor and down on the shell's
+inside, ending 5 mm above the boards; they spread the LEDs' heat. The tape conducts: keep it off the boards, the strip's cut ends and solder. Then the light
+ring from above, contact board with four M2 x 4, the ten-wire cable,
+base board with four M2 x 6 pan head screws into the pillars. Then: the Core onto the pins, M4 x 10 lock screw from the inside,
+USB-C plug into the socket, its cable into the notch, the lock over the cable between the plug and the rear wall. At last the
+orange plate: hooks into the front, tilt it shut, press at the rear until both sides click. To open it, push the end of one spring
+arm inwards with a finger nail or a coin in the slot in the bottom, pull that side down a little, then the other side.
 Under the Dock: four clear self-adhesive bumpers, 3M Bumpon SJ5302 (7.9 mm across, 2.2 mm high), pressed into the
 four round recesses in its bottom.
 Generated by tools/print_set.py from tools/enclosure.py and tools/dock_print.py.

@@ -6,14 +6,13 @@ import io
 import math
 from pathlib import Path
 
-# Recommended operating ranges for samples at the devices. The Dock's VIN is held to USB's 5 V +/-5 %.
-# TPS70933 and TPS2553 see VSAFE. VSAFE min is a 1 V line-regulation headroom screen.
-# CC_3V3 range is a project target of ±5%. TPS2553 IN recommended max 6.5 V. EN thresholds refer to U10/U16 VDD, not the EN output.
+# Recommended operating ranges for samples at the devices. The Dock's J1: the 9 V contract +/-5 % less 0.55 V in the cable;
+# its output: the converter's static range (revd_limits.py) +/-0.1 V. EN thresholds refer to U10/U16 VDD, not the EN output.
 # ESP32-P4 Table 5-2. IO4 and IO6 can operate down to 1.65 V in isolation.
 # On Rev E they share the IP101GRI supply. Screen both ends of that rail
 # to the project's tighter 3.135..3.465 V range (IP101G R01, Table 10).
 RAILS = {'p4_v': (3., 3.6), 'c5_v': (3., 3.6), 'phy13_v': (3.135, 3.465),
-         'phy31_v': (3.135, 3.465), 'dock_vin_v': (4.75, 5.25), 'vsafe_v': (4.3, 6.5), 'cc3_v': (3.135, 3.465),
+         'phy31_v': (3.135, 3.465), 'dock_vbus_v': (8.0, 9.45), 'dock_5v_v': (4.82, 5.36), 'dock_led_v': (4.82, 5.36),
          'io4_v': (3.135, 3.465), 'io6_v': (3.135, 3.465), 'hp_v': (.99, 1.30),
          'psram_v': (1.65, 1.95), 'mipi_v': (2.25, 2.75), 'usbphy_v': (2.97, 3.63)}
 
@@ -43,8 +42,8 @@ def analyse(stream):
             runs[key,name,threshold,sign] = [None,0,0.,0]
         if key in ('c5_v','p4_v'):
             runs[key,'reset-corner',2.9886,-1] = [None,0,0.,0]
-        if key=='vsafe_v':
-            runs[key,'abs-max',7.,1] = [None,0,0.,0]
+        if key=='dock_vbus_v':
+            runs[key,'abs-max',25.,1] = [None,0,0.,0]
     last, count, max_step = None, 0, 0.
     for row in rows:
         if None in row or None in row.values():
@@ -91,7 +90,7 @@ def test():
     code,lines=analyse(io.StringIO(data+'2e-6,3.08,3.08\n7e-6,3.08,2.95\n8e-6,3.3,3.3\n'))
     assert code==1 and any('phy13_v below' in s and 'span 5 us' in s for s in lines)
     assert any('c5_v reset-corner' in s and 'span 0 us' in s for s in lines)
-    assert analyse(io.StringIO('time_s,vsafe_v\n0,5\n1e-6,7.2\n'))[0]==1
+    assert analyse(io.StringIO('time_s,dock_vbus_v\n0,9\n1e-6,25.2\n'))[0]==1
     for key,(low,high) in RAILS.items():
         boundaries=f'time_s,{key}\n0,{low}\n1e-6,{high}\n'
         assert analyse(io.StringIO(boundaries))[0]==0, key

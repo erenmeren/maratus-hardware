@@ -105,12 +105,12 @@ USB_V, USB_R = (4.75, 5.5), 0.75 / 3.0
 CABLE_L, CABLE_M, CABLE_R = 0.7e-6, 2.0, 0.05     # ASSUMED: H per metre (two wires 1.5 mm apart), metres, ohm of a good cable
 # Capacitance change under DC bias in % at BIAS_V volts and 25 C: Samsung's characteristic data, read 2026-11-30 from
 # https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=<the part number without its last letter>
-# (CL05A475MP5NRNC read 2026-12-14). Typical curves; tolerance (K 10 %, M 20 %), temperature and age come on top.
-BIAS_V = (1.1, 3.3, 5.0)
-BIAS = {"CL21A226MAQNNNE": (-2.1, -32.3, -51.3), "CL21A106KAYNNNE": (-3.5, -30.5, -50.3), "CL10A106KP8NNNC": (-13.0, -55.7, -71.7),
+# (CL05A475MP5NRNC read 2026-12-14; the column at 9 V, for the Dock's input, 2026-12-25). Typical curves; tolerance (K 10 %, M 20 %), temperature and age come on top.
+BIAS_V = (1.1, 3.3, 5.0, 9.0)
+BIAS = {"CL21A226MAQNNNE": (-2.1, -32.3, -51.3, -74.6), "CL21A106KAYNNNE": (-3.5, -30.5, -50.3, -74.8), "CL10A106MA8NRNC": (-4.7, -34.0, -52.8, -75.8), "CL10A106KP8NNNC": (-13.0, -55.7, -71.7),
         "CL10A475KO8NNNC": (-4.7, -30.4, -49.9), "CL10A105KB8NNNC": (-1.1, -18.4, -34.4), "CL05A105KA5NQNC": (-3.4, -27.1, -44.8),
         "CL05B104KO5NNNC": (0.1, -3.9, -9.5), "CL05A475MP5NRNC": (-17.3, -63.2, -77.5)}
-RAIL_V = {"VBUS": 5.0, "VIN": 5.0, "5V_SYS": 5.0, "V_ACC": 5.0, "PHY_3V3": 3.3, "CC_3V3": 3.3, "3V3": 3.3, "VDD_HP": 1.1}
+RAIL_V = {"VBUS": 5.0, "VIN": 5.0, "5V_DOCK": 5.0, "5V_LED": 5.0, "VBUS_9V": 9.0, "5V_SYS": 5.0, "V_ACC": 5.0, "PHY_3V3": 3.3, "CC_3V3": 3.3, "3V3": 3.3, "VDD_HP": 1.1}
 
 
 def plug(volts, r, l, c, tvs=TVS, dt=2e-9):

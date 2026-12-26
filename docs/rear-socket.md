@@ -29,7 +29,7 @@ ESP32-P4's GPIO matrix can lead I2C, UART, SPI, PWM and other slow and medium-sp
 | b6 | 10 | I2C SDA | UART1 TXD | the same, and 10 k to 3V3 |
 | b7 | 11 | I2C SCL | UART1 RXD | the same, and 10 k to 3V3 |
 | b8 | 12 | INT, interrupt from a device | | the same, and 10 k to 3V3 |
-| b9 | 20 | UART TX, Core sends | analog input ADC1 channel 4 | 100 ohm in series, ESD part |
+| b9 | 20 | UART TX, Core sends | analog input ADC1 channel 4; the Dock's temperature while the Core is on the Dock | 100 ohm in series, ESD part |
 | b10 | 21 | UART RX, Core receives | analog input ADC1 channel 5 | 100 ohm in series, ESD part |
 | b11 | 22 | SPI CS | analog input ADC1 channel 6 | 100 ohm in series, ESD part |
 
@@ -60,8 +60,8 @@ None of them is a strapping pin: what is connected here does not change how the 
 
 | Pin | What it is | Limit |
 | --- | --- | --- |
-| b1, b2: 5 V in | Feeds the Core instead of its USB-C port. Joined on the Core. Use both. | 4.75 to 5.5 V, from a source for 3 A. The Core draws up to 1.8 A with full brightness, full sound and the Dock's light line |
-| b12: 5 V out | For a device. **Off after a start**: the firmware sets GPIO13 high. GPIO14 goes low on an overload. | The switch limits between 524 and 638 mA; plan with 500 mA. On the Dock its light line hangs on this pin. While a device draws from b12, hold the sound to -6 dB, or the Core's input may reach its limit (2.00 A at the lowest) |
+| b1, b2: 5 V in | Feeds the Core instead of its USB-C port. Joined on the Core. Use both. | 4.75 to 5.5 V, from a source for 3 A. The Core draws up to 1.7 A with full brightness and full sound |
+| b12: 5 V out | For a device. **Off after a start**: the firmware sets GPIO13 high. GPIO14 goes low on an overload. | The switch limits between 524 and 638 mA; plan with 500 mA. On the Dock this pin only switches the light line's own supply on. While a device draws from b12, hold the sound to -6 dB, or the Core's input may reach its limit (2.00 A at the lowest) |
 | a5: 3V3 | For sensors. Always on. It is the Core's own supply: a short circuit here stops the Core. | Calculated with 300 mA |
 | a1, a4, a8, a12: GND | Return of all currents. Connect at least one, and one more beside 5 V in. | 3 A per contact |
 | a9, a10: USB | The P4's high-speed USB, as host: camera, storage. The device's 5 V comes from b12. | Short, twisted pair |
@@ -78,7 +78,7 @@ These pins cannot be reprogrammed as GPIO.
 4. Support the Core's front with your hand flat on it when you push a 2 x 12 plug in, and pull it out straight.
 5. Check `a1` before you put a 2 x 12 plug in. Turned by half a turn, 5 V in meets GND and ID.
 6. The socket is not free while the Core is on the Dock: the Dock takes its place. It uses GPIO22 (b11) as the data line of its
-   light line, 5 V out (b12) and 3V3 (a5).
+   light line, 5 V out (b12) as its switch, 3V3 (a5) and GPIO20 (b9) for its temperature. Keep GPIO20 an input on the Dock.
 
 Programs are loaded and logs are read over the USB-C port; the socket is not needed for that.
 

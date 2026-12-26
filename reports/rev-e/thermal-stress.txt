@@ -3,7 +3,7 @@ fin,   20 mm from the heated end:  70.22 K, formula  70.32 K, -0.1 %
 fin,   50 mm from the heated end:  55.89 K, formula  55.91 K, -0.0 %
 check_thermal.py self-test: worst deviation 0.2 %, heat given off / heat put in = 1.000
 
-Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-24 17:41): an ASSUMED SCENARIO, not a measurement
+Heat map of hardware/core/maratus-core.kicad_pcb (file date 2026-12-25 17:41): an ASSUMED SCENARIO, not a measurement
 Self-test of the method (a fin with a known answer): worst deviation 0.2 %
 Board as a plate, 0.25 mm grid; each face gives 5 W/(m2 K) to the air inside (ASSUMED); copper 390, laminate 0.3 W/(m K)
 Copper share of the board area: F.Cu 83 %, In1.Cu 94 %, In2.Cu 90 %, In3.Cu 94 %, In4.Cu 92 %, In5.Cu 92 %, In6.Cu 94 %, B.Cu 82 %

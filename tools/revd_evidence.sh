@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 out=reports/rev-e
-for item in revision keying insertion mesh checks handoff dfm factory pinmap fpc netlist layout negative profile power panel hotplug \
+for item in revision keying insertion mesh checks handoff dfm factory pinmap fpc netlist layout negative profile power light dock-heat panel hotplug \
     scope-selftest timing-selftest sections copper flash dock-paths impedance thermal thermal-stress housing \
     transient pdn em buck waveforms model-inputs mechanical; do
     test -s "$out/$item.txt" && ! grep -Eq '^FAILED|^FAIL ' "$out/$item.txt" || {
@@ -28,7 +28,7 @@ sha256sum hardware/*/*.kicad_sch hardware/*/*.kicad_pro hardware/inputs/*.csv \
     hardware/firmware-reference/revd_*.h tools/layout/*.place tools/layout/*.routes tools/layout/*.outline \
     > "$out/inputs.sha256"
 sha256sum out/fab/rev-e/maratus-* out/fab/rev-e/manual.csv out/fab/rev-e/assembly.csv > out/fab/rev-e/preview.sha256
-for part in tray filler-usb filler-lan lan-plug shell plate light-ring; do
+for part in usb-lock filler-lan lan-plug shell plate light-ring; do
     cmp "mechanical/dock/maratus-rev-e-$part.stl" "mechanical/dock-lens-tile/$part.stl"
 done
 sha256sum mechanical/dock/maratus-rev-e-*.stl mechanical/dock-lens-tile/maratus-dock-lens-tile-*.step \

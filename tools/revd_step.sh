@@ -26,7 +26,9 @@ cat reports/rev-e/mesh.txt
 mkdir -p mechanical/dock-lens-tile
 for step in "$tile"/*.step; do sed -i 's/[[:blank:]]*$//' "$step"; done
 cp "$tile"/*.step "$tile"/*.stl "$tile"/scene.json mechanical/dock-lens-tile/
-for part in tray filler-usb filler-lan lan-plug shell plate light-ring; do
+mkdir -p mechanical/dock-lens-tile/usb-lock-set
+cp "$tile"/usb-lock-set/*.stl mechanical/dock-lens-tile/usb-lock-set/
+for part in usb-lock filler-lan lan-plug shell plate light-ring; do
     cp "out/revd/mechanical/dock-lens-tile/$part.stl" "mechanical/dock/maratus-rev-e-$part.stl"
 done
 grep -E 'board model|parts reach|no overlap|docked:' out/revd/mechlog > reports/rev-e/mechanical.txt

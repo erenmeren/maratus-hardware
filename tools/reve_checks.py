@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. All three boards are revision E5."""
+"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. The Core is revision E5, the Dock's two boards E8."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,7 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
-REVISION = dict.fromkeys(('core', 'dock-base', 'dock-contact'), 'E5')
+REVISION = {'core': 'E5', 'dock-base': 'E8', 'dock-contact': 'E8'}
 
 
 def board(name):
@@ -189,7 +189,7 @@ def cam(rows):
                 drill = pack.read('maratus-dock-contact-NPTH.drl').decode()
                 holes = {(float(x), -float(y)) for x,y in re.findall(r'X([0-9.]+)Y(-[0-9.]+)', drill)}
                 require('T1C2.200' in drill and holes == {tuple(round(v, 3) for v in p) for p in contacts()['holes'].values()}, ('M2 drills', holes))
-    print('PASS E5 identifiers in all three Gerber sets, M2 holes of the contact board.')
+    print('PASS revision identifiers in all three Gerber sets, M2 holes of the contact board.')
 
 
 def check():
@@ -201,13 +201,15 @@ def check():
         ('core','R708','31.6k 0.1%','RT0402BRD0731K6L','C852720'),
         ('core','R709','3.92k 0.1%','TNPW04023K92BEED','C4000048'),
         ('core','L401','4.7uH LPS4018-472MRC','LPS4018-472MRC','C4153163'),
-        ('dock-contact','J2','SM03B-SRSS-TB','SM03B-SRSS-TB(LF)(SN)','C160403'),
+        ('dock-contact','J2','S3B-PH-SM4-TB','S3B-PH-SM4-TB(LF)(SN)','C265101'),
         ('dock-contact','U1','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
+        ('dock-contact','U3','TPS3700DSER','TPS3700DSER','C2876175'),
+        ('dock-contact','TH101','10k NTC B3380','NCP15XH103F03RC','C77131'),
         ('dock-base','R103','1M 1% HV','RV1206FR-071ML','C706459')]:
         row = rows[name, ref]
         fp = {'core': core, 'dock-base': base, 'dock-contact': contact}[name].FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
-    print('PASS R708, R709, R103, L401 and the light line J2 and U1 on the contact board: fitted MPNs and codes.')
+    print('PASS R708, R709, R103, L401 and J2, U1, U3, TH101 of the light line on the contact board: fitted MPNs and codes.')
     service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:

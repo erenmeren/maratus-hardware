@@ -1,25 +1,25 @@
-Core E4 and Dock E, commit 507098d compared with the saved PCB files. Zone fills and graphics excluded.
-== core: 277 footprints in E4, 278 in E5
-  removed (7): C705 C706 C707 J4 R710 R711 U18
-  added (8): D606 D607 R610 R611 R612 R613 R614 R615
-  another value or footprint (8): P1 TP213 TP214 TP215 TP216 TP217 TP218 TP219
-  moved or turned (1): J1
-  pads on another net (7): U1.22 U1.23 U1.24 U1.55 U1.56 U1.63 U1.64
-  nets with changed copper (43): /ACC_USB_DN /ACC_USB_DP /ETH_RX_N /ETH_RX_P /ETH_TX_N /ETH_TX_P /GPIO20 /GPIO21 /GPIO22 /GPIO26 /GPIO27 /GPIO32 /LIGHT_DATA /USBC_CC1_SENSE /USBC_CC2_SENSE /USBC_CONN_DN /USBC_CONN_DP /expansion/ACC_ID /expansion/ACC_INT_N_PAD /expansion/ACC_IO1_PAD /expansion/ACC_IO2_PAD /expansion/GPIO20_PAD /expansion/GPIO21_PAD /expansion/GPIO22_PAD /expansion/GPIO26_PAD /expansion/GPIO27_PAD /expansion/GPIO32_PAD /misc/LIGHT_5V /misc/LIGHT_DOUT /p4-core/TP_GPIO20 /p4-core/TP_GPIO21 /p4-core/TP_GPIO22 /p4-core/TP_GPIO26 /p4-core/TP_GPIO27 /p4-core/TP_GPIO32 /p4-core/TP_GPIO33 /power/USBC_CC1 /power/USBC_CC2 3V3 GND VBUS VIN V_ACC
-  tracks and vias removed 283 and new 366
-== dock-base: 52 footprints in E4, 43 in E5
-  removed (10): C113 D3 D4 Q1 Q2 R105 R106 R111 R112 U4
-  added (1): H3
-  another value or footprint (3): R107 R108 R119
-  moved or turned (6): C103 C104 C105 J2 J3 R103
-  pads on another net (6): J1.A6 J1.A7 J1.B6 J1.B7 U2.3 U3.3
-  nets with changed copper (20): /dock-base/ALLOW_N /dock-base/BC_ALLOWED_N /dock-base/BC_DM /dock-base/BC_DP /dock-base/BC_HIGH /dock-base/CC_3A /dock-base/CC_3V3 /dock-base/CC_OUT1 /dock-base/CHASSIS /dock-base/ETH_RCT /dock-base/ETH_RX_N /dock-base/ETH_RX_P /dock-base/ETH_TCT /dock-base/ETH_TX_N /dock-base/ETH_TX_P /dock-base/PATH_A /dock-base/PATH_B /dock-base/PATH_EN GND VIN
-  tracks and vias removed 181 and new 105
-== dock-contact: 24 footprints in E4, 14 in E5
-  removed (20): P101 P102 P103 P104 P105 P106 P107 P108 P109 P110 P201 P202 P203 P204 P205 P206 P207 P208 P209 P210
-  added (10): C101 C102 C103 H3 H4 J2 P1 R102 R103 U1
-  another value or footprint (1): J1
-  moved or turned (3): H1 H2 R101
+Release E5, commit 07f80b0 compared with the saved PCB files. Zone fills and graphics excluded.
+== core: 278 footprints in E5, 278 now
+  removed (0): none
+  added (0): none
+  another value or footprint (0): none
+  moved or turned (0): none
   pads on another net (0): none
-  nets with changed copper (13): /dock-contact/DOCK_ID /dock-contact/ETH_RX_N /dock-contact/ETH_RX_P /dock-contact/ETH_TX_N /dock-contact/ETH_TX_P /dock-contact/LIGHT_5V /dock-contact/LIGHT_DATA /dock-contact/LIGHT_DOUT /dock-contact/PATH_A /dock-contact/PATH_B 3V3 GND V_ACC
-  tracks and vias removed 44 and new 94
+  nets with changed copper (0): none
+  tracks and vias removed 0 and new 0
+== dock-base: 43 footprints in E5, 41 now
+  removed (31): C101 C102 C106 C107 C108 C109 C110 C111 C112 C114 C115 C116 Q3 R104 R107 R108 R109 R110 R113 R114 R115 R116 R117 R118 R119 U1 U2 U3 U5 U6 U7
+  added (29): C117 C118 C119 C121 C122 C123 C124 C125 C126 C127 C128 C129 C130 H4 L1 L2 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 U10 U8 U9
+  another value or footprint (2): D1 J3
+  moved or turned (9): C103 C104 C105 D2 H1 H2 H3 J1 R103
+  pads on another net (4): J1.A4 J1.A9 J1.B4 J1.B9
+  nets with changed copper (35): /dock-base/5V_DOCK /dock-base/5V_LED /dock-base/CC_3A /dock-base/CC_3V3 /dock-base/CC_OUT1 /dock-base/CC_OUT2 /dock-base/CHASSIS /dock-base/CORE_BST /dock-base/CORE_EN /dock-base/CORE_FB /dock-base/CORE_SS /dock-base/DET_A /dock-base/DET_B /dock-base/ETH_RCT /dock-base/ETH_TCT /dock-base/FUSE_EN /dock-base/FUSE_ILM /dock-base/ILM_BOOST /dock-base/LED_BST /dock-base/LED_EN /dock-base/LED_FB /dock-base/LED_SS /dock-base/LIMIT_A /dock-base/LIMIT_B /dock-base/PATH_A /dock-base/PATH_B /dock-base/PD_ISET /dock-base/PD_VSET /dock-base/USBC_CC1 /dock-base/USBC_CC2 /dock-base/VBUS_9V /dock-base/VBUS_DET /dock-base/VSAFE GND VIN
+  tracks and vias removed 322 and new 163
+== dock-contact: 14 footprints in E5, 24 now
+  removed (0): none
+  added (10): C104 C106 R104 R105 R106 R107 R108 TH101 U2 U3
+  another value or footprint (2): J1 J2
+  moved or turned (7): C101 C102 C103 H4 R102 R103 U1
+  pads on another net (4): C102.1 C103.1 P1.b9 U1.6
+  nets with changed copper (12): /dock-contact/5V_LED /dock-contact/DOCK_TEMP /dock-contact/HEAT_SENSE /dock-contact/LED_5V /dock-contact/LED_EN /dock-contact/LED_ILIM /dock-contact/LIGHT_5V /dock-contact/LIGHT_DATA /dock-contact/LIGHT_DOUT 3V3 GND V_ACC
+  tracks and vias removed 56 and new 140

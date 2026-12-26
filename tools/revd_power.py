@@ -59,61 +59,40 @@ def thermal():
     print('Thermal sensitivity, loss (W) and rise (K), separate JEDEC boards, no mutual heating')
     for device, theta, resistance, currents in [
             ('U6 TPS2121',72.5,.1,[1.,1.8,2.]),
-            ('Dock U6 TPS259531',65.6,.053,[1.,1.83,2.91]),
-            ('Dock U2 or U3 TPS2553',182.6,.135,[.555,.92,1.45])]:
+            ]:
         for i in currents:
             loss = i*i*resistance
             print(f'{device} {i:g} A ohmic {loss:.3f} W  +{theta*loss:.1f} K')
-    for device, theta, pout in [('U13 3V3 @2A',45,3.3*2),('U8 BL @40mA',263.8,18.6*.040)]:
+    for device, theta, pout in [('Dock U9, U10 5.1 V @1.0A',60.2,5.1), ('Dock U9 5.1 V @1.7A',60.2,5.1*1.7), ('U13 3V3 @2A',45,3.3*2),('U8 BL @40mA',263.8,18.6*.040)]:
         for eff in [.85,.90,.95]:
             loss = pout*(1/eff-1)
             print(f'{device} {eff:.0%} efficiency scenario {loss:.3f} W  +{theta*loss:.1f} K')
-    print('Power-path example: 5V at dock, 150mOhm common loss incl cables/return & PCB,')
-    print('50mOhm per cable and socket contact plus TPS2553 switches, Dock U6 53mOhm, Core U6 100mOhm.')
-    for load in [1.,1.5,1.83]:
-        vin=5-load*(.15+.053+(.135+.05)/2)
-        print(f'{load:g} A  VIN {vin:.3f} V  5V_SYS {vin-load*.1:.3f} V, '
-              f'I3V3 if 90% efficient and no direct loads {load*(vin-load*.1)*.90/3.3:.3f} A')
 
 
 def dock():
-    low, typ, high = limits.spring_limits()
-    print('Dock TPS2553 IOS curve per path in A', *(round(x,5) for x in (low,typ,high)))
-    if high >= 2. or not (855 <= 899*.99 < 899*1.01 <= 920):
-        raise ValueError('Cable contact current (JST PH, 2 A) or TUSB320 VBUS_DET bound')
-    for boost, rating in [(False,1.5),(True,3.)]:
-        imin,inom,imax=limits.source_limits(boost)
-        print(f'Dock source {rating:g} A. TPS259531 equation 4, 1% resistors and assumed ±8% sensitivity. '
-              f'{imin:.4f}..{inom:.4f}..{imax:.4f} A, headroom to source {(rating-imax)*1000:.1f} mA')
-        if imax >= rating:
-            raise ValueError('Source budget')
-        for v in (4.1,4.4,4.6,4.8,5.):
-            i=limits.load(v,.85,1,True)+limits.QUIESCENT
-            if boost:
-                print(f'Full BL+sound peak {v:.2f} V, 85% efficiency {i:.4f} A, margin to low estimate {(imin-i)*1e3:+.1f} mA')
-    print('Steady states only. Response to detach, CC changes, thermal cycling and overload requires measurement.')
-    print('Table 3 TI SLLSEQ8D, truth table of U7 (SN74LVC1G02): CC_3A = neither OUT1 nor OUT2.')
-    for out1,out2 in product((0,1),repeat=2):
-        enabled=not (out1 or out2)
-        mode={(1,1):'unattached',(1,0):'default',(0,1):'1.5A',(0,0):'3A'}[out1,out2]
-        if enabled!=(mode=='3A'):
-            raise ValueError('Source decode')
-        print(f'{mode:10} paths on and eFuse raised={int(enabled)}')
-    print('A 1.5 A source, a default source, a BC1.2 port and an A-to-C cable leave the Dock switched off.')
+    low, typ, high = limits.output_range()
+    (_, on, on_high), (off_low, off, _) = limits.enable_range(True), limits.enable_range(False)
+    print('Dock U9 and U10 output', *(f'{v:.3f}' for v in (low,typ,high)), 'V (tps62933.pdf p.6, 1 % resistors)')
+    print(f'They start at {on:.2f} V nominal, {on_high:.2f} V at most, and stop at {off:.2f} V nominal, {off_low:.2f} V at least, at J1.')
+    # 5.5 V: the highest 5 V a source may give. A stop is always above that, a start is above the stop.
+    if not (off_low > 5.5 and on_high < 8.0 and high < 5.5):
+        raise ValueError('Dock enable window')
+    print('A source without 9 V stays at 5 V and never starts them. U8 asks for the highest PDO up to 9 V with 2 A or more (husb238.pdf p.9, p.10).')
+    print('RVSET open asks for 20 V: the converters stand 30 V, D1 (10 V) would heat up. Check R120 and VBUS with a meter first (bring-up plan).')
+    trip = limits.light_limit()
+    print(f'Light switch U2 limits between {trip[0]:.2f} and {trip[1]:.2f} A; the LEDs get {limits.LIGHT:.2f} A on average.')
     base = ct.load(ROOT/'hardware/dock-base/maratus-dock-base.kicad_pcb')
-    c107 = [r for r in base if r[0]=='C107']
-    outcap = ct.rail_c(c107,'CC_3V3',True)*1e6
-    total = ct.rail_c(base,'CC_3V3',False)*1e6
-    # Samsung X5R K. Screen a further -10% tolerance and -15% temperature
-    # multiplicatively on top of DC bias. Ageing, ESR and full interaction unknown.
-    cold = outcap * .9 * .85
-    if not (cold >= 1.5 and total*1.2 <= 47):
-        raise ValueError('TPS70933 output capacitance')
-    print(f'Dock U5 SBVS186H §8.1.1. C107 estimated at 3.3 V {outcap:.3f} uF, stress {cold:.3f} uF. '
-          f'Total nominal {total:.2f} uF. Verify effective 1.5..47 uF and ESR 0..0.2 ohm.')
-    print('U5 EN left open, SBVS186H §7.4. IN 2.7..30 V. TPS2553 now limits VSAFE to 6.5 V recommended and 7 V absolute.')
-    print('Check VSAFE >=4.3 V for line regulation test range. TPS70933 dropout 650 mV max at 50 mA. '
-          'Test CC_3V3 startup with C107, attach and fast unplug.')
+    base = [r for r in base if r[0] != 'C117']               # U8's own 1 uF is left out
+    core_c, led_c, vin = (ct.rail_c(base,n,True)*1e6 for n in ('5V_DOCK','5V_LED','VBUS_9V'))
+    vin5 = 2*22*(1-.513) + .2 + 1                            # C119, C125, two 100 nF, C117: ct.BIAS at 5 V
+    print(f'Capacitance under bias: outputs {core_c:.1f} and {led_c:.1f} uF (TI: 20 typical, 10 at least), input at 9 V {vin/2:.1f} uF each.')
+    print(f'At 5 V, when the cable is plugged in, {vin5:.1f} uF hang on VBUS; USB Type-C allows a sink 10 uF before the contract. Try several chargers.')
+    for i in (1.7, 1.21):
+        c = vin/2*.8e-6
+        print(f'Input ripple at {i:.2f} A: {i*.25/(c*450e3)*1e3:.0f} mV; coil ripple {typ*(1-typ/9)/(4.7e-6*.8*450e3):.2f} A at most, 0.3 A needed (p.31).')
+    if min(core_c,led_c)*.8 < 10:
+        raise ValueError('TPS62933 capacitance')
+    print('Loop, start-up into the Core and load steps of U9 and U10 are not simulated: measure them.')
     parts = ct.load(ROOT/'hardware/core/maratus-core.kicad_pcb')
     co = ct.rail_c(parts,'PHY_3V3',True)*1e6
     cin = ct.rail_c([r for r in parts if r[0]=='C509'],'5V_SYS',True)*1e6

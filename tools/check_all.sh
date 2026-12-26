@@ -66,6 +66,8 @@ run_check sections "$science" tools/revd_impedance.py
 run_check copper python3 tools/check_power.py
 run_check flash python3 tools/revd_flash.py
 run_check dock-paths python3 tools/revd_paths.py
+run_check light python3 tools/revd_light.py
+run_check dock-heat python3 tools/dock_heat.py
 run_check impedance "$science" tools/check_impedance.py
 run_check thermal python3 tools/check_thermal.py --png "$reports/thermal.png"
 run_check thermal-stress python3 tools/check_thermal.py --stress --png "$reports/thermal-stress.png"

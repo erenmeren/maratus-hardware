@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Reconstruct Rev E5 Gerber copper independently of the PCB editor.
+"""Reconstruct the release's Gerber copper independently of the PCB editor.
 
-Run after reve_package.py. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
+Run after reve_package.py and dock_panel.py. The order holds two jobs, the Core and the Dock's panel;
+the Dock's single boards are checked too, but left out of the archive. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
 Only positive KiCad plots, through barrels and IPC-D-356A CUST 0 are supported.
 """
 from collections import Counter, defaultdict
@@ -22,8 +23,8 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e5'
-JOBS = {'core': (8, 232, 0), 'dock-base': (4, 24, 14), 'dock-contact': (2, 0, 8)}
+KIT = FAB / 'rev-e8'
+JOBS = {'core': (8, 232, 0), 'dock-base': (4, 35, 0), 'dock-contact': (2, 0, 18)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -188,7 +189,7 @@ def orientations(board, points, cpl, parts, writer):
     count = 0
     for r in cpl:
         ref = r['Designator']
-        if not re.fullmatch(r'(U|J|BZ|D|Q|Y)\d+', ref):
+        if not re.fullmatch(r'(U|J|BZ|D|Q|Y)\d+K?', ref):
             continue
         pin = 'A1' if ref == 'J1' else '1'
         row, = [ln for ln in points if ln.startswith('327') and ln[20:26].strip() == ref
@@ -275,20 +276,62 @@ def inspect(board, folder, pin_table):
         print(f'PASS {count} pin-reference coordinates matched to pick-and-place faces. Review supplier preview.')
 
 
+def panel(folder, pin_table):
+    """The Dock's two boards in one panel: copper against IPC, IPC against the single boards' nets, BOM and CPL against their parts."""
+    board, prefix = 'dock-panel', 'maratus-dock-panel'
+    dest = folder / board
+    dest.mkdir()
+    for suffix in ('-gerber.zip', '-bom.csv', '-cpl.csv', '.d356'):
+        (dest/(prefix+suffix)).write_bytes((FAB/board/(prefix+suffix)).read_bytes())
+    points = (dest/(prefix+'.d356')).read_text().splitlines()
+    full = {s.split()[1][5:]: s.split(maxsplit=2)[2].strip() for s in points if s.startswith('P  NNAME')}
+    have = {}
+    for row in points:
+        if row.startswith(('317', '327')) and row[20:26].strip() != 'VIA' and not row[20:26].strip().startswith('FID'):
+            net = row[3:20].strip()
+            have.setdefault(full.get(net, net).upper(), set()).add((row[20:26].strip(), row[27:31].strip()))
+    want = set()
+    for name, tail in (('dock-base', ''), ('dock-contact', 'K')):
+        with TemporaryDirectory() as tmp:
+            xml = Path(tmp)/'nets.xml'
+            subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', xml,
+                            ROOT/'hardware'/name/f'maratus-{name}.kicad_sch'], check=True, stdout=subprocess.DEVNULL)
+            want |= {frozenset((n.get('ref')+tail, n.get('pin')) for n in net.findall('node')) for net in ET.parse(xml).findall('nets/net')}
+    groups = {frozenset(v) for n, v in have.items() if n != 'N/C'}
+    loose = {frozenset([p]) for p in have.get('N/C', ())}
+    require(groups | loose == want, ('Panel nets differ from the two schematics', (groups | loose) ^ want))
+    print(f'PASS {board} / the pins of {len(want)} nets grouped as in the two schematics.')
+    parts = {r['ref'] + ('K' if r['board'] == 'dock-contact' else ''): {**r, 'side': 'front'} for r in table(KIT/'assembly.csv')
+             if r['board'] in ('dock-base', 'dock-contact') and r['fit'] == 'SMT'}
+    cpl, bom = table(dest/f'{prefix}-cpl.csv'), table(dest/f'{prefix}-bom.csv')
+    require(Counter((r['Designator'], r['Layer']) for r in cpl) == Counter((ref, 'top') for ref in parts), 'Panel CPL')
+    require(Counter((ref, r['Comment'], r['LCSC Part #']) for r in bom for ref in r['Designator'].split(','))
+            == Counter((ref, r['MPN'], r['LCSC']) for ref, r in parts.items()), 'Panel BOM')
+    with ZipFile(dest/f'{prefix}-gerber.zip') as z:
+        pads, drills, nets, via = compare(points, *copper(z, board, 4))
+        print(f'PASS {board} / 4 layers / {pads} SMD test lands / {drills} plated and unplated drills / {nets} electrical groups. No opens or shorts.')
+        n, worst = stencil(z, 'F', set(parts))
+        print(f'PASS {board} top / {len(cpl)} placements / {n} apertures / minimum overlap with intended exposed lands {worst:.3%}.')
+    print(f'PASS {orientations(board, points, cpl, parts, pin_table)} pin-reference coordinates on the panel.')
+
+
 def build(folder):
     with (folder/'pin-reference.csv').open('w', newline='') as stream:
         pin_table = csv.writer(stream, lineterminator='\n')
         pin_table.writerow(['board','side','ref','MPN','pin','CPL X mm','CPL Y mm',
                             'reference X mm','reference Y mm','delta X mm','delta Y mm'])
-        for board in JOBS:
-            inspect(board, folder, pin_table)
+        inspect('core', folder, pin_table)
+        for board in ('dock-base', 'dock-contact'):
+            with TemporaryDirectory(dir=FAB) as tmp, (Path(tmp)/'pins.csv').open('w') as other:
+                inspect(board, Path(tmp), csv.writer(other))
+        panel(folder, pin_table)
     (folder/'FABRICATION.md').write_bytes((KIT/'FABRICATION.md').read_bytes())
     print('Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.')
     print('No assessment of actual plating, solder transfer, in-service behaviour or supplier rotations.')
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e5-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e8-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name
@@ -307,7 +350,7 @@ if __name__ == '__main__':
                     (KIT,'SHA256SUMS')]:
         subprocess.run(['sha256sum','--quiet','-c',f], cwd=root, check=True)
     require((ROOT/'reports/rev-e/FABRICATION.md').read_bytes() == (KIT/'FABRICATION.md').read_bytes(),
-            'Refresh the E5 release before running CAM tests')
+            'Refresh the release before running CAM tests')
     with TemporaryDirectory(dir=FAB) as tmp:
         work = Path(tmp)/'pilot'
         work.mkdir()
