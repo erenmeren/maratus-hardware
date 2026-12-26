@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""One panel with the Dock's two boards, for one order: base board and contact board (E8), 4 layers, 1.6 mm.
+"""One panel with the Dock's two boards, for one order: base board and contact board (E9), 4 layers, 1.6 mm.
 
   python3 tools/dock_panel.py      # after tools/verify_revd.py -> out/fab/dock-panel/; tools/reve_cam.py packs it
 
 The contact board lies turned over, so that every machine-placed part of both boards is on the panel's top side. Its copper
-stays on the outer layers. References and nets of the contact board get the suffix K. Slots of 2 mm, tabs of 4.6 mm with five
-or 3.6 mm with four 0.6 mm holes on the board's edge (JLCPCB's mouse-bite guide: 0.6 mm holes, 0.35 to 0.4 mm between them, 1.6 to 2 mm slots).
+stays on the outer layers. References and nets of the contact board get the suffix K. Slots of 2 mm, tabs of 4.6 mm with
+five 0.6 mm holes on the board's edge (JLCPCB's mouse-bite guide: 5 to 8 holes of 0.6 mm, 0.35 to 0.4 mm between them, 1.6 to 2 mm slots).
 The ground copper is drawn back from the tabs' holes; compare() holds all
 copper against the two boards and allows a difference only there. The panel has no schematic of its own.
 """
@@ -27,10 +27,9 @@ RAIL, GAP = 7.0, 2.0
 W, Y0, Y1 = 82.6, -(RAIL + GAP), 53.7 + GAP + RAIL      # the panel: x 0..W, y Y0..Y1 in the base board's frame
 CX = 48.2                                               # the contact board's left edge; its top edge is at y = 0
 # (x, y of the tab's middle on the slot's centre line, direction across the slot, sides that get holes: -1 / +1 along it, holes)
-# The last two stand beside J2K, the only place of the contact board's narrow part without tracks and small parts at the edge.
-TABS = [(7.2, -1, "y", (1,), 5), (24, 54.7, "y", (-1,), 5), (12.6, 37, "x", (1,), 5), (33, 16, "y", (1,), 5),
-        (47.2, 21, "x", (-1, 1), 5), (47.2, 35, "x", (-1, 1), 5), (52, -1, "y", (1,), 5), (52, 43, "y", (-1,), 5),
-        (76.7, 17, "y", (-1,), 4), (76.7, 4, "y", (1,), 4)]
+# No hole lies in a part's courtyard, no track or small part within 0.6 mm of one. The last two hold the contact board's narrow part.
+TABS = [(7.8, -1, "y", (1,), 5), (24, 54.7, "y", (-1,), 5), (12.6, 37, "x", (1,), 5), (33, 16, "y", (1,), 5),
+        (47.2, 37.9, "x", (-1, 1), 5), (47.2, 5.5, "x", (1,), 5), (69.8, 17, "y", (-1,), 5), (71.3, 4, "y", (1,), 5)]
 FIDS = [(6, Y0 + 3.85), (W - 6, Y0 + 3.85), (11, Y1 - 3.85)]       # three, not symmetrical: one way into the machine
 TOOLING = [(15, Y0 + 3.5), (W - 15, Y0 + 3.5), (20, Y1 - 3.5), (W - 15, Y1 - 3.5)]
 V = lambda x, y: k.VECTOR2I(k.FromMM(x), k.FromMM(y))
@@ -110,7 +109,7 @@ def build():
     for x, y in TOOLING:
         hole(p, x, y, 2.0)
     t = k.PCB_TEXT(p)
-    t.SetText("DOCK + CONTACT E8"); t.SetLayer(k.F_SilkS); t.SetTextSize(V(1.2, 1.2)); t.SetTextThickness(k.FromMM(0.18))
+    t.SetText("DOCK + CONTACT E9"); t.SetLayer(k.F_SilkS); t.SetTextSize(V(1.2, 1.2)); t.SetTextThickness(k.FromMM(0.18))
     t.SetPosition(V((20 + W - 15) / 2, Y1 - 3.5)); p.Add(t)
     p.GetTitleBlock().SetTitle("Maratus dock panel")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -242,7 +241,7 @@ def files(path):
     raw.unlink()
     with (OUT / f"{NAME}-cpl.csv").open("w", newline="") as f:
         csv.writer(f).writerows([("Designator", "Mid X", "Mid Y", "Layer", "Rotation"), *[(r["Ref"], r["PosX"], r["PosY"], r["Side"], r["Rot"]) for r in rows]])
-    ok = len(rows) == len(fitted) == 53 and {r["Side"] for r in rows} == {"top"}
+    ok = len(rows) == len(fitted) == 65 and {r["Side"] for r in rows} == {"top"}
     print("PASS" if ok else "FAIL", f"{len(rows)} placements, all on the top side, {len(lines)} BOM lines")
 
 
@@ -250,6 +249,6 @@ if __name__ == "__main__":
     board = build()
     compare(board)
     kinds = set(re.findall(r"^\[(\w+)\]", (OUT / "drc.rpt").read_text(), re.M))
-    known = {"npth_inside_courtyard", "lib_footprint_issues", "lib_footprint_mismatch"}     # tab holes beside the screw holes; no library table here
+    known = {"lib_footprint_issues", "lib_footprint_mismatch"}     # no library table here
     print("PASS" if kinds <= known and "Found 0 unconnected pads" in (OUT / "drc.rpt").read_text() else "FAIL", "DRC, known kinds only:", *sorted(kinds))
     files(board)

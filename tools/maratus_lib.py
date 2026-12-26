@@ -24,7 +24,7 @@ SYMBOLS = {
     ),
     "TPS3700DSE": dict(
         description="400 mV window comparator with two open drain outputs, 1.5 mm WSON",
-        footprint="Package_SON:WSON-6_1.5x1.5mm_P0.5mm",
+        footprint="maratus:WSON-6_1.5x1.5mm_P0.5mm_Dot",
         datasheet="https://www.ti.com/lit/ds/symlink/tps3700.pdf",
         source="TI TPS3700, Pin Functions, DSE",
         left=[("2", "VDD", "power_in"), ("4", "INA+", "input"), ("3", "INB-", "input")],
@@ -56,6 +56,15 @@ SYMBOLS = {
         source="TI SLVSES2J Table 6-1 DBZ (standard pinout)",
         left=[("3", "VDD", "power_in")], right=[("2", "~{RESET}", "open_collector")],
         bottom=[("1", "GND", "power_in")],
+    ),
+    "TPS259474ARPW": dict(
+        description="2.7 to 23 V eFuse, 28 mOhm: slew-rate start, over-voltage cut-off, circuit breaker with automatic retry, reverse blocking",
+        footprint="maratus:TI_RPW0010A",
+        datasheet="https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+        source="tps25947.pdf Rev. C p.5-6 Table 5-1, RPW, TPS259474x",
+        left=[("5", "IN", "power_in"), ("1", "EN/UVLO", "input"), ("2", "OVLO", "input"), ("10", "ITIMER", "passive"), ("7", "DVDT", "passive")],
+        right=[("6", "OUT", "power_out"), ("3", "PG", "open_collector"), ("4", "PGTH", "input"), ("9", "ILM", "passive")],
+        bottom=[("8", "GND", "power_in")],
     ),
     "TPS2121RUX": dict(
         description="2.8-22 V priority power mux, seamless switchover, VQFN-HR-12 (RUX)",
@@ -213,15 +222,26 @@ def write():
     for side in ("12.655", "-3.765"):
         jack = jack.replace(f"19.8 {side})", f"17.02 {side})")
     (PRETTY / "RJ45_Wuerth_7499010121A_Edge.kicad_mod").write_text(jack)
+    # The Dock's U3 stands between the header's pins and the board's edge: no silkscreen lines there, a dot beside pin 1 instead.
+    son = "WSON-6_1.5x1.5mm_P0.5mm"
+    text = (KICAD_FP / "Package_SON.pretty" / f"{son}.kicad_mod").read_text().replace(f'"{son}"', f'"{son}_Dot"', 1)
+    parts = re.split(r"(?m)^(?=\t\(fp_(?:line|poly)$)", text)
+    kept = [p for p in parts[:-1] if '(layer "F.SilkS")' not in p or p.startswith("(footprint")] + parts[-1:]
+    if len(parts) - len(kept) != 3:
+        raise ValueError("WSON-6 library silkscreen changed")
+    dot = ('\t(fp_circle (center -1.2 -0.5) (end -1.1 -0.5) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS") '
+           '(uuid "6d1f3a52-0a5e-4f0b-9c1e-3f3f0f6f7a11"))\n')
+    (PRETTY / f"{son}_Dot.kicad_mod").write_text("".join(kept[:-1]) + dot + kept[-1])
     (PRETTY / "PinHeader_XFCN_PZ254V-12-24P.kicad_mod").write_text(header())
     (PRETTY / "TI_RSE0008A.kicad_mod").write_text(ti_rse())
+    (PRETTY / "TI_RPW0010A.kicad_mod").write_text(ti_rpw())
     (PRETTY / f"{DQA}.kicad_mod").write_text(uson10_dqa())
     subprocess.run(["kicad-cli", "fp", "upgrade", "--force", str(PRETTY)], check=True, stdout=subprocess.DEVNULL)
 
     # KiCad's upgrade creates random object IDs for generated drawings and pads.
     # Limit normalisation to our own generated footprints. Imported USB and RJ45
     # parts keep the IDs from their upstream libraries.
-    for name in (CONTACT, FH34, SPEAKER, "PinHeader_XFCN_PZ254V-12-24P", "TI_RSE0008A", DQA):
+    for name in (CONTACT, FH34, SPEAKER, "PinHeader_XFCN_PZ254V-12-24P", "TI_RSE0008A", "TI_RPW0010A", DQA):
         path = PRETTY / f"{name}.kicad_mod"
         text = path.read_text()
         identifiers = re.findall(r'\(uuid "([0-9a-f-]{36})"\)', text)
@@ -375,6 +395,35 @@ def ti_rse():
             + "".join(f'(pad "{i}" smd roundrect (at {x} {y}) (size {w} {h}) '
                       f'(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio {0.05/min(w,h):.6f}))\n'
                       for i, (x, y, w, h) in enumerate(pads, 1)) + ")\n")
+
+def ti_rpw():
+    """TI TPS25947 RPW0010A: docs/reference/tps25947.pdf p.72 outline (2 x 2 x 1 mm), p.73 land pattern, p.74 stencil (4225183/A).
+    The corner lands are L-shaped, 5 (IN) and 6 (OUT) run through the middle. Paste as TI's stencil: 82 % on 5 and 6, 93 % on the corners.
+    3D model: another 2 x 2 mm package of TI with ten pins, KiCad has none of this one."""
+    out = ""
+    smd = lambda n, x, y, w, h, layers: (f'(pad "{n}" smd roundrect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers {layers}) '
+                                         f'(roundrect_rratio {0.05/min(w, h):.6f}))\n')
+    copper, paste = '"F.Cu" "F.Mask"', '"F.Paste"'
+    for n, sx, sy in ((1, -1, -1), (4, -1, 1), (7, 1, 1), (10, 1, -1)):
+        # The arm to the side is 0.6 x 0.3 mm, the arm to the end 0.25 x 0.65 mm; both share the inner corner.
+        corner = [(1.2, .55), (.6, .55), (.6, 1.2), (.85, 1.2), (.85, .85), (1.2, .85)]
+        pts = " ".join(f"(xy {sx*(x-.9):g} {sy*(y-.7):g})" for x, y in corner)
+        out += (f'(pad "{n}" smd custom (at {sx*.9:g} {sy*.7:g}) (size 0.3 0.3) (layers {copper}) (options (clearance outline) (anchor rect))\n'
+                f'  (primitives (gr_poly (pts {pts}) (width 0) (fill yes))))\n')
+        out += smd("", sx*.9, sy*.6875, .6, .275, paste) + smd("", sx*.7125, sy*1.0125, .225, .375, paste)
+    for n, x, y in ((2, -.9, -.225), (3, -.9, .225), (8, .9, .225), (9, .9, -.225)):
+        out += smd(n, x, y, .6, .25, copper + " " + paste)
+    for n, x in ((5, -.25), (6, .25)):
+        out += smd(n, x, 0, .3, 2.4, copper) + smd("", x, -.63, .28, 1.06, paste) + smd("", x, .63, .28, 1.06, paste)
+    line = lambda x0, y0, x1, y1, layer, w: (f'(fp_line (start {x0:g} {y0:g}) (end {x1:g} {y1:g}) (stroke (width {w}) (type solid)) (layer "{layer}"))\n')
+    return _dock_fp("TI_RPW0010A",
+                    '(fp_rect (start -1.45 -1.45) (end 1.45 1.45) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+                    '(fp_rect (start -1 -1) (end 1 1) (stroke (width 0.08) (type solid)) (fill no) (layer "F.Fab"))\n'
+                    + line(-1, -.5, -.5, -1, "F.Fab", .08)
+                    + '(fp_circle (center -1.3 -1.3) (end -1.2 -1.3) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))\n'
+                    + out + '(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm.step"\n'
+                            '  (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n')
+
 
 def _dock_fp(name, pattern):
     return (f'(footprint "{name}" (version 20241229) (generator "maratus_tools") (layer "F.Cu") (attr smd)\n'

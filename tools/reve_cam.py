@@ -23,8 +23,8 @@ import shapely as sh
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e8'
-JOBS = {'core': (8, 232, 0), 'dock-base': (4, 35, 0), 'dock-contact': (2, 0, 18)}
+KIT = FAB / 'rev-e9'
+JOBS = {'core': (8, 232, 0), 'dock-base': (4, 43, 0), 'dock-contact': (2, 0, 22)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -189,7 +189,7 @@ def orientations(board, points, cpl, parts, writer):
     count = 0
     for r in cpl:
         ref = r['Designator']
-        if not re.fullmatch(r'(U|J|BZ|D|Q|Y)\d+K?', ref):
+        if not re.fullmatch(r'(U|J|BZ|D|Q|Y)\d+K?|C104K', ref):         # C104K: polymer capacitor, pin 1 is plus
             continue
         pin = 'A1' if ref == 'J1' else '1'
         row, = [ln for ln in points if ln.startswith('327') and ln[20:26].strip() == ref
@@ -331,7 +331,7 @@ def build(folder):
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e8-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e9-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name

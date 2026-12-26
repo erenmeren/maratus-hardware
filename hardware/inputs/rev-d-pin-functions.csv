@@ -476,14 +476,14 @@ dock-contact,P1,b4,b4,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b5,b5,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b6,b6,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b7,b7,-,Core P1 (docs/rear-socket.md)
-dock-contact,P1,b8,b8,-,Core P1 (docs/rear-socket.md)
+dock-contact,P1,b8,b8,LED_FAULT_N,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b9,b9,DOCK_TEMP,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b10,b10,-,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b11,b11,LIGHT_DATA,Core P1 (docs/rear-socket.md)
 dock-contact,P1,b12,b12,V_ACC,Core P1 (docs/rear-socket.md)
-dock-contact,U3,1,OUTB,-,TI TPS3700 DSE Pin Functions
+dock-contact,U3,1,OUTB,LED_EN,TI TPS3700 DSE Pin Functions
 dock-contact,U3,2,VDD,3V3,TI TPS3700 DSE Pin Functions
-dock-contact,U3,3,INB-,GND,TI TPS3700 DSE Pin Functions
+dock-contact,U3,3,INB-,OPEN_SENSE,TI TPS3700 DSE Pin Functions
 dock-contact,U3,4,INA+,HEAT_SENSE,TI TPS3700 DSE Pin Functions
 dock-contact,U3,5,GND,GND,TI TPS3700 DSE Pin Functions
 dock-contact,U3,6,OUTA,LED_EN,TI TPS3700 DSE Pin Functions
@@ -552,7 +552,7 @@ dock-base,J3,10,RD-,ETH_RX_N,JST PH
 dock-contact,J1,10,RD-,ETH_RX_N,JST PH
 dock-base,U9,1,RT,-,TI SLUSEA4D p.3
 dock-base,U9,2,EN,CORE_EN,TI SLUSEA4D p.3
-dock-base,U9,3,VIN,VBUS_9V,TI SLUSEA4D p.3
+dock-base,U9,3,VIN,9V_SW,TI SLUSEA4D p.3
 dock-base,U9,4,GND,GND,TI SLUSEA4D p.3
 dock-base,U9,5,SW,CORE_SW,TI SLUSEA4D p.3
 dock-base,U9,6,BST,CORE_BST,TI SLUSEA4D p.3
@@ -560,7 +560,7 @@ dock-base,U9,7,SS,CORE_SS,TI SLUSEA4D p.3
 dock-base,U9,8,FB,CORE_FB,TI SLUSEA4D p.3
 dock-base,U10,1,RT,-,TI SLUSEA4D p.3
 dock-base,U10,2,EN,LED_EN,TI SLUSEA4D p.3
-dock-base,U10,3,VIN,VBUS_9V,TI SLUSEA4D p.3
+dock-base,U10,3,VIN,9V_SW,TI SLUSEA4D p.3
 dock-base,U10,4,GND,GND,TI SLUSEA4D p.3
 dock-base,U10,5,SW,LED_SW,TI SLUSEA4D p.3
 dock-base,U10,6,BST,LED_BST,TI SLUSEA4D p.3
@@ -569,10 +569,20 @@ dock-base,U10,8,FB,LED_FB,TI SLUSEA4D p.3
 dock-contact,U2,1,IN,5V_LED,TI SLVS841G p.4
 dock-contact,U2,2,GND,GND,TI SLVS841G p.4
 dock-contact,U2,3,EN,LED_EN,TI SLVS841G p.4
-dock-contact,U2,4,FAULT,-,TI SLVS841G p.4
+dock-contact,U2,4,FAULT,LED_FAULT_N,TI SLVS841G p.4
 dock-contact,U2,5,ILIM,LED_ILIM,TI SLVS841G p.4
 dock-contact,U2,6,OUT,LED_5V,TI SLVS841G p.4
 dock-contact,J2,1,5V,LED_5V,Light line connector
 dock-contact,J2,2,DATA,LIGHT_DOUT,Light line connector
 dock-contact,J2,3,GND,GND,Light line connector
 dock-contact,J2,MP,MP,GND,Light line connector
+dock-base,U11,1,EN/UVLO,IN_UV,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,2,OVLO,IN_OV,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,3,PG,-,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,4,PGTH,GND,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,5,IN,VBUS_9V,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,6,OUT,9V_SW,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,7,DVDT,IN_RAMP,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,8,GND,GND,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,9,ILM,IN_ILM,TI TPS25947 Rev. C Table 5-1
+dock-base,U11,10,ITIMER,IN_TIMER,TI TPS25947 Rev. C Table 5-1

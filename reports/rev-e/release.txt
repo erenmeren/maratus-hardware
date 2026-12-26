@@ -1,21 +1,21 @@
-PASS E8 kit. All 60 files with matching SHA256.
+PASS E9 kit. All 60 files with matching SHA256.
 PASS core 8 copper layers. Copper, mask, silk, outline and PTH/NPTH tool paths equal a fresh export after date removal, also after a zone refill.
-PASS populated Core stencil embedded, 842 flashes, R314/R315/R508 omitted, no other opening removed.
+PASS populated Core stencil embedded, 842 flashes, R314/R315/R508 omitted, no other opening removed. No paste layer for the back: its parts are soldered by hand.
 PASS core BOM, MPN, LCSC and CPL against the board. Front 232 back 0.
 PASS dock-base 4 copper layers. Equal to a fresh export after date removal, also after a zone refill.
-PASS dock-base BOM, MPN, LCSC and CPL against the board. Front 35 back 0.
+PASS dock-base BOM, MPN, LCSC and CPL against the board. Front 43 back 0.
 PASS dock-contact 2 copper layers. Equal to a fresh export after date removal, also after a zone refill.
-PASS dock-contact BOM, MPN, LCSC and CPL against the board. Front 0 back 18.
-PASS 83 LCSC codes of the Core and Dock base BOMs name the same part number in JLCPCB's catalogue.
-PASS 44 pin references of the order archive on their pads (Core 34, Dock panel 10).
-PASS dock-panel copper equals the two boards but for the ground drawn back at the tabs and a cut-off strip beside V_ACC, 53 placements on top, nets as in the two schematics.
+PASS dock-contact BOM, MPN, LCSC and CPL against the board. Front 0 back 22.
+PASS 96 LCSC codes of the three boards' BOMs name the same part number in JLCPCB's catalogue.
+PASS 46 pin references of the order archive on their pads (Core 34, Dock panel 12).
+PASS dock-panel copper equals the two boards but for the ground drawn back at the tabs and a cut-off strip beside V_ACC, 65 placements on top, nets as in the two schematics.
 PASS 24 released STL files. Closed oriented edges.
-The contact board's own codes were looked up by part number on 2026-12-25 and 2026-12-26 (sourcing.csv). Local digital checks only. Fabricator CAM review and physical prototype tests pending.
+Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
-SHA256 of the local E8 handoff, 2026-12-26. Regeneration can change KiCad timestamps.
-9351cffc5e9e3a9792656f5679515b3228513490233a063780abf92c875d224b  out/fab/maratus-rev-e8.zip
-69bc6f09be12032d0aaa854419f1783db2e0e462a9487e2f21b550f241dace97  out/fab/maratus-rev-e8-5sets.zip
-f5f192c8905b61d5a9db4ebf1e728a8be7963e81d42b3dbc9c625285270f97ac  out/fab/rev-e8/core/maratus-core-gerber.zip
-ba5d9a4c8155efb93b2be41986b569caf709229ddfbabe178a2d38c82ca55945  out/fab/rev-e8/dock-base/maratus-dock-base-gerber.zip
-2ff5cf5ee2574ce4eaec93e4dbb97c3232d1212dd895bced4854103a190a8643  out/fab/rev-e8/dock-contact/maratus-dock-contact-gerber.zip
-ccd596d63184a836d753e46f39d961e4a916bfd631c0f20d605302b132703bed  out/fab/dock-panel/maratus-dock-panel-gerber.zip
+SHA256 of the local E9 handoff, 2026-12-26. Regeneration can change KiCad timestamps.
+fa55d2bf092be727fb8c6fe69dd52a815e307d2c005a3c3381353a29909cfd6b  out/fab/maratus-rev-e9.zip
+3f9634073964527bf59aa2011b66d628c8706358ae5e5c71bc5eb20c48f9c4b7  out/fab/maratus-rev-e9-5sets.zip
+56bb599abcbee18e8a4d7310e2015b504d126e0082af80749c6ff4c0d0f6b833  out/fab/rev-e9/core/maratus-core-gerber.zip
+0af2b33ae89067d894bd336dd75bfb67a7c076b1019e5af62e30088c57ccbc15  out/fab/rev-e9/dock-base/maratus-dock-base-gerber.zip
+4a950d3d30f3c8e889283b4bdb1e744520e07570699b708079342389f7eba84d  out/fab/rev-e9/dock-contact/maratus-dock-contact-gerber.zip
+96f25e86b479da172dc4efc9c4afc8f1bf6a67dc62de69ec0b0655037127f3b1  out/fab/dock-panel/maratus-dock-panel-gerber.zip

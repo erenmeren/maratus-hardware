@@ -7,19 +7,19 @@ Release E5, commit 07f80b0 compared with the saved PCB files. Zone fills and gra
   pads on another net (0): none
   nets with changed copper (0): none
   tracks and vias removed 0 and new 0
-== dock-base: 43 footprints in E5, 41 now
+== dock-base: 43 footprints in E5, 49 now
   removed (31): C101 C102 C106 C107 C108 C109 C110 C111 C112 C114 C115 C116 Q3 R104 R107 R108 R109 R110 R113 R114 R115 R116 R117 R118 R119 U1 U2 U3 U5 U6 U7
-  added (29): C117 C118 C119 C121 C122 C123 C124 C125 C126 C127 C128 C129 C130 H4 L1 L2 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 U10 U8 U9
+  added (37): C117 C118 C119 C121 C122 C123 C124 C125 C126 C127 C128 C129 C130 C131 C132 C133 H4 L1 L2 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 R130 R131 R132 R133 U10 U11 U8 U9
   another value or footprint (2): D1 J3
   moved or turned (9): C103 C104 C105 D2 H1 H2 H3 J1 R103
   pads on another net (4): J1.A4 J1.A9 J1.B4 J1.B9
-  nets with changed copper (35): /dock-base/5V_DOCK /dock-base/5V_LED /dock-base/CC_3A /dock-base/CC_3V3 /dock-base/CC_OUT1 /dock-base/CC_OUT2 /dock-base/CHASSIS /dock-base/CORE_BST /dock-base/CORE_EN /dock-base/CORE_FB /dock-base/CORE_SS /dock-base/DET_A /dock-base/DET_B /dock-base/ETH_RCT /dock-base/ETH_TCT /dock-base/FUSE_EN /dock-base/FUSE_ILM /dock-base/ILM_BOOST /dock-base/LED_BST /dock-base/LED_EN /dock-base/LED_FB /dock-base/LED_SS /dock-base/LIMIT_A /dock-base/LIMIT_B /dock-base/PATH_A /dock-base/PATH_B /dock-base/PD_ISET /dock-base/PD_VSET /dock-base/USBC_CC1 /dock-base/USBC_CC2 /dock-base/VBUS_9V /dock-base/VBUS_DET /dock-base/VSAFE GND VIN
-  tracks and vias removed 322 and new 163
-== dock-contact: 14 footprints in E5, 24 now
+  nets with changed copper (41): /dock-base/5V_DOCK /dock-base/5V_LED /dock-base/9V_SW /dock-base/CC_3A /dock-base/CC_3V3 /dock-base/CC_OUT1 /dock-base/CC_OUT2 /dock-base/CHASSIS /dock-base/CORE_BST /dock-base/CORE_EN /dock-base/CORE_FB /dock-base/CORE_SS /dock-base/DET_A /dock-base/DET_B /dock-base/ETH_RCT /dock-base/ETH_TCT /dock-base/FUSE_EN /dock-base/FUSE_ILM /dock-base/ILM_BOOST /dock-base/IN_ILM /dock-base/IN_OV /dock-base/IN_RAMP /dock-base/IN_TIMER /dock-base/IN_UV /dock-base/LED_BST /dock-base/LED_EN /dock-base/LED_FB /dock-base/LED_SS /dock-base/LIMIT_A /dock-base/LIMIT_B /dock-base/PATH_A /dock-base/PATH_B /dock-base/PD_ISET /dock-base/PD_VSET /dock-base/USBC_CC1 /dock-base/USBC_CC2 /dock-base/VBUS_9V /dock-base/VBUS_DET /dock-base/VSAFE GND VIN
+  tracks and vias removed 322 and new 183
+== dock-contact: 14 footprints in E5, 28 now
   removed (0): none
-  added (10): C104 C106 R104 R105 R106 R107 R108 TH101 U2 U3
+  added (14): C104 C106 C107 C108 R104 R105 R106 R107 R108 R109 R110 TH101 U2 U3
   another value or footprint (2): J1 J2
   moved or turned (7): C101 C102 C103 H4 R102 R103 U1
-  pads on another net (4): C102.1 C103.1 P1.b9 U1.6
-  nets with changed copper (12): /dock-contact/5V_LED /dock-contact/DOCK_TEMP /dock-contact/HEAT_SENSE /dock-contact/LED_5V /dock-contact/LED_EN /dock-contact/LED_ILIM /dock-contact/LIGHT_5V /dock-contact/LIGHT_DATA /dock-contact/LIGHT_DOUT 3V3 GND V_ACC
-  tracks and vias removed 56 and new 140
+  pads on another net (5): C102.1 C103.1 P1.b8 P1.b9 U1.6
+  nets with changed copper (14): /dock-contact/5V_LED /dock-contact/DOCK_TEMP /dock-contact/HEAT_SENSE /dock-contact/LED_5V /dock-contact/LED_EN /dock-contact/LED_FAULT_N /dock-contact/LED_ILIM /dock-contact/LIGHT_5V /dock-contact/LIGHT_DATA /dock-contact/LIGHT_DOUT /dock-contact/OPEN_SENSE 3V3 GND V_ACC
+  tracks and vias removed 57 and new 165

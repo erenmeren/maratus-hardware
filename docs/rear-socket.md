@@ -28,7 +28,7 @@ ESP32-P4's GPIO matrix can lead I2C, UART, SPI, PWM and other slow and medium-sp
 | b5 | 32 | SPI MISO, device to Core | | 100 ohm in series, ESD part |
 | b6 | 10 | I2C SDA | UART1 TXD | the same, and 10 k to 3V3 |
 | b7 | 11 | I2C SCL | UART1 RXD | the same, and 10 k to 3V3 |
-| b8 | 12 | INT, interrupt from a device | | the same, and 10 k to 3V3 |
+| b8 | 12 | INT, interrupt from a device | | the same, and 10 k to 3V3. On the Dock: fault line of the light's switch, low on a short in the strip |
 | b9 | 20 | UART TX, Core sends | analog input ADC1 channel 4; the Dock's temperature while the Core is on the Dock | 100 ohm in series, ESD part |
 | b10 | 21 | UART RX, Core receives | analog input ADC1 channel 5 | 100 ohm in series, ESD part |
 | b11 | 22 | SPI CS | analog input ADC1 channel 6 | 100 ohm in series, ESD part |
@@ -74,11 +74,13 @@ These pins cannot be reprogrammed as GPIO.
 
 1. Take the 5 V away first: USB-C out, Dock off. Then plug.
 2. Never feed 5 V into 3V3 or into a GPIO. That destroys the Core.
-3. Do not connect 5 V out (b12) to 5 V in (b1, b2).
-4. Support the Core's front with your hand flat on it when you push a 2 x 12 plug in, and pull it out straight.
-5. Check `a1` before you put a 2 x 12 plug in. Turned by half a turn, 5 V in meets GND and ID.
-6. The socket is not free while the Core is on the Dock: the Dock takes its place. It uses GPIO22 (b11) as the data line of its
-   light line, 5 V out (b12) as its switch, 3V3 (a5) and GPIO20 (b9) for its temperature. Keep GPIO20 an input on the Dock.
+3. A device with a supply of its own must not hold a GPIO high while the Core is off: up to about 27 mA (calculated) would flow over the 100 ohm
+   into the P4. Switch the device on after the Core, or drive the line open drain.
+4. Do not connect 5 V out (b12) to 5 V in (b1, b2).
+5. Support the Core's front with your hand flat on it when you push a 2 x 12 plug in, and pull it out straight.
+6. Check `a1` before you put a 2 x 12 plug in. Turned by half a turn, 5 V in meets GND and ID.
+7. The socket is not free while the Core is on the Dock: the Dock takes its place. It uses GPIO22 (b11) as the data line of its
+   light line, 5 V out (b12) as its switch, GPIO12 (b8) as its fault line, 3V3 (a5) and GPIO20 (b9) for its temperature. Keep GPIO20 an input on the Dock.
 
 Programs are loaded and logs are read over the USB-C port; the socket is not needed for that.
 

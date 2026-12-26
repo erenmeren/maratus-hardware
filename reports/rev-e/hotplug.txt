@@ -1,8 +1,9 @@
-Cold attach sensitivity only, J1 to the converter input. Assumed 5.25 V (attach) and 9.45 V (bounce), 10 mOhm capacitors.
+Cold attach sensitivity only, at J1 with U11 closed (C117, C131). Assumed 5.25 V (attach) and 9.45 V (bounce), 10 mOhm capacitors.
 Cable and source R, L, input rise and Ceff are independent hypothetical corners.
-SMAJ10CA PWL 12.3 V knee and 17.0 V at 23.5 A (smaj5.0a_vishay.pdf p.2). No TVS parasitic L or source limit.
-Worst peak 14.333 V at 9.45 V source, 2.0 uH, 0.05 ohm, 24.0 uF, 0.1 us rise
-5.25 V source: highest peak 9.709 V, highest cable current 37.4 A
-9.45 V source: highest peak 14.333 V, highest cable current 67.3 A
-U9, U10: 32 V absolute, 30 V recommended (tps62933.pdf p.5); input capacitors 25 V, 100 nF 50 V.
-PASS 108 cases below 25 V, the rating of the input capacitors. Check J1 under hot replug and bounce with a scope.
+SMAJ22CA PWL 26.9 V knee and 35.5 V at 11.3 A (smaj5.0a_vishay.pdf p.2): it carries nothing here. No TVS parasitic L or source limit.
+Worst peak 18.421 V at 9.45 V source, 2.0 uH, 0.05 ohm, 0.6 uF, 0.1 us rise
+5.25 V source: highest peak 10.234 V, highest cable current 15.6 A
+9.45 V source: highest peak 18.421 V, highest cable current 28.1 A
+Dead short behind U11 at 9.45 V: J1 peaks at 24.297 V with 0.2 uH, 0.05 ohm, 0.6 uF; at most 32.7 A in the cable.
+U11 28 V absolute, 23 V recommended (tps25947.pdf p.7, p.8), U8 30 V, C117 25 V. The converters behind U11 see its ramp.
+PASS 108 attach cases below 23 V, 18 shorts (a fault, once) below the 25 V of C117. Check J1 under hot replug and bounce with a scope.

@@ -72,9 +72,9 @@ def compare_geometry(board, b, fps):
         require(sum(p.GetDrillSize().x == 650000 and not p.GetNumber() for p in fp.Pads()) == 2,
                 (board, 'USB locator holes'))
     if board == 'dock-base':
-        for ref in ('U9', 'U10'):                            # TPS62933, SOT583 (tps62933.pdf p.3)
+        for ref in ('U9', 'U10'):                            # behind the input switch. TPS62933, SOT583 (tps62933.pdf p.3)
             f = fps[ref]
-            require([f.FindPadByNumber(n).GetNetname().split('/')[-1] for n in '34'] == ['VBUS_9V', 'GND'] and
+            require([f.FindPadByNumber(n).GetNetname().split('/')[-1] for n in '34'] == ['9V_SW', 'GND'] and
                     len([p for p in f.Pads() if p.GetNumber()]) == 8, ref)
     if board == 'core':
         # Check copper at each power pin independently of the historical project exceptions.
@@ -206,7 +206,7 @@ def interfaces(core, base, contact):
             offsets.add((a.x - b.x, a.y - b.y))
             src = contact[3][key]
             if src != '-':
-                dst = {'PATH_A':'VIN', 'PATH_B':'VIN', 'DOCK_ID':'ACC_ID', 'LIGHT_DATA':'GPIO22_PAD', 'DOCK_TEMP':'GPIO20_PAD'}.get(src, src)
+                dst = {'PATH_A':'VIN', 'PATH_B':'VIN', 'DOCK_ID':'ACC_ID', 'LIGHT_DATA':'GPIO22_PAD', 'DOCK_TEMP':'GPIO20_PAD', 'LED_FAULT_N':'ACC_INT_N_PAD'}.get(src, src)
                 require(core[3][key] == dst, (key, src, dst))
     require(len(offsets) == 1, ('pin header against socket', offsets))
     passive(contact, 'R101', '1k', 'DOCK_ID', 'GND')
@@ -214,9 +214,12 @@ def interfaces(core, base, contact):
                 ('C102','100nF','LED_5V','GND'), ('C103','10uF 10V','5V_LED','GND'), ('C104','470uF 6.3V','LED_5V','GND'),
                 ('R104','23.2k 1%','LED_ILIM','GND'), ('R105','10k','LED_EN','GND'), ('R106','12k 1%','3V3','HEAT_SENSE'),
                 ('R107','10k','V_ACC','LED_EN'), ('R108','100k','HEAT_SENSE','DOCK_TEMP'), ('C106','100nF','DOCK_TEMP','GND'),
-                ('TH101','10k NTC B3380','HEAT_SENSE','GND')]:
+                ('TH101','10k NTC B3380','HEAT_SENSE','GND'), ('R109','634k 1%','HEAT_SENSE','OPEN_SENSE'), ('R110','100k 1%','OPEN_SENSE','GND'),
+                ('C107','100nF','HEAT_SENSE','GND'), ('C108','100nF','3V3','GND')]:
         passive(contact, *row)
     passive(core, 'R601', '10k 1%', '3V3', 'ACC_ID')
+    passive(core, 'R608', '10k', '3V3', 'ACC_INT_N')                 # the light switch's fault line
+    passive(core, 'R607', '100R', 'ACC_INT_N', 'ACC_INT_N_PAD')
     for i, line in enumerate(['CLK','CMD','D0','D1','D2','D3']):
         n = 'SDIO_' + line
         passive(core, f'R{302+i}', '0R', n, n+'_C5')
@@ -263,14 +266,16 @@ def interfaces(core, base, contact):
     for ref in ('U10', 'U16'):
         require(core[1][ref].GetValue() == 'TLV803EA29DBZR' and not core[1][ref].IsDNP(), ref)
     for row in [
-        ('R120','6.04k 1%','PD_VSET','GND'), ('R121','10.5k 1%','PD_ISET','GND'), ('C117','1uF','VBUS_9V','GND'),
+        ('R120','6.04k 1%','PD_VSET','GND'), ('R121','10.5k 1%','PD_ISET','GND'), ('C117','1uF','VBUS_9V','GND'), ('C131','1uF 25V','VBUS_9V','GND'),
+        ('R130','402k 1%','VBUS_9V','IN_UV'), ('R131','28k 1%','IN_UV','IN_OV'), ('R132','52.3k 1%','IN_OV','GND'), ('R133','1.2k 1%','IN_ILM','GND'),
+        ('C132','2.2nF 50V','IN_RAMP','GND'), ('C133','2.2nF 50V','IN_TIMER','GND'),
         *[row for tag, out, l, c, r in (('CORE','5V_DOCK','L1',(118,119,130,121,122,123),122), ('LED','5V_LED','L2',(124,125,126,127,128,129),126))
-          for row in ((l,'4.7uH XAL5030-472MEC',tag+'_SW',out), (f'C{c[0]}','100nF 50V','VBUS_9V','GND'), (f'C{c[1]}','22uF 25V','VBUS_9V','GND'),
+          for row in ((l,'4.7uH XAL5030-472MEC',tag+'_SW',out), (f'C{c[0]}','100nF 50V','9V_SW','GND'), (f'C{c[1]}','22uF 25V','9V_SW','GND'),
                       (f'C{c[2]}','100nF',tag+'_BST',tag+'_SW'), (f'C{c[3]}','33nF',tag+'_SS','GND'), (f'C{c[4]}','22uF 25V',out,'GND'),
-                      (f'C{c[5]}','22uF 25V',out,'GND'), (f'R{r}','100k 1%','VBUS_9V',tag+'_EN'), (f'R{r+1}','19.6k 1%',tag+'_EN','GND'),
+                      (f'C{c[5]}','22uF 25V',out,'GND'), (f'R{r}','100k 1%','9V_SW',tag+'_EN'), (f'R{r+1}','21.5k 1%',tag+'_EN','GND'),
                       (f'R{r+2}','53.6k 1%',out,tag+'_FB'), (f'R{r+3}','10k 1%',tag+'_FB','GND'))]]:
         passive(base, *row)
-    for ref, mpn in [('U8','HUSB238_002DD'), ('U9','TPS62933DRLR'), ('U10','TPS62933DRLR'), ('D1','SMAJ10CA')]:
+    for ref, mpn in [('U8','HUSB238_002DD'), ('U9','TPS62933DRLR'), ('U10','TPS62933DRLR'), ('U11','TPS259474ARPWR'), ('D1','SMAJ22CA')]:
         require(base[1][ref].GetValue() == mpn and not base[1][ref].IsDNP(), ref)
     windows = [(tuple(k.ToMM(p.GetPosition())), tuple(k.ToMM(p.GetSize())))
                for p in core[1]['J2'].Pads() if not p.GetNumber() and p.IsOnLayer(k.F_Paste)]
@@ -317,9 +322,9 @@ def assembly(all_results):
                         (float(row['Rotation'])-f.GetOrientationDegrees())%360==0, row)
             print('Dock base: all placements on the front. Coordinates and angles match KiCad.')
         if board == 'dock-contact':
-            require({(r['Designator'], r['Layer']) for r in pos} == {(r, 'bottom') for r in 'C101 C102 C103 C104 C106 J2 R101 R102 R103 R104 R105 R106 R107 R108 TH101 U1 U2 U3'.split()},
+            require({(r['Designator'], r['Layer']) for r in pos} == {(r, 'bottom') for r in 'C101 C102 C103 C104 C106 C107 C108 J2 R101 R102 R103 R104 R105 R106 R107 R108 R109 R110 TH101 U1 U2 U3'.split()},
                     'contact back population')
-            print('Contact board: eighteen placements, all on the back.')
+            print(f'Contact board: {len(pos)} placements, all on the back.')
         if board == 'core':
             j2 = next(r for r in pos if r['Designator'] == 'J2')
             require([float(j2[x]) for x in ('Mid X','Mid Y','Rotation')] == [37.31,-48.915,180], j2)

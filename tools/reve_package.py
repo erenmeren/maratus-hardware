@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Release the verified boards, Core E5 and Dock E8, with assembly and print set."""
+"""Release the verified boards, Core E5 and Dock E9, with assembly and print set."""
 import csv
 from hashlib import sha256
 import json
@@ -15,6 +15,7 @@ FAB = ROOT / 'out/fab/rev-e'
 REPORT = ROOT / 'reports/rev-e'
 JOBS = {'core': (8, 1.2), 'dock-base': (4, 1.6), 'dock-contact': (2, 1.6)}
 PASTE = 'maratus-core-F_Paste.gtp'
+BACK_PASTE = 'maratus-core-B_Paste.gbp'
 
 
 def validate():
@@ -57,6 +58,10 @@ def gerbers(board, dest):
         if PASTE not in members:
             raise ValueError('Core top paste layer missing')
         members[PASTE] = (FAB / 'maratus-core-fitted-F_Paste.gtp').read_bytes()
+        # The Core's back is soldered by hand: no back stencil for the factory.
+        del members[BACK_PASTE]
+        job['FilesAttributes'] = [f for f in job['FilesAttributes'] if f['Path'] != BACK_PASTE]
+        members[jobname] = json.dumps(job, indent=2).encode()
     output = dest / name
     with ZipFile(output, 'w', ZIP_DEFLATED) as z:
         for key, data in members.items():
@@ -92,7 +97,7 @@ def assemble(stage):
     drawings.mkdir()
     for name in JOBS:
         prefix = f'maratus-{name}'
-        pdf = drawings / f'{prefix}-rev-e8.pdf'
+        pdf = drawings / f'{prefix}-rev-e9.pdf'
         subprocess.run(['kicad-cli', 'sch', 'export', 'pdf', '-o', pdf,
                         ROOT / 'hardware' / name / f'{prefix}.kicad_sch'], check=True)
         dest = stage / name
@@ -117,19 +122,17 @@ def package():
     root = FAB.parent
     # Isolate the release from stale drawings, extra STLs or old Gerbers.
     with TemporaryDirectory(dir=root) as tmp:
-        stage = Path(tmp) / 'rev-e8'
+        stage = Path(tmp) / 'rev-e9'
         stage.mkdir()
         assemble(stage)
-        output = Path(tmp) / 'maratus-rev-e8.zip'
+        output = Path(tmp) / 'maratus-rev-e9.zip'
         archive(stage, output)
         for p in stage.rglob('*'):
             if p.is_file():
-                dest = root / 'rev-e8' / p.relative_to(stage)
+                dest = root / 'rev-e9' / p.relative_to(stage)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(p, dest)
         shutil.copyfile(stage / 'checks/print.txt', REPORT / 'print.txt')
-        # Previous local entry point must never point at an obsolete assembly.
-        shutil.copyfile(output, root / 'maratus-rev-e-prototype.zip')
         output.replace(root / output.name)
     print(root / output.name)
 

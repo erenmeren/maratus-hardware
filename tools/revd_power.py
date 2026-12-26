@@ -73,20 +73,36 @@ def dock():
     low, typ, high = limits.output_range()
     (_, on, on_high), (off_low, off, _) = limits.enable_range(True), limits.enable_range(False)
     print('Dock U9 and U10 output', *(f'{v:.3f}' for v in (low,typ,high)), 'V (tps62933.pdf p.6, 1 % resistors)')
-    print(f'They start at {on:.2f} V nominal, {on_high:.2f} V at most, and stop at {off:.2f} V nominal, {off_low:.2f} V at least, at J1.')
+    print(f'They start at {on:.2f} V nominal, {on_high:.2f} V at most, and stop at {off:.2f} V nominal, {off_low:.2f} V at least, behind the input switch U11.')
     # 5.5 V: the highest 5 V a source may give. A stop is always above that, a start is above the stop.
     if not (off_low > 5.5 and on_high < 8.0 and high < 5.5):
         raise ValueError('Dock enable window')
+    on1, off1, over, back = (limits.switch_window(n) for n in ('on', 'off', 'over', 'back'))
+    for text, v in (('opens at', on1), ('closes at', off1), ('cuts above', over), ('comes back below', back)):
+        print(f'U11 {text} {v[1]:.2f} V nominal, {v[0]:.2f} to {v[2]:.2f} V, at J1.')
+    # 9 V +/-5 % less the cable has to keep it open. It has to cut 15 and 20 V; 12 V -5 % may pass, all parts behind it stand 25 V.
+    lowest9 = limits.input_amps(limits.PD_VOLTS[0]*limits.PD_AMPS, limits.PD_VOLTS[0])[1]
+    if not (off1[0] > 5.5 and on1[2] < lowest9 and back[0] > limits.PD_VOLTS[2] and over[2] < 15*.95 and on1[2]-limits.SWITCH_R*2 > on_high):
+        raise ValueError('input switch window')
+    lim = limits.switch_limit()
+    print(f'It cuts at {lim[1]:.2f} A nominal, {lim[0]:.2f} to {lim[2]:.2f} A, after 1.8 ms (1.1 to 3.2), and tries again by itself 110 ms later.')
+    heat = limits.SWITCH_R*limits.PD_AMPS**2
+    print(f'U11 at {limits.PD_AMPS:.1f} A: {1e3*limits.SWITCH_R*limits.PD_AMPS:.0f} mV, {heat:.2f} W, +{heat*74.5:.0f} K (74.5 K/W, tps25947.pdf p.8).')
     print('A source without 9 V stays at 5 V and never starts them. U8 asks for the highest PDO up to 9 V with 2 A or more (husb238.pdf p.9, p.10).')
-    print('RVSET open asks for 20 V: the converters stand 30 V, D1 (10 V) would heat up. Check R120 and VBUS with a meter first (bring-up plan).')
+    print('RVSET open asks for 20 V: U11 keeps it from the converters, D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.')
     trip = limits.light_limit()
     print(f'Light switch U2 limits between {trip[0]:.2f} and {trip[1]:.2f} A; the LEDs get {limits.LIGHT:.2f} A on average.')
     base = ct.load(ROOT/'hardware/dock-base/maratus-dock-base.kicad_pcb')
-    base = [r for r in base if r[0] != 'C117']               # U8's own 1 uF is left out
-    core_c, led_c, vin = (ct.rail_c(base,n,True)*1e6 for n in ('5V_DOCK','5V_LED','VBUS_9V'))
-    vin5 = 2*22*(1-.513) + .2 + 1                            # C119, C125, two 100 nF, C117: ct.BIAS at 5 V
+    core_c, led_c, vin = (ct.rail_c(base,n,True)*1e6 for n in ('5V_DOCK','5V_LED','9V_SW'))
+    attach = ct.rail_c(base,'VBUS_9V')*1e6                    # C117, C131 without bias: U11 is closed
     print(f'Capacitance under bias: outputs {core_c:.1f} and {led_c:.1f} uF (TI: 20 typical, 10 at least), input at 9 V {vin/2:.1f} uF each.')
-    print(f'At 5 V, when the cable is plugged in, {vin5:.1f} uF hang on VBUS; USB Type-C allows a sink 10 uF before the contract. Try several chargers.')
+    print(f'At the plug hang {attach:.1f} uF, U11 closed; USB Type-C allows a sink 10 uF before the contract.')
+    if not .9 < attach*1.2 < 10:
+        raise ValueError('capacitance at J1')
+    rate = [2000/2200*i/2.21/c for i, c in ((.81, 1.1), (2.21, 1.), (3.82, .9))]      # V/ms: p.30 equation 4, I(dVdt) of p.11, C132 10 %
+    nominal = ct.rail_c(base,'9V_SW')*1e6
+    print('U11 raises 9V_SW with ' + ', '.join(f'{r:.2f}' for r in rate) + f' V/ms (slowest, typical, fastest): {9/rate[1]:.0f} ms, '
+          f'at most {nominal*1.2*rate[2]:.0f} mA into {nominal:.0f} uF.')
     for i in (1.7, 1.21):
         c = vin/2*.8e-6
         print(f'Input ripple at {i:.2f} A: {i*.25/(c*450e3)*1e3:.0f} mV; coil ripple {typ*(1-typ/9)/(4.7e-6*.8*450e3):.2f} A at most, 0.3 A needed (p.31).')

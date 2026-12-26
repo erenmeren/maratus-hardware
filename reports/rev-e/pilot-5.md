@@ -1,17 +1,17 @@
 # Maratus • Fabrication check for five sets
 
-**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e8-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E8. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
+**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e9-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E9. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
 
 ## 1. What the order holds
 
 | Single board | Final quantity | SMT per board | SMT in total | Work that follows |
 |---|---:|---|---:|---|
 | Core | 5 | 232 front | 1,160 | Back: D703, SW701 and the socket P1 |
-| Dock panel (base board and contact board) | 5 | 53 top | 265 | Separate at the tabs, file the edge; J2, J3, J1K, P1K by hand |
+| Dock panel (base board and contact board) | 5 | 65 top | 325 | Separate at the tabs, file the edge; J2, J3, J1K, P1K by hand |
 
 - Open the archive. Each job uses only its own Gerber ZIP file. In the two assembly jobs BOM and CPL are for one Core and one panel. Do not multiply the unit lists by five again. [JLCPCB](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq) can reach its minimum processing size with process rails. Have the finished size of the panel, 82.6 × 71.7 mm, and the total of five pieces confirmed in writing.
-- Give the factory the `.d356` file of each job for the electrical comparison. The wanted test result is 10/10 (five Cores, five panels). The coordinates of the 44 marks in the table `pin-reference.csv` are seen from above and in the CPL's axes. When you look at the back, mirror the marks once only. For USB-C A1 is marked, in the other rows pad number 1. Pin 1 is not the cathode on every diode. Compare above all the orientation of U7 and Q3 with the package drawing.
-- The Core needs 5 ESP32-P4NRW32X for U1, 10 ERA-2VEB2262X in total for R111/R113 and 5 TNPW040210K1BYTD for R120; the contact board needs 5 TPS3700DSER for U3. The [catalogue record](sourcing.csv) shows them out of stock. R709 takes 5 TNPW04023K92BEED. The quantities do not include losses and feeder leader. The maker's revision, the reel label and alternatives have to be approved in advance.
+- Give the factory the `.d356` file of each job for the electrical comparison. The wanted test result is 10/10 (five Cores, five panels). The coordinates of the 46 marks in the table `pin-reference.csv` are seen from above and in the CPL's axes. When you look at the back, mirror the marks once only. For USB-C A1 is marked, in the other rows pad number 1; on C104K it is the plus end. Pin 1 is not the cathode on every diode. Compare above all the orientation of U7 and Q3 with the package drawing.
+- The Core needs 5 ESP32-P4NRW32X for U1 (in stock on 26 December), 5 ESP32-C5-WROOM-1U-N8R8 for U2, 10 ERA-2VEB2262X in total for R111/R113 and 5 TNPW040210K1BYTD for R120; the contact board needs 5 TPS3700DSER for U3. The [catalogue record](sourcing.csv) shows all but U1 out of stock. R709 takes 5 TNPW04023K92BEED. The quantities do not include losses and feeder leader. The maker's revision, the reel label and alternatives have to be approved in advance.
 - The [parts fitted by hand](manual.csv) for five sets are 5 sockets (KH-2.54FH-2X12P-H5.0), 5 headers (PZ254V-12-24P), 10 PH headers, 5 RJ45, 5 ready-made cables and small parts. For the order of the cable follow the [first power-up plan](../../docs/rev-e-bringup.md).
 
 ## 2. To decide before fabrication
@@ -31,9 +31,9 @@ No physical test has been completed yet. Record the measurement file and the res
 | First start with a current limit, order of U17's and the P4's supplies | | | | | |
 | Programming of P4 and C5, SDIO, Wi-Fi, reset | | | | | |
 | USB in both orientations, unplugging the cable while in the Dock, and reverse current | | | | | |
-| Full load on a 9 V PD charger, staying off on a 5 V source, peaks of VBUS_9V/5V_DOCK/5V_LED | | | | | |
-| Force to plug 24 pins, lock screw, cable tie, plugs | | | | | |
-| Light line: pin order of the contact board's J2, 5 V, data, short circuit, current limit, temperature after 2 hours | | | | | |
+| Full load on a 9 V PD charger, staying off on a 5 V source, start of 9V_SW, peaks of VBUS_9V/5V_DOCK/5V_LED | | | | | |
+| Force to plug 24 pins, lock screw, USB-C lock, plugs | | | | | |
+| Light line: pin order of the contact board's J2, 5 V, data, short circuit with the fault line, current limit, sensor open and shorted, temperature after 2 hours | | | | | |
 | Speaker: soldering, sound level and current, air chamber | | | | | |
 | Ethernet, RMII, display, VDD_FLASH and thermal load | | | | | |
 

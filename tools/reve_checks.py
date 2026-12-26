@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. The Core is revision E5, the Dock's two boards E8."""
+"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. The Core is revision E5, the Dock's two boards E9."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,7 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
-REVISION = {'core': 'E5', 'dock-base': 'E8', 'dock-contact': 'E8'}
+REVISION = {'core': 'E5', 'dock-base': 'E9', 'dock-contact': 'E9'}
 
 
 def board(name):
@@ -205,11 +205,13 @@ def check():
         ('dock-contact','U1','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
         ('dock-contact','U3','TPS3700DSER','TPS3700DSER','C2876175'),
         ('dock-contact','TH101','10k NTC B3380','NCP15XH103F03RC','C77131'),
+        ('dock-base','U11','TPS259474ARPWR','TPS259474ARPWR','C3662807'),
+        ('dock-base','D1','SMAJ22CA','SMAJ22CA','C113961'),
         ('dock-base','R103','1M 1% HV','RV1206FR-071ML','C706459')]:
         row = rows[name, ref]
         fp = {'core': core, 'dock-base': base, 'dock-contact': contact}[name].FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
-    print('PASS R708, R709, R103, L401 and J2, U1, U3, TH101 of the light line on the contact board: fitted MPNs and codes.')
+    print('PASS R708, R709, L401; U11, D1, R103 of the Dock base board; J2, U1, U3, TH101 of the contact board: fitted MPNs and codes.')
     service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:

@@ -9,7 +9,8 @@
  * Thresholds are project choices from a heat model, to characterize on a populated board.
  *
  * The Dock's temperature: contact board TH101 at rear contact b9, GPIO20, ADC1 channel 4. GPIO20 stays an input on the Dock.
- * tools/dock_heat.py has the voltages. Without software the contact board's U3 switches the light off at 78 to 84 C.
+ * tools/dock_heat.py has the voltages. Without software the contact board's U3 switches the light off at 78 to 84 C
+ * and when TH101 is open or shorted.
  * Put the task that samples and calls this under a watchdog that resets the P4: a reset switches the light off.
  */
 #ifndef MARATUS_REVD_THERMAL_H

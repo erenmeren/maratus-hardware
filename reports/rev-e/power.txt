@@ -14,12 +14,19 @@ Stress at +60 K and -200ppm/K TCR, ignoring other errors 40.02 mA. Measure at te
 LED current at full duty 33.12..39.54 mA (TA >= 25 C)
 Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
 Dock U9 and U10 output 4.920 5.088 5.260 V (tps62933.pdf p.6, 1 % resistors)
-They start at 7.31 V nominal, 7.94 V at most, and stop at 6.93 V nominal, 6.18 V at least, at J1.
+They start at 6.77 V nominal, 7.35 V at most, and stop at 6.40 V nominal, 5.69 V at least, behind the input switch U11.
+U11 opens at 7.21 V nominal, 6.92 to 7.54 V, at J1.
+U11 closes at 6.55 V nominal, 6.29 to 6.88 V, at J1.
+U11 cuts above 11.07 V nominal, 10.63 to 11.57 V, at J1.
+U11 comes back below 10.05 V nominal, 9.67 to 10.56 V, at J1.
+It cuts at 2.78 A nominal, 2.44 to 3.05 A, after 1.8 ms (1.1 to 3.2), and tries again by itself 110 ms later.
+U11 at 2.0 A: 90 mV, 0.18 W, +13 K (74.5 K/W, tps25947.pdf p.8).
 A source without 9 V stays at 5 V and never starts them. U8 asks for the highest PDO up to 9 V with 2 A or more (husb238.pdf p.9, p.10).
-RVSET open asks for 20 V: the converters stand 30 V, D1 (10 V) would heat up. Check R120 and VBUS with a meter first (bring-up plan).
+RVSET open asks for 20 V: U11 keeps it from the converters, D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.
 Light switch U2 limits between 1.02 and 1.21 A; the LEDs get 1.00 A on average.
 Capacitance under bias: outputs 21.4 and 21.4 uF (TI: 20 typical, 10 at least), input at 9 V 5.7 uF each.
-At 5 V, when the cable is plugged in, 22.6 uF hang on VBUS; USB Type-C allows a sink 10 uF before the contract. Try several chargers.
+At the plug hang 2.0 uF, U11 closed; USB Type-C allows a sink 10 uF before the contract.
+U11 raises 9V_SW with 0.30, 0.91, 1.75 V/ms (slowest, typical, fastest): 10 ms, at most 93 mA into 44 uF.
 Input ripple at 1.70 A: 208 mV; coil ripple 1.31 A at most, 0.3 A needed (p.31).
 Input ripple at 1.21 A: 148 mV; coil ripple 1.31 A at most, 0.3 A needed (p.31).
 Loop, start-up into the Core and load steps of U9 and U10 are not simulated: measure them.

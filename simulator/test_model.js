@@ -1,11 +1,11 @@
 const M = require('./model.js'), fs = require('fs');
 // 1. the 90 rows of dock-paths.txt
-const rows = fs.readFileSync('../reports/rev-e/dock-paths.txt', 'utf8').split('\n').map(l => l.trim().split(/\s+/)).filter(r => r.length === 11 && /^0\.(85|90)$/.test(r[0]));
+const rows = fs.readFileSync('../reports/rev-e/dock-paths.txt', 'utf8').split('\n').map(l => l.trim().split(/\s+/)).filter(r => r.length === 12 && /^0\.(85|90)$/.test(r[0]));
 let worst = 0; const F = M.L.P4 + M.L.C5 + M.L.PANEL + M.L.IOVCC + M.L.OTHER + M.L.BL;
 for (const r of rows) {
   const v = +r[1], vout = Math.abs(v - 5.088) < 1e-3 ? M.VOUT.typ : v, leds = r[4] === '1.21' ? M.LIGHT_LIMIT[1] : +r[4];
   const o = M.dockPath({ vout, wires: [r[2] / 1000, r[3] === 'open' ? null : r[3] / 1000], eff: +r[0], i33: F, phy: M.L.PHY, audio: M.L.AUDIO, leds, effDock: .9, volts: 8.55 });
-  [[o.ia, 5], [o.ib, 6], [o.vsys, 7]].forEach(([x, k]) => worst = Math.max(worst, Math.abs(x - r[k]))); [[o.core, 8], [o.j1, 9], [o.ichg, 10]].forEach(([x, k]) => { if (r[k]) worst = Math.max(worst, Math.abs(x - r[k])); });
+  [[o.ia, 5], [o.ib, 6], [o.vsys, 7]].forEach(([x, k]) => worst = Math.max(worst, Math.abs(x - r[k]))); [[o.core, 8], [o.j1, 9], [o.sw, 10], [o.ichg, 11]].forEach(([x, k]) => { if (r[k]) worst = Math.max(worst, Math.abs(x - r[k])); });
 }
 console.log('dock-paths rows', rows.length, 'largest difference', worst.toFixed(4));
 // 2. housing() of the project, free air

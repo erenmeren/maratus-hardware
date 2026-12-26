@@ -31,11 +31,12 @@ function T_S0(D) { const d = D['S0-up-v'], end = d.v[d.v.length - 1], hi = Math.
 function T_C1(D) { const a = D['C1-full-v'], b = D['C2-full-v'], p = d => { const q = mm(d, 1.25, 1.299), m = (q[0] + q[1]) / 2, x = mm(d, 1.3, 1.6), y = mm(d, 1.6, 2.1); return [m - x[0], y[1] - m]; }, u = p(a), w = p(b); return `When the load comes, 5 V falls by ${nf(u[0] * 1000, 0)} mV, when it goes, 5 V overshoots by ${nf(u[1] * 1000, 0)} mV. With a low charger voltage and few capacitors ${nf(w[0] * 1000, 0)} and ${nf(w[1] * 1000, 0)} mV. The Core stands 3.27 V, so this is easy.`; }
 function T_L1(D) { const d = D['L1-on-v'], x = mm(d, 1.0, 1.4), y = mm(d, 1.7, 2.1); return `When the light goes on, its own 5 V dips to ${nf(x[0])} V for a moment. When it goes off at once, it rises to ${nf(y[1])} V and falls slowly. The switch has cut off the LEDs by then, and the switch stands 7 V. The Core has a converter of its own, so it is not affected.`; }
 const CHECKS = [
-  ['Supply', "The Dock's supply, 90 states", 'Calculation', 'All passed. Lowest 4.36 V, at least 128 mA left at the charger', 'Pulsed load, the real cable'],
+  ['Supply', "The Dock's supply, 90 states", 'Calculation', 'All passed. Lowest 4.36 V, at least 106 mA left at the charger', 'Pulsed load, the real cable'],
   ['Supply', 'Converters for 3.3 V and the processor core', 'ngspice, TI model', '12 passed, 0 failed', "The board's copper, temperature, the real shape of the load"],
   ['Supply', "The Dock's two converters", 'ngspice, TI model', '5 V falls by 0.22 V when the Core jumps to full load, 0.24 V in a bad case. 5.13 V at most at start-up', "Temperature, cable, the board's copper"],
   ['Supply', 'Plugging in, change of source, turning off', 'Calculation', '20 passed, 0 failed', 'Contact bounce'],
-  ['Supply', 'Voltage peak when a live cable is plugged in, 108 cases', 'Calculation', 'Highest 14.3 V, limit 25 V', 'The real values of cable and socket'],
+  ['Supply', "The Dock's input switch", 'Calculation, all tolerances', 'Opens at 6.9–7.5 V, cuts above 10.6–11.6 V and at 2.4–3.1 A. A 20 V charger is kept out', 'The real switch'],
+  ['Supply', 'Voltage peak when a live cable is plugged in, 108 cases', 'Calculation', 'Highest 18.4 V, limit 23 V. A dead short behind the switch: 24.3 V, limit 25 V', 'The real values of cable and socket'],
   ['Supply', 'Voltage lost in copper, heating of tracks', 'Resistor grid', 'No warning', 'Hot copper'],
   ['Supply', 'How the capacitors answer fast currents (100 kHz–200 MHz)', 'Calculation', "5 passed. The processor core's line is weak above 100 MHz", 'The inside of the processor'],
   ['Supply', 'Backlight current', 'Calculation', '33.1–39.5 mA. The maker asks for at least 35 mA', 'Brightness'],
@@ -44,7 +45,7 @@ const CHECKS = [
   ['Fast lines', 'Layout rules (Espressif)', 'Measured on the drawing', '191 passed, 0 failed, 1 exception (flash supply 11.3 mm, target 10 mm)', 'What no rule covers'],
   ['Heat', "Heat map of the Core's board", 'Heat conduction solved', 'A few degrees of difference on the board', 'The inside of the parts, assumed powers'],
   ['Heat', 'Body and screen', 'Calculation', 'The board is 30 °C above the room at normal load', 'Side walls'],
-  ['Heat', "The Dock's heat cut-off", 'Calculation, all tolerances', 'Cuts the light at 78–84 °C without firmware', "The real board, the sensor's place"],
+  ['Heat', "The Dock's heat cut-off", 'Calculation, all tolerances', 'Cuts the light at 78–84 °C, and when the sensor breaks, without firmware', "The real board, the sensor's place"],
   ['Heat', 'Hot-room rule', 'Heat model and C code', 'The light goes off in a room of 40–45 °C and comes back at 32–37 °C', 'Not measured, thresholds to be adjusted on the device'],
   ['Heat', 'Core and Dock together', 'Calculation, new for this page', 'On the tab "Heat"', 'Not measured, the result is a range'],
   ['Heat', 'Light line', 'Calculation', '38–50 °C above the room with the aluminium tape', 'The strip that will be bought'],

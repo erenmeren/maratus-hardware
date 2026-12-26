@@ -18,10 +18,11 @@ core nominal via lands, drill and count in mm
   REVIEW U7  32 x 0.2000 by 0.8000 mm
   202 lands with a dimension under 0.25 mm, 11 footprints
 dock-base nominal via lands, drill and count in mm
-  0.450/0.200  71
+  0.450/0.200  80
   via centres in numbered copper SMD lands 4
   0 lands with a dimension under 0.25 mm, 0 footprints
 dock-contact nominal via lands, drill and count in mm
-  0.600/0.300  36
+  0.450/0.200  4
+  0.600/0.300  34
   via centres in numbered copper SMD lands 0
   0 lands with a dimension under 0.25 mm, 0 footprints

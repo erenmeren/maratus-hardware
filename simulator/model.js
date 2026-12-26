@@ -3,17 +3,20 @@
 (function (root) {
 'use strict';
 const L = { PHY: .080, P4: .430, C5: .403, PANEL: .030, IOVCC: .005, OTHER: .050, BL: .310, AUDIO: .500, LIGHT: 1.0,
-  CORE_LIMIT: 2.0, WIRE_LIMIT: 2, CONV_LIMIT: 3, PD_AMPS: 2, CABLE: .25, COPPER: .00330, PATH: [.00891, .00902], FIXED: .175 };
+  CORE_LIMIT: 2.0, WIRE_LIMIT: 2, CONV_LIMIT: 3, PD_AMPS: 2, CABLE: .25, SWITCH: .045, COPPER: .00330, PATH: [.00891, .00902], FIXED: .175 };
 const FB = [53.6, 10], VOUT = { low: 4.920, typ: .8 * (1 + 53.6 / 10), high: 5.260 }, LIGHT_LIMIT = [25.23 / Math.pow(23.2 * 1.01, 1.016), 22.98 / Math.pow(23.2 * .99, .94)];
 const load5 = (vsys, eff, i33, phy, audio) => phy + audio + 3.3 * i33 / (eff * vsys);
-function charger(watts, volts) { const d = volts * volts - 4 * L.CABLE * watts; if (d < 0) return { i: Infinity, v: 0 }; const i = (volts - Math.sqrt(d)) / (2 * L.CABLE); return { i, v: volts - L.CABLE * i }; }
+function charger(watts, volts) {        // behind the cable and the Dock's input switch U11
+  const r = L.CABLE + L.SWITCH, d = volts * volts - 4 * r * watts; if (d < 0) return { i: Infinity, v: 0, sw: 0 };
+  const i = (volts - Math.sqrt(d)) / (2 * r); return { i, v: volts - L.CABLE * i, sw: volts - r * i };
+}
 function dockPath({ vout, wires, eff, i33, phy, audio, leds, effDock, volts }) {
   const ra = L.PATH[0] + wires[0], rb = wires[1] == null ? 1e6 : L.PATH[1] + wires[1];
   const r = L.COPPER + L.FIXED + ra * rb / (ra + rb);
   let i = 1, vsys = vout;
   for (let k = 0; k < 40; k++) { vsys = vout - i * r; i = load5(vsys, eff, i33, phy, audio); }
   const c = charger(vout * (i + leds) / effDock, volts);
-  return { vsys, core: i, ia: i * rb / (ra + rb), ib: i * ra / (ra + rb), j1: c.v, ichg: c.i };
+  return { vsys, core: i, ia: i * rb / (ra + rb), ib: i * ra / (ra + rb), j1: c.v, sw: c.sw, ichg: c.i };
 }
 function usbPath({ volts, eff, i33, phy, audio }) {        // the Core's own USB-C: cable 0.25 ohm, mux U6 0.085 ohm (tps2121, nominal)
   let i = 1, v = volts;
