@@ -14,3 +14,4 @@ docs/*
 !docs/rev-e-bringup.md
 !docs/reference/
 /CLAUDE.md
+simulator/img/

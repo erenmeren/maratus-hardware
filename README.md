@@ -8,6 +8,8 @@
 
 ESP32-P4NRW32X, iki şeritli 480 × 480 Startek ekranı sürer. ESP32-C5-WROOM-1U-N8R8 dört bit SDIO ile bağlıdır ve harici anten ister. IP101GRI, Core üzerindedir. 10/100 Ethernet, arka soket ve on telli bir kabloyla Dock tabanındaki manyetikli RJ45'e ulaşır. Dock yokken aynı soket geliştiricilere açıktır: [uç listesi](docs/rear-socket.md).
 
+[Simülatör](simulator/README.md) cihazı, iki yollu Wi-Fi kurulumunu, kaynak ve arıza durumlarını ve ısıyı tek sayfada gösterir. `simulator/site/index.html` dosyasını tarayıcıda açın. Bütün değerler hesaptır, ölçüm yoktur.
+
 | KiCad 10 | Kart | İşlev |
 |---|---|---|
 | [Core](hardware/core/maratus-core.kicad_pro) | 8 katman · 1,2 mm | İşlemci, Wi-Fi, ekran, PHY, USB-C servis ve besleme, iki kaynak seçimi, hoparlör |
@@ -90,4 +92,4 @@ tools/check_all.sh digital
 
 Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 the Maratus authors.
 
-Manufacturer documents in docs/reference belong to their respective publishers. The [Espressif KiCad library](hardware/lib/espressif/LICENSE.md) has its own licence. The local ESP32-P4X symbol adapts Espressif's symbol by declaring VDD_ANA and VDD_BAT as power inputs. The local 7499010121A footprint adapts the KiCad project's Connector_RJ footprint with edge silkscreen changes. The USB4105_GF_A_R024 footprint adapts KiCad Connector_USB USB4105-GF-A with rounded ground pads adjacent to the locating holes. The adapted library material retains [CC BY-SA 4.0 with the KiCad exception](https://www.kicad.org/libraries/license/).
+Manufacturer documents in docs/reference belong to their respective publishers. The [Espressif KiCad library](hardware/lib/espressif/LICENSE.md) has its own licence, and so have the simulator's [libraries and fonts](simulator/lib/LICENSES.md). The local ESP32-P4X symbol adapts Espressif's symbol by declaring VDD_ANA and VDD_BAT as power inputs. The local 7499010121A footprint adapts the KiCad project's Connector_RJ footprint with edge silkscreen changes. The USB4105_GF_A_R024 footprint adapts KiCad Connector_USB USB4105-GF-A with rounded ground pads adjacent to the locating holes. The adapted library material retains [CC BY-SA 4.0 with the KiCad exception](https://www.kicad.org/libraries/license/).
