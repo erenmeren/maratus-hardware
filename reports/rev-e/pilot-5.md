@@ -1,16 +1,17 @@
 # Maratus • Fabrication check for five sets
 
-**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e9-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E9. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
+**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e10-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E10. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
 
 ## 1. What the order holds
 
 | Single board | Final quantity | SMT per board | SMT in total | Work that follows |
 |---|---:|---|---:|---|
 | Core | 5 | 232 front | 1,160 | Back: D703, SW701 and the socket P1 |
-| Dock panel (base board and contact board) | 5 | 65 top | 325 | Separate at the tabs, file the edge; J2, J3, J1K, P1K by hand |
+| Dock panel (base board and contact board) | 5 | 67 top | 335 | Separate at the tabs, file the edge; J2, J3, J1K, P1K by hand |
 
 - Open the archive. Each job uses only its own Gerber ZIP file. In the two assembly jobs BOM and CPL are for one Core and one panel. Do not multiply the unit lists by five again. [JLCPCB](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq) can reach its minimum processing size with process rails. Have the finished size of the panel, 82.6 × 71.7 mm, and the total of five pieces confirmed in writing.
-- Give the factory the `.d356` file of each job for the electrical comparison. The wanted test result is 10/10 (five Cores, five panels). The coordinates of the 46 marks in the table `pin-reference.csv` are seen from above and in the CPL's axes. When you look at the back, mirror the marks once only. For USB-C A1 is marked, in the other rows pad number 1; on C104K it is the plus end. Pin 1 is not the cathode on every diode. Compare above all the orientation of U7 and Q3 with the package drawing.
+- At JLCPCB upload `…-cpl-jlcpcb.csv` as placement file, anywhere else `…-cpl.csv`. The first has the angles and centres of JLCPCB's part library ([table](../../hardware/inputs/jlcpcb-rotation.csv)); in its preview of 26 December every part with a pin 1 or a pole lay as on the board.
+- Give the factory the `.d356` file of each job for the electrical comparison. The wanted test result is 10/10 (five Cores, five panels). The coordinates of the 47 marks in the table `pin-reference.csv` are seen from above and in the CPL's axes. When you look at the back, mirror the marks once only. For USB-C A1 is marked, in the other rows pad number 1; on C104K and on the speaker LS701 it is the plus end. Pin 1 is not the cathode on every diode. Compare above all the orientation of U7 and Q3 with the package drawing.
 - The Core needs 5 ESP32-P4NRW32X for U1 (in stock on 26 December), 5 ESP32-C5-WROOM-1U-N16R8 for U2, 10 RT0402BRD0722K6L in total for R111/R113, 5 TNPW040231K2BEED for R119 and 5 RT0402BRD0710KL for R120; the Dock needs 5 TPS259474ARPWR for U11 and 5 TPS3700DSET for the contact board's U3. The [catalogue record](sourcing.csv) shows all of them in stock on 26 December. R709 takes 5 TNPW04023K92BEED. The quantities do not include losses and feeder leader. The maker's revision, the reel label and alternatives have to be approved in advance.
 - The [parts fitted by hand](manual.csv) for five sets are 5 sockets (KH-2.54FH-2X12P-H5.0), 5 headers (PZ254V-12-24P), 10 PH headers, 5 RJ45, 5 ready-made cables and small parts. For the order of the cable follow the [first power-up plan](../../docs/rev-e-bringup.md).
 

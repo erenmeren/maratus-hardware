@@ -1,10 +1,10 @@
 Dock plated copper only. Cu at 20 C, assumed 18 um barrel. Currents in A, shared equally by the pads of a part:
 Core 1.70 over two wires, LEDs 1.21 (the highest limit of the switch U2). Convergence at 0.10/0.05 mm grid, finer result used.
-dock-base VBUS_9V from J1 max mV 3.634 3.186 loss mW 5.894
-dock-base 9V_SW from U11 max mV 6.932 6.521 loss mW 7.818
-dock-base GND from J1 max mV 0.786 0.765 loss mW 1.314
+dock-base VBUS_9V from J1 max mV 3.765 3.306 loss mW 6.117
+dock-base 9V_SW from U11 max mV 6.946 6.535 loss mW 7.828
+dock-base GND from J1 max mV 0.801 0.779 loss mW 1.363
 dock-base 5V_DOCK from L1 max mV 3.005 2.944 loss mW 4.906
-dock-base GND from U9 max mV 1.848 1.803 loss mW 2.777
+dock-base GND from U9 max mV 1.85 1.805 loss mW 2.781
 dock-base 5V_LED from L2 max mV 4.768 4.74 loss mW 5.735
 dock-contact PATH_A from J1 max mV 7.584 7.574 loss mW 6.438
 dock-contact PATH_B from J1 max mV 7.747 7.667 loss mW 6.517

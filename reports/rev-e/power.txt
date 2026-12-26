@@ -15,14 +15,17 @@ LED current at full duty 33.12..39.54 mA (TA >= 25 C)
 Panel nominal LED power 0.744 W, assumed 85% efficiency: 0.265 A at 3V3
 Dock U9 and U10 output 4.920 5.088 5.260 V (tps62933.pdf p.6, 1 % resistors)
 They start at 6.77 V nominal, 7.35 V at most, and stop at 6.40 V nominal, 5.69 V at least, behind the input switch U11.
-U11 opens at 7.21 V nominal, 6.92 to 7.54 V, at J1.
-U11 closes at 6.55 V nominal, 6.29 to 6.88 V, at J1.
-U11 cuts above 11.07 V nominal, 10.63 to 11.57 V, at J1.
-U11 comes back below 10.05 V nominal, 9.67 to 10.56 V, at J1.
+U11 opens at 7.34 V nominal, 7.06 to 7.65 V, at J1.
+U11 closes at 6.66 V nominal, 6.42 to 6.99 V, at J1.
+U11 cuts above 11.11 V nominal, 10.71 to 11.58 V, at J1.
+U11 comes back below 10.10 V nominal, 9.74 to 10.57 V, at J1.
+It opens 716 ms after a charger that stood at 5 V goes to 9 V: 290 ms at the earliest, 2005 ms after the plug at the latest (C134). A USB PD charger has to be ready 285 ms after it began to raise the voltage, and until then a device may draw 500 mA.
+When 9 V falls back to 5 V for less than about 0.7 s U11 stays open: then only the converters switch off and on, by their own enable.
+A source that goes on to 15 or 20 V (R120 open) leaves the window before the enable pin has got to 1.183 V: 1.08 V at 14.25 V, 1.07 V at 15 V, 1.02 V at 20 V. U11 does not open then.
 It cuts at 2.78 A nominal, 2.44 to 3.05 A, after 1.8 ms (1.1 to 3.2), and tries again by itself 110 ms later.
 U11 at 2.0 A: 90 mV, 0.18 W, +13 K (74.5 K/W, tps25947.pdf p.8).
 A source without 9 V stays at 5 V and never starts them. U8 asks for the highest PDO up to 9 V with 2 A or more (husb238.pdf p.9, p.10).
-RVSET open asks for 20 V: U11 keeps it from the converters, D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.
+RVSET open asks for 20 V: U11 stays closed; D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.
 Light switch U2 limits between 1.02 and 1.21 A; the LEDs get 1.00 A on average.
 Capacitance under bias: outputs 21.4 and 21.4 uF (TI: 20 typical, 10 at least), input at 9 V 5.7 uF each.
 At the plug hang 2.0 uF, U11 closed; USB Type-C allows a sink 10 uF before the contract.

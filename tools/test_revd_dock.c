@@ -30,8 +30,11 @@ int main(void) {
     /* REDUCE dims nothing. HOT: light off, screen at 40 %. Both come back by themselves. HOLD switches everything off. */
     revd_thermal_t t = REVD_THERMAL_INIT;
     for (int i = 0; i < 200; ++i) revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
-    assert(d.audio && d.light && d.backlight_pct == 100);
-    for (int i = 0; i < 19; ++i)
+    assert(d.audio && !d.light && d.backlight_pct == 100);      /* no light before the first sample */
+    assert(revd_thermal_sample(&t, true, 790, true, 799, 690) == REVD_REDUCE);
+    revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
+    assert(d.light && d.light_ma == 1000);
+    for (int i = 0; i < 18; ++i)
         assert(revd_thermal_sample(&t, true, 790, true, 799, 690) == REVD_REDUCE);
     assert(revd_thermal_sample(&t, true, 790, true, 799, 690) == REVD_RUN);
     assert(revd_thermal_sample(&t, true, 850, true, 400, 690) == REVD_REDUCE);
@@ -41,10 +44,15 @@ int main(void) {
     const int16_t hot[][2] = {{900, 500}, {600, 700}, {600, REVD_DOCK_UNKNOWN}, {900, REVD_NO_DOCK}};
     for (int k = 0; k < 4; ++k) {
         bool docked = hot[k][1] != REVD_NO_DOCK;
-        t = (revd_thermal_t){REVD_RUN, 0};
+        t = (revd_thermal_t){REVD_RUN, 0, false, false};
         assert(revd_thermal_sample(&t, true, hot[k][0], true, 400, hot[k][1]) == REVD_HOT);
         revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
-        assert(d.ready && d.audio && !d.light && !d.light_ma && d.backlight_pct == 40);
+        assert(d.ready && d.audio && d.backlight_pct == 40);
+        /* red at 70 mA below 75 C in the Dock; nothing with a broken sensor or without the Dock */
+        assert(d.light == (docked && hot[k][1] < 750) && d.light_ma == (d.light ? 70 : 0));
+        if (docked) assert(revd_thermal_sample(&t, true, 600, true, 400, 750) == REVD_HOT);
+        revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
+        assert(!d.light && !d.light_ma);
         assert(revd_thermal_pct(&t, 100) == 40 && revd_thermal_pct(&t, 15) == 15);
         for (int i = 0; i < 1000; ++i)      /* not cool enough yet */
             assert(revd_thermal_sample(&t, true, docked ? 700 : 800, true, 400, docked ? 400 : REVD_NO_DOCK) == REVD_HOT);
@@ -68,6 +76,24 @@ int main(void) {
     assert(t.mode == REVD_RUN);
     assert(revd_thermal_sample(&t, false, 0, true, 400, 400) == REVD_REDUCE);
     assert(revd_thermal_sample(&t, true, 970, false, 0, REVD_NO_DOCK) == REVD_HOLD);
-    puts("PASS thermal policy. Both chips and the Dock, missing samples, light off and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
+    /* The light line: a glitch, a short circuit, two losses of power in a row, a good minute, switched off on purpose. */
+    revd_light_t l = {0};
+    for (int i = 0; i < 1000; ++i) assert(revd_light_tick(&l, true, i % 20 != 0));
+    for (int i = 0; i < 19; ++i) assert(revd_light_tick(&l, true, false));
+    assert(!revd_light_tick(&l, true, false));
+    for (int i = 0; i < 70000; ++i) assert(!revd_light_tick(&l, true, true));
+    revd_light_user_on(&l);
+    assert(revd_light_tick(&l, true, true) && l.starts == 1);
+    l = (revd_light_t){.starts = l.starts};                     /* the power goes */
+    assert(revd_light_tick(&l, true, true) && l.starts == 2);
+    l = (revd_light_t){.starts = l.starts};                     /* and again */
+    for (int i = 0; i < 70000; ++i) assert(!revd_light_tick(&l, true, true));
+    revd_light_user_on(&l);
+    for (int i = 0; i < 59999; ++i) assert(revd_light_tick(&l, true, true) && l.starts == 1);
+    assert(revd_light_tick(&l, true, true) && !l.starts);       /* a good minute */
+    l = (revd_light_t){.starts = 1};
+    assert(revd_light_tick(&l, true, true) && !revd_light_tick(&l, false, true) && !l.starts);
+    puts("PASS light line. Off after a short circuit and after two losses of power within a minute, until the user switches it on.");
+    puts("PASS thermal policy. Both chips and the Dock, missing samples, no light before the first sample, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
     puts("PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.");
 }

@@ -2,7 +2,8 @@
 """Reconstruct the release's Gerber copper independently of the PCB editor.
 
 Run after reve_package.py and dock_panel.py. The order holds two jobs, the Core and the Dock's panel;
-the Dock's single boards are checked too, but left out of the archive. KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
+the Dock's single boards are checked too, but left out of the archive.
+Beside each CPL lies one with the angles and centres of JLCPCB's part library (jlc_rotation.py). KiCad 10 CLI, gerbonara 1.6.3 and Shapely 2.2.
 Only positive KiCad plots, through barrels and IPC-D-356A CUST 0 are supported.
 """
 from collections import Counter, defaultdict
@@ -21,10 +22,12 @@ from gerbonara import ExcellonFile, GerberFile, MM
 from gerbonara import graphic_primitives as gp
 import shapely as sh
 
+import jlc_rotation
+
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e9'
-JOBS = {'core': (8, 232, 0), 'dock-base': (4, 43, 0), 'dock-contact': (2, 0, 22)}
+KIT = FAB / 'rev-e10'
+JOBS = {'core': (8, 232, 0), 'dock-base': (4, 45, 0), 'dock-contact': (2, 0, 22)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
 # KiCad places the absolute mode command after the Excellon header.
@@ -189,7 +192,7 @@ def orientations(board, points, cpl, parts, writer):
     count = 0
     for r in cpl:
         ref = r['Designator']
-        if not re.fullmatch(r'(U|J|BZ|D|Q|Y)\d+K?|C104K', ref):         # C104K: polymer capacitor, pin 1 is plus
+        if not re.fullmatch(r'(U|J|BZ|D|Q|Y|LS)\d+K?|C104K', ref):         # C104K: polymer capacitor, pin 1 is plus; LS701: the speaker's plus
             continue
         pin = 'A1' if ref == 'J1' else '1'
         row, = [ln for ln in points if ln.startswith('327') and ln[20:26].strip() == ref
@@ -325,13 +328,16 @@ def build(folder):
             with TemporaryDirectory(dir=FAB) as tmp, (Path(tmp)/'pins.csv').open('w') as other:
                 inspect(board, Path(tmp), csv.writer(other))
         panel(folder, pin_table)
+    for job in ('core', 'dock-panel'):
+        name = folder/job/f'maratus-{job}'
+        jlc_rotation.convert(*(Path(f'{name}-{x}.csv') for x in ('cpl', 'bom', 'cpl-jlcpcb')))
     (folder/'FABRICATION.md').write_bytes((KIT/'FABRICATION.md').read_bytes())
     print('Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.')
-    print('No assessment of actual plating, solder transfer, in-service behaviour or supplier rotations.')
+    print('No assessment of actual plating, solder transfer or in-service behaviour. JLCPCB rotations as in hardware/inputs/jlcpcb-rotation.csv.')
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e9-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e10-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name

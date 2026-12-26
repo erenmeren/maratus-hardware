@@ -80,6 +80,15 @@ def dock():
     on1, off1, over, back = (limits.switch_window(n) for n in ('on', 'off', 'over', 'back'))
     for text, v in (('opens at', on1), ('closes at', off1), ('cuts above', over), ('comes back below', back)):
         print(f'U11 {text} {v[1]:.2f} V nominal, {v[0]:.2f} to {v[2]:.2f} V, at J1.')
+    first, usual, last = limits.open_delay()
+    print(f'It opens {1e3*usual:.0f} ms after a charger that stood at 5 V goes to 9 V: {1e3*first:.0f} ms at the earliest, {1e3*last:.0f} ms after the plug at the latest (C134). '
+          'A USB PD charger has to be ready 285 ms after it began to raise the voltage, and until then a device may draw 500 mA.')
+    print('When 9 V falls back to 5 V for less than about 0.7 s U11 stays open: then only the converters switch off and on, by their own enable.')
+    way = {v: limits.highest_on_the_way(v) for v in (14.25, 15., 20.)}
+    print('A source that goes on to 15 or 20 V (R120 open) leaves the window before the enable pin has got to 1.183 V: '
+          + ', '.join(f'{p:.2f} V at {v:g} V' for v, p in way.items()) + '. U11 does not open then.')
+    if first < .285 or last > 3 or max(way.values()) > 1.183:
+        raise ValueError('U11 opens too early or too late')
     # 9 V +/-5 % less the cable has to keep it open. It has to cut 15 and 20 V; 12 V -5 % may pass, all parts behind it stand 25 V.
     lowest9 = limits.input_amps(limits.PD_VOLTS[0]*limits.PD_AMPS, limits.PD_VOLTS[0])[1]
     if not (off1[0] > 5.5 and on1[2] < lowest9 and back[0] > limits.PD_VOLTS[2] and over[2] < 15*.95 and on1[2]-limits.SWITCH_R*2 > on_high):
@@ -89,7 +98,7 @@ def dock():
     heat = limits.SWITCH_R*limits.PD_AMPS**2
     print(f'U11 at {limits.PD_AMPS:.1f} A: {1e3*limits.SWITCH_R*limits.PD_AMPS:.0f} mV, {heat:.2f} W, +{heat*74.5:.0f} K (74.5 K/W, tps25947.pdf p.8).')
     print('A source without 9 V stays at 5 V and never starts them. U8 asks for the highest PDO up to 9 V with 2 A or more (husb238.pdf p.9, p.10).')
-    print('RVSET open asks for 20 V: U11 keeps it from the converters, D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.')
+    print('RVSET open asks for 20 V: U11 stays closed; D1 (22 V stand-off) carries nothing, U8 stands 30 V and U11 28 V. Check R120 first all the same.')
     trip = limits.light_limit()
     print(f'Light switch U2 limits between {trip[0]:.2f} and {trip[1]:.2f} A; the LEDs get {limits.LIGHT:.2f} A on average.')
     base = ct.load(ROOT/'hardware/dock-base/maratus-dock-base.kicad_pcb')

@@ -36,15 +36,17 @@ def build(s):
     s.R("6.04k 1%", "PD_VSET", "GND", ref="R120", src="husb238.pdf p.9 Table 6: 9 V")
     s.R("10.5k 1%", "PD_ISET", "GND", ref="R121", src="husb238.pdf p.10 Table 7: 2 A")
 
-    s.group("Input switch: opens at 7.2 V in 10 ms, cuts above 11 V and at 2.8 A. Only C117 and C131 hang on the socket before that")
+    s.group("Input switch: opens about 1 s after the charger has gone to 9 V, cuts above 11 V at once and at 2.8 A. Only C117 and C131 hang on the socket before that")
     s.part("U11", "maratus:TPS259474ARPW", "TPS259474ARPWR", {
         "IN": "VBUS_9V", "OUT": "9V_SW", "GND": "GND", "EN/UVLO": "IN_UV", "OVLO": "IN_OV", "ITIMER": "IN_TIMER", "DVDT": "IN_RAMP", "ILM": "IN_ILM",
         "PG": NC, "PGTH": "GND",
     }, "maratus:TI_RPW0010A", src="tps25947.pdf p.5 pins, p.4 variant: circuit breaker, tries again by itself 110 ms after a fault (p.9 tRST): the plug is locked under the cover")
     s.C("1uF 25V", "VBUS_9V", ref="C131", fp=C0603, src="tps25947.pdf p.61: 1 uF at IN; 50 V part. With C117 2 uF on VBUS, USB Type-C allows 10")
-    s.R("402k 1%", "VBUS_9V", "IN_UV", ref="R130", src="tps25947.pdf p.8 footnote 2: at least 350 k above 5 V")
-    s.R("28k 1%", "IN_UV", "IN_OV", ref="R131", src="p.44 equation 10: on at 7.2 V, off at 6.5 V, never on at 5.5 V")
-    s.R("52.3k 1%", "IN_OV", "GND", ref="R132", src="p.44 equation 11: off above 11.1 V, on again below 10.1 V")
+    s.R("499k 1%", "VBUS_9V", "IN_UV", ref="R130", src="tps25947.pdf p.8 footnote 2: at least 350 k above 5 V")
+    s.R("97.6k 1%", "IN_UV", "GND", ref="R134", src="p.26 equation 1: on at 7.3 V, off at 6.7 V, never on at 5.5 V")
+    s.C("10uF 6.3V", "IN_UV", fp=C0603, ref="C134", src="holds U11 off until the charger has to be ready, 285 ms after it began to raise VBUS (USB PD tSrcReady); 10 V part, 4.7 V at most")
+    s.R("499k 1%", "VBUS_9V", "IN_OV", ref="R131", src="a divider of its own, so that C134 does not slow the cut")
+    s.R("60.4k 1%", "IN_OV", "GND", ref="R132", src="p.27 equation 2: off above 11.1 V, on again below 10.1 V")
     s.R("1.2k 1%", "IN_ILM", "GND", ref="R133", src="p.45 equation 17: 2.78 A; the Dock needs 2.05 A at most")
     s.C("2.2nF 50V", "IN_RAMP", ref="C132", src="p.44 equation 13: 0.9 V/ms, 41 mA into the converters' capacitors; rating VIN + 5 V (p.8)")
     s.C("2.2nF 50V", "IN_TIMER", ref="C133", src="p.45 equation 18: 1.8 ms above the limit are allowed")

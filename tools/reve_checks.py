@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. The Core is revision E5, the Dock's two boards E9."""
+"""Rev E checks on saved PCB copper, exported assembly and the pin header's position. The Core is revision E5, the Dock's two boards E10."""
 import csv
 from collections import Counter
 from itertools import product
@@ -14,7 +14,7 @@ import pcbnew as k
 
 ROOT = Path(__file__).resolve().parents[1]
 SHIELD = '/dock-base/CHASSIS'
-REVISION = {'core': 'E5', 'dock-base': 'E9', 'dock-contact': 'E9'}
+REVISION = {'core': 'E5', 'dock-base': 'E10', 'dock-contact': 'E10'}
 
 
 def board(name):

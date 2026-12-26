@@ -1,6 +1,6 @@
 PASS Core separate stencil 232 parts, 842 flashes, only six DNP apertures omitted.
 PASS dock-base back paste Gerber references match 0 placements.
-PASS dock-base front paste Gerber references match 43 placements.
+PASS dock-base front paste Gerber references match 45 placements.
 PASS dock-contact back paste Gerber references match 22 placements.
 PASS dock-contact front paste Gerber references match 0 placements.
 PASS revision identifiers in all three Gerber sets, M2 holes of the contact board.

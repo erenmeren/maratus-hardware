@@ -44,6 +44,7 @@ const Screen = (() => {
       case 'setup': txt("Let's pair this device", .18, 24, { bold: 1 }); txt('Claim it from your admin dashboard to start.', .25, 15, { a: .75 });
         ['1.  Open your Maratus dashboard', '2.  Add a screen to a store', '3.  Enter the code below'].forEach((s, i) => txt(s, .39 + i * .07, 17, { align: 'left', x: .24 })); txt('ABCD-2345', .72, 40, { bold: 1, x: .4 }); drawQR('https://maratus.co', .64, .63, .2); txt('SN 0000-SIM', .95, 14, { a: .6 }); break;
     }
+    if (v.hot) { g.fillStyle = INK; g.fillRect(0, 446, W, 34); g.font = '700 19px "Device", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = BG; g.fillText('Too warm, cooling down', W / 2, 464); }
     if (v.bl < 1) { g.fillStyle = 'rgba(5,5,6,' + (1 - v.bl) + ')'; g.fillRect(0, 0, W, W); }
     return cv;
   }

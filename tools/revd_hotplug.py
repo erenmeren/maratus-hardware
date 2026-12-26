@@ -2,7 +2,7 @@
 """Cold attach to a live USB-C cable, and a dead short behind the input switch. Sensitivity model.
 
 At attach the input switch U11 is closed: only C117 and C131 stand at J1. D1 uses the breakdown and clamp data of Vishay's
-SMAJ22CA with a piecewise linear knee. Parasitic L, TVS delay, source foldback and contact bounce are not modelled. A PD
+SMAJ22CA with a piecewise linear knee; the BOM's part is MDD's SMAJ22CA (C113961), with the same catalogue figures. Parasitic L, TVS delay, source foldback and contact bounce are not modelled. A PD
 source gives 5 V at attach; 9.45 V stands for a contact that bounces under a source that has not yet fallen back.
 """
 from itertools import product

@@ -1,2 +1,3 @@
-PASS thermal policy. Both chips and the Dock, missing samples, light off and screen at 40 % when hot, both back by themselves, hold and staged recovery.
+PASS light line. Off after a short circuit and after two losses of power within a minute, until the user switches it on.
+PASS thermal policy. Both chips and the Dock, missing samples, no light before the first sample, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.
 PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.

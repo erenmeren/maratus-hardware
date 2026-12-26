@@ -10,7 +10,7 @@
 	(title_block
 		(title "Maratus dock-contact")
 		(date "2026-12-26")
-		(rev "E9")
+		(rev "E10")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -541,7 +541,7 @@
 	(gr_line (start 38.4 -0.6) (end 39.6 0.8) (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (uuid "b0a1c7a2-6c55-5d1e-9a10-0000000000e3"))
 	(gr_text "A1" (at 37.6 6.0 0) (layer "F.SilkS") (uuid "28891b76-2b58-55a4-8db0-900135835fb0") (effects (font (size 0.8 0.66) (thickness 0.13))))
 	(gr_text "A12" (at 4.0 5.0 0) (layer "F.SilkS") (uuid "56a34773-cd1e-5f35-a5f3-b8b2f066fa91") (effects (font (size 0.8 0.66) (thickness 0.13))))
-	(gr_text "CONTACT E9" (at 8.2 4.45 0) (layer "B.SilkS") (uuid "1fb462c7-a6e5-5db7-a5cc-02b842375868") (effects (font (size 0.8 0.66) (thickness 0.13)) (justify mirror)))
+	(gr_text "CONTACT E10" (at 8.2 4.45 0) (layer "B.SilkS") (uuid "1fb462c7-a6e5-5db7-a5cc-02b842375868") (effects (font (size 0.8 0.66) (thickness 0.13)) (justify mirror)))
 	(gr_text "1" (at 34.9 3.9 0) (layer "B.SilkS") (uuid "f8b431b2-ce27-58a6-ac1f-f8f3d547c42c") (effects (font (size 0.8 0.66) (thickness 0.13)) (justify mirror)))
 	(zone
 		(net "GND")

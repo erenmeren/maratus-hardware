@@ -219,8 +219,17 @@ GND via 0.45 5.6 6.9 0.2
 /dock-base/9V_SW via 0.45 13.35 7.95 0.2
 /dock-base/9V_SW via 0.45 15.7 6.8 0.2
 /dock-base/9V_SW via 0.45 15.7 7.4 0.2
-/dock-base/IN_UV F.Cu 0.2 11.05 9.4 10.79 10.45
-/dock-base/IN_UV F.Cu 0.2 9.93 10.45 10.79 10.45
+/dock-base/IN_UV F.Cu 0.2 11.05 9.4 10.43 9.4
+/dock-base/IN_UV F.Cu 0.2 10.43 9.4 9.93 9.9
+/dock-base/IN_UV F.Cu 0.2 9.93 9.9 9.93 10.45
+/dock-base/IN_UV F.Cu 0.15 11.05 9.4 11.05 9.75
+/dock-base/IN_UV F.Cu 0.15 11.05 9.75 11.3 10
+/dock-base/IN_UV F.Cu 0.15 11.3 10 11.3 11.2
+/dock-base/IN_UV F.Cu 0.15 11.3 11.2 11.85 11.75
+/dock-base/IN_UV F.Cu 0.15 11.85 11.75 12.725 11.75
+/dock-base/IN_UV F.Cu 0.2 12.725 11.75 12.725 12.94
+/dock-base/VBUS_9V F.Cu 0.2 10.1 11.15 10.79 11.15
+/dock-base/VBUS_9V F.Cu 0.2 10.79 11.15 10.79 10.45
 /dock-base/IN_OV F.Cu 0.2 11.525 9.4 11.81 10.45
 /dock-base/IN_OV F.Cu 0.2 11.81 10.45 12.69 10.45
 /dock-base/IN_TIMER F.Cu 0.2 11.05 7.6 10.8 6.33
@@ -233,4 +242,5 @@ GND via 0.45 9.2 5.75 0.2
 GND via 0.45 9.95 5.75 0.2
 GND via 0.45 11.27 4.6 0.2
 GND via 0.45 14.45 10.45 0.2
-GND via 0.45 13.7 11.2 0.2
+GND via 0.45 15.15 11.75 0.2
+GND via 0.45 13.45 13.96 0.2

@@ -267,7 +267,7 @@ def interfaces(core, base, contact):
         require(core[1][ref].GetValue() == 'TLV803EA29DBZR' and not core[1][ref].IsDNP(), ref)
     for row in [
         ('R120','6.04k 1%','PD_VSET','GND'), ('R121','10.5k 1%','PD_ISET','GND'), ('C117','1uF','VBUS_9V','GND'), ('C131','1uF 25V','VBUS_9V','GND'),
-        ('R130','402k 1%','VBUS_9V','IN_UV'), ('R131','28k 1%','IN_UV','IN_OV'), ('R132','52.3k 1%','IN_OV','GND'), ('R133','1.2k 1%','IN_ILM','GND'),
+        ('R130','499k 1%','VBUS_9V','IN_UV'), ('R134','97.6k 1%','IN_UV','GND'), ('C134','10uF 6.3V','IN_UV','GND'), ('R131','499k 1%','VBUS_9V','IN_OV'), ('R132','60.4k 1%','IN_OV','GND'), ('R133','1.2k 1%','IN_ILM','GND'),
         ('C132','2.2nF 50V','IN_RAMP','GND'), ('C133','2.2nF 50V','IN_TIMER','GND'),
         *[row for tag, out, l, c, r in (('CORE','5V_DOCK','L1',(118,119,130,121,122,123),122), ('LED','5V_LED','L2',(124,125,126,127,128,129),126))
           for row in ((l,'4.7uH XAL5030-472MEC',tag+'_SW',out), (f'C{c[0]}','100nF 50V','9V_SW','GND'), (f'C{c[1]}','22uF 25V','9V_SW','GND'),
