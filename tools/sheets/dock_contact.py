@@ -42,7 +42,7 @@ def build(s):
     s.part("TH101", "Device:Thermistor_NTC", "10k NTC B3380", {"1": "HEAT_SENSE", "2": "GND"}, R0402,
            src="murata_ntc_r44e.pdf p.9 NCP15XH103F03RC, p.17 table: 1.669 k at 80 C")
     s.R("12k 1%", "3V3", "HEAT_SENSE", ref="R106", src="0.3945 V at 80.8 C nominal, tools/dock_heat.py")
-    s.part("U3", "maratus:TPS3700DSE", "TPS3700DSER", {
+    s.part("U3", "maratus:TPS3700DSE", "TPS3700DSET", {
         "VDD": "3V3", "GND": "GND", "INA+": "HEAT_SENSE", "INB-": "OPEN_SENSE", "OUTA": "LED_EN", "OUTB": "LED_EN",
     }, "maratus:WSON-6_1.5x1.5mm_P0.5mm_Dot", src="tps3700.pdf p.4 pins DSE, p.6: OUTA low below 387 to 400 mV, OUTB low above 396 to 404 mV")
     s.R("634k 1%", "HEAT_SENSE", "OPEN_SENSE", ref="R109", src="OUTB low above 2.94 V at HEAT_SENSE: TH101 open gives 3.25 V, -20 C gives 2.78 V")

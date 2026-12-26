@@ -235,8 +235,8 @@ def interfaces(core, base, contact):
         passive(core, f'R{114-2*i}', '4.99k 0.1%', 'MUX_OV'+str(2-i), 'GND')
         passive(core, f'R{216+i}', '4.02k 1%', ['DSI_REXT','CSI_REXT'][i], 'GND')
     for row in [
-        ('R115','44.2k 1%','MUX_ILM','GND'), ('R119','31.6k 0.1%','3V3','BUCK3V3_FB'),
-        ('R120','10.1k 0.1%','BUCK3V3_FB','GND'), ('R409','5.62R 1%','LED_K','GND'),
+        ('R115','44.2k 1%','MUX_ILM','GND'), ('R119','31.2k 0.1%','3V3','BUCK3V3_FB'),
+        ('R120','10k 0.1%','BUCK3V3_FB','GND'), ('R409','5.62R 1%','LED_K','GND'),
         ('R506','0R','PHY_CLKO','RMII_REF_CLK'), ('R508','0R','ETH_REFCLK_ALT','RMII_REF_CLK',True),
         ('R513','10k','ETH_PHY_RST_N','GND'), ('R707','10k','3V3','USB_ISOLATE'),
         ('R708','31.6k 0.1%','VBUS','VBUS_DIV'), ('R709','3.92k 0.1%','VBUS_DIV','GND'),

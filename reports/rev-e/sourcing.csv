@@ -14,12 +14,13 @@ UTC date,JLC,MPN,JLC page status,quantity,source
 2026-12-26,C15850,CL21A106KAYNNNE,InStock,unknown,https://jlcpcb.com/partdetail/Samsung-CL21A106KAYNNNE/C15850
 2026-12-26,C17168,0402WGF0000TCE,InStock,unknown,https://jlcpcb.com/partdetail/UNIROYAL-0402WGF0000TCE/C17168
 2026-12-26,C1852114,TLV803EA29DBZR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TLV803EA29DBZR/C1852114
+2026-12-26,C190095,RT0402BRD0710KL,InStock,1594069,https://jlcpcb.com/partdetail/C190095
 2026-12-21,C19224,"PESD5V0S1BA,115",InStock,unknown,https://jlcpcb.com/partdetail/Nexperia-PESD5V0S1BA115/C19224
 2026-12-26,C19666,CL10A475KO8NNNC,InStock,unknown,https://jlcpcb.com/partdetail/Samsung-CL10A475KO8NNNC/C19666
 2026-12-26,C19702,CL10A106KP8NNNC,InStock,unknown,https://jlcpcb.com/partdetail/Samsung-CL10A106KP8NNNC/C19702
 2026-12-26,C19726,BAT54SLT1G,InStock,unknown,https://jlcpcb.com/partdetail/onsemi-BAT54SLT1G/C19726
 2026-12-26,C1972959,TPD2E2U06DRLR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPD2E2U06DRLR/C1972959
-2026-12-26,C20014212,ERA-2VEB2262X,OutOfStock,unknown,https://jlcpcb.com/partdetail/Panasonic-ERA-2VEB2262X/C20014212
+2026-12-26,C2088574,TNPW040231K2BEED,InStock,6597,https://jlcpcb.com/partdetail/C2088574
 2026-12-26,C21353,MBR0540T1G,InStock,unknown,https://jlcpcb.com/partdetail/onsemi-MBR0540T1G/C21353
 2026-12-26,C23631,CC1206KKX7RDBB102,InStock,unknown,https://jlcpcb.com/partdetail/Yageo-CC1206KKX7RDBB102/C23631
 2026-12-26,C23733,CL05A475MP5NRNC,InStock,unknown,https://jlcpcb.com/partdetail/Samsung-CL05A475MP5NRNC/C23733
@@ -56,7 +57,7 @@ UTC date,JLC,MPN,JLC page status,quantity,source
 2026-12-26,C285039,0402CG240J500NT,InStock,unknown,https://jlcpcb.com/partdetail/FH-0402CG240J500NT/C285039
 2026-12-26,C2862740,TPS7A2033PDBVR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPS7A2033PDBVR/C2862740
 2026-12-26,C2868686,TLV75518PDRVR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TLV75518PDRVR/C2868686
-2026-12-26,C2876175,TPS3700DSER,OutOfStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPS3700DSER/C2876175
+2026-12-26,C2869244,TPS3700DSET,InStock,437,https://jlcpcb.com/partdetail/C2869244
 2026-12-26,C3020560,USB4105-GF-A,InStock,unknown,https://jlcpcb.com/partdetail/GCT-USB4105-GF-A/C3020560
 2026-12-26,C307331,CL05B104KB54PNC,InStock,20102716,https://jlcpcb.com/partdetail/C307331
 2026-12-26,C3151182,XAL4020-222MEC,InStock,unknown,https://jlcpcb.com/partdetail/Coilcraft-XAL4020-222MEC/C3151182
@@ -68,7 +69,6 @@ UTC date,JLC,MPN,JLC page status,quantity,source
 2026-12-26,C402828,6TPE470MI,InStock,9036,https://jlcpcb.com/partdetail/C402828
 2026-12-26,C407516,0603WAF562KT5E,InStock,unknown,https://jlcpcb.com/partdetail/UNIROYAL-0603WAF562KT5E/C407516
 2026-12-26,C4153163,LPS4018-472MRC,InStock,unknown,https://jlcpcb.com/partdetail/Coilcraft-LPS4018-472MRC/C4153163
-2026-12-26,C4306675,TNPW040210K1BYTD,OutOfStock,unknown,https://jlcpcb.com/partdetail/Vishay-TNPW040210K1BYTD/C4306675
 2026-12-26,C43251,0402WGF4021TCE,InStock,unknown,https://jlcpcb.com/partdetail/UNIROYAL-0402WGF4021TCE/C43251
 2026-12-26,C43590,TPS62130RGTR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPS62130RGTR/C43590
 2026-12-26,C45783,CL21A226MAQNNNE,InStock,unknown,https://jlcpcb.com/partdetail/Samsung-CL21A226MAQNNNE/C45783
@@ -80,12 +80,13 @@ UTC date,JLC,MPN,JLC page status,quantity,source
 2026-12-26,C53398,0402WGF5362TCE,InStock,670215,https://jlcpcb.com/partdetail/C53398
 2026-12-26,C5444549,XL2EL89CPI-111YLC-40M,InStock,unknown,https://jlcpcb.com/partdetail/YXC-XL2EL89CPI-111YLC-40M/C5444549
 2026-12-26,C54540373,ESP32-P4NRW32X,InStock,unknown,https://jlcpcb.com/partdetail/Espressif-ESP32-P4NRW32X/C54540373
-2026-12-26,C54951858,ESP32-C5-WROOM-1U-N8R8-V1.2,OutOfStock,unknown,https://jlcpcb.com/partdetail/Espressif-ESP32-C5-WROOM-1U-N8R8-V12/C54951858
+2026-12-26,C54951857,ESP32-C5-WROOM-1U-N16R8-V1.2,InStock,1501,https://jlcpcb.com/partdetail/C54951857
 2026-12-26,C55266,TPS2553DBVR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPS2553DBVR/C55266
 2026-12-26,C57106,0402WGF3922TCE,InStock,unknown,https://jlcpcb.com/partdetail/UNIROYAL-0402WGF3922TCE/C57106
 2026-12-26,C703537,IP101GRI,InStock,unknown,https://jlcpcb.com/partdetail/ICPlus-IP101GRI/C703537
 2026-12-26,C706459,RV1206FR-071ML,InStock,unknown,https://jlcpcb.com/partdetail/YAGEO-RV1206FR-071ML/C706459
 2026-12-26,C71045,TPS61169DCKR,InStock,unknown,https://jlcpcb.com/partdetail/TexasInstruments-TPS61169DCKR/C71045
+2026-12-26,C723612,RT0402BRD0722K6L,InStock,7619,https://jlcpcb.com/partdetail/C723612
 2026-12-26,C7432409,XAL5030-472MEC,InStock,2268,https://jlcpcb.com/partdetail/C7432409
 2026-12-26,C7471904,HUSB238_002DD,InStock,14253,https://jlcpcb.com/partdetail/C7471904
 2026-12-26,C7519,USBLC6-2SC6,InStock,unknown,https://jlcpcb.com/partdetail/STMicroelectronics-USBLC6-2SC6/C7519

@@ -1444,7 +1444,7 @@
 		)
 		(uuid "17433282-c96d-5864-b3e8-dc9fbf5b5682")
 	)
-	(text "U2 ESP32-C5-WROOM-1U-N8R8"
+	(text "U2 ESP32-C5-WROOM-1U-N16R8"
 		(exclude_from_sim no)
 		(at 20.32 24.13 0)
 		(effects
@@ -5684,7 +5684,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C5-WROOM-1U-N8R8"
+		(property "Value" "ESP32-C5-WROOM-1U-N16R8"
 			(at 105.156 51.816 0)
 			(show_name no)
 			(do_not_autoplace no)

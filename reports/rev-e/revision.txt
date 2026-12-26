@@ -4,7 +4,7 @@ PASS dock-base front paste Gerber references match 43 placements.
 PASS dock-contact back paste Gerber references match 22 placements.
 PASS dock-contact front paste Gerber references match 0 placements.
 PASS revision identifiers in all three Gerber sets, M2 holes of the contact board.
-PASS R708, R709, L401; U11, D1, R103 of the Dock base board; J2, U1, U3, TH101 of the contact board: fitted MPNs and codes.
+PASS R119, R120, R708, R709, L401, U2; U11, D1, R103 of the Dock base board; J2, U1, U3, TH101 of the contact board: fitted MPNs and codes.
 PASS J1, D701, U15 comparator B, U14 active-low OE, USB D+/D- and P4 IO4 supply.
 PASS U15 |dT| 0 K, attach 3.58139..3.66773 V, detach 3.49999..3.63142 V.
 PASS U15 |dT| 65 K, attach 3.57106..3.67835 V, detach 3.48989..3.64194 V.

@@ -6,7 +6,7 @@
 
 **A candidate for a prototype. Series production has to wait.** [Rev E review](reports/rev-e/README.md) • [Design specification](docs/design-spec.md) • [Layout rules](docs/layout-brief.md) • [Assembly list](reports/rev-e/assembly.csv)
 
-An ESP32-P4NRW32X drives a 480 × 480 Startek panel over two lanes. The ESP32-C5-WROOM-1U-N8R8 is connected over four-bit SDIO and needs an external antenna. The IP101GRI is on the Core. 10/100 Ethernet reaches the RJ45 with magnetics on the Dock base board through the rear socket and a ten-wire cable. Without the Dock the same socket is open to developers: [pin list](docs/rear-socket.md).
+An ESP32-P4NRW32X drives a 480 × 480 Startek panel over two lanes. The ESP32-C5-WROOM-1U-N16R8 is connected over four-bit SDIO and needs an external antenna. The IP101GRI is on the Core. 10/100 Ethernet reaches the RJ45 with magnetics on the Dock base board through the rear socket and a ten-wire cable. Without the Dock the same socket is open to developers: [pin list](docs/rear-socket.md).
 
 The [simulator](simulator/README.md) shows the device, the two ways of the Wi-Fi set-up, the states of supply and faults, and the heat on one page. Open `simulator/site/index.html` in a browser. All values are calculated, none is measured.
 
@@ -48,7 +48,7 @@ The Dock's pins go into the 24-way socket on the Core's back, and an M4 screw lo
 | Signals and layout | The short narrow sections at six power exits of the P4, RMII's high level, the high-frequency impedance of HP and the fabrication stack-up are to be examined. |
 | Panel and body | The match J2.1 → panel 20 agrees in the drawings. Under the wide FPC there are 0.37 mm nominal. Check it with a real panel. |
 | Fabrication | 233 via centres on the Core and 4 on the base board lie in SMD pads. The factory has to approve filling, capping, 0.20 mm pads, 0201, solder mask and the assembly of the back. |
-| Sourcing | The [catalogue record](reports/rev-e/sourcing.csv) shows no stock for four codes on 26 December 2026: the Wi-Fi module C5-WROOM-1U-N8R8, R111/R113, R120 and U3 on the contact board. Confirm a compatible revision and the quantity. |
+| Sourcing | The [catalogue record](reports/rev-e/sourcing.csv) shows stock for five sets of every part on 26 December 2026; it changes daily. Read it again, and confirm the modules' revision and the quantity. |
 
 ### Layout and the exception that is left
 

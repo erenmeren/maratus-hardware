@@ -20,4 +20,4 @@ PASS dock-panel top / 65 placements / 204 apertures / minimum overlap with inten
 PASS 12 pin-reference coordinates on the panel.
 Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.
 No assessment of actual plating, solder transfer, in-service behaviour or supplier rotations.
-Verified package maratus-rev-e9-5sets.zip 3f9634073964527bf59aa2011b66d628c8706358ae5e5c71bc5eb20c48f9c4b7
+Verified package maratus-rev-e9-5sets.zip 05345affe0c2f4ecfff6d02c263b56f793e9a5b2bb3a73f09cabd8a52ba5f23d

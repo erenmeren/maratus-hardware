@@ -6,16 +6,16 @@ PASS dock-base 4 copper layers. Equal to a fresh export after date removal, also
 PASS dock-base BOM, MPN, LCSC and CPL against the board. Front 43 back 0.
 PASS dock-contact 2 copper layers. Equal to a fresh export after date removal, also after a zone refill.
 PASS dock-contact BOM, MPN, LCSC and CPL against the board. Front 0 back 22.
-PASS 96 LCSC codes of the three boards' BOMs name the same part number in JLCPCB's catalogue.
+PASS 97 LCSC codes of the three boards' BOMs name the same part number in JLCPCB's catalogue.
 PASS 46 pin references of the order archive on their pads (Core 34, Dock panel 12).
 PASS dock-panel copper equals the two boards but for the ground drawn back at the tabs and a cut-off strip beside V_ACC, 65 placements on top, nets as in the two schematics.
 PASS 24 released STL files. Closed oriented edges.
 Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
 SHA256 of the local E9 handoff, 2026-12-26. Regeneration can change KiCad timestamps.
-fa55d2bf092be727fb8c6fe69dd52a815e307d2c005a3c3381353a29909cfd6b  out/fab/maratus-rev-e9.zip
-3f9634073964527bf59aa2011b66d628c8706358ae5e5c71bc5eb20c48f9c4b7  out/fab/maratus-rev-e9-5sets.zip
-56bb599abcbee18e8a4d7310e2015b504d126e0082af80749c6ff4c0d0f6b833  out/fab/rev-e9/core/maratus-core-gerber.zip
-0af2b33ae89067d894bd336dd75bfb67a7c076b1019e5af62e30088c57ccbc15  out/fab/rev-e9/dock-base/maratus-dock-base-gerber.zip
-4a950d3d30f3c8e889283b4bdb1e744520e07570699b708079342389f7eba84d  out/fab/rev-e9/dock-contact/maratus-dock-contact-gerber.zip
-96f25e86b479da172dc4efc9c4afc8f1bf6a67dc62de69ec0b0655037127f3b1  out/fab/dock-panel/maratus-dock-panel-gerber.zip
+ff3e36d247ace145e47f73a37958fc61504ca472745f06143b1a86156bfaeb93  out/fab/maratus-rev-e9.zip
+05345affe0c2f4ecfff6d02c263b56f793e9a5b2bb3a73f09cabd8a52ba5f23d  out/fab/maratus-rev-e9-5sets.zip
+f9472507e10b769374a47962ee8ff544eb3b05c63b78c4ef988faf6254ecdd1d  out/fab/rev-e9/core/maratus-core-gerber.zip
+77c9d060b3b04e8baf15835f989123eb51e5329243ebb21c4cef5597e375da78  out/fab/rev-e9/dock-base/maratus-dock-base-gerber.zip
+a5aa150c54ab6833a045550eab46ff6536447de38c35580d07249825d18fe6ee  out/fab/rev-e9/dock-contact/maratus-dock-contact-gerber.zip
+54571455c580081b19742a74e223c737c1db90277c383d7e04989dc2a4add3ff  out/fab/dock-panel/maratus-dock-panel-gerber.zip

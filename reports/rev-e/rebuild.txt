@@ -25,3 +25,4 @@ PASS hardware/lib/maratus/maratus.pretty/TI_RSE0008A.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/USB4105_GF_A_R024.kicad_mod
 PASS hardware/lib/maratus/maratus.pretty/WSON-6_1.5x1.5mm_P0.5mm_Dot.kicad_mod
 PASS byte comparison. Current generator, KiCad libraries and submodule.
+rebuild exit 0

@@ -203,7 +203,10 @@ def check():
         ('core','L401','4.7uH LPS4018-472MRC','LPS4018-472MRC','C4153163'),
         ('dock-contact','J2','S3B-PH-SM4-TB','S3B-PH-SM4-TB(LF)(SN)','C265101'),
         ('dock-contact','U1','SN74LVC1T45DRLR','SN74LVC1T45DRLR','C352970'),
-        ('dock-contact','U3','TPS3700DSER','TPS3700DSER','C2876175'),
+        ('core','R119','31.2k 0.1%','TNPW040231K2BEED','C2088574'),
+        ('core','R120','10k 0.1%','RT0402BRD0710KL','C190095'),
+        ('core','U2','ESP32-C5-WROOM-1U-N16R8','ESP32-C5-WROOM-1U-N16R8-V1.2','C54951857'),
+        ('dock-contact','U3','TPS3700DSET','TPS3700DSET','C2869244'),
         ('dock-contact','TH101','10k NTC B3380','NCP15XH103F03RC','C77131'),
         ('dock-base','U11','TPS259474ARPWR','TPS259474ARPWR','C3662807'),
         ('dock-base','D1','SMAJ22CA','SMAJ22CA','C113961'),
@@ -211,7 +214,7 @@ def check():
         row = rows[name, ref]
         fp = {'core': core, 'dock-base': base, 'dock-contact': contact}[name].FindFootprintByReference(ref)
         require(fp.GetValue() == value and (row['fit'], row['MPN'], row['LCSC']) == ('SMT', mpn, code), row)
-    print('PASS R708, R709, L401; U11, D1, R103 of the Dock base board; J2, U1, U3, TH101 of the contact board: fitted MPNs and codes.')
+    print('PASS R119, R120, R708, R709, L401, U2; U11, D1, R103 of the Dock base board; J2, U1, U3, TH101 of the contact board: fitted MPNs and codes.')
     service(core, *(float(rows['core', r]['value'].split('k')[0])*1000 for r in ('R708','R709')))
     tests = []
     for ref, net in [('TP501','PHY_3V3'), ('TP502','GND')]:

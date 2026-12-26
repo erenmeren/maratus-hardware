@@ -1,10 +1,10 @@
-"""wifi: ESP32-C5-WROOM-1U-N8R8 (external antenna) as ESP-Hosted SDIO slave, SDIO pull-ups, C5 control lines.
+"""wifi: ESP32-C5-WROOM-1U-N16R8 (external antenna) as ESP-Hosted SDIO slave, SDIO pull-ups, C5 control lines.
 
 Sources (docs/reference/): esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf p.16-19 (straps, boot mode),
 ESP32_P4X_C5_Function_EV_board-2.0-schematics.pdf p.5 (Espressif P4X + C5 reference: 10 uF + 0.1 uF,
 EN 10k + 1 uF, 51k on CMD and D0-D3, GPIO25 left open), design-spec.md section 5.
 Module pad nets come from hardware/inputs/maratus-core-c5-pin-map.csv.
-N8R8 since 2026-12-01 (owner): the N4 had no stock. Same package and pads (datasheet PDF p.4 Table 1-2); in a module
+N16R8: 16 MB flash, 8 MB PSRAM. All modules of the series share package and pads (datasheet PDF p.4 Table 1-2); in a module
 with PSRAM pad 19 (GPIO15) is the PSRAM's chip select (PDF p.15 Table 3-2 note 3), so it stays unconnected.
 Antenna: the module's connector takes U.FL / I-PEX MHF I plugs (same datasheet, p.52). The antenna is not on the
 board: Taoglas FXP830.07.0100C stuck inside the housing (docs/reference/FXP830.07.0100C.pdf).
@@ -28,22 +28,22 @@ def build(s):
     # datasheet p.16 Table 4-1). Its test pad is TP307 here; the P4 side's TP211 went.
     s.retire("R317", "C304")
 
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - pad nets from maratus-core-c5-pin-map.csv")
-    s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N8R8", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
+    s.group("U2 ESP32-C5-WROOM-1U-N16R8 - pad nets from maratus-core-c5-pin-map.csv")
+    s.part("U2", "PCM_Espressif:ESP32-C5-WROOM-1U", "ESP32-C5-WROOM-1U-N16R8", pads, "PCM_Espressif:ESP32-C5-WROOM-1U",
            src="Espressif KiCad library symbol; pin map checked by tools/check_pinmap.py")
     s.C("10uF 10V", "3V3", fp=C0805, src="P4X-C5 EV board p.5 C1; design-spec 5")
     s.C("100nF", "3V3", src="P4X-C5 EV board p.5 C2")
     s.R("10k", "3V3", "C5_EN", src="P4X-C5 EV board p.5 R4")
     s.C("1uF", "C5_EN", src="P4X-C5 EV board p.5 C8")
 
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO: series footprints (0R, tune on the prototype), 51k pull-ups on all six lines")
+    s.group("U2 ESP32-C5-WROOM-1U-N16R8 - SDIO: series footprints (0R, tune on the prototype), 51k pull-ups on all six lines")
     for net in SDIO:
         s.R("0R", net, net + "_C5", src="design-spec 5: series resistor footprint on all six lines")
     for net in SDIO[1:]:
         s.R("51k 1%", "3V3", net + "_C5", src="P4X-C5 EV board p.5 R1/R3/R5/R6/R11; CLK fitted separately per C5 HDG")
     s.R("51k 1%", "SDIO_CLK_C5", "3V3", ref="R318", src="C5 HDG SDIO pull-up on CLK")
 
-    s.group("U2 ESP32-C5-WROOM-1U-N8R8 - SDIO standard timing, GPIO25=1 and MTDI=0")
+    s.group("U2 ESP32-C5-WROOM-1U-N16R8 - SDIO standard timing, GPIO25=1 and MTDI=0")
     for net in ("C5_STRAP_GPIO25", "C5_STRAP_MTDI"):
         s.R("10k", "3V3", net, dnp=net.endswith("MTDI"), src="C5 datasheet p.18 Table 4-4: SDIO sampling/driving edge")
         s.R("10k", net, "GND", dnp=net.endswith("GPIO25"))

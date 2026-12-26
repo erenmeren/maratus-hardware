@@ -28,9 +28,9 @@ def corners():
     divider('U6 OVP falling', 22600,4990,.99,1.09,100)
     divider('U15 isolate release',31600,3920,.396,.404,15)
     divider('U15 disconnect     ',31600,3920,.387,.400,15)
-    divider('U13 PWM, Vin >= Vo+1V',31600,10100,.7856,.8144,100)
-    low, high = divider('U13 PSM spec, C=22uF ',31600,10100,.7816,.8224,100)
-    divider('U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor',31600,10100,
+    divider('U13 PWM, Vin >= Vo+1V',31200,10000,.7856,.8144,100)
+    low, high = divider('U13 PSM spec, C=22uF ',31200,10000,.7816,.8224,100)
+    divider('U13 PSM sensitivity incl assumed 25ppm/K x 65K per resistor',31200,10000,
             .7816,.8224,100,.001+25e-6*65)
     print(f'U10/U16 falling {2.93*.98:.4f}..{2.93*1.02:.4f} V, max release {2.93*1.02*1.015:.4f} V')
     # The status output is open drain. With IN1 active R116 and R126 act in series.
@@ -125,7 +125,7 @@ def dock():
         raise ValueError('PHY LDO')
     # IP101G-DS-R01 tables 10,11. P4 datasheet, DC characteristics.
     # A common source removes opposite regulator tolerance corners, not the pad-to-pad losses.
-    print(f'Independent rails, worst specified P4 VOH - PHY VIH {1000*.8*(3.219-hi):+.1f} mV.')
+    print(f'Independent rails, worst specified P4 VOH - PHY VIH {1000*.8*(3.212-hi):+.1f} mV.')
     print('Shared U17 IO4/6. P4 VOHmin and PHY VIHmin both 0.8 VDD, ideal static high margin 0 mV.')
     print(f'PHY VOH to P4 VIH {(0.9-0.75)*lo*1000:.1f} mV, P4 VOL to PHY VIL {(0.2-0.1)*lo*1000:.1f} mV.')
     print('Verify actual high levels, GND shift, drive and timing with traffic. No positive guaranteed forward margin.')

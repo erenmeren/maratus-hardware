@@ -5072,7 +5072,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "TPS3700DSER"
+		(property "Value" "TPS3700DSET"
 			(at 156.21 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)

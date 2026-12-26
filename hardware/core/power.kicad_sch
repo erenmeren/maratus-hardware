@@ -11297,7 +11297,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "31.6k 0.1%"
+		(property "Value" "31.2k 0.1%"
 			(at 165.1 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13011,7 +13011,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10.1k 0.1%"
+		(property "Value" "10k 0.1%"
 			(at 165.1 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)

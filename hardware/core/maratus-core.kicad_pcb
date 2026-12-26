@@ -12284,7 +12284,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C5-WROOM-1U-N8R8"
+		(property "Value" "ESP32-C5-WROOM-1U-N16R8"
 			(at 0 12.45 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28307,7 +28307,7 @@
 				)
 			)
 		)
-		(property "Value" "10.1k 0.1%"
+		(property "Value" "10k 0.1%"
 			(at 0 1.17 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38814,7 +38814,7 @@
 				)
 			)
 		)
-		(property "Value" "31.6k 0.1%"
+		(property "Value" "31.2k 0.1%"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)

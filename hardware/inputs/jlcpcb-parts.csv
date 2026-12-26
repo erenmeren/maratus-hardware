@@ -64,15 +64,16 @@ TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,C55266,Texas Instruments,TPS2553DBVR,Ext
 TPS3839K33DBZ,Package_TO_SOT_SMD:SOT-23,C96333,Texas Instruments,TPS3839K33DBZR,Extended,0.8851,2026-11-13,
 40MHz 10ppm CL15pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5444549,YXC,XL2EL89CPI-111YLC-40M,Extended,0.0809,2026-11-13,40 MHz 15 pF 10 ppm
 25MHz 10ppm CL20pF 3225,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C5280577,YXC,XL2EL89CSI-111YLC-25M,Extended,0.0839,2026-12-14,"25 MHz, CL 20 pF, +/-10 ppm: Y2 since 2026-12-14. 130,008 in stock on the day. Until then TKD SX32Y025000BA1T001 (C20612972, CL 10 pF) with 20 pF capacitors"
-ESP32-C5-WROOM-1U-N8R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951858,Espressif,ESP32-C5-WROOM-1U-N8R8-V1.2,Extended,,2026-12-21,JLC listing suffix identifies C5 silicon v1.2. Espressif PCN20251201. Pad 19 reserved for onboard PSRAM.
+ESP32-C5-WROOM-1U-N16R8,PCM_Espressif:ESP32-C5-WROOM-1U,C54951857,Espressif,ESP32-C5-WROOM-1U-N16R8-V1.2,Extended,,2026-12-26,JLC listing suffix identifies C5 silicon v1.2. Espressif PCN20251201. Pad 19 reserved for onboard PSRAM.
 KMR231G LFS,Button_Switch_SMD:SW_Push_1P1T-SH_NO_CK_KMR2xxG,C99271,C&K,KMR231GLFS,Extended,0.6045,2026-12-12,"the user key, on the board's back (owner, 2026-12-12): the only SMD part there, so the assembly is two-sided. 3,898 in stock that day. KMR241G LFS (C221682, 4.0 N) fits the same pads. Until 2026-12-12 the B3U-3000P (C963349) at the bottom edge"
 PESD5V0S1BA,Diode_SMD:D_SOD-323,C19224,Nexperia,"PESD5V0S1BA,115",Extended,0.066,2026-12-12,"ESD diode on SERVICE_BTN_N beside the user key, on the board's back (owner, 2026-12-01). 29,858 in stock that day"
 KH-2.54FH-2X12P-H5.0,maratus:PinSocket_Kinghelm_KH-2.54FH-2X12P-H5.0,,Kinghelm,KH-2.54FH-2X12P-H5.0,,,2026-12-24,"Rear socket, soldered by hand on the back. LCSC C55160391"
 470R,Resistor_SMD:R_0402_1005Metric,C25117,UNI-ROYAL,0402WGF4700TCE,,,2026-12-21,"470 ohm 1%, 62.5 mW, reset series"
-22.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C20014212,Panasonic,ERA-2VEB2262X,,,2026-12-20,Verify JLC stock before release
+22.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C723612,YAGEO,RT0402BRD0722K6L,,,2026-12-26,Verify JLC stock before release
 4.99k 0.1%,Resistor_SMD:R_0402_1005Metric,C2692734,RESI,PTFR0402B4K99P9,,,2026-12-21,"Thin film, 25 ppm/K, 60 mW"
 31.6k 0.1%,Resistor_SMD:R_0402_1005Metric,C852720,YAGEO,RT0402BRD0731K6L,,,2026-12-20,Verify JLC stock before release
-10.1k 0.1%,Resistor_SMD:R_0402_1005Metric,C4306675,Vishay,TNPW040210K1BYTD,,,2026-12-20,Verify JLC stock before release
+31.2k 0.1%,Resistor_SMD:R_0402_1005Metric,C2088574,Vishay,TNPW040231K2BEED,,,2026-12-26,Verify JLC stock before release
+10k 0.1%,Resistor_SMD:R_0402_1005Metric,C190095,YAGEO,RT0402BRD0710KL,,,2026-12-26,Verify JLC stock before release
 3.92k 0.1%,Resistor_SMD:R_0402_1005Metric,C4000048,Vishay,TNPW04023K92BEED,,,2026-12-21,25 ppm/K thin film. Verify JLC stock before release
 TLV803EA29DBZR,Package_TO_SOT_SMD:SOT-23,C1852114,Texas Instruments,TLV803EA29DBZR,,,2026-12-20,Verify JLC stock before release
 TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,C33002,Texas Instruments,TPS3700DDCR,,,2026-12-20,Verify JLC stock before release
@@ -105,7 +106,7 @@ S3B-PH-SM4-TB,Connector_JST:JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal,C26
 B10B-PH-K-S,Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,,JST,B10B-PH-K-S(LF)(SN),,,,Hand-fit vertical PH header (C158038)
 12k 1%,Resistor_SMD:R_0402_1005Metric,C25752,UNI-ROYAL,0402WGF1202TCE,Basic,0.0009,2026-12-26,
 10k NTC B3380,Resistor_SMD:R_0402_1005Metric,C77131,Murata,NCP15XH103F03RC,Extended,0.0166,2026-12-26,thermistor 10 k 1 %
-TPS3700DSER,maratus:WSON-6_1.5x1.5mm_P0.5mm_Dot,C2876175,Texas Instruments,TPS3700DSER,Extended,,2026-12-26,
+TPS3700DSET,maratus:WSON-6_1.5x1.5mm_P0.5mm_Dot,C2869244,Texas Instruments,TPS3700DSET,Extended,,2026-12-26,Same chip as TPS3700DSER on a reel of 250 (tps3700.pdf package addendum)
 TPS259474ARPWR,maratus:TI_RPW0010A,C3662807,Texas Instruments,TPS259474ARPWR,Extended,,2026-12-26,Dock input switch
 SMAJ22CA,Diode_SMD:D_SMA,C113961,MDD,SMAJ22CA,Extended,,2026-12-26,22 V stand-off. Second source: Littelfuse C148221
 402k 1%,Resistor_SMD:R_0402_1005Metric,C25785,UNI-ROYAL,0402WGF4023TCE,Extended,,2026-12-26,

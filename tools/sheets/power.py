@@ -47,7 +47,7 @@ def build(s):
         "OV1": "MUX_OV1", "OV2": "MUX_OV2", "ILM": "MUX_ILM", "SS": "MUX_SS", "ST": "PWR_SRC_ST",
     }, "Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm",
         src="tps2121.pdf p.4-5 pins, p.18 Table 9-3 modes, p.27-28 XREF example with hysteresis (Figure 10-12)")
-    # PR1 = VIN x 4.99/(4.99+8.06) = 0.382 VIN against a fixed CP2 = 3V3 x 4.99/(4.99+5.1) = 1.64 V (the two
+    # PR1 = VIN x 4.99/(4.99+8.06) = 0.382 VIN against a fixed CP2 = 3V3 x 4.99/(4.99+5.1) = 1.63 V (the two
     # resistors at the end of this sheet). CP2 >= VREF enables fast switchover; IN1 is used while PR1 > CP2.
     # Until 2026-11-30 CP2 was 0.329 x VBUS through R109 (XCOMP, IN1 while VIN > 0.86 x VBUS): with both inputs live
     # the mux then handed the load back and forth (tools/check_transient.py T7, design-spec section 11 item 16).
@@ -86,9 +86,9 @@ def build(s):
            "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
            src="tps62130.pdf p.14: 2.2 uH at FSW low and low input voltage; coilcraft_xal4020.pdf p.1: 38.7 mOhm max, "
                "5.6 A at 30 % drop")
-    # VOUT = 0.8 V x (1 + 31.6/10.1) = 3.303 V nominal
-    s.R("31.6k 0.1%", "3V3", "BUCK3V3_FB", src="tps62130.pdf p.14 eq. 6: VOUT = 0.8 V x (1 + R1/R2), R2 <= 400k")
-    s.R("10.1k 0.1%", "BUCK3V3_FB", "GND")
+    # VOUT = 0.8 V x (1 + 31.2/10) = 3.296 V nominal
+    s.R("31.2k 0.1%", "3V3", "BUCK3V3_FB", src="tps62130.pdf p.14 eq. 6: VOUT = 0.8 V x (1 + R1/R2), R2 <= 400k")
+    s.R("10k 0.1%", "BUCK3V3_FB", "GND")
     # no feed-forward capacitor: the TPS62130 has 25 pF inside (p.17); C107 (6.8 pF, for the TLV62569) went
     s.C("22uF 25V", "5V_SYS", fp=C0805, src="tps62130.pdf p.15: 10 uF sufficient at PVIN; p.13 Table 9-1 C1 10 uF 25 V. "
                                             "22 uF 0805 keeps about 10.7 uF at 5 V (tools/check_transient.py BIAS)")

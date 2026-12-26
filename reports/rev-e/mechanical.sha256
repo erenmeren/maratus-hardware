@@ -4,13 +4,13 @@ a2173b8b46c3002e59a85e4e4bf7b4407c0e4f4e04c19d7777940df139116a5f  mechanical/doc
 3a05c8958a3c811fbf78ca48556ce34a3e6e3605fc7cc7e340c6fd9ec3bbb4de  mechanical/dock/maratus-rev-e-plate.stl
 5472634c4ef6df5f1eebe2ec6b312b7aca236841c5c7e1bbd3446d3a0d4058eb  mechanical/dock/maratus-rev-e-shell.stl
 3600d66b2c6b34f4163ff4b8dedc79bf5f8bae85544fdbb5db6f79e2d94d21fb  mechanical/dock/maratus-rev-e-usb-lock.stl
-c4cb82c0bc2bb3d2a101e6eef56a9302a777dd3da32c277f15495890cc39757d  mechanical/dock-lens-tile/maratus-dock-lens-tile-assembly.step
+c603f3a066ae8ded2fca9ab9d3775e63a3cdb53797429393b33e8ea17bd16dc5  mechanical/dock-lens-tile/maratus-dock-lens-tile-assembly.step
 8e2821e58c77011b7d056576b9235819b4c1340ac6965612e3e1200559495ceb  mechanical/dock-lens-tile/maratus-dock-lens-tile-filler-lan.step
 70e409339577123dd9e9500713b5e4529c07a1988ed83b723df32d47da8b19f6  mechanical/dock-lens-tile/maratus-dock-lens-tile-lan-plug.step
 bac831fc938aee0c6e4e764ddb67fc26a409415f80f468f76677104b9b03b647  mechanical/dock-lens-tile/maratus-dock-lens-tile-light-ring.step
 46ff4b396f548b0a23de96482cdb122158f909692f89457208aa2cc8360f38b5  mechanical/dock-lens-tile/maratus-dock-lens-tile-plate.step
 534863abd5d2c8c5d252bd259d6dfa670d7d30572456ec16ca11ce229b505ab8  mechanical/dock-lens-tile/maratus-dock-lens-tile-shell.step
 36247e65d529c37e0109128cac553d099c7a119c18a6ece02b3b82831ff37e75  mechanical/dock-lens-tile/maratus-dock-lens-tile-usb-lock.step
-2c8db6dd9118a65f87637b09c6c4baa77c3e1b15e3cabf28447ef962ccda6fa3  mechanical/core/maratus-core-pcb.step
-4ed6d1e8b656b6b8f7d54fa77073128dd22ae3eda2a36915cd4d63d9e320d0cc  mechanical/dock/maratus-dock-base-pcb.step
-0cd9e2188500d783f77638b5bd997927f1aa5cbeed3fb4e47d346c32fa3a5620  mechanical/dock/maratus-dock-contact-pcb.step
+f61b29da3d6611c0c59d313838cd256628dfc809d5994e8fff0cdd2a43d9dc01  mechanical/core/maratus-core-pcb.step
+5791d387e3165c0709da6bc97164a529f8c9247a94660b6c34f4592acc31554b  mechanical/dock/maratus-dock-base-pcb.step
+1aabcce7033203a9a436dbb2f9c195d5768793f888532f5c32584eabb7210d65  mechanical/dock/maratus-dock-contact-pcb.step
