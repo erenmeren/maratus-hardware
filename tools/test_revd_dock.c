@@ -73,6 +73,15 @@ int main(void) {
     revd_thermal_sample(&t, true, 600, true, 400, 400);
     revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
     assert(d.light && d.light_ma == 1000);
+    /* The Dock goes and comes back between two samples: no light on the old sample, the heat mode stays. */
+    for (int hot = 0; hot < 2; ++hot) {
+        revd_thermal_sample(&t, true, 600, true, 400, hot ? 720 : 400);
+        for (int i = 0; i < 200; ++i) revd_dock_guarded_tick(&d, &t, i >= 100, 4900, 100, true, true);
+        assert(d.ready && !d.light && !d.light_ma && t.mode == (hot ? REVD_HOT : REVD_RUN));
+        revd_thermal_sample(&t, true, 600, true, 400, hot ? 720 : 400);
+        revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
+        assert(d.light && d.light_ma == (hot ? 70 : 1000));
+    }
     assert(revd_thermal_sample(&t, false, 0, true, 950, 500) == REVD_HOLD);
     revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, false);
     assert(!d.ready && !d.backlight_pct && !d.audio && !revd_thermal_pct(&t, 100));
@@ -102,6 +111,6 @@ int main(void) {
     l = (revd_light_t){.starts = 1};
     assert(revd_light_tick(&l, true, true) && !revd_light_tick(&l, false, true) && !l.starts);
     puts("PASS light line. Off after a short circuit and after two losses of power within a minute, until the user switches it on.");
-    puts("PASS thermal policy. Both chips and the Dock, missing samples, no light before the first sample on the Dock, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
+    puts("PASS thermal policy. Both chips and the Dock, missing samples, no light before a new sample whenever the Dock comes, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
     puts("PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.");
 }

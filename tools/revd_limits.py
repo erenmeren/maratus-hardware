@@ -66,6 +66,17 @@ def open_delay():
     return min(t(5.5, 9.45, .7, *k) for k in corners), t(5., 9., 1.), max(t(0, 8.55, 1.1, *k) for k in corners)
 
 
+def dip_time():
+    """Seconds that J1 has to stay at 5 V after 9 V until U11 closes: shortest, nominal, longest. A shorter dip brings no new delay. Shortest: from
+    8.05 V (8.55 V less the cable at 2 A) to 4.75 V with C134 at 70 %. Longest: from 9.45 V to 5.5 V with C134 at 110 %."""
+    def t(start, end, c, ka=1., kb=1., level=1.09, i=0.):
+        a, b = OPEN[0]*ka, OPEN[1]*kb
+        pin = lambda v: (v/a+i)*a*b/(a+b)
+        return a*b/(a+b)*OPEN_C*c*1e-3*log((pin(start)-pin(end))/(level-pin(end)))
+    corners = list(product((.99, 1.01), (.99, 1.01), (1.076, 1.116), (-1e-4, 1e-4)))
+    return min(t(8.05, 4.75, .7, *k) for k in corners), t(9., 5., 1.), max(t(9.45, 5.5, 1.1, *k) for k in corners)
+
+
 def highest_on_the_way(volts, ramp=.285):
     """Highest voltage at U11's enable pin when a source that stood at 5.5 V rises to `volts` within `ramp` s (USB PD's longest) and passes the highest
     cut level: below 1.183 V U11 has not opened. C134 at 70 %, resistors 1 %, 0.1 uA into the pin."""

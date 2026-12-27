@@ -83,7 +83,9 @@ def dock():
     first, usual, last = limits.open_delay()
     print(f'It opens {1e3*usual:.0f} ms after a charger that stood at 5 V goes to 9 V: {1e3*first:.0f} ms at the earliest, {1e3*last:.0f} ms after the plug at the latest (C134). '
           'A USB PD charger has to be ready 285 ms after it began to raise the voltage, and until then a device may draw 500 mA.')
-    print('When 9 V falls back to 5 V for less than about 0.7 s U11 stays open: then only the converters switch off and on, by their own enable.')
+    dip = limits.dip_time()
+    print(f'When 9 V falls back to 5 V, U11 closes after {dip[1]:.1f} s nominal, {dip[0]:.1f} to {dip[2]:.1f} s. After a shorter dip only the converters switch off and on, '
+          'by their own enable, without the delay.')
     way = {v: limits.highest_on_the_way(v) for v in (14.25, 15., 20.)}
     print('A source that goes on to 15 or 20 V (R120 open) leaves the window before the enable pin has got to 1.183 V: '
           + ', '.join(f'{p:.2f} V at {v:g} V' for v, p in way.items()) + '. U11 does not open then.')

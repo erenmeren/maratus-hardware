@@ -20,7 +20,7 @@ U11 closes at 6.66 V nominal, 6.42 to 6.99 V, at J1.
 U11 cuts above 11.11 V nominal, 10.71 to 11.58 V, at J1.
 U11 comes back below 10.10 V nominal, 9.74 to 10.57 V, at J1.
 It opens 716 ms after a charger that stood at 5 V goes to 9 V: 290 ms at the earliest, 2005 ms after the plug at the latest (C134). A USB PD charger has to be ready 285 ms after it began to raise the voltage, and until then a device may draw 500 mA.
-When 9 V falls back to 5 V for less than about 0.7 s U11 stays open: then only the converters switch off and on, by their own enable.
+When 9 V falls back to 5 V, U11 closes after 0.7 s nominal, 0.2 to 1.3 s. After a shorter dip only the converters switch off and on, by their own enable, without the delay.
 A source that goes on to 15 or 20 V (R120 open) leaves the window before the enable pin has got to 1.183 V: 1.08 V at 14.25 V, 1.07 V at 15 V, 1.02 V at 20 V. U11 does not open then.
 It cuts at 2.78 A nominal, 2.44 to 3.05 A, after 1.8 ms (1.1 to 3.2), and tries again by itself 110 ms later.
 U11 at 2.0 A: 90 mV, 0.18 W, +13 K (74.5 K/W, tps25947.pdf p.8).

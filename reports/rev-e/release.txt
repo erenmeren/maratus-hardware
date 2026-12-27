@@ -16,7 +16,7 @@ PASS 24 released STL files. Closed oriented edges.
 Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
 SHA256 of the local E11 handoff, 2026-12-27. Regeneration can change KiCad timestamps.
-88a5453b397c59bc52fd5eed9eee0e256e030b1ced09383f9dc3601457b504aa  out/fab/maratus-rev-e11.zip
+6e8613684224f988183863b0d96f497f3b2b643e6aea940598451f2417388d89  out/fab/maratus-rev-e11.zip
 faa5d3eab1543b5698cb9371b2c11b56b410f861c617f450529f6590b33642a6  out/fab/maratus-rev-e11-5sets.zip
 e6d8b9a3cfcaa1c3e6e9be237423e46f88641afb4c84b40632245c0045573096  out/fab/rev-e11/core/maratus-core-gerber.zip
 98312f5152cf4cf8bbbbf95f4fddeb836bb7e33cffd2e14046b7fd3096672b7a  out/fab/rev-e11/dock-base/maratus-dock-base-gerber.zip
