@@ -63,8 +63,16 @@ int main(void) {
         for (int i = 0; i < 21; ++i) revd_thermal_sample(&t, true, 699, true, 400, docked ? 439 : REVD_NO_DOCK);
         assert(t.mode == REVD_RUN);
         for (int i = 0; i < 100; ++i) revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
-        assert(d.light && d.light_ma == 1000 && d.backlight_pct == 100);
+        assert(d.light == docked && d.light_ma == (docked ? 1000 : 0) && d.backlight_pct == 100);
     }
+    /* The Core was used alone and goes onto the Dock: no light before the first sample there. */
+    assert(!t.sampled && revd_thermal_sample(&t, true, 600, true, 400, REVD_NO_DOCK) == REVD_RUN);
+    d = (revd_dock_t){0};
+    for (int i = 0; i < 1000; ++i) revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
+    assert(d.ready && d.backlight_pct == 100 && !d.light && !d.light_ma);
+    revd_thermal_sample(&t, true, 600, true, 400, 400);
+    revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, true);
+    assert(d.light && d.light_ma == 1000);
     assert(revd_thermal_sample(&t, false, 0, true, 950, 500) == REVD_HOLD);
     revd_dock_guarded_tick(&d, &t, true, 4900, 100, true, false);
     assert(!d.ready && !d.backlight_pct && !d.audio && !revd_thermal_pct(&t, 100));
@@ -94,6 +102,6 @@ int main(void) {
     l = (revd_light_t){.starts = 1};
     assert(revd_light_tick(&l, true, true) && !revd_light_tick(&l, false, true) && !l.starts);
     puts("PASS light line. Off after a short circuit and after two losses of power within a minute, until the user switches it on.");
-    puts("PASS thermal policy. Both chips and the Dock, missing samples, no light before the first sample, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
+    puts("PASS thermal policy. Both chips and the Dock, missing samples, no light before the first sample on the Dock, red light and screen at 40 % when hot, both back by themselves, hold and staged recovery.");
     puts("PASS host logic only. Qualification, start delay, ramp, no mutual dimming, dropout and recovery.");
 }

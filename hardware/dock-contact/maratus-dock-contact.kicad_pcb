@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "Maratus dock-contact")
-		(date "2026-12-26")
-		(rev "E10")
+		(date "2026-12-27")
+		(rev "E11")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -6293,7 +6293,7 @@
 			)
 		)
 	)
-	(gr_text "CONTACT E10"
+	(gr_text "CONTACT E11"
 		(at 8.2 4.45 0)
 		(layer "B.SilkS")
 		(uuid "1fb462c7-a6e5-5db7-a5cc-02b842375868")

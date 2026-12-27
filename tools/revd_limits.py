@@ -21,7 +21,7 @@ OPEN, OPEN_C, CUT, IN_ILM, SWITCH_R = (499., 97.6), 10., (499., 60.4), 1.2, .045
 WIRE_LIMIT, CONVERTER_LIMIT = 2., 3.
 PD_VOLTS, PD_AMPS = (8.55, 9., 9.45), 2.                  # the 9 V PDO, +/-5 %, and the least current U8 accepts (R121)
 CABLE = .25                                               # ohm of a 1.5 m USB-C cable and its contacts, both ways: 0.75 V at 3 A (USB Type-C)
-CONVERTER_EFF = .90                                       # assumed; tps62933.pdf p.11 Figure 8-21/22 shows about 94 % at 12 V
+CONVERTER_EFF = .90                                       # assumed; tps62933.pdf p.12 Figures 8-21 to 8-23 show about 95 % (sister parts, 5 V out, 6 and 12 V in, 1 to 2 A)
 
 
 def output_range():

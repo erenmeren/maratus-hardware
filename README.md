@@ -25,14 +25,14 @@ The Dock's pins go into the 24-way socket on the Core's back, and an M4 screw lo
 - The Dock base board is assembled by machine on the front only, with 45 placements. J2 and J3 are fitted by hand. On the contact board P1 and J1 are soldered by hand. For the order both Dock boards are on one panel: `python3 tools/dock_panel.py` writes the panel with its tabs into `out/fab/dock-panel` and compares it with the two boards.
 - The programmable light line is on the Dock's upper rim and closes the gap between Core and Dock. The Core alone has no light. A 1 W speaker and an I2S amplifier are there for speech and melodies. [Light line](docs/design-spec.md#light-line) · [Speaker](docs/design-spec.md#speaker)
 - On the Core TP501 is the PHY_3V3 output of U17. TP502, 2.20 mm beside it, is ground. R708 is 31.6 kΩ and R709 3.92 kΩ, both 0.1 % and 25 ppm/K. Use Vishay TNPW04023K92BEED / C4000048 for R709.
-- For the [prototype's fabrication kit](reports/rev-e/CAM.md) run `python3 tools/reve_package.py` after the verification and the mechanical outputs. `out/fab/maratus-rev-e10.zip` holds three separate sets of Gerbers, assembly files, schematic PDF, STEP and print files. The Core's Gerber contains the top stencil without the openings of the three parts that stay empty. For an order use only the board archives under `out/fab/rev-e10/`.
+- For the [prototype's fabrication kit](reports/rev-e/CAM.md) run `python3 tools/reve_package.py` after the verification and the mechanical outputs. `out/fab/maratus-rev-e11.zip` holds three separate sets of Gerbers, assembly files, schematic PDF, STEP and print files. The Core's Gerber contains the top stencil without the openings of the three parts that stay empty. For an order use only the board archives under `out/fab/rev-e11/`.
 - [Tests](reports/rev-e/README.md) · [Check of the fabrication output](reports/rev-e/revision.txt) · [Test of wrong orientation](reports/rev-e/keying.txt) · [Difference from E5](reports/rev-e/delta.txt)
 
 ## First order of five sets
 
 [Fabrication and acceptance check](reports/rev-e/pilot-5.md) • [Connectivity of the Gerbers](reports/rev-e/cam-5.txt) • [Instructions for the factory](reports/rev-e/FABRICATION.md)
 
-`tools/reve_cam.py` makes new IPC-D-356A files from the order kit. If the checks pass, it writes `out/fab/maratus-rev-e10-5sets.zip`, which holds only the files the factory needs for the Core and the Dock's panel, the lists for the electrical test and the pin orientations. Beside each placement file lies one for JLCPCB (`…-cpl-jlcpcb.csv`) with the angles and centres of its part library, from [this table](hardware/inputs/jlcpcb-rotation.csv); any other factory gets the normal file. Upload the Gerber archives one by one. Ask for five finished pieces of each board.
+`tools/reve_cam.py` makes new IPC-D-356A files from the order kit. If the checks pass, it writes `out/fab/maratus-rev-e11-5sets.zip`, which holds only the files the factory needs for the Core and the Dock's panel, the lists for the electrical test and the pin orientations. Beside each placement file lies one for JLCPCB (`…-cpl-jlcpcb.csv`) with the angles and centres of its part library, from [this table](hardware/inputs/jlcpcb-rotation.csv); any other factory gets the normal file. Upload the Gerber archives one by one. Ask for five finished pieces of each board.
 
 ## To decide before the order
 

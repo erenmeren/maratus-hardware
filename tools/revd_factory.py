@@ -27,6 +27,9 @@ def examine(board):
         print(f'  {outer/1e6:.3f}/{drill/1e6:.3f}  {count}')
     inside = [v for v in vias if any(p.HitTest(v.GetPosition()) for p in lands)]
     print('  via centres in numbered copper SMD lands',len(inside))
+    # The Dock is ordered without filled vias: solder would run into an open hole.
+    if board != 'core' and any(p.HitTest(v.GetPosition(),v.GetDrill()//2) for v in vias for p in lands):
+        raise ValueError((board,'hole in a solder land'))
     # No fabrication acceptance inferred from track DRC. Narrow IC terminals are package-specific.
     for (ref,w,h),count in sorted(small.items()):
         print(f'  REVIEW {ref}  {count} x {w/1e6:.4f} by {h/1e6:.4f} mm')
@@ -35,6 +38,6 @@ def examine(board):
 
 if __name__=='__main__':
     print('JLCPCB published general capabilities and filled/capped via guide. Review package-specific lands with CAM.')
-    print('Via-centre count excludes partial overlaps. Retain resin filling, planarization and copper capping.')
+    print('Via-centre count excludes partial overlaps. The Core needs resin filling, planarization and copper capping.')
     for name in ('core','dock-base','dock-contact'):
         examine(name)

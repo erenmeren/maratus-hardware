@@ -22,4 +22,4 @@ maratus-core-cpl-jlcpcb.csv: 232 placements, 23 turned and 2 moved for JLCPCB's 
 maratus-dock-panel-cpl-jlcpcb.csv: 67 placements, 7 turned and 1 moved for JLCPCB's library.
 Numerical screen only. Circular facets approximated, slot centre and minimum diameter checked.
 No assessment of actual plating, solder transfer or in-service behaviour. JLCPCB rotations as in hardware/inputs/jlcpcb-rotation.csv.
-Verified package maratus-rev-e10-5sets.zip 19855a52eb176eee77bbc90105526b2269e4df9ac5958ae80b2300516c364410
+Verified package maratus-rev-e11-5sets.zip faa5d3eab1543b5698cb9371b2c11b56b410f861c617f450529f6590b33642a6

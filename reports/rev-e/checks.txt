@@ -29,7 +29,7 @@ dock-base erc 0 findings, skipped categories: single_global_label, four_way_junc
 dock-base drc 0 findings, skipped categories: missing_courtyard, track_not_centered_on_via, tuning_profile_track_geometries, footprint_filters_mismatch, footprint_type_mismatch
 dock-base placement and track/via records 47 246
 dock-base 4 1.6 layers/mm, schematic pins = PCB pins: 160 pin functions: 84 isolated NC: 21
-dock-base 81 vias, 4 centres in SMD lands
+dock-base 81 vias, 0 centres in SMD lands
 dock-base ETH_TX_ copper mm P/N 23.9415 23.9414
 dock-base ETH_RX_ copper mm P/N 25.1104 25.1104
 dock-contact erc 0 findings, skipped categories: single_global_label, four_way_junction, simulation_model_issue, footprint_filter

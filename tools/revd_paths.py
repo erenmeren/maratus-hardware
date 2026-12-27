@@ -66,7 +66,7 @@ def solve():
     print(f'Charger 9 V -5 % ({limits.PD_VOLTS[0]} V), cable and contacts {limits.CABLE*1000:.0f} mOhm; converter efficiency {limits.CONVERTER_EFF:.2f} assumed.')
     print(f'Input switch U11 {limits.SWITCH_R*1000:.0f} mOhm (hot, tps25947.pdf p.9).')
     print('eff Vout  R_A  R_B   LEDs   I_A   I_B    Vsys    Core    J1 V   9V_SW  charger A')
-    errors, rows = [], 0
+    errors, rows, most = [], 0, 0.
     spare = dict(wire=9., core=9., converter=9., light=9., charger=9., fault=9., switch=9.)
     lowest, highest, j1, behind = 9., 0., 9., 9.
     for eff in (.85, .9):
@@ -88,6 +88,8 @@ def solve():
                     lowest, highest, j1, behind = min(lowest,vsys), max(highest,vout), min(j1,at), min(behind,sw)
                     if min(v for k,v in margin.items() if k != 'fault') <= 0:
                         errors.append((leds,vout,eff,margin))
+                    if leds <= limits.LIGHT:
+                        most = max(most,vout*(i+leds))
                     rows += 1
                     print(f'{eff:.2f} {vout:.3f} {wire_a:4} {wire_b or "open":>4}  {leds:.2f}  {ia:.3f} {ib:.3f}  {vsys:.3f}   {i:.3f}   {at:.3f}   {sw:.3f}   {i9:.3f}')
     if errors:
@@ -95,6 +97,8 @@ def solve():
     print('Smallest margins (mA): one wire {wire:.0f}, Core input {core:.0f}, Core converter {converter:.0f}, light switch above 1 A {light:.0f}, '
           'charger at 2 A {charger:.0f}; LEDs held at the highest limit {fault:.0f}, input switch {switch:.0f}'.format(**{k:1000*v for k,v in spare.items()}),
           f'. Lowest 5V_SYS {lowest:.3f} V, lowest J1 {j1:.3f} V, behind U11 {behind:.3f} V.')
+    volts = limits.PD_VOLTS[0]-limits.PD_AMPS*(limits.CABLE+limits.SWITCH_R)
+    print(f'The charger margin holds for {limits.CONVERTER_EFF:.0%} efficiency of U9 and U10. At {most/(volts*limits.PD_AMPS):.1%} the 2 A are used up. Measure the efficiency.')
     if lowest < 4.3 or highest > 5.5 or behind < limits.enable_range(True)[2] or j1 < limits.switch_window('on')[2]:
         raise ValueError(('outside REVD_START_MV..REVD_MAX_MV or below an enable',lowest,highest,j1,behind))
     print(f'PASS {rows} static scenarios, everything at full level at once, a broken wire included. Measure the charger current and the peaks.')

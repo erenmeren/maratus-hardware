@@ -2,7 +2,7 @@ Dock plated copper only. Cu at 20 C, assumed 18 um barrel. Currents in A, shared
 Core 1.70 over two wires, LEDs 1.21 (the highest limit of the switch U2). Convergence at 0.10/0.05 mm grid, finer result used.
 dock-base VBUS_9V from J1 max mV 3.765 3.306 loss mW 6.117
 dock-base 9V_SW from U11 max mV 6.946 6.535 loss mW 7.828
-dock-base GND from J1 max mV 0.801 0.779 loss mW 1.363
+dock-base GND from J1 max mV 0.802 0.78 loss mW 1.365
 dock-base 5V_DOCK from L1 max mV 3.005 2.944 loss mW 4.906
 dock-base GND from U9 max mV 1.85 1.805 loss mW 2.781
 dock-base 5V_LED from L2 max mV 4.768 4.74 loss mW 5.735
@@ -110,4 +110,5 @@ eff Vout  R_A  R_B   LEDs   I_A   I_B    Vsys    Core    J1 V   9V_SW  charger A
 0.90 5.260  150 open  1.00  1.529 0.000  4.745   1.529   8.088   8.005   1.847
 0.90 5.260  150 open  1.21  1.529 0.000  4.745   1.529   8.047   7.957   2.010
 Smallest margins (mA): one wire 325, Core input 325, Core converter 1325, light switch above 1 A 24, charger at 2 A 106; LEDs held at the highest limit -58, input switch 384 . Lowest 5V_SYS 4.355 V, lowest J1 8.036 V, behind U11 7.943 V.
+The charger margin holds for 90% efficiency of U9 and U10. At 85.6% the 2 A are used up. Measure the efficiency.
 PASS 90 static scenarios, everything at full level at once, a broken wire included. Measure the charger current and the peaks.

@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "Maratus dock-base")
-		(date "2026-12-26")
-		(rev "E10")
+		(date "2026-12-27")
+		(rev "E11")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -681,7 +681,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "DOCK E10"
+	(gr_text "DOCK E11"
 		(at 20 35 0)
 		(layer "B.SilkS")
 		(uuid "534b310b-f804-4683-86ec-14f7ffb67289")

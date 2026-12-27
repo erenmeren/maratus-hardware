@@ -1,6 +1,6 @@
 # Rev E · Review of PCB layout and fabrication
 
-26 December 2026 · Core E5, Dock base board and contact board E10 · [Verified PCB hashes](../reports/rev-e/boards.sha256) · [Pin and track measurements](../reports/rev-e/checks.txt) · [Layout report](../reports/rev-e/layout.txt)
+27 December 2026 · Core E5, Dock base board and contact board E11 · [Verified PCB hashes](../reports/rev-e/boards.sha256) · [Pin and track measurements](../reports/rev-e/checks.txt) · [Layout report](../reports/rev-e/layout.txt)
 
 ## Boards and source files
 

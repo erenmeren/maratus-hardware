@@ -26,7 +26,7 @@ import jlc_rotation
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB = ROOT / 'out/fab'
-KIT = FAB / 'rev-e10'
+KIT = FAB / 'rev-e11'
 JOBS = {'core': (8, 232, 0), 'dock-base': (4, 45, 0), 'dock-contact': (2, 0, 22)}
 LOT = 5
 UNIT = .00254  # IPC CUST 0, 0.0001 inch per count
@@ -337,7 +337,7 @@ def build(folder):
 
 
 def publish(folder):
-    output = FAB / f'maratus-rev-e10-{LOT}sets.zip'
+    output = FAB / f'maratus-rev-e11-{LOT}sets.zip'
     files = {p.relative_to(folder).as_posix():p.read_bytes() for p in sorted(folder.rglob('*')) if p.is_file()}
     files['SHA256SUMS'] = ''.join(f'{sha256(d).hexdigest()}  {n}\n' for n,d in files.items()).encode()
     tmp = folder.parent / output.name

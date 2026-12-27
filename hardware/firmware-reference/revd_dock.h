@@ -1,4 +1,4 @@
-/* Optional reference for the P4 application, Core E5 on the Dock E10. This header does not configure GPIOs.
+/* Optional reference for the P4 application, Core E5 on the Dock E11. This header does not configure GPIOs.
  * Call every 1 ms with the actual elapsed sampling interval enforced by the caller.
  * The Dock switches on only with a USB PD source that gives 9 V and 2 A, and the light line has a converter of its own,
  * so the brightness, the sound and the light line do not limit each other (reports: Dock budget, tools/revd_paths.py). What remains is a guard

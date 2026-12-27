@@ -1,4 +1,4 @@
-PASS E10 kit. All 60 files with matching SHA256.
+PASS E11 kit. All 60 files with matching SHA256.
 PASS core 8 copper layers. Copper, mask, silk, outline and PTH/NPTH tool paths equal a fresh export after date removal, also after a zone refill.
 PASS populated Core stencil embedded, 842 flashes, R314/R315/R508 omitted, no other opening removed. No paste layer for the back: its parts are soldered by hand.
 PASS core BOM, MPN, LCSC and CPL against the board. Front 232 back 0.
@@ -8,15 +8,17 @@ PASS dock-contact 2 copper layers. Equal to a fresh export after date removal, a
 PASS dock-contact BOM, MPN, LCSC and CPL against the board. Front 0 back 22.
 PASS 96 LCSC codes of the three boards' BOMs name the same part number in JLCPCB's catalogue.
 PASS 47 pin references of the order archive on their pads (Core 35, Dock panel 12).
-PASS JLCPCB placement files (232 and 67 rows) in JLCPCB's own preview, 2026-12-26: every part with a pin 1 or a pole lies as on the board. The factory's final placement picture is still to be checked.
+PASS JLCPCB placement files (232 and 67 rows) in JLCPCB's own preview, 2026-12-26: every part with a pin 1 or a pole lies as on the board. The placement files of E11 equal those. The factory's final placement picture is still to be checked.
+PASS no hole of the dock-panel touches a solder-mask opening or lies under paste, measured in the Gerbers: 119 via holes, nearest 0.10 mm.
+PASS Core files equal those of E10 but for their dates.
 PASS dock-panel copper equals the two boards but for the ground drawn back at the tabs and a cut-off strip beside V_ACC, 67 placements on top, nets as in the two schematics.
 PASS 24 released STL files. Closed oriented edges.
 Local digital checks only. Fabricator CAM review and physical prototype tests pending.
 
-SHA256 of the local E10 handoff, 2026-12-26. Regeneration can change KiCad timestamps.
-624999deeb7aec2c566c0750d2ba67af92af1c9eaeabcc08beda5d4c0c20ec00  out/fab/maratus-rev-e10.zip
-19855a52eb176eee77bbc90105526b2269e4df9ac5958ae80b2300516c364410  out/fab/maratus-rev-e10-5sets.zip
-c1def903c2cc109bcf69de0a20988fdba2028f03ae9d96bafddebff965803ded  out/fab/rev-e10/core/maratus-core-gerber.zip
-8f6b0d33c7eef5fb3661e47304c712612361a6ca18975b4ddf376c35d389f168  out/fab/rev-e10/dock-base/maratus-dock-base-gerber.zip
-99429e430d14542b48315512a4c4052e583b21b4850bbb43de158c968688d623  out/fab/rev-e10/dock-contact/maratus-dock-contact-gerber.zip
-a9213feff293a1c0755c8a85a639c79345c5555862195cb6f77232d3ef8db1ca  out/fab/dock-panel/maratus-dock-panel-gerber.zip
+SHA256 of the local E11 handoff, 2026-12-27. Regeneration can change KiCad timestamps.
+88a5453b397c59bc52fd5eed9eee0e256e030b1ced09383f9dc3601457b504aa  out/fab/maratus-rev-e11.zip
+faa5d3eab1543b5698cb9371b2c11b56b410f861c617f450529f6590b33642a6  out/fab/maratus-rev-e11-5sets.zip
+e6d8b9a3cfcaa1c3e6e9be237423e46f88641afb4c84b40632245c0045573096  out/fab/rev-e11/core/maratus-core-gerber.zip
+98312f5152cf4cf8bbbbf95f4fddeb836bb7e33cffd2e14046b7fd3096672b7a  out/fab/rev-e11/dock-base/maratus-dock-base-gerber.zip
+454ef66cc9d3dec7249f318c16a78667dd4b7f17e3361704c0affa785e3f61c4  out/fab/rev-e11/dock-contact/maratus-dock-contact-gerber.zip
+01067a6f8f4812348992f827d520cedf3452cf19a06da9bfc1a0750d65b0ea85  out/fab/dock-panel/maratus-dock-panel-gerber.zip

@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "Maratus dock-base")
-		(date "2026-12-26")
-		(rev "E10")
+		(date "2026-12-27")
+		(rev "E11")
 		(company "Maratus")
 		(comment 1 "Prototype. Pending CAM and bench verification.")
 	)
@@ -10441,7 +10441,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "DOCK E10"
+	(gr_text "DOCK E11"
 		(at 20 35 0)
 		(layer "B.SilkS")
 		(uuid "534b310b-f804-4683-86ec-14f7ffb67289")
@@ -10722,6 +10722,14 @@
 		(uuid "3d913dc1-b55b-5db9-9343-b1c9270594d5")
 	)
 	(via
+		(at 1.55 8.7)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "3de9d99c-abf5-540a-bf65-fe2b6fd6fb0e")
+	)
+	(via
 		(at 11.27 4.6)
 		(size 0.45)
 		(drill 0.2)
@@ -10760,22 +10768,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "58b69029-134a-5221-85ad-58592de68413")
-	)
-	(via
-		(at 2.9 9.1)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "64efee12-a97f-54ae-8de7-7c70688e0049")
-	)
-	(via
-		(at 2.9 7.9)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "66877ebb-77c1-5281-9e80-da8e9f5905e5")
 	)
 	(via
 		(at 22.1 7.6)
@@ -10818,6 +10810,14 @@
 		(uuid "7a5768d6-1606-5107-8d00-7ffbd09640f7")
 	)
 	(via
+		(at 1.55 8.1)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "7db6475d-e440-58ff-a934-c964d53b9a79")
+	)
+	(via
 		(at 11.99 7.07)
 		(size 0.45)
 		(drill 0.2)
@@ -10856,6 +10856,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "90f7d8b1-6bdc-5161-899b-bc754028a19f")
+	)
+	(via
+		(at 5.15 8.1)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "91e5cc84-9dbc-5169-b318-76bf6c31940d")
 	)
 	(via
 		(at 33.88 28.05)
@@ -10938,6 +10946,14 @@
 		(uuid "c4b95a2f-a635-5082-bb2e-429f604a1a95")
 	)
 	(via
+		(at 5.15 8.7)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "c56c9960-0bd3-58ab-a206-90fc026e216f")
+	)
+	(via
 		(at 15.15 11.75)
 		(size 0.45)
 		(drill 0.2)
@@ -11018,14 +11034,6 @@
 		(uuid "dd2be5ab-d972-5238-b261-de027f36b3fb")
 	)
 	(via
-		(at 3.8 9.1)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "e20a9880-595d-54d3-8778-aa16fe9242f3")
-	)
-	(via
 		(at 29.92 28.05)
 		(size 0.45)
 		(drill 0.2)
@@ -11056,14 +11064,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "f0c3217e-bc38-53f2-a879-5f8e0f066b64")
-	)
-	(via
-		(at 3.8 7.9)
-		(size 0.45)
-		(drill 0.2)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "fb9fe575-cf73-5923-94cf-8621809ec8db")
 	)
 	(via
 		(at 17.1 9.5)

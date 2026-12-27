@@ -5,7 +5,7 @@
  * In a very hot room the light line goes off and the screen down to REVD_HOT_PCT. Both come back by themselves when it is cool
  * again (owner, 2026-12-26). Nothing else dims them. Meanwhile the screen says so in one line over its normal page, and the light line blinks
  * red at a tenth of its level, half a second on, half a second off: 70 mA on average, 1.5 to 2 K in the Dock by the heat model.
- * No light before the first sample. REDUCE only asks for less CPU and radio background work. HOLD is a
+ * No light before the first sample on the Dock, also when the Core was used alone before. REDUCE only asks for less CPU and radio background work. HOLD is a
  * protective stop against a fault or a covered device, not a working state.
  * The data sheets give 85 C of ambient for the P4 and the C5 module, no limit for the die (esp32-p4 5.2, C5-WROOM 6.2).
  * Thresholds are project choices from a heat model, to characterize on a populated board.
@@ -26,7 +26,7 @@ typedef enum { REVD_RUN, REVD_REDUCE, REVD_HOT, REVD_HOLD } revd_heat_mode_t;
 typedef struct {
     revd_heat_mode_t mode;
     uint16_t cool_seconds;
-    bool sampled, warn;     /* warn: the Dock is cool enough for the red light */
+    bool sampled, warn;     /* sampled: on the Dock, its temperature is known; warn: it is cool enough for the red light */
 } revd_thermal_t;
 
 #define REVD_THERMAL_INIT {REVD_REDUCE, 0, false, false}
@@ -42,7 +42,7 @@ static inline revd_heat_mode_t revd_thermal_sample(revd_thermal_t *state,
     bool docked = dock_dc != REVD_NO_DOCK;
     int16_t p4 = p4_valid ? p4_dc : INT16_MIN, c5 = c5_valid ? c5_dc : INT16_MIN;
     int16_t peak = p4 > c5 ? p4 : c5;
-    state->sampled = true;
+    state->sampled = docked;
     state->warn = docked && dock_dc < REVD_WARN_DC;
     if (peak >= 950) {
         state->mode = REVD_HOLD;

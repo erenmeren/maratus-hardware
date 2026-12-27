@@ -1,6 +1,6 @@
 # Maratus • Fabrication check for five sets
 
-**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e10-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E10. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
+**The file to give the factory for the quotation and the CAM review** is `out/fab/maratus-rev-e11-5sets.zip`. Five Cores and five Dock panels (each with one base board and one contact board): Core E5, base board and contact board E11. The [fabrication instructions](FABRICATION.md) and the [order notes](CAM.md) are written for this order. Fabrication must not start without the factory's confirmation.
 
 ## 1. What the order holds
 

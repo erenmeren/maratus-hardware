@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One panel with the Dock's two boards, for one order: base board and contact board (E10), 4 layers, 1.6 mm.
+"""One panel with the Dock's two boards, for one order: base board and contact board (E11), 4 layers, 1.6 mm.
 
   python3 tools/dock_panel.py      # after tools/verify_revd.py -> out/fab/dock-panel/; tools/reve_cam.py packs it
 
@@ -109,7 +109,7 @@ def build():
     for x, y in TOOLING:
         hole(p, x, y, 2.0)
     t = k.PCB_TEXT(p)
-    t.SetText("DOCK + CONTACT E10"); t.SetLayer(k.F_SilkS); t.SetTextSize(V(1.2, 1.2)); t.SetTextThickness(k.FromMM(0.18))
+    t.SetText("DOCK + CONTACT E11"); t.SetLayer(k.F_SilkS); t.SetTextSize(V(1.2, 1.2)); t.SetTextThickness(k.FromMM(0.18))
     t.SetPosition(V((20 + W - 15) / 2, Y1 - 3.5)); p.Add(t)
     p.GetTitleBlock().SetTitle("Maratus dock panel")
     OUT.mkdir(parents=True, exist_ok=True)
